@@ -23,6 +23,7 @@ const PREP = {
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
   atmos: async (p) => { await p.evaluate(() => window.__atmos.flyToKm(24)); await p.waitForTimeout(3200); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },
+  ringrace: async (p) => { await p.evaluate(() => { const r = window.__ringrace; r.setTab('ring'); r.pickRacer('in'); }); await p.waitForTimeout(4500); },
   sunmaze: async (p) => { await p.evaluate(() => window.__sunmaze.fuse()); await p.waitForTimeout(2600); for (let i = 0; i < 6; i++) { await p.evaluate(() => window.__sunmaze.hopOut()); await p.waitForTimeout(700); } await p.waitForTimeout(500); },
   hotplanet: async (p) => { await p.evaluate(() => { const h = window.__hotplanet; h.guess('venus'); h.setD(0.72); h.setB(4); }); await p.waitForTimeout(1500); },
   marsrover: async (p) => { await p.evaluate(() => localStorage.setItem('kidsci-marsrover-stars', '[3,3,0]')); await p.reload({ waitUntil: 'networkidle' }); await p.waitForFunction(() => window.__marsrover); await p.evaluate(() => { __marsrover.pickLevel(2); __marsrover.program(['L', 'F', 'F', 'F', 'F', 'R', 'F', 'F', 'F', 'L', 'F', 'F', 'R', 'F', 'F', 'F', 'F', 'S']); }); await p.waitForTimeout(1200); },

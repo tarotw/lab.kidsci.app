@@ -21,6 +21,7 @@ FEATURED = [
     ("sunmaze", "好奇號・太陽系 3"),
     ("hotplanet", "好奇號・太陽系 4・5"),
     ("marsrover", "好奇號・太陽系 6"),
+    ("ringrace", "好奇號・太陽系 7・8"),
     ("solar-system", "EP.105・106"),
     ("taipei-101", "企劃"),
     ("tesla-roaster", "企劃", "og-wall.jpg"),
