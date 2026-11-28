@@ -22,6 +22,7 @@ FEATURED = [
     ("hotplanet", "好奇號・太陽系 4・5"),
     ("marsrover", "好奇號・太陽系 6"),
     ("ringrace", "好奇號・太陽系 7・8"),
+    ("penplanet", "好奇號・太陽系 9・10・11"),
     ("solar-system", "EP.105・106"),
     ("taipei-101", "企劃"),
     ("tesla-roaster", "企劃", "og-wall.jpg"),

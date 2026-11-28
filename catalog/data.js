@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K14",
+    "title": [
+      "用筆尖找行星",
+      "Finding a planet with a pen"
+    ],
+    "question": [
+      "天王星走得一下快、一下慢，好像有看不見的東西在拉它。用紙和筆算出神祕行星在哪裡、用望遠鏡找到它，再找出冥王星和卡戎一起轉圈的平衡點！",
+      "Uranus keeps speeding up and slowing down, as if something unseen were tugging it. Work out where the mystery planet must be, find it with a telescope, then find the balance point Pluto and Charon spin around!"
+    ],
+    "href": "../penplanet/",
+    "topic": "space",
+    "icon": "🔭"
+  },
+  {
     "id": "K13",
     "title": [
       "閃不到的小行星帶，排隊跑步的土星環",
