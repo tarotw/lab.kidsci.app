@@ -83,32 +83,72 @@
   try { found = JSON.parse(localStorage.getItem('kidsci-gasrise-dex') || '[]').filter((t) => M.TYPES.includes(t)); } catch { found = []; }
   let freshType = null, dexNote = '';
 
-  // ---------- 聲音（很小聲，可以關） ----------
-  const audio = { on: true, ctx: null };
+  // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
+  const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
   function ac() {
     if (!audio.on) return null;
     try {
-      audio.ctx = audio.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!audio.ctx) {
+        const a = audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const comp = a.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.3;
+        audio.out = a.createGain(); audio.out.gain.value = 0.62;
+        audio.out.connect(comp).connect(a.destination);
+        // 兩秒的雜訊，循環播放當作隆隆聲的原料
+        const n = a.sampleRate * 2, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < n; i++) { const white = Math.random() * 2 - 1; lastOut = (lastOut + 0.02 * white) / 1.02; d[i] = lastOut * 3.2 + white * 0.25; }
+        audio.noise = buf;
+      }
       if (audio.ctx.state === 'suspended') audio.ctx.resume();
       return audio.ctx;
     } catch { return null; }
   }
-  function pop(freq = 520, gain = 0.16) {
+  function tone(type, f0, f1, dur, gain, delay = 0) {
     const a = ac(); if (!a) return;
-    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-    o.type = 'sine'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.35, t + 0.16);
-    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.22);
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay;
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audio.out); o.start(t); o.stop(t + dur + 0.05);
   }
-  function rumble(dur = 1.2, gain = 0.25, cutoff = 220) {
+  function burst(type, f0, f1, dur, gain, delay = 0, q = 0.7) {
     const a = ac(); if (!a) return;
-    const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 1.5;
-    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    src.buffer = buf; f.type = 'lowpass'; f.frequency.value = cutoff; g.gain.value = gain;
-    src.connect(f).connect(g).connect(a.destination); src.start();
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + delay;
+    src.buffer = audio.noise; src.loop = true; src.loopStart = Math.random();
+    f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(audio.out); src.start(t, Math.random()); src.stop(t + dur + 0.05);
   }
+  function pop(freq = 520, gain = 0.16) { tone('sine', freq, freq * 0.35, 0.2, gain); }
   function ding() { pop(880, 0.1); setTimeout(() => pop(1320, 0.1), 110); }
+  /** 爆炸：先「啪」的一聲裂開，接著胸口會震的低頻，最後是拖很長的隆隆聲。power 0.3（小砰）到 1（超級大爆炸）。 */
+  function boom(power = 1) {
+    burst('highpass', 1800, 500, 0.16, 0.5 * power, 0, 0.5);          // 裂開
+    tone('sine', 130, 30, 1.1 + power * 1.3, 1.1 * power);              // 低頻衝擊
+    tone('triangle', 75, 26, 0.9 + power, 0.6 * power, 0.02);
+    burst('lowpass', 900, 70, 1.6 + power * 2.6, 1.0 * power, 0.01);    // 隆隆
+    if (power > 0.7) { tone('sine', 62, 24, 2.6, 0.7, 0.28); burst('lowpass', 500, 60, 3.4, 0.6, 0.35); } // 回音
+    try { if (!reduce && navigator.vibrate) navigator.vibrate(power > 0.7 ? [220, 60, 160, 60, 320] : power > 0.4 ? [140, 50, 120] : 70); } catch { /* 沒有震動也沒關係 */ }
+  }
+  /** 持續的隆隆聲：level 0 就慢慢關掉。 */
+  function setRoar(level, cutoff = 160, ramp = 0.6) {
+    const a = level > 0 ? ac() : audio.ctx; if (!a || !audio.noise) return;
+    const t = a.currentTime;
+    if (!audio.roar) {
+      if (level <= 0) return;
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), lfo = a.createOscillator(), depth = a.createGain();
+      src.buffer = audio.noise; src.loop = true; f.type = 'lowpass'; g.gain.value = 0.0001;
+      lfo.frequency.value = 5.5; depth.gain.value = 0; lfo.connect(depth).connect(g.gain);
+      src.connect(f).connect(g).connect(audio.out); src.start(); lfo.start();
+      audio.roar = { src, f, g, lfo, depth };
+    }
+    const r = audio.roar;
+    r.g.gain.cancelScheduledValues(t); r.g.gain.setTargetAtTime(Math.max(0.0001, level), t, ramp / 3);
+    r.depth.gain.setTargetAtTime(level * 0.25, t, ramp / 3);
+    r.f.frequency.setTargetAtTime(cutoff, t, ramp / 3);
+  }
+  function stopRoar() { setRoar(0, 100, 0.25); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
 
   // ---------- 火山的形狀（世界座標：地面 y=0，往上是負的） ----------
   const VENT_Y = -205, RIM_Y = -234, RIM_X = 48, BASE_X = 350, CH_TOP = 330, PIPE = 26;
@@ -214,12 +254,12 @@
   const every = (name, rate, dt, fn) => { run.acc[name] = (run.acc[name] || 0) + rate * dt; while (run.acc[name] >= 1) { run.acc[name] -= 1; fn(); } };
   function startRun() {
     run.out = M.outcome(recipe.gas, recipe.visc);
-    Object.assign(run, { phase: 'rising', t: 0, front: 3.4, shown: false, burstT: 0.5, flowP: 0, domeR: 0, acc: {} });
+    Object.assign(run, { phase: 'rising', t: 0, front: 3.4, shown: false, calm: false, burstT: 0.5, flowP: 0, domeR: 0, acc: {} });
     clearFx(); freshType = null; dexNote = '';
-    rumble(2.4, 0.12, 120);
+    setRoar(0.16 + recipe.gas * 0.07, 110, 2.4);
     renderPanel();
   }
-  function resetRun() { Object.assign(run, { phase: 'idle', t: 0, out: null, front: 3.4, shown: false, flowP: 0, domeR: 0, acc: {} }); clearFx(); }
+  function resetRun() { stopRoar(); Object.assign(run, { phase: 'idle', t: 0, out: null, front: 3.4, shown: false, flowP: 0, domeR: 0, acc: {} }); clearFx(); }
   function stepRun(dt) {
     if (run.phase === 'idle') return;
     run.t += dt;
@@ -243,6 +283,7 @@
     if (run.phase !== 'erupting') return;
 
     const o = run.out, ease = run.t < 9 ? 1 : Math.max(0.45, 1 - (run.t - 9) * 0.12);
+    if (run.t > 9 && !run.calm) { run.calm = true; setRoar(o.type === 'explosive' ? 0.2 : 0.08, 180, 3); }
     const jet = (speed0, spread, r) => { const a = rnd(-spread, spread), v = speed0 * rnd(0.72, 1); spawnLava(rnd(-8, 8), VENT_Y - 2, Math.sin(a) * v, -Math.cos(a) * v, r); };
     if (o.type === 'flow') {
       run.flowP = Math.min(1, run.flowP + dt / (o.size ? 9 : 5));
@@ -260,7 +301,7 @@
         for (let i = 0; i < 46; i++) jet(rnd(260, 800), 0.55, rnd(2, 5.5));
         for (let i = 0; i < 4; i++) spawnPuff({ kind: 'smoke', x: rnd(-14, 14), y: VENT_Y - 10, vx: rnd(-25, 25), vy: rnd(-120, -70), r: rnd(12, 20), gr: 22, life: rnd(1.6, 2.4) });
         floatText(T('砰！', 'POP!'), rnd(-60, 60), RIM_Y - 110);
-        pop(180, 0.22); rumble(0.5, 0.2, 300);
+        boom(0.38);
         if (!reduce) shake = 0.18;
       }
     } else {
@@ -271,7 +312,7 @@
       if (o.size && run.t > 1) every('bolt', 1.1, dt, () => {
         const pts = []; let x = rnd(-70, 70), y = VENT_Y - rnd(0.3, 0.75) * top;
         for (let i = 0; i < 7; i++) { pts.push([x, y]); x += rnd(-55, 55); y += rnd(40, 85); }
-        bolts.push({ pts, t: 0.13 }); pop(90, 0.05);
+        bolts.push({ pts, t: 0.13 }); burst('highpass', 3000, 900, 0.22, 0.28, 0.05, 0.4); burst('lowpass', 300, 60, 1.2, 0.3, 0.25);
       });
     }
     if (!run.shown && run.t > 1.3) { run.shown = true; finishRun(); }
@@ -279,10 +320,11 @@
   function beginEruption() {
     const o = run.out;
     run.phase = 'erupting'; run.t = 0; run.front = 0;
-    if (o.type === 'explosive') { if (!reduce) shake = o.size ? 1.7 : 1; rumble(o.size ? 4 : 2.6, o.size ? 0.45 : 0.32, 260); floatText(T('轟！！', 'BOOM!!'), 0, RIM_Y - 160); }
-    else if (o.type === 'fountain') { rumble(2.2, 0.25, 420); }
-    else if (o.type === 'flow') { pop(240, 0.1); }
-    else if (o.type === 'dome') { rumble(1.4, 0.12, 100); }
+    if (o.type === 'explosive') { if (!reduce) shake = o.size ? 2.2 : 1.3; boom(o.size ? 1 : 0.7); setRoar(o.size ? 0.6 : 0.42, o.size ? 240 : 200, 0.4); floatText(T('轟！！', 'BOOM!!'), 0, RIM_Y - 160); }
+    else if (o.type === 'fountain') { boom(o.size ? 0.45 : 0.3); setRoar(o.size ? 0.34 : 0.22, o.size ? 900 : 700, 0.5); }
+    else if (o.type === 'strombolian') { setRoar(0.1, 140, 0.5); }
+    else if (o.type === 'flow') { pop(240, 0.1); setRoar(0.09, 320, 0.8); }
+    else if (o.type === 'dome') { burst('lowpass', 260, 60, 1.6, 0.35); setRoar(0.07, 90, 0.8); }
   }
   function finishRun() {
     const t = run.out.type;
@@ -596,7 +638,7 @@
       lift.popped = true; lift.depth = 0;
       for (let i = 0; i < 34; i++) { const a = rnd(-1.1, 1.1), v = rnd(150, 520); spawnLava(rnd(-14, 14), VENT_Y - 6, Math.sin(a) * v, -Math.cos(a) * v, rnd(1.6, 4.2)); }
       for (let i = 0; i < 6; i++) spawnPuff({ kind: 'steam', x: rnd(-30, 30), y: VENT_Y - 20, vx: rnd(-40, 40), vy: rnd(-90, -40), r: rnd(14, 26), gr: 26, life: rnd(1.4, 2.2) });
-      floatText(`×${fmtTimes(M.growth(0))}！`, 0, RIM_Y - 90); pop(300, 0.25); rumble(0.6, 0.18, 500);
+      floatText(`×${fmtTimes(M.growth(0))}！`, 0, RIM_Y - 90); pop(300, 0.25); boom(0.3);
       if (!reduce) shake = 0.25;
     } else if (lift.depth > 0.03) lift.popped = false;
     updateLift(fromSlider);
@@ -692,7 +734,7 @@
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };
     $('#en').onclick = () => { if (!lang) { lang = 1; render(); } };
     document.querySelectorAll('[role=tab]').forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
-    $('#sound').onclick = () => { audio.on = !audio.on; $('#sound').textContent = audio.on ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', audio.on); if (audio.on) pop(600, 0.1); };
+    $('#sound').onclick = () => { if (audio.on) stopRoar(); audio.on = !audio.on; $('#sound').textContent = audio.on ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', audio.on); if (audio.on) pop(600, 0.1); };
     bindDrag();
     new ResizeObserver(resize).observe(canvas);
     resize(); renderPanel();
