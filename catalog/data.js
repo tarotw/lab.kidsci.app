@@ -84,6 +84,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B13",
+    "title": [
+      "倒立吃飯的藤壺",
+      "The upside-down barnacle"
+    ],
+    "question": [
+      "牠用頭黏在石頭上、用腳撈東西吃，而且一輩子只能選一次家。先幫藤壺吃飽，再替寶寶挑一個最好的家！",
+      "It glues its head to a rock, eats with its feet and gets to choose a home only once. Help a barnacle eat, then pick the best home for a baby!"
+    ],
+    "href": "../barnacle/",
+    "topic": "animal",
+    "icon": "🦐"
+  },
+  {
     "id": "A01",
     "title": [
       "獵豹的釘鞋",
