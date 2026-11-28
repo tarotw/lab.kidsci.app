@@ -20,6 +20,7 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  filter: async (p) => { await p.evaluate(() => { const g = window.__whaleshark; g.moveTo(-40); g.toggleMouth(); }); await p.waitForTimeout(2600); },
   barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },
   gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.setTab('erupt'); }); await p.waitForTimeout(400); await p.evaluate(() => window.__gasrise.startRun?.()); await p.waitForTimeout(5200); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入

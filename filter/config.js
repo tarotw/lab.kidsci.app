@@ -2,165 +2,64 @@ window.CONFIG={
   "id": "B12",
   "path": "filter",
   "status": "complete",
+  "topic": "animal",
+  "icon": "🦈",
   "title": [
-    "鯨鯊濾食：水與食物分流",
-    "Whale shark: water and food separate"
+    "鯨鯊的大嘴和星空密碼",
+    "The whale shark's giant mouth and star code"
   ],
   "question": [
-    "吸進更多水，就一定沒有成本嗎？",
-    "Does taking in more water have no cost?"
+    "世界上最大的魚怎麼吃東西？科學家又怎麼認出每一隻？張開大嘴濾海水，再用斑點破解牠的星空密碼！",
+    "How does the biggest fish in the world eat, and how do scientists tell each one apart? Open wide to filter the sea, then crack its star code of spots!"
   ],
-  "hint": [
-    "按「觀察粒子」，看金色捕獲、青色通過；再加大流量看成本。",
-    "Watch particles: gold retained, cyan passed. Raise flow and compare the cost."
+  "extras": [
+    "filter-model.js",
+    "filter.css",
+    "filter.js"
   ],
-  "controls": [
-    {
-      "key": "flow",
-      "label": [
-        "水流量",
-        "Water flow"
-      ],
-      "min": 1,
-      "max": 5,
-      "step": 1,
-      "value": 2,
-      "unit": "L/s",
-      "options": null
-    },
-    {
-      "key": "size",
-      "label": [
-        "食物粒徑",
-        "Food particle size"
-      ],
-      "min": 0.2,
-      "max": 5,
-      "step": 0.2,
-      "value": 1,
-      "unit": "mm",
-      "options": null
-    },
-    {
-      "key": "density",
-      "label": [
-        "食物濃度",
-        "Particle concentration"
-      ],
-      "min": 0,
-      "max": 25,
-      "step": 5,
-      "value": 10,
-      "unit": "個/L / particles/L",
-      "options": null
-    },
-    {
-      "key": "pad",
-      "label": [
-        "合成濾墊配置",
-        "Synthetic pad layout"
-      ],
-      "min": 0,
-      "max": 2,
-      "step": 1,
-      "value": 1,
-      "unit": "",
-      "options": [
-        [
-          "A 易通水",
-          "A Flow"
-        ],
-        [
-          "B 多攔留",
-          "B Retain"
-        ],
-        [
-          "C 高攔留",
-          "C Retain+"
-        ]
-      ]
-    }
+  "date": "2026-11-28",
+  "description": [
+    "當一隻鯨鯊：上下游動、張開大嘴，把海水裡的浮游生物濾下來，看海水從鰓流出去，同時躲開海面的大船和塑膠碎片。再當一次科學家：拍下鯨鯊的斑點，把最大的三顆連成三角形，像天文學家比對星空一樣，從資料庫裡認出牠是誰。",
+    "Be a whale shark: swim up and down, open wide and filter plankton from the sea, watch the water leave through the gills, and dodge ships and plastic at the surface. Then be a scientist: photograph a whale shark's spots, join the three biggest into a triangle and, like an astronomer matching star photos, find out which shark it is in the database."
   ],
-  "action": [
-    "觀察粒子",
-    "Watch particles"
-  ],
-  "mission": [
-    "流量加倍，食物與水流成本都只加倍嗎？",
-    "Does doubling flow double both food and flow cost?"
-  ],
-  "options": [
+  "keywords": "鯨鯊,濾食,浮游生物,濾墊,鰓,海洋塑膠,船隻撞擊,斑點辨識,照片辨識,三角形,相似形,豆腐鯊,保育,whale shark,filter feeding,plankton,filter pads,gills,ocean plastic,ship strike,photo identification,spot pattern,triangle matching,similar triangles,conservation",
+  "sources": [
     [
-      "不一定；這裡成本增加更快",
-      "No: cost rises faster here"
+      "https://pubmed.ncbi.nlm.nih.gov/20817493/",
+      "Motta 等（2010）：鯨鯊的濾食構造、濾水量和食物",
+      "Motta et al. (2010): feeding anatomy, filtering rate and diet of whale sharks"
     ],
     [
-      "一定，兩者永遠同比例",
-      "Yes: both always scale equally"
+      "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2664.2005.01117.x",
+      "Arzoumanian 等（2005）：用天文學的演算法比對鯨鯊斑點",
+      "Arzoumanian et al. (2005): an astronomical pattern-matching algorithm for whale shark spots"
+    ],
+    [
+      "https://www.sharkbook.ai/photographing.jsp",
+      "Sharkbook：怎麼拍鯨鯊的辨識照片",
+      "Sharkbook: how to photograph a whale shark for identification"
+    ],
+    [
+      "https://int-res.com/abstracts/esr/v12/n2/p117-124",
+      "Schmidt 等（2010）：1995 年台灣那一胎鯨鯊胚胎的親子鑑定",
+      "Schmidt et al. (2010): paternity analysis of the 1995 Taiwan litter of whale shark embryos"
     ]
   ],
-  "answer": 0,
-  "reason": [
-    "水通過濾食結構，部分粒子被送向可攝取的路線。真實鯨鯊涉及流體與濾墊，不能當成完美網篩；本頁用合成捕獲率比較粒子收支與水流成本。",
-    "Water passes the feeding structure while some particles follow a retained-food route. Real whale sharks involve flow and filtering pads, not a perfect sieve. Synthetic capture rates here compare particle accounting and flow cost."
-  ],
-  "comparisons": [
-    {
-      "label": [
-        "流量2／4公升每秒",
-        "Flow 2 / 4 litres per second"
-      ],
-      "key": "flow",
-      "a": 2,
-      "b": 4
-    },
-    {
-      "label": [
-        "粒徑0.2／2毫米",
-        "Size 0.2 / 2 mm"
-      ],
-      "key": "size",
-      "a": 0.2,
-      "b": 2
-    },
-    {
-      "label": [
-        "配置A／C",
-        "Layout A / C"
-      ],
-      "key": "pad",
-      "a": 0,
-      "b": 2
-    }
+  "podcast": {
+    "ep": "EP.260",
+    "title": [
+      "繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼",
+      "The starry shark: superpowers and star code of the ocean's gentle giant"
+    ],
+    "url": "https://play.kidsci.app/?isle=ocean",
+    "island": "https://play.kidsci.app/"
+  },
+  "formula": [
+    "大嘴吸塵器\n濾過的海水 = 嘴巴張開的秒數 × 170 公升（6.2 公尺的鯨鯊一小時約濾 614 立方公尺，Motta 等 2010）\n一座奧運泳池 250 萬公升 ÷ 每小時 61.4 萬公升 ≈ 4 小時\n浮游生物在海面最多，越深越少（畫面最深的地方只剩五分之一）\n吃到 60 份算吃飽；被船撞到一次掉 8 份；大約每 13 樣東西裡有 1 片塑膠\n\n星空密碼\n每隻鯨鯊有 17 顆斑點，其中 3 顆最大\n三角形的形狀 = 三個邊由短到長，各除以最長的邊；旋轉、放大、縮小都不會改變這兩個數字\n比對 = 把資料庫的三角形轉一轉、縮一縮，讓最長邊對齊照片的最長邊，再看第三個角差多遠\n差距小於最長邊的 6% 就算同一隻",
+    "The giant vacuum\nSeawater filtered = seconds with the mouth open × 170 litres (a 6.2 m whale shark filters about 614 cubic metres an hour, Motta et al. 2010)\nAn Olympic pool of 2.5 million litres ÷ 614,000 litres an hour ≈ 4 hours\nPlankton is thickest at the surface and thins with depth (one fifth as much at the bottom of the picture)\n60 pieces of food is a full meal; a ship hit costs 8; about 1 thing in 13 is plastic\n\nThe star code\nEach whale shark has 17 spots, 3 of them biggest\nA triangle's shape = its three sides from short to long, each divided by the longest; turning or resizing never changes these two numbers\nMatching = turn and resize the database triangle so its longest side lies on the photo's longest side, then see how far the third corner is off\nLess than 6% of the longest side counts as the same shark"
   ],
   "limit": [
-    "10秒示例水樣；粒子數N=濃度×流量×10秒。合成捕獲表的粒徑節點為0.2、0.5、1、2、5 mm，配置A機率[0.10,0.20,0.40,0.60,0.70]、B=[0.20,0.35,0.60,0.75,0.85]、C=[0.30,0.50,0.70,0.85,0.95]，節點間線性內插，不按網孔大小硬切。每顆以固定種子42產生抽樣值，低於捕獲率則捕獲，否則通過；所有粒子都在帳本，不會憑空消失。畫布最多顯示80個均勻抽選的代表粒子，數字是整份水樣結果；標記大小與路徑放大且為示意，動畫2秒，不代表真實流速或即時累計。流量q採m³/s，示例壓差ΔP=Kq²，K=2×10⁶×配置阻力倍率[1,2,4] Pa·s²/m⁶，水流功率P=ΔPq；十秒能量=10P。這是小型教學流道，不是整條真鯨鯊的流量、解剖、耗能或捕食率。捕獲機率和阻力均未校準量測，不是營養吸收率。未建模堵塞、粒子慣性、完整交叉流流場或吞嚥；不把攔留微塑膠等同安全。",
-    "Ten-second illustrative water sample; N=concentration×flow×10 seconds. Particle-size nodes 0.2,0.5,1,2,5 mm have synthetic probabilities A=[0.10,0.20,0.40,0.60,0.70], B=[0.20,0.35,0.60,0.75,0.85], C=[0.30,0.50,0.70,0.85,0.95], linearly interpolated, not a hard mesh threshold. Each particle uses a fixed seed-42 draw and is retained below the probability, otherwise passed. Every particle is accounted for. Canvas shows up to 80 evenly sampled representative particles; numbers describe the whole sample. Markers and paths are enlarged schematic cues; two-second animation is not real speed or instantaneous totals. With q in m³/s, illustrative pressure drop ΔP=Kq², K=2×10⁶×layout multipliers [1,2,4] Pa·s²/m⁶; water power P=ΔPq and ten-second energy=10P. This is a small teaching channel, not whole-shark flow, anatomy, energy use or feeding rate. Capture probabilities and resistance are not calibrated measurements or nutrient absorption. Clogging, inertia, full cross-flow hydrodynamics and swallowing are omitted. Retaining microplastics does not imply safety."
-  ],
-  "formula": "V=Q (L/s) × 10 s, in litres\nN=concentration (particles/L) × V; account for every particle\nSize nodes (mm)=[0.2,0.5,1,2,5]\nA probabilities=[0.10,0.20,0.40,0.60,0.70]\nB probabilities=[0.20,0.35,0.60,0.75,0.85]\nC probabilities=[0.30,0.50,0.70,0.85,0.95]\nLinear interpolation; seed 42; retain when U_i<probability\nN=retained+passed (whole-sample totals, not animation accumulation)\nq=Q/1000 m³/s; K=2e6×[1,2,4] Pa·s²/m⁶\nΔP=Kq² Pa; P=ΔPq W; ten-second cost E=10P J\nSame layout, double Q: pressure ×4, power ×8, water and input particles ×2\nCapture chance stays fixed; discrete captured counts need not double exactly\nUp to 80 evenly selected representative markers, not full counts or exact proportions\n2 s only shows route progress; Step=1/8 path, not instantaneous particle/energy totals",
-  "source": [
-    "https://pubmed.ncbi.nlm.nih.gov/20817493/",
-    "Motta et al. (2010) · Whale shark feeding anatomy and cross-flow"
-  ],
-  "ep": "260",
-  "episodeTitle": "繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼",
-  "date": "2026-10-06",
-  "podcast": {
-    "verified": false,
-    "url": "https://podcasts.apple.com/tw/podcast/id1812447277"
-  },
-  "icon": "🦈",
-  "keywords": "鯨鯊,濾食,濾墊,浮游生物,粒子收支,水流成本,whale shark,filter feeding,filter pads,plankton,particle conservation,cross-flow,科學好好聽,science for kids",
-  "description": [
-    "調整流量、粒徑與合成濾墊，觀察Canvas粒子分流及整份水樣收支，比較捕獲與水流成本。",
-    "Adjust flow, particle size and synthetic pads. Watch Canvas particle routes, account for the whole sample, and compare retention with water-flow cost."
-  ],
-  "defaults": {
-    "flow": 2,
-    "size": 1,
-    "density": 10,
-    "pad": 1
-  },
-  "formulaZh": "水量V＝流量Q（L/s）×10秒，單位公升\n粒子數N＝濃度（個/L）×V；全數計帳\n粒徑節點mm＝[0.2,0.5,1,2,5]\nA捕獲率＝[0.10,0.20,0.40,0.60,0.70]\nB捕獲率＝[0.20,0.35,0.60,0.75,0.85]\nC捕獲率＝[0.30,0.50,0.70,0.85,0.95]\n節點間線性內插；固定種子42；U_i<捕獲率則攔留\nN＝攔留＋通過（整份水樣，不隨動畫累加）\nq＝Q/1000 m³/s；K＝2×10⁶×[1,2,4] Pa·s²/m⁶\n壓差ΔP＝Kq² Pa；功率P＝ΔPq W；10秒成本E＝10P J\n同配置流量加倍：壓差×4，功率×8，水量與粒子輸入×2\n捕獲率不變；離散捕獲數不必精確加倍\n最多80個均勻選出的代表標記，並非完整數量或比例\n2秒只畫分流路程；逐步1/8路程，非瞬時粒子或能量帳",
-  "dateModified": "2026-10-09"
+    "這是幫助理解的簡化模型。濾水量是依嘴巴大小和游泳速度估算出來的，不是直接量到的；真的鯨鯊也會停在原地大口吸水，不只是邊游邊濾。濾墊其實不像篩子把食物擋在網子上，水是沿著濾墊流過去，食物被帶往喉嚨（交叉流過濾），這裡只畫成「水從鰓出去、食物留下來」。浮游生物、塑膠和船的數量是遊戲的設定。五隻鯨鯊、牠們的名字和斑點都是用程式產生的，不是真的個體。真的辨識會用上幾十顆斑點組成的許多三角形，由電腦排出最可能的幾隻，再由研究人員親眼確認；照片拍得太斜、太糊時也可能認錯。",
+    "This is a simplified model to build intuition. The filtering rate was estimated from mouth size and swimming speed, not measured directly, and real whale sharks also hang in place and gulp water rather than only filtering as they swim. The filter pads do not work like a sieve that traps food on a mesh: water runs along the pads and food is carried towards the throat (cross-flow filtration). Here it is drawn simply as water leaving through the gills while food stays. The amounts of plankton, plastic and ships are game settings. The five sharks, their names and their spots were generated by the program and are not real animals. Real identification uses many triangles from dozens of spots, a computer ranks the most likely sharks and a researcher confirms by eye; photos that are too tilted or blurry can still be matched wrongly."
+  ]
 };

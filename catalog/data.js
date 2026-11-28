@@ -632,12 +632,12 @@ window.CATALOG=[
   {
     "id": "B12",
     "title": [
-      "鯨鯊濾食：水與食物分流",
-      "Whale shark: water and food separate"
+      "鯨鯊的大嘴和星空密碼",
+      "The whale shark's giant mouth and star code"
     ],
     "question": [
-      "吸進更多水，就一定沒有成本嗎？",
-      "Does taking in more water have no cost?"
+      "世界上最大的魚怎麼吃東西？科學家又怎麼認出每一隻？張開大嘴濾海水，再用斑點破解牠的星空密碼！",
+      "How does the biggest fish in the world eat, and how do scientists tell each one apart? Open wide to filter the sea, then crack its star code of spots!"
     ],
     "href": "../filter/",
     "topic": "animal",
