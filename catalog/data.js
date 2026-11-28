@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K11",
+    "title": [
+      "最熱的行星是誰？",
+      "Which planet is the hottest?"
+    ],
+    "question": [
+      "水星離太陽最近，為什麼最熱的卻是金星？拖動行星、幫它蓋上二氧化碳毯子，做出水星、金星和地球，再派著陸器下去；最後幫小博在飆車的雲底下找回著陸器！",
+      "Mercury is closest to the Sun, so why is Venus the hottest? Drag a planet and tuck it under a carbon-dioxide blanket to make Mercury, Venus and Earth, send a lander down, then help Bo find his lander under Venus’s racing clouds!"
+    ],
+    "href": "../hotplanet/",
+    "topic": "space",
+    "icon": "🌡️"
+  },
+  {
     "id": "K12",
     "title": [
       "遙控毅力號：火星上的豹紋石頭",
