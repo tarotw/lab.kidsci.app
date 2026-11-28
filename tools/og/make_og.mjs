@@ -1,0 +1,111 @@
+// 替實驗頁做分享縮圖 <資料夾>/og.jpg（1200×630；Facebook／LINE／X 分享時顯示），並把 index.html 的 og:image 等標籤改好。
+// 先在專案根目錄開本機網站：python3 -m http.server 8100
+// 用法：node tools/og/make_og.mjs <資料夾…>      只做指定的頁面（首頁用 . ）
+//       node tools/og/make_og.mjs --missing      做所有「分享圖還只是小標誌或沒有圖」的頁面
+//       node tools/og/make_og.mjs --all          上面那些，再加上全部重做已經用 og.jpg 的頁面（改了 card.html 版型之後用）
+// 需要 playwright 和 Pillow；3D 的頁面用 SwiftShader。CHROMIUM_PATH 可指定瀏覽器。
+// 步驟：1. 打開實驗，拍下最大的畫布（或整個畫面）；2. 用 card.html 疊上標誌、標題、問題；3. 存成 JPEG；4. 改 index.html 的 meta。
+import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+const root = path.resolve(new URL('../../', import.meta.url).pathname), dir = path.join(root, 'tools/og/');
+const BASE = process.env.LAB_BASE || 'http://localhost:8100', SITE = 'https://lab.kidsci.app';
+const TOPIC = { animal: '🐾 動物機制', biology: '🌱 生物與生命', digital: '💻 數位與推理', earth: '🌏 地球與環境', math: '🔢 數學', physics: '⚙️ 物理與工程', space: '🚀 太空' };
+// 沒在目錄裡的頁面，或想指定文字的頁面
+const EXTRA = {
+  '.': { title: '科學好好聽 互動實驗室', en: 'Science Good Listen interactive labs', q: '一百多個可以動手玩的科學實驗：邊聽 Podcast，邊探索動物、地球、太空和物理。', kicker: '🧪 動手玩科學', icon: '🔬' },
+  catalog: { title: '全部互動實驗', en: 'All interactive labs', q: '選一個問題，改變條件，看看會發生什麼事。', kicker: '🧪 互動實驗目錄', icon: '🗂️' },
+  batch01: { title: '動物機制實驗室', en: 'Animal science labs', q: '可以直接動手操作的動物科學模型，中英雙語。', kicker: '🐾 動物機制', icon: '🐾' },
+};
+// 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
+const PREP = {
+  barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },
+  gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.setTab('erupt'); }); await p.waitForTimeout(400); await p.evaluate(() => window.__gasrise.startRun?.()); await p.waitForTimeout(5200); },
+  'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
+  plates: async (p) => { await p.evaluate(() => window.__plates.setProgress(0.85)); await p.waitForTimeout(700); },
+  seisloc: async (p) => { await p.evaluate(() => window.__seisloc.listen()); await p.waitForFunction(() => window.__seisloc.game.stage === 'measure', null, { timeout: 20000 }); await p.evaluate(() => { const g = window.__seisloc; g.game.readings.forEach((r, i) => g.setRadius(i, r.kmShown)); }); await p.waitForTimeout(1800); },
+};
+const catalog = (() => { const raw = fs.readFileSync(path.join(root, 'catalog/data.js'), 'utf8'); return JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1)); })();
+const pageFile = (slug) => path.join(root, slug === '.' ? '' : slug, 'index.html');
+const ogOf = (html) => (html.match(/property="og:image" content="([^"]*)"/) || [])[1] || '';
+function missing(redo) {
+  const out = [];
+  for (const slug of ['.', ...fs.readdirSync(root).filter((d) => !d.startsWith('.') && d !== 'tools' && fs.existsSync(pageFile(d)))]) {
+    const html = fs.readFileSync(pageFile(slug), 'utf8');
+    if (/http-equiv="refresh"/.test(html)) continue;                       // 只是轉址的頁面
+    if (!ogOf(html) || /(logo|science-good-listen)\.png$/.test(ogOf(html)) || (redo && /\/og\.jpg$/.test(ogOf(html)))) out.push(slug);
+  }
+  return out;
+}
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function info(slug) {
+  const c = catalog.find((a) => a.href === `../${slug}/`), x = EXTRA[slug] || {};
+  if (!c && !x.title) throw new Error(`${slug}：不在 catalog/data.js 裡，請在 EXTRA 加上標題`);
+  return { title: x.title || c.title[0], en: x.en || c.title[1], q: x.q || c.question[0], kicker: x.kicker || TOPIC[c.topic] || '🧪 互動實驗室', icon: x.icon || c.icon || '', url: slug === '.' ? 'lab.kidsci.app' : `lab.kidsci.app/${slug}` };
+}
+function patchMeta(slug, alt) {
+  const f = pageFile(slug), img = `${SITE}/${slug === '.' ? '' : slug + '/'}og.jpg`;
+  let h = fs.readFileSync(f, 'utf8');
+  h = h.replace(/\s*<meta (?:property|name)="(?:og:image(?::\w+)?|twitter:image(?::\w+)?|twitter:card)"[^>]*>/g, '');
+  const tags = `<meta property="og:image" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`;
+  if (/<meta property="og:title"[^>]*>/.test(h)) h = h.replace(/(<meta property="og:title"[^>]*>)/, `$1${tags}`); else h = h.replace('</head>', `${tags}</head>`);
+  h = h.replace(/("image":\s*")https:\/\/lab\.kidsci\.app\/[^"]*(?:logo|science-good-listen)\.png(")/g, `$1${img}$2`);
+  fs.writeFileSync(f, h);
+}
+const args = process.argv.slice(2);
+const slugs = args.includes('--all') ? missing(true) : args.includes('--missing') ? missing(false) : args.map((a) => a.replace(/\/$/, '') || '.');
+if (!slugs.length) { console.log('用法：node tools/og/make_og.mjs <資料夾…>｜--missing｜--all'); process.exit(1); }
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+const ctx = await b.newContext({ viewport: { width: 1200, height: 820 }, deviceScaleFactor: 2, reducedMotion: 'no-preference' });
+await ctx.route(/embed\.podcasts\.apple\.com|googletagmanager|google-analytics|open\.spotify\.com/, (r) => r.abort());
+// 連不到 jsDelivr 的環境（例如雲端沙盒）：CDN_MIRROR=<放著 node_modules 的資料夾>，就改用本機的套件檔
+if (process.env.CDN_MIRROR) await ctx.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\//, (r) => {
+  const m = r.request().url().match(/\/npm\/((?:@[^/]+\/)?[^@/]+)@[^/]+\/(.*)$/), f = m && path.join(process.env.CDN_MIRROR, 'node_modules', m[1], m[2].split('?')[0]);
+  return f && fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript' }) : r.abort();
+});
+const failed = [];
+for (const slug of slugs) {
+  const p = await ctx.newPage(); await p.setViewportSize({ width: 1200, height: 820 });
+  try {
+    const meta = info(slug);
+    await p.goto(`${BASE}/${slug === '.' ? '' : slug + '/'}`, { waitUntil: 'networkidle', timeout: 60000 });
+    await p.waitForTimeout(1200);
+    // 沒有專屬準備動作的實驗：有「開始／播放／連續走…」這類主按鈕就先按一下，圖表才不會是空的
+    if (!PREP[slug]) {
+      const go = p.locator('button:visible').filter({ hasText: /^(▶\s*)?(開始|播放|連續走|走\s*\d+\s*步|放一批|揭輪廓)/ }).first();
+      if (await go.count()) { await go.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(3200); }
+    }
+    if (PREP[slug]) await PREP[slug](p).catch((e) => console.log(`  ${slug}：拍照前的準備沒成功（${e.message.split('\n')[0]}），照原樣拍`));
+    // 找最大的畫布／向量圖當主畫面；找不到就拍整個視窗
+    const box = await p.evaluate(() => {
+      let best = null;
+      for (const el of document.querySelectorAll('canvas, svg, .stage, .scene, .viz, figure')) {
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        if (r.width < 360 || r.height < 240 || cs.visibility === 'hidden' || cs.display === 'none') continue;
+        if (!best || r.width * r.height > best.a) best = { el, a: r.width * r.height };
+      }
+      if (!best) return null;
+      best.el.scrollIntoView({ block: 'center', inline: 'center' });
+      const r = best.el.getBoundingClientRect();
+      return { x: Math.max(0, r.left), y: Math.max(0, r.top), width: Math.min(innerWidth - Math.max(0, r.left), r.width), height: Math.min(innerHeight - Math.max(0, r.top), r.height) };
+    });
+    const useBox = box && box.width > 300 && box.height > 200;
+    if (!useBox) { await p.setViewportSize({ width: 880, height: 640 }); await p.evaluate(() => scrollTo(0, 0)); }   // 沒有主畫面：把視窗縮小一點，字才看得清楚
+    await p.waitForTimeout(350);
+    await p.screenshot({ path: dir + 'shot.png', ...(useBox ? { clip: box } : {}) });
+    const q = new URLSearchParams({ ...meta, shot: 'shot.png?' + Date.now() });
+    await p.setViewportSize({ width: 1200, height: 630 });
+    await p.goto(`${BASE}/tools/og/card.html?${q}`, { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => document.body.dataset.ready === '1'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
+    await p.screenshot({ path: dir + 'card@2x.png' });
+    const out = path.join(root, slug === '.' ? '' : slug, 'og.jpg');
+    execFileSync('python3', ['-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((1200,630),Image.LANCZOS).save(sys.argv[2],quality=86,optimize=True,progressive=True)', dir + 'card@2x.png', out]);
+    patchMeta(slug, `${meta.title}：${meta.q}`.slice(0, 120));
+    console.log(`✓ ${slug}/og.jpg  ${(fs.statSync(out).size / 1024).toFixed(0)} KB${useBox ? '' : '（整個畫面）'}`);
+  } catch (e) { failed.push(slug); console.log(`✗ ${slug}：${e.message.split('\n')[0]}`); }
+  await p.close();
+}
+await b.close();
+for (const f of ['shot.png', 'card@2x.png']) fs.rmSync(dir + f, { force: true });
+if (failed.length) { console.log('沒做成：' + failed.join(' ')); process.exit(1); }

@@ -1,0 +1,33 @@
+# 科學好好聽互動實驗室（lab.kidsci.app）給 Claude 的工作說明
+
+靜態網站（GitHub Pages，`main` 分支就是正式網站）。一個資料夾一個實驗：`<代號>/index.html`。
+回覆使用者一律用**繁體中文**。不要主動開 PR；直接推 `main`。commit 訊息結尾照當次系統提示加 `Co-Authored-By` 和 `Claude-Session`。
+姊妹網站「宇宙島」在 `tarotw/universe.kidsci.app`（play.kidsci.app），它的 `data/labs.json` 決定哪一集連到哪個實驗。
+
+## 每一頁都要有分享圖（OG Image）——使用者明確要求過，不能漏
+- **新增或重做任何頁面，一定要有自己的 `og.jpg`（1200×630）**，`index.html` 要有 `og:image`、`og:image:width/height/type/alt`、`twitter:card=summary_large_image`、`twitter:image`。
+  只放小標誌 `logo.png` **不算**有分享圖。
+- 做法：專案根目錄開 `python3 -m http.server 8100`，再跑 `node tools/og/make_og.mjs <資料夾…>`（首頁用 `.`）。
+  它會打開實驗、拍主畫面、用 `tools/og/card.html` 疊上標誌／標題／問題，存成 `<資料夾>/og.jpg`，並把 meta 標籤改好。
+  `--missing` 會自動找出還沒有分享圖的頁面；改了版型之後用 `--all` 全部重做。
+  標題和問題取自 `catalog/data.js`，所以**先把實驗登記進目錄再做圖**；不在目錄的頁面在 `make_og.mjs` 的 `EXTRA` 補文字。
+  想讓畫面好看（先按開始、切到某個分頁）就在 `PREP` 加這個實驗的準備動作。
+- 雲端環境：`ln -s /opt/node-tools/node_modules tools/og/node_modules` 才 import 得到 playwright；連不到 jsDelivr 時（太陽系探索要 three.js），
+  先 `npm install three@0.170.0` 到暫存資料夾，再用 `CDN_MIRROR=<那個資料夾>` 執行。
+- 做完用 `--missing` 再跑一次確認沒有漏（應該印出用法、沒有待辦），並實際打開幾張圖看有沒有空白或被裁掉。
+- 提醒使用者：Facebook／LINE 會快取舊的分享圖，已經分享過的網址要到 Facebook「分享偵錯工具」重新抓取才會換。
+
+## 新增一個實驗要做的事
+1. `<代號>/`：`config.js`（`window.CONFIG`：id、path、topic、icon、中英 title／question／description、keywords、sources、podcast、formula、limit）、
+   模型（純函式，可用 node 測）、樣式、主程式、`logo.png`、`captain.png`。可以參考 `gasrise/`、`plates/`、`seisloc/`、`barnacle/`。
+2. `python3 tools/mkindex.py <代號> <css／js 檔…>` 產生 `index.html`；之後只改 css／js 就跑 `python3 tools/stamp.py <代號>` 更新 `?v=`（sha256 前 12 碼）。
+3. 登記：首頁 `index.html` 加卡片（同主題那一區，並把「N 個新作品」「N 個實驗」的數字加一）、`catalog/data.js` 加一筆、
+   `catalog/index.html` 的 JSON-LD 加一筆並更新 `data.js?v=`。
+4. **做分享圖**（上面那一節）。
+5. 用瀏覽器實際玩一輪（桌機和手機寬度、中英文、沒有 console 錯誤）再提交。
+6. 到宇宙島的 `data/labs.json` 加上 `{id, slug, title, question, topic, url, episodes}`，照那邊的 CLAUDE.md 重建、推送、看 Actions。
+7. 推完看 GitHub Pages 的部署（`pages build and deployment`）有沒有成功。
+
+## 注意
+- 資料來源連結要確認真的存在、內容相符；簡化的地方寫在「給大人」區塊。
+- `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle），動手前先確認。
