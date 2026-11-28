@@ -35,8 +35,8 @@
 <div class="badge" id="icon"></div>
 <script>
   const P = new URLSearchParams(location.search), g = (k) => P.get(k) || '';
-  // 標題有「：」「，」就在那裡換行，每一段不拆開；字級看最長的那一段
-  const t = g('title'), parts = t.split(/(?<=[：，])/).filter(Boolean), split = parts.length > 1 && parts.every((x) => [...x].length <= 9);
+  // 標題有「：」「，」「！」就在那裡換行，每一段不拆開；字級看最長的那一段
+  const t = g('title'), parts = t.split(/(?<=[：，！])/).filter(Boolean), split = parts.length > 1 && parts.every((x) => [...x].length <= 9);
   const n = split ? Math.max(...parts.map((x) => [...x].length)) : [...t].length;
   title.textContent = '';
   for (const part of split ? parts : [t]) { const el = document.createElement('span'); el.textContent = part; if (split) el.style.cssText = 'display:block;white-space:nowrap'; title.append(el); }

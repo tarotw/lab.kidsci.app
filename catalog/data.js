@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K15",
+    "title": [
+      "追彗星！兩條尾巴和橡皮鴨",
+      "Comet chase! Two tails and a rubber duck"
+    ],
+    "question": [
+      "彗星靠近太陽會長出兩條方向不同的尾巴，有時候尾巴還跑在前面！再到像橡皮鴨的 67P 彗星上跳一跳：要多輕才不會飛進太空？",
+      "Near the Sun a comet grows two tails that point different ways, and sometimes they even run out in front! Then hop on 67P, the rubber-duck comet: how gently must you jump so you don't fly off into space?"
+    ],
+    "href": "../cometchase/",
+    "topic": "space",
+    "icon": "☄️"
+  },
+  {
     "id": "K14",
     "title": [
       "用筆尖找行星",

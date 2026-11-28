@@ -23,6 +23,7 @@ const PREP = {
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
   atmos: async (p) => { await p.evaluate(() => window.__atmos.flyToKm(24)); await p.waitForTimeout(3200); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },
+  cometchase: async (p) => { await p.evaluate(() => { const c = window.__cometchase; c.moveTo(0.35); c.orb.touched = true; }); await p.waitForTimeout(1500); },
   penplanet: async (p) => { await p.evaluate(() => { const P = window.__penplanet; P.watch(); P.finish(); P.place(9.4, 30); P.compute(); }); await p.waitForTimeout(5300); },
   ringrace: async (p) => { await p.evaluate(() => { const r = window.__ringrace; r.setTab('ring'); r.pickRacer('in'); }); await p.waitForTimeout(4500); },
   sunmaze: async (p) => { await p.evaluate(() => window.__sunmaze.fuse()); await p.waitForTimeout(2600); for (let i = 0; i < 6; i++) { await p.evaluate(() => window.__sunmaze.hopOut()); await p.waitForTimeout(700); } await p.waitForTimeout(500); },

@@ -19,7 +19,7 @@
 
 ## 新增一個實驗要做的事
 1. `<代號>/`：`config.js`（`window.CONFIG`：id、path、topic、icon、中英 title／question／description、keywords、sources、podcast、formula、limit）、
-   模型（純函式，可用 node 測）、樣式、主程式、`logo.png`、`captain.png`。可以參考 `barnacle/`、`filter/`（其他新版：gasrise、plates、seisloc、magshield、atmos、earthcore、beaver、dinotrack、spotid）。
+   模型（純函式，可用 node 測）、樣式、主程式、`logo.png`、`captain.png`。可以參考 `barnacle/`、`filter/`（其他新版：gasrise、plates、seisloc、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase）。
 2. `python3 tools/mkindex.py <代號> <css／js 檔…>` 產生 `index.html`；之後只改 css／js 就跑 `python3 tools/stamp.py <代號>` 更新 `?v=`（sha256 前 12 碼）。
 3. 登記：**全新的實驗**用 `python3 tools/register.py <代號> <集數代碼…>`，**重做既有的實驗**用 `python3 tools/sync.py <代號> <舊標題…>`，兩個都會一次改好首頁、目錄和宇宙島的 `labs.json`。它們做的事是：首頁 `index.html` 加卡片（同主題那一區，並把頁面上「N 個實驗」的數字都加一）、`catalog/data.js` 加一筆、
    `catalog/index.html` 的 JSON-LD 加一筆並更新 `data.js?v=`。
@@ -30,4 +30,4 @@
 
 ## 注意
 - 資料來源連結要確認真的存在、內容相符；簡化的地方寫在「給大人」區塊。
-- `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid），動手前先確認。
+- `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase），動手前先確認。
