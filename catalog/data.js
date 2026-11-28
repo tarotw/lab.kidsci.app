@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B17",
+    "title": [
+      "口渴的海蛇找淡水",
+      "The thirsty sea krait's hunt for fresh water"
+    ],
+    "question": [
+      "住在海裡的海蛇其實不喝海水！牠要怎麼在一大片鹹鹹的海裡，找到一口能喝的淡水？",
+      "Sea kraits live in the sea but won't drink seawater! How does one find a sip of fresh water in a whole ocean of salty water?"
+    ],
+    "href": "../seasnake/",
+    "topic": "animal",
+    "icon": "🐍"
+  },
+  {
     "id": "B14",
     "title": [
       "恐龍腳印偵探",
