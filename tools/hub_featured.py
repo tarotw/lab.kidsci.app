@@ -10,6 +10,7 @@ FEATURED = [
     ("barnacle", "SP.65"),
     ("gasrise", "EP.126・127"),
     ("filter", "EP.260"),
+    ("spotid", "EP.260"),
     ("atmos", "EP.124"),
     ("earthcore", "EP.123"),
     ("magshield", "EP.122"),

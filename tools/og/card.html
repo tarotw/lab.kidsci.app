@@ -35,8 +35,12 @@
 <div class="badge" id="icon"></div>
 <script>
   const P = new URLSearchParams(location.search), g = (k) => P.get(k) || '';
-  const t = g('title'), n = [...t].length;
-  title.textContent = t; title.style.fontSize = (n <= 6 ? 82 : n <= 7 ? 68 : n <= 8 ? 60 : n <= 9 ? 70 : n <= 12 ? 60 : n <= 16 ? 52 : 44) + 'px';
+  // 標題有「：」「，」就在那裡換行，每一段不拆開；字級看最長的那一段
+  const t = g('title'), parts = t.split(/(?<=[：，])/).filter(Boolean), split = parts.length > 1 && parts.every((x) => [...x].length <= 9);
+  const n = split ? Math.max(...parts.map((x) => [...x].length)) : [...t].length;
+  title.textContent = '';
+  for (const part of split ? parts : [t]) { const el = document.createElement('span'); el.textContent = part; if (split) el.style.cssText = 'display:block;white-space:nowrap'; title.append(el); }
+  title.style.fontSize = (n <= 6 ? (split ? 74 : 82) : n <= 7 ? 68 : n <= 8 ? 60 : n <= 9 ? (split ? 54 : 70) : n <= 12 ? 60 : n <= 16 ? 52 : 44) + 'px';
   en.textContent = g('en'); en.hidden = !g('en');
   q.textContent = g('q'); q.hidden = !g('q');
   kicker.textContent = g('kicker') || '🧪 互動實驗室';

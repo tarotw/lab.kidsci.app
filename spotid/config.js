@@ -2,90 +2,64 @@ window.CONFIG={
   "id": "H08",
   "path": "spotid",
   "status": "complete",
-  "controller": "spotid.js",
+  "topic": "animal",
+  "icon": "🔎",
+  "title": [
+    "鯨鯊偵探：牠是誰？游去哪？",
+    "Whale shark detective: who is it, and where did it go?"
+  ],
+  "question": [
+    "潛水客從世界各地傳來鯨鯊的照片。把照片轉一轉、對上斑點，認出牠是誰，再把牠出現過的地方連起來，看牠游了多遠！",
+    "Divers send whale shark photos from all over the world. Turn each photo to match the spots and find out who it is, then join up the places it has been to see how far it swam!"
+  ],
   "extras": [
     "spotid-model.js",
     "spotid.css",
-    "spotid.js",
-    "number-entry.css",
-    "number-entry.js"
+    "spotid.js"
   ],
-  "title": [
-    "鯨鯊斑點的身分配對",
-    "Whale shark spot matching"
+  "date": "2026-11-28",
+  "description": [
+    "當一次鯨鯊研究員：五張潛水客拍的照片，有的轉了方向、有的拍得太近或太遠、有的糊了，用手指轉動照片讓斑點對上資料庫，認出牠是誰；資料庫裡沒有的就是新面孔，幫牠取名字登記。再到地圖上把同一隻鯨鯊被拍到的地方照年份連起來，算出牠游了幾千公里，認識真的游了兩萬公里的鯨鯊安妮。",
+    "Be a whale shark researcher. Five photos from divers arrive: some are turned, some were taken too near or too far and one is blurry. Turn each photo with your finger until its spots match the database and you know who it is. A shark that is not in the database is a newcomer to name and register. Then go to the map and join up, year by year, the places where the same shark was photographed, work out the thousands of kilometres it swam and meet Anne, a real whale shark that swam twenty thousand."
   ],
-  "question": [
-    "把照片轉一下，還能找到同一個圖樣嗎？",
-    "Rotate the picture: can you still match its pattern?"
-  ],
-  "hint": [
-    "先轉動或縮放，再加入漏點；看候選與分數怎麼變。",
-    "Rotate or scale first, then hide spots. Watch the candidates and scores."
-  ],
-  "defaults": {
-    "sample": "A",
-    "rotate": 0,
-    "scale": 100,
-    "shift": 0,
-    "yaw": 0,
-    "noise": 0,
-    "missing": 0,
-    "false": 0
-  },
-  "controls": [],
-  "mission": [
-    "畫面旋轉與斜拍壓扁，三角形比例都不變嗎？",
-    "Do image rotation and an oblique view both preserve triangle ratios?"
-  ],
-  "options": [
+  "keywords": "鯨鯊,斑點辨識,照片辨識,個體辨識,旋轉,放大縮小,相似形,公民科學,洄游,衛星追蹤,安妮,豆腐鯊,whale shark,photo identification,spot pattern,rotation,scaling,similarity,citizen science,migration,satellite tracking,Anne",
+  "sources": [
     [
-      "旋轉保留比例；斜拍壓縮可能改變",
-      "Rotation preserves ratios; foreshortening may change them"
+      "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2664.2005.01117.x",
+      "Arzoumanian 等（2005）：用天文學的演算法比對鯨鯊斑點",
+      "Arzoumanian et al. (2005): an astronomical pattern-matching algorithm for whale shark spots"
     ],
     [
-      "兩種都一定保留，總能認出來",
-      "Both always preserve them, so identification always works"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "等比例縮放與平面旋轉保留邊長比例，斜拍只壓縮一個方向就會改變形狀。漏點、錯點與定位誤差也可能讓候選錯排；真研究仍需核對。",
-    "Uniform scale and in-plane rotation preserve side ratios. Compressing one direction changes shape. Missing, false or misplaced spots can also reorder candidates; real research still needs validation."
-  ],
-  "comparisons": [],
-  "ep": "260",
-  "episodeTitle": "繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼",
-  "podcast": {
-    "verified": false,
-    "url": "https://podcasts.apple.com/tw/podcast/id1812447277"
-  },
-  "source": [
-    "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2664.2005.01117.x",
-    "Arzoumanian等（2005）：鯨鯊斑點的三角形配對",
-    "Arzoumanian et al. (2005): triangle matching of whale shark spots"
-  ],
-  "extraSources": [
-    [
       "https://www.sharkbook.ai/photographing.jsp",
-      "Sharkbook：同側圖樣與拍攝角度",
-      "Sharkbook: same-side patterns and viewing angle"
+      "Sharkbook：怎麼拍鯨鯊的辨識照片",
+      "Sharkbook: how to photograph a whale shark for identification"
+    ],
+    [
+      "https://link.springer.com/doi/10.1186/s41200-018-0143-4",
+      "Guzman 等（2018）：鯨鯊安妮橫越太平洋，紀錄到最遠的洄游",
+      "Guzman et al. (2018): Anne, the longest recorded trans-Pacific migration of a whale shark"
+    ],
+    [
+      "https://www.smithsonianmag.com/smithsonian-institution/what-longest-known-whale-shark-migration-ever-tells-us-about-conservation-180969019/",
+      "史密森尼雜誌：最遠的鯨鯊旅行告訴我們什麼",
+      "Smithsonian Magazine: what the longest known whale shark migration tells us"
     ]
   ],
-  "description": [
-    "旋轉、縮放和平移合成鯨鯊斑點圖，改斜拍、漏點、誤點與定位誤差，查看三角形比例和候選排名；分數不是身分機率。",
-    "Rotate, scale and shift synthetic whale shark spot patterns. Add foreshortening, missing points, false points and position error to inspect triangle ratios and candidate rankings; scores are not identity probabilities."
+  "podcast": {
+    "ep": "EP.260",
+    "title": [
+      "繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼",
+      "The starry shark: superpowers and star code of the ocean's gentle giant"
+    ],
+    "url": "https://play.kidsci.app/?isle=ocean",
+    "island": "https://play.kidsci.app/"
+  },
+  "formula": [
+    "照片偵探\n每隻鯨鯊有 17 顆斑點；糊掉的照片少 4 顆小的\n照片 = 資料庫的圖樣轉一個角度，再放大（1.25 倍）、不變或縮小（0.8 倍）\n你把照片轉回去、選對大小之後，一顆白點離某個藍圈的中心夠近（不到圖樣寬度的 4%）就算對上\n對上 85% 以上，而且停住半秒，就算同一隻\n每一隻、每種大小、每個角度都對不到 85%，就是資料庫裡沒有的新面孔\n\n旅行地圖\n兩個地點的距離用地球表面上最短的弧線（大圓距離）計算，地球半徑 6,371 公里\n一趟旅行 = 三段距離加起來，四捨五入到 100 公里\n繞地球一圈 = 40,075 公里",
+    "Photo detective\nEach whale shark has 17 spots; a blurry photo is missing 4 small ones\nA photo = the database pattern turned by some angle, then enlarged (×1.25), unchanged or reduced (×0.8)\nAfter you turn it back and choose the right size, a white dot close enough to the centre of a blue ring (under 4% of the pattern width) counts as matched\n85% or more matched, held for half a second, counts as the same shark\nIf no shark, size or angle reaches 85%, it is a newcomer that is not in the database\n\nJourney map\nThe distance between two places is the shortest arc over the Earth's surface (great-circle distance), with an Earth radius of 6,371 km\nA journey = three legs added together, rounded to 100 km\nOnce round the Earth = 40,075 km"
   ],
-  "keywords": "鯨鯊,斑點辨識,個體辨識,三角形相似,照片辨識,漏點,誤點,whale shark,photo identification,spot pattern,triangle matching,similarity transform,foreshortening,false positives",
-  "date": "2026-10-04",
-  "icon": "🔎",
   "limit": [
-    "所有圖都是原創合成斑點，不是真動物照片、族群資料或官方身分。樣本1–3來自本機圖庫A/B/C，樣本4的D不在圖庫；揭曉只是檢查已知生成來源，不會修改配對。每份原本12點，固定漏點順序與固定260亂數噪聲，避免改條件時重抽。配對器只讀點的座標，不讀樣本代碼、漏點標籤或真身分。點位誤差在旋轉縮放前加入，單位為自訂圖點；誤點也跟著變換，皆同色。斜拍只作x乘cos角度的平面壓縮，不是相機透視、彎曲身體或真魚三維模型。比對先按各自最大點距離正規化，用三角形短邊／長邊與中邊／長邊篩候選，再用同一個旋轉＋縮放＋平移對整組點找一對一符合。門檻與分數完全自訂，並未重製論文全部投票、誤差推導與影像處理。忽略鏡像，不比較左右側，只有本機三個參考。分數=2×符合點數／(觀測點數＋12)，不是準確率、機率或保育狀況。明顯候選也要人工核對；未通過不表示新的鯨鯊，噪聲變大也不保證每一步分數單調下降。原始最長距離若被誤點改變，會影響正規化；很少點時不作可靠配對。EP260官方單集metadata待確認。 兩圖共用同一個自動檢視倍率，保留彼此大小關係；這只是畫面縮放，不改配對數值。",
-    "All patterns are original synthetic points, not animal photographs, population records or official identities. Samples 1–3 come from catalog A/B/C; sample 4 is D, absent from the catalog. Reveal checks known generation truth without changing matching. Each source has 12 points, with a fixed omission order and fixed seed260 errors. The matcher receives coordinates only, not source IDs or truth labels. Position errors are added before rotation and scale in chosen drawing units; false spots undergo the same transform and share the same appearance. Oblique viewing is modeled only by x multiplied by cos(angle), not camera perspective, body curvature or real 3D geometry. Clouds are normalized by their own greatest pair distance. Short/long and middle/long triangle ratios propose candidates; a common rotation, scale and translation then seeks one-to-one spot agreement. Thresholds and score are chosen, not the full paper’s voting scheme, error propagation or image processing. No reflection, left/right matching or online database; only three local references. Score = 2 × matched points / (observed count + 12), not accuracy, identity probability or conservation status. Even a clear candidate needs human review. Failure is not proof of a new shark, and scores need not decrease monotonically as errors rise. False points can affect diameter normalization; too few points cannot yield a reliable match. Official EP260 metadata awaits verification. Both panels share one automatic display zoom, preserving relative size without changing matching."
-  ],
-  "formula": "Normalize each cloud by its diameter. Triangle signature=(short/long,middle/long); shortest/longest>=0.2 and twice-area/longest²>=0.08. Signature distance<=0.025 proposes orientation-preserving similarity fit. One-to-one matches within0.035 reference diameters. Score=2m/(n+12). Candidate:m>=8,score>=0.70,lead>=0.08. Otherwise uncertain/failed/insufficient.",
-  "formulaText": [
-    "三邊由短到長a≤b≤c；比較a/c與b/c。\n排除a/c<0.2或二倍面積/c²<0.08的三角形。\n兩組比例距離≤0.025，才嘗試共同旋轉、縮放、平移。\n正規化後離參考點≤0.035，算一對一符合；每點最多配一點。\n先找符合點最多的變換，同數再比位置誤差；誤差相差≤1e-10時選較大三角形供觀察。\n幾何分數=100×2m/(n+12)，m符合點、n觀測點。\n明顯候選：m≥8、分數≥70、領先第二名≥8分；不是身分機率。\n不足3點或沒有合格三角形：資料不足。\n其餘符合≥4點：不確定；更少：配對失敗。",
-    "Sort sides a≤b≤c and compare a/c and b/c.\nExclude a/c<0.2 or twice-area/c²<0.08.\nSignature distance≤0.025 proposes one common rotation, scale and translation.\nOne-to-one agreement requires distance≤0.035 reference diameters.\nMaximize matched count; break count ties by positional error; within1e-10 choose the larger query triangle for display.\nGeometric score=100×2m/(n+12), with m matches and n observed points.\nClear candidate: m≥8, score≥70 and lead≥8 points, not identity probability.\nFewer than3 points or no eligible triangles: insufficient.\nOtherwise≥4 matches: uncertain; fewer: failed."
-  ],
-  "dateModified": "2026-10-13"
+    "這是幫助理解的簡化模型。七隻鯨鯊、牠們的名字、斑點、五張照片和三本旅行紀錄都是為了這個實驗編出來的；地點是真的有鯨鯊出沒的地方，「大吉」的路線參考了真實鯨鯊安妮的衛星追蹤紀錄（巴拿馬到馬里亞納海溝附近）。真的辨識不是用手轉照片，而是由電腦把幾十顆斑點組成的許多三角形拿去比對，排出最可能的幾隻，再由研究人員親眼確認；這裡只處理旋轉和等比例放大縮小，沒有處理斜著拍造成的變形，那種照片在真實研究裡也比較容易認錯。地圖是簡化的示意圖，海岸線很粗略；圖上的直線只是把地點連起來，真的鯨鯊會繞著陸地游、也會上下潛水，實際游的路更長（安妮的直線距離大約 13,800 公里，實際軌跡大約 20,142 公里）。",
+    "This is a simplified model to build intuition. The seven sharks, their names and spots, the five photos and the three sighting logs were made up for this lab. The places are real whale shark spots, and Lucky's route follows the satellite track of a real whale shark called Anne (Panama to near the Mariana Trench). Real identification is not done by turning a photo by hand: a computer compares many triangles formed from dozens of spots, ranks the most likely sharks and a researcher confirms by eye. This lab only handles turning and uniform resizing, not the distortion of photos taken at a slant, which are easier to get wrong in real research too. The map is a simplified sketch with rough coastlines, and its straight lines only join the places. Real whale sharks swim around land and dive up and down, so their paths are longer (Anne's straight-line distance was about 13,800 km and her actual track about 20,142 km)."
+  ]
 };
