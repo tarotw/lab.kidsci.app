@@ -7,6 +7,7 @@ import html, json, os
 FEATURED = [
     # (資料夾, 集數標籤, 圖檔——省略就是 og.jpg)
     ("angler", "SP.66"),
+    ("chopsticks", "C.37"),
     ("sawfish", "C.38"),
     ("seasnake", "EP.258"),
     ("beaver", "EP.259"),

@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K16",
+    "title": [
+      "用筷子夾火箭",
+      "Catch a rocket with chopsticks"
+    ],
+    "question": [
+      "火箭從天上掉回來，發射塔要用一雙巨大的「筷子」把它夾在半空中！點火減速、對準、夾！再算算看：火箭用一次就丟和回收再飛，哪一個省？",
+      "A rocket falls back from the sky, and the launch tower has to grab it in mid-air with a giant pair of “chopsticks”! Fire the engines to slow down, line up and catch! Then work it out: is it cheaper to throw a rocket away after one flight or to catch it and fly it again?"
+    ],
+    "href": "../chopsticks/",
+    "topic": "space",
+    "icon": "🥢"
+  },
+  {
     "id": "K15",
     "title": [
       "追彗星！兩條尾巴和橡皮鴨",
