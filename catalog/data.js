@@ -1666,6 +1666,20 @@ window.CATALOG=[
     "icon": "💡"
   },
   {
+    "id": "J11",
+    "title": [
+      "地球的隱形斗篷",
+      "Earth's invisible shield"
+    ],
+    "question": [
+      "太陽不停吹出帶電的粒子，地球靠肚子裡的發電機撐開一件看不見的斗篷。攪動地心、撐過三次太陽風暴，再用手指把地球轉扁！",
+      "The Sun never stops blowing out charged particles, and a dynamo deep inside the Earth holds up an invisible shield. Stir the core, ride out three solar storms, then spin the Earth flat with your finger!"
+    ],
+    "href": "../magshield/",
+    "topic": "earth",
+    "icon": "🧲"
+  },
+  {
     "id": "J01",
     "title": [
       "地震偵探：找出震央",

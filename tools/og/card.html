@@ -36,7 +36,7 @@
 <script>
   const P = new URLSearchParams(location.search), g = (k) => P.get(k) || '';
   const t = g('title'), n = [...t].length;
-  title.textContent = t; title.style.fontSize = (n <= 7 ? 82 : n <= 9 ? 70 : n <= 12 ? 60 : n <= 16 ? 52 : 44) + 'px';
+  title.textContent = t; title.style.fontSize = (n <= 6 ? 82 : n <= 7 ? 68 : n <= 9 ? 70 : n <= 12 ? 60 : n <= 16 ? 52 : 44) + 'px';
   en.textContent = g('en'); en.hidden = !g('en');
   q.textContent = g('q'); q.hidden = !g('q');
   kicker.textContent = g('kicker') || '🧪 互動實驗室';

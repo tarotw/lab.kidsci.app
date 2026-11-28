@@ -9,6 +9,7 @@ FEATURED = [
     ("barnacle", "SP.65"),
     ("gasrise", "EP.126・127"),
     ("filter", "EP.260"),
+    ("magshield", "EP.122"),
     ("plates", "EP.128"),
     ("seisloc", "EP.129"),
     ("solar-system", "EP.105・106"),
