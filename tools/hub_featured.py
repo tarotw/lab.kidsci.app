@@ -1,0 +1,36 @@
+"""重新產生首頁最上面的「精選實驗」區塊（index.html 裡 <!-- FEATURED:START --> 到 <!-- FEATURED:END --> 之間）。
+用法（在專案根目錄）：python3 tools/hub_featured.py
+要加一個精選實驗：在下面的 FEATURED 加一行（資料夾, 集數標籤），那個資料夾要先有 og.jpg（或在第三欄指定別的 1200×630 圖檔）。
+標題和問題取自 catalog/data.js。"""
+import html, json, os
+
+FEATURED = [
+    # (資料夾, 集數標籤, 圖檔——省略就是 og.jpg)
+    ("barnacle", "SP.65"),
+    ("gasrise", "EP.126・127"),
+    ("filter", "EP.260"),
+    ("plates", "EP.128"),
+    ("seisloc", "EP.129"),
+    ("solar-system", "EP.105・106"),
+    ("taipei-101", "企劃"),
+    ("tesla-roaster", "企劃", "og-wall.jpg"),
+]
+
+raw = open("catalog/data.js", encoding="utf-8").read()
+catalog = {a["href"].strip("./"): a for a in json.loads(raw[raw.index("["):raw.rindex("]") + 1])}
+e = lambda s: html.escape(s, quote=True)
+tiles = []
+for row in FEATURED:
+    slug, tag, img = row[0], row[1], (row[2] if len(row) > 2 else "og.jpg")
+    c = catalog[slug]
+    assert os.path.exists(f"{slug}/{img}"), f"{slug}/{img} 不存在，先做分享圖"
+    tiles.append(
+        f'<a class="feat" href="/{slug}/"><img src="/{slug}/{img}" width="1200" height="630" loading="lazy" decoding="async" '
+        f'alt="{e(c["title"][0])}：{e(c["question"][0])}"><span class="feat-tag">🎧 {e(tag)}</span>'
+        f'<span class="feat-name">{e(c["icon"])} {e(c["title"][0])}<small lang="en">{e(c["title"][1])}</small></span></a>')
+block = "<!-- FEATURED:START -->\n" + "\n".join(tiles) + "\n<!-- FEATURED:END -->"
+p = "index.html"
+s = open(p, encoding="utf-8").read()
+a, b = s.index("<!-- FEATURED:START -->"), s.index("<!-- FEATURED:END -->") + len("<!-- FEATURED:END -->")
+open(p, "w", encoding="utf-8").write(s[:a] + block + s[b:])
+print(f"精選實驗 {len(tiles)} 個")
