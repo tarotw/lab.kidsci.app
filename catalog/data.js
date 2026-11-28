@@ -1654,16 +1654,16 @@ window.CATALOG=[
   {
     "id": "J01",
     "title": [
-      "地震波到站時間定位",
-      "Locate a source with P and S arrivals"
+      "地震偵探：找出震央",
+      "Earthquake detective: find the epicenter"
     ],
     "question": [
-      "同一站P先到、S後到，這段時間差能告訴你什麼？",
-      "At one station P arrives before S. What does the time gap tell you?"
+      "地震發生了，可是震央在哪裡？看三個測站收到的 P 波和 S 波，畫三個圈圈把它找出來！",
+      "There was an earthquake, but where did it start? Read the P and S waves at three stations and draw three circles to find it!"
     ],
     "href": "../seisloc/",
     "topic": "earth",
-    "icon": "📍"
+    "icon": "🔍"
   },
   {
     "id": "J02",

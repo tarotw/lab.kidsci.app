@@ -1,14 +1,42 @@
 'use strict';
-(function(root){const defaults={source:{x:55,y:50},stations:[{x:15,y:15},{x:85,y:20},{x:25,y:85}],vp:6,vs:3.5,error:0,radii:[25,25,25]},end=50,limits={x:[0,100,5],y:[0,100,5],error:[0,1,.25],radius:[0,150,0]},offsets=[-.6,.4,-.2];
-function clone(p=defaults){return{...p,source:{...p.source},stations:p.stations.map(s=>({...s})),radii:[...p.radii]};}
-function valid(p){if(!p||p.vp!==6||p.vs!==3.5||!Number.isFinite(p.error)||p.error<0||p.error>1||p.error*4%1!==0||!Array.isArray(p.stations)||p.stations.length!==3||!Array.isArray(p.radii)||p.radii.length!==3)throw new RangeError('config');for(const point of[p.source,...p.stations])for(const k of['x','y'])if(!point||!Number.isFinite(point[k])||point[k]<0||point[k]>100||point[k]%5!==0)throw new RangeError('coordinate');for(const r of p.radii)if(!Number.isFinite(r)||r<0||r>150)throw new RangeError('radius');}
-const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),factor=1/3.5-1/6;
-function arrivals(p){valid(p);return p.stations.map((station,i)=>{const d=distance(station,p.source),tp=d/p.vp,ts=d/p.vs,gap=d*factor,readGap=Math.max(0,gap+offsets[i]*p.error),radius=readGap/factor,uncertainty=p.error/factor;return{id:i,d,tp,ts,gap,readGap,radius,uncertainty,lo:Math.max(0,radius-uncertainty),hi:radius+uncertainty};});}
-function fit(p){const a=arrivals(p);return{...clone(p),radii:a.map(s=>s.radius)};}
-function contains(p,point){const tolerance=p.error/factor;return p.stations.every((s,i)=>Math.abs(distance(s,point)-p.radii[i])<=tolerance+1e-7);}
-function exact(p){const pairs=[];let distinct=false;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const a=p.stations[i],b=p.stations[j],ra=p.radii[i],rb=p.radii[j],d=distance(a,b);if(d<1e-9){if(Math.abs(ra-rb)>16*Number.EPSILON*Math.max(1,ra,rb))return{kind:'empty',points:[]};continue;}distinct=true;const roundoff=16*Number.EPSILON*Math.max(1,d,ra,rb);if(d>ra+rb+roundoff||d<Math.abs(ra-rb)-roundoff)continue;const v=(ra*ra-rb*rb+d*d)/(2*d),tangent=Math.abs(d-(ra+rb))<=roundoff||Math.abs(d-Math.abs(ra-rb))<=roundoff,h=tangent?0:Math.sqrt(Math.max(0,ra*ra-v*v)),ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;for(const sign of[-1,1])pairs.push({x:a.x+v*ux-sign*h*uy,y:a.y+v*uy+sign*h*ux});}
-if(!distinct){if(p.radii[0]<1e-7)return{kind:'points',points:[{...p.stations[0]}]};const far=Math.max(...[{x:0,y:0},{x:100,y:0},{x:0,y:100},{x:100,y:100}].map(q=>distance(q,p.stations[0])));if(p.radii[0]>far+1e-7)return{kind:'empty',points:[]};return{kind:'circle',points:[],center:{...p.stations[0]},radius:p.radii[0]};}const points=[];for(const q of pairs)if(q.x>=-1e-7&&q.x<=100+1e-7&&q.y>=-1e-7&&q.y<=100+1e-7&&contains({...p,error:0},q)&&!points.some(v=>distance(q,v)<1e-6))points.push(q);return{kind:points.length?'points':'empty',points};}
-function region(p){valid(p);if(p.error===0)return{...exact(p),cells:[],resolution:0};const cells=[];for(let y=.5;y<100;y++)for(let x=.5;x<100;x++)if(contains(p,{x,y}))cells.push({x,y});return{kind:'region',points:[],cells,resolution:1,bounds:cells.length?{xmin:Math.min(...cells.map(q=>q.x))-.5,xmax:Math.max(...cells.map(q=>q.x))+.5,ymin:Math.min(...cells.map(q=>q.y))-.5,ymax:Math.max(...cells.map(q=>q.y))+.5}:null};}
-function snapshot(p,time){valid(p);if(!Number.isFinite(time)||time<0||time>end)throw new RangeError('time');return{arrivals:arrivals(p).map(a=>({...a,pArrived:time>=a.tp,sArrived:time>=a.ts})),time,pRadius:p.vp*time,sRadius:p.vs*time};}
-function straight(){return{...clone(),source:{x:50,y:75},stations:[{x:15,y:50},{x:50,y:50},{x:85,y:50}]};}
-const api={defaults,limits,offsets,factor,end,clone,valid,distance,arrivals,fit,contains,exact,region,snapshot,straight};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SeislocModel=api;})(typeof window!=='undefined'?window:globalThis);
+// 地震偵探的教學模型：P 波、S 波的到站時間，時間差換成距離，三個圈圈找震央（純函式，畫面在 seisloc.js）。
+(function (root) {
+  const VP = 6;                  // P 波每秒跑幾公里
+  const VS = 24 / 7;             // S 波每秒跑幾公里（約 3.43；這樣每晚 1 秒剛好是 8 公里）
+  const KM_PER_SECOND = (VP * VS) / (VP - VS); // S 比 P 每晚 1 秒，震央就遠 8 公里
+  const SIZE = 100;              // 地圖是 100 × 100 公里
+  const STATIONS = [{ id: 'A', x: 18, y: 24 }, { id: 'B', x: 84, y: 28 }, { id: 'C', x: 44, y: 86 }];
+  const TOLERANCE = 1.6;         // 圈圈拉到差不多（公里）就算對
+
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  /** 一個測站看到的東西：P、S 幾秒到，差幾秒，換算成多遠。 */
+  function reading(station, source) {
+    const d = dist(station, source), tp = d / VP, ts = d / VS, gap = ts - tp;
+    const gapShown = Math.round(gap * 10) / 10;
+    return { d, tp, ts, gap, gapShown, kmShown: Math.round(gapShown * KM_PER_SECOND) };
+  }
+  const readings = (source) => STATIONS.map((s) => reading(s, source));
+  const distanceFromGap = (gap) => gap * KM_PER_SECOND;
+  /** 這個位置可以當震央嗎：在地圖裡，離每個測站都不太近也不太遠，圈圈才好畫。 */
+  function goodSource(p) {
+    if (!(p.x >= 12 && p.x <= 88 && p.y >= 12 && p.y <= 88)) return false;
+    return STATIONS.every((s) => { const d = dist(s, p); return d >= 16 && d <= 78; });
+  }
+  /** 出一個新案件：rand 是 0 到 1 的亂數函式。 */
+  function newCase(rand = Math.random) {
+    for (let i = 0; i < 400; i++) { const p = { x: Math.round(12 + rand() * 76), y: Math.round(12 + rand() * 76) }; if (goodSource(p)) return p; }
+    return { x: 58, y: 52 };
+  }
+  /** 兩個圈圈的交點（0、1 或 2 個）。 */
+  function crossings(a, ra, b, rb) {
+    const d = dist(a, b);
+    if (d < 1e-9 || d > ra + rb || d < Math.abs(ra - rb)) return [];
+    const v = (ra * ra - rb * rb + d * d) / (2 * d), h = Math.sqrt(Math.max(0, ra * ra - v * v)), ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
+    const pts = [{ x: a.x + v * ux - h * uy, y: a.y + v * uy + h * ux }, { x: a.x + v * ux + h * uy, y: a.y + v * uy - h * ux }];
+    return h < 1e-6 ? [pts[0]] : pts;
+  }
+  const rank = (solved) => (solved >= 5 ? 3 : solved >= 3 ? 2 : solved >= 1 ? 1 : 0);
+
+  const api = { VP, VS, KM_PER_SECOND, SIZE, STATIONS, TOLERANCE, dist, reading, readings, distanceFromGap, goodSource, newCase, crossings, rank };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SeislocModel = api;
+})(typeof window !== 'undefined' ? window : globalThis);

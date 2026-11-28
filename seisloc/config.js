@@ -3,94 +3,58 @@ window.CONFIG={
   "path": "seisloc",
   "status": "complete",
   "topic": "earth",
-  "icon": "📍",
+  "icon": "🔍",
   "title": [
-    "地震波到站時間定位",
-    "Locate a source with P and S arrivals"
+    "地震偵探：找出震央",
+    "Earthquake detective: find the epicenter"
   ],
   "question": [
-    "同一站P先到、S後到，這段時間差能告訴你什麼？",
-    "At one station P arrives before S. What does the time gap tell you?"
+    "地震發生了，可是震央在哪裡？看三個測站收到的 P 波和 S 波，畫三個圈圈把它找出來！",
+    "There was an earthquake, but where did it start? Read the P and S waves at three stations and draw three circles to find it!"
   ],
-  "defaults": {
-    "source": {
-      "x": 55,
-      "y": 50
-    },
-    "stations": [
-      {
-        "x": 15,
-        "y": 15
-      },
-      {
-        "x": 85,
-        "y": 20
-      },
-      {
-        "x": 25,
-        "y": 85
-      }
-    ],
-    "vp": 6,
-    "vs": 3.5,
-    "error": 0,
-    "radii": [
-      25,
-      25,
-      25
-    ]
-  },
   "extras": [
     "seisloc-model.js",
     "seisloc.css",
-    "seisloc.js",
-    "number-entry.css",
-    "number-entry.js"
+    "seisloc.js"
   ],
-  "date": "2026-10-14",
+  "date": "2026-11-28",
   "description": [
-    "移動二維震源與三個測站，觀察P／S波到站差，拖距離圓半徑找交會；加入讀取誤差，查看可能區域與共線雙解。",
-    "Move a 2D source and three stations, track P/S arrival gaps and adjust distance-circle radii. Add reading error to explore compatible regions and ambiguous collinear layouts."
+    "當一次地震偵探：接收三個測站的地震波，看跑得快的 P 波和跑得慢的 S 波差幾秒到，換算成距離，在地圖上畫三個圈圈，交會的地方就是震央。每破一案就換新案件。",
+    "Be an earthquake detective. Record the waves at three stations, see how many seconds the slow S wave arrives after the fast P wave, turn that into a distance and draw three circles on the map. Where they meet is the epicenter. Solve a case to get a new one."
   ],
-  "keywords": "地震波,P波,S波,到站時間,定位,距離圓,測站,量測誤差,交會,earthquake,P wave,S wave,arrival time,trilateration,seismic station,measurement error,intersection",
+  "keywords": "地震,地震波,P波,S波,震央,測站,地震儀,到站時間,定位,三角定位,earthquake,seismic waves,P wave,S wave,epicenter,seismograph,seismic station,arrival time,triangulation",
   "sources": [
     [
       "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
-      "USGS：地震科學與到站差定位",
-      "USGS: earthquake science and arrival-gap location"
+      "USGS：地震是怎麼來的、怎麼定位",
+      "USGS: the science of earthquakes and how they are located"
+    ],
+    [
+      "https://www.usgs.gov/center-news/locating-earthquakes-yellowstone-region",
+      "USGS：實際上怎麼定位地震",
+      "USGS: how earthquakes are located in practice"
+    ],
+    [
+      "https://mgs.md.gov/seismic/education/no6.html",
+      "馬里蘭州地質調查所：用 S−P 時間差和三個圈圈找震央",
+      "Maryland Geological Survey: locating an epicenter with S−P times and three circles"
     ]
   ],
   "podcast": {
     "ep": "EP.129",
-    "title": "地底偵探隊：P波與S波的悄悄話",
-    "url": "https://podcasts.apple.com/tw/podcast/id1812447277",
-    "verified": false
-  },
-  "mission": [
-    "只靠一個測站的P／S時間差，能知道震源方向嗎？",
-    "Can one station’s P/S gap determine the source direction?"
-  ],
-  "options": [
-    [
-      "只能知道距離",
-      "Only the distance"
+    "title": [
+      "地底偵探隊：P波與S波的悄悄話",
+      "Underground detectives: what P and S waves whisper"
     ],
-    [
-      "可知道唯一方向",
-      "One unique direction"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "同一距離上的點會有相同時間差，所以一站給一個圓。多站限制可縮小交會，但站點重疊、共線或誤差可能留下多解。",
-    "Points at the same distance have the same gap, so one station gives a circle. More stations narrow the intersection, but coincident or collinear stations and errors can leave ambiguity."
+    "url": "https://play.kidsci.app/?isle=volcano",
+    "island": "https://play.kidsci.app/"
+  },
+  "formula": [
+    "P 波每秒大約跑 6 公里，S 波每秒大約跑 3.43 公里（P 波速度的 1.75 分之一）\nP 波幾秒到 = 距離 ÷ 6　　S 波幾秒到 = 距離 ÷ 3.43\nS 波比 P 波晚到的秒數 = 距離 × (1/3.43 − 1/6) = 距離 ÷ 8\n所以：距離（公里）= 晚到的秒數 × 8\n\n一個測站只知道「多遠」，不知道「哪個方向」，所以是一個圈圈；\n兩個圈圈交在兩個點；三個圈圈只會交在一個點，就是震央。",
+    "P waves travel about 6 km per second and S waves about 3.43 km per second (P speed divided by 1.75)\nP arrival = distance ÷ 6      S arrival = distance ÷ 3.43\nS-minus-P delay = distance × (1/3.43 − 1/6) = distance ÷ 8\nSo: distance (km) = delay in seconds × 8\n\nOne station only knows how far, not which direction, so it gives a circle.\nTwo circles cross at two points. Three circles meet at only one point: the epicenter."
   ],
   "limit": [
-    "二維100×100km、均勻等向介質，震源與三站在同一平面，深度為0；圖是教學平面，不是真台灣地圖、三維震源定位、即時地震預警或安全訊息。固定教學速度P6、S3.5km/s，非所有地層的量測值，忽略分層、折射、曲面、有限頻率、路徑差與震源機制。直線距離d，tP=d/vP、tS=d/vS，d>0時P先S後；同位置d=0時同時0s。原點時間已知為0，只提供演示；用S−P差求距離不需要已知原點時間。讀取差Δt讀=max(0,Δt真+e_i ε)，固定偏差係數(-0.6,+0.4,-0.2)，ε=0–1s，是自訂有界時間差讀取誤差，不是隨機分布、誤差標準差或個別P／S拾取完整模型，改位置保留同一組偏差。實際P／S模型到站時間與帶偏差讀取差分欄，偏差不改變傳播速度／波圈或模型P／S先後。距離估計r=Δt讀/(1/vS−1/vP)，容許半徑差ε/(1/vS−1/vP)，內圈max(0,r−差)、外圈r+差。圓心必須在測站；拖圓是改半徑，不能把圓心拖離測站後稱定位。孩子手動圈半徑或按「依時間差畫圓」套用估計；移震源、測站或誤差不默默重設半徑，須明確重畫。位置5km步長、手機原生滑桿，桌機可拖圖上所選點及半徑把手；圓把手可超出地圖，但不得攔手機原生捲頁。無誤差時兩兩圓解析交點再檢查第三圓與地圖界線，不硬定唯一點；共線可兩點、同站同圓可非唯一、無交會明示。ε>0時用1km網格中心檢查三個環帶，共同符合的格子是約略可能區，非精確輪廓、統計信賴區或成功率；沒有符合格心不能斷言連續空間一定無解。只在零誤差顯示解析交點；有誤差一律不畫單點最佳解。波圈是各向到達前緣，線條／顏色非地層振幅或震度，圖外範圍裁切而不改比例。觀察50秒，5倍播放，前進5秒；全部站S已到不等於停止傳播。選點、語言／模式、揭開／藏震源、重按接法不重設位置、圈或時間；改位置會重開波鐘，誤差只改讀取。三站共線與重設是明示示範。EP129／c2官方metadata待核。",
-    "A uniform isotropic 100×100 km 2D plane, with source and stations at zero depth. It is a teaching map, not Taiwan geography, 3D hypocenter location, live warning or safety information. Fixed illustrative P=6 and S=3.5 km/s are not measured values for every layer. Layering, refraction, curvature, finite frequency and source mechanisms are omitted. Straight-line d gives tP=d/vP and tS=d/vS; P precedes S for d>0, while both arrive at 0 s when colocated. Origin time is known as zero for demonstration; the S−P gap does not require it. Read gap=max(0,true gap+e_i ε), with fixed coefficients (−0.6,+0.4,−0.2) and ε=0–1 s. This is custom bounded gap-reading error, not a random distribution, standard deviation or full P/S pick model. Moving points preserves the bias pattern. Model P/S arrivals and the biased gap are separate columns; bias does not change wave speeds or fronts. Estimated r=read gap/(1/vS−1/vP), with radial tolerance ε/(1/vS−1/vP). Inner radius is max(0,r−tolerance), outer r+tolerance. Circles stay centered at stations; dragging a circle changes its radius. Radius settings are manual until the explicit gap-to-circles action. Source/station/error edits do not silently refit radii. Coordinates step by 5 km. Mobile sliders scroll natively; desktop supports selected-point and radius-handle drag. The handle can lie beyond the map, without blocking mobile scrolling. At zero error, analytic pair intersections are checked against all circles and map bounds, with no forced unique point. Collinear layouts can yield two points, coincident circles can be non-unique, and no intersection is reported. With error, 1 km cell centers test all three annuli; painted cells approximate compatibility, not an exact contour, statistical confidence region or success probability. No matching centers do not prove no continuous solution. No single best point is shown with error. Wave circles represent arrivals, not vibration amplitudes or shaking intensity; out-of-map parts clip without changing scale. Observe 50 s at 5× playback, stepping 5 s. All station S arrivals do not stop propagation. Selection, language, mode and reveal preserve settings/time. Position edits restart only the wave clock; error edits only change readings. Collinear example and Reset explicitly apply presets. Official EP129/c2 metadata await verification."
-  ],
-  "formula": [
-    "d=√[(x源−x站)²+(y源−y站)²]\ntP=d/6，tS=d/3.5（km與s）\nΔt真=tS−tP=d(1/3.5−1/6)\nΔt讀=max(0,Δt真+e_i ε)\nr=Δt讀/(1/3.5−1/6)\n半徑容許差=ε/(1/3.5−1/6)\n檢查點：所有站 |點到站距離−圈半徑|≤容許差\n無誤差求解析交點；有誤差以1km格心近似區域",
-    "d=√[(xsource−xstation)²+(ysource−ystation)²]\ntP=d/6; tS=d/3.5 (km and s)\nTrue gap=d(1/3.5−1/6)\nRead gap=max(0,true gap+e_i ε)\nr=read gap/(1/3.5−1/6)\nRadial tolerance=ε/(1/3.5−1/6)\nCompatibility: all |distance to station−circle r|≤tolerance\nZero error: analytic intersections; error: 1 km center-sampled region"
+    "這是幫助理解的簡化模型。地圖是一座虛構的島，大小 100 × 100 公里，不是真的地方，也不是真的地震。這裡假設地下到處都一樣，P 波和 S 波各用一個固定的速度，而且震源就在地表；真的地球有很多層，速度隨深度改變，震源在地下深處，所以實際定位要用幾十個測站、算出深度，而且圈圈不會剛好交在一個點，要找最合理的位置。地震儀的波形是畫出來的示意圖。這個實驗不能預測地震，也不是地震速報。",
+    "This is a simplified model to build intuition. The map is an invented island 100 × 100 km across, not a real place or a real earthquake. It assumes the ground is the same everywhere, with one fixed speed each for P and S waves, and a source right at the surface. The real Earth has layers, speeds change with depth and earthquakes start deep underground, so real locations use dozens of stations, solve for depth and look for the best fit because the circles never cross at one exact point. The seismograph traces are drawn illustrations. This lab cannot predict earthquakes and is not an earthquake alert."
   ]
 };
