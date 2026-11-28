@@ -23,6 +23,7 @@ const PREP = {
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
   atmos: async (p) => { await p.evaluate(() => window.__atmos.flyToKm(24)); await p.waitForTimeout(3200); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },
+  moonface: async (p) => { await p.evaluate(() => window.__moonface.guess(180)); await p.waitForTimeout(1500); await p.evaluate(() => { const m = window.__moonface; for (const id of ['new', 'wxc', 'fq', 'wxg', 'full']) { const ph = m.M.phase(id); m.moveMoon(ph.deg * Math.PI / 180); m.snap(ph); } m.moveMoon(115 * Math.PI / 180); }); await p.waitForTimeout(2000); },
   spotid: async (p) => { await p.evaluate(() => { const g = window.__spotid; g.pick('ws1'); g.hint(); }); await p.waitForTimeout(700); },
   filter: async (p) => { await p.evaluate(() => { const g = window.__whaleshark; g.moveTo(-40); g.toggleMouth(); }); await p.waitForTimeout(2600); },
   barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },

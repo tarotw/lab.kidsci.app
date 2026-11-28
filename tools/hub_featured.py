@@ -17,6 +17,7 @@ FEATURED = [
     ("dinotrack", "好奇號・恐龍 1"),
     ("plates", "EP.128"),
     ("seisloc", "EP.129"),
+    ("moonface", "好奇號・太陽系 2"),
     ("solar-system", "EP.105・106"),
     ("taipei-101", "企劃"),
     ("tesla-roaster", "企劃", "og-wall.jpg"),
