@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K10",
+    "title": [
+      "陽光擠出迷宮：太陽大廚的火熱廚房",
+      "Sunlight's maze: the Sun's fiery kitchen"
+    ],
+    "question": [
+      "太陽中心做出來的光，要在太陽裡擠多久才出得來？帶一顆光子闖出彈來彈去的迷宮，再拿太陽望遠鏡看看大廚的米粒粥、雀斑和頭髮！",
+      "Light made in the Sun's centre: how long does it take to squeeze out? Guide a photon through a bouncing maze, then use a solar telescope to see the chef's rice porridge, freckles and hair!"
+    ],
+    "href": "../sunmaze/",
+    "topic": "space",
+    "icon": "☀️"
+  },
+  {
     "id": "K11",
     "title": [
       "最熱的行星是誰？",
