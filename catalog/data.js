@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K12",
+    "title": [
+      "遙控毅力號：火星上的豹紋石頭",
+      "Drive Perseverance: the leopard-spot rock on Mars"
+    ],
+    "question": [
+      "訊號從地球飛到火星要好幾分鐘，沒辦法用搖桿開車！先排好一串指令再送出，帶毅力號找到豹紋石頭；再到火星上大喊、看夕陽，聽聽看、看看哪裡和地球不一樣。",
+      "A signal takes minutes to fly from Earth to Mars, so you can't drive with a joystick! Plan a list of commands, send it and lead Perseverance to the leopard-spot rock. Then shout and watch the sunset on Mars to find out what is different from Earth."
+    ],
+    "href": "../marsrover/",
+    "topic": "space",
+    "icon": "🤖"
+  },
+  {
     "id": "K09",
     "title": [
       "月亮變臉秀：永遠看不到的背面",

@@ -18,6 +18,7 @@ FEATURED = [
     ("plates", "EP.128"),
     ("seisloc", "EP.129"),
     ("moonface", "好奇號・太陽系 2"),
+    ("marsrover", "好奇號・太陽系 6"),
     ("solar-system", "EP.105・106"),
     ("taipei-101", "企劃"),
     ("tesla-roaster", "企劃", "og-wall.jpg"),
