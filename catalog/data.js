@@ -1682,16 +1682,16 @@ window.CATALOG=[
   {
     "id": "J03",
     "title": [
-      "火山氣體為什麼會膨脹？",
-      "Why do volcanic gas bubbles expand?"
+      "火山為什麼會爆炸？",
+      "Why do volcanoes explode?"
     ],
     "question": [
-      "降低上方壓力，氣體會留在岩漿裡、形成泡，還是逃出去？",
-      "Lower the overlying pressure: does gas stay dissolved, form bubbles or escape?"
+      "岩漿裡的小泡泡，怎麼把一座山炸開？拉拉泡泡、調一鍋岩漿，自己噴一次！",
+      "How can tiny bubbles in magma blow a mountain apart? Pull a bubble, mix your magma and make it erupt!"
     ],
     "href": "../gasrise/",
     "topic": "earth",
-    "icon": "🫧"
+    "icon": "🌋"
   },
   {
     "id": "J04",

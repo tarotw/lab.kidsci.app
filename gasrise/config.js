@@ -3,82 +3,78 @@ window.CONFIG={
   "path": "gasrise",
   "status": "complete",
   "topic": "earth",
-  "icon": "🫧",
+  "icon": "🌋",
   "title": [
-    "火山氣體為什麼會膨脹？",
-    "Why do volcanic gas bubbles expand?"
+    "火山為什麼會爆炸？",
+    "Why do volcanoes explode?"
   ],
   "question": [
-    "降低上方壓力，氣體會留在岩漿裡、形成泡，還是逃出去？",
-    "Lower the overlying pressure: does gas stay dissolved, form bubbles or escape?"
+    "岩漿裡的小泡泡，怎麼把一座山炸開？拉拉泡泡、調一鍋岩漿，自己噴一次！",
+    "How can tiny bubbles in magma blow a mountain apart? Pull a bubble, mix your magma and make it erupt!"
   ],
-  "defaults": {
-    "gas": 3,
-    "pressure": 20,
-    "viscosity": 3,
-    "open": true
-  },
   "extras": [
     "gasrise-model.js",
     "gasrise.css",
-    "gasrise.js",
-    "number-entry.css",
-    "number-entry.js"
+    "gasrise.js"
   ],
-  "date": "2026-10-14",
+  "date": "2026-11-28",
   "description": [
-    "降低教學樣本的壓力，觀察溶解氣體析出與理想氣泡膨脹；調黏度和逸氣通道，追蹤溶解、泡內及已逸出的氣體帳。",
-    "Depressurize a teaching sample to observe gas exsolution and ideal bubble expansion. Change viscosity and the escape route while tracking dissolved, bubble and escaped gas."
+    "把岩漿裡的泡泡從 4 公里深拉到火山口，看它變大將近一千倍；再調整氣體多寡和岩漿黏度，做出熔岩河、火噴泉、熔岩圓頂、砰砰小爆炸和超級大爆炸五種噴發。",
+    "Pull a bubble from 4 km deep up to the vent and watch it grow almost a thousand times. Then change the gas and the stickiness of the magma to make five kinds of eruption: lava river, lava fountain, lava dome, popping bursts and a giant blast."
   ],
-  "keywords": "火山,岩漿,氣泡,膨脹,壓力,黏度,溶解氣體,逸氣,理想氣體,守恆,volcano,magma,gas bubble,expansion,pressure,viscosity,dissolved gas,degassing,ideal gas,conservation",
+  "keywords": "火山,岩漿,氣泡,泡泡,膨脹,壓力,黏度,噴發,火山灰,熔岩,波以耳定律,volcano,magma,gas bubble,expansion,pressure,viscosity,eruption,volcanic ash,lava,Boyle's law",
   "sources": [
     [
       "https://www.usgs.gov/observatories/hvo/news/volcano-watch-now-youre-monitoring-gas",
-      "USGS：減壓與溶解氣體析出",
-      "USGS: depressurization and gas exsolution"
+      "USGS：岩漿上升、壓力變小，溶解的氣體變成泡泡",
+      "USGS: rising magma, falling pressure and gas coming out of solution"
     ],
     [
       "https://home.nps.gov/subjects/volcanoes/volcanic-eruptions.htm",
-      "NPS：黏度與氣體逸出",
-      "NPS: viscosity and gas escape"
+      "NPS：黏度和氣體決定火山怎麼噴",
+      "NPS: viscosity and gas decide how a volcano erupts"
+    ],
+    [
+      "https://www.nps.gov/articles/000/strombolian-eruptions.htm",
+      "NPS：斯通波利式噴發與「地中海的燈塔」",
+      "NPS: Strombolian eruptions and the “lighthouse of the Mediterranean”"
+    ],
+    [
+      "https://www.usgs.gov/volcanoes/kilauea/1959-kilauea-iki-eruption",
+      "USGS：1959 年基拉韋厄伊基火噴泉約 580 公尺",
+      "USGS: the 1959 Kīlauea Iki lava fountain, about 580 m"
+    ],
+    [
+      "https://pubs.usgs.gov/fs/1997/fs113-97",
+      "USGS：1991 年皮納土波火山灰柱約 35 公里",
+      "USGS: the 1991 Pinatubo ash column, about 35 km"
+    ],
+    [
+      "https://science.nasa.gov/earth/earth-observatory/tonga-volcano-plume-reached-the-mesosphere-149474/",
+      "NASA：2022 年東加火山雲衝到 57–58 公里",
+      "NASA: the 2022 Tonga plume reached 57–58 km"
     ],
     [
       "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas",
-      "OpenStax：理想氣體關係",
-      "OpenStax: ideal gas law"
+      "OpenStax：理想氣體的壓力和體積",
+      "OpenStax: pressure and volume of an ideal gas"
     ]
   ],
   "podcast": {
     "ep": "EP.126",
-    "title": "地球也會長青春痘？火山三兄弟來了！",
-    "url": "https://podcasts.apple.com/tw/podcast/id1812447277",
-    "verified": false
-  },
-  "mission": [
-    "同樣的氣體量與溫度，壓力減半時，理想氣體體積呢？",
-    "For the same gas amount and temperature, what happens to ideal-gas volume when pressure halves?"
-  ],
-  "options": [
-    [
-      "變成兩倍",
-      "It doubles"
+    "title": [
+      "地球也會長青春痘？火山三兄弟來了！",
+      "Does Earth get pimples? Meet the three volcano brothers!"
     ],
-    [
-      "不變",
-      "It stays the same"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "PV=nRT。固定n與T時V和P成反比。岩漿中的泡還可能析出、逸出或重新溶解，所以整體泡量不只受壓力影響。",
-    "PV=nRT. For fixed n and T, V is inversely proportional to P. Magma bubbles can also exsolve, escape or redissolve, so total bubble volume depends on more than pressure."
-  ],
+    "url": "https://play.kidsci.app/ep/126/",
+    "island": "https://play.kidsci.app/?isle=volcano"
+  },
   "formula": [
-    "教學溶解容量 = 0.25 × P(MPa) mol\n溶解量 = min(樣本內剩餘氣體量, 容量)\n泡內量 = 剩餘量 − 溶解量\nV(L)=n泡 × 8.314 × 1200 ÷ (P × 10⁶) × 1000\n上升進度速率 = 0.08 ÷ 黏度倍率 每模型秒\n到頂且通道開：整包氣體移至逸出帳\n溶解＋泡內＋已逸出 = 初始氣量\n分包步長0.1模型秒；觀察60秒，播放12倍",
-    "Teaching dissolved capacity = 0.25 × P(MPa) mol\nDissolved = min(gas remaining in sample, capacity)\nBubble gas = remaining − dissolved\nV(L)=nbubble × 8.314 × 1200 ÷ (P × 10⁶) × 1000\nRise progress rate = 0.08 / viscosity factor per model second\nAt top with route open: transfer the packet to escaped ledger\nDissolved + bubbles + escaped = initial gas\n0.1 model-second steps; observe 60 s, playback 12×"
+    "泡泡電梯\n壓力 P = 地面氣壓 0.101 MPa ＋ 岩漿密度 2500 kg/m³ × 9.81 m/s² × 深度\n（每往下 1 公里大約多 24.5 MPa，也就是約 242 個大氣壓）\n泡泡體積倍數 = P(4 公里) ÷ P(現在的深度)　← 波以耳定律：氣體一樣多、溫度一樣時，體積和壓力成反比\n4 公里深：約 969 個大氣壓 → 到火山口體積約 969 倍，半徑約 9.9 倍\n\n噴發實驗\n氣體（少／普通／超多）× 黏度（稀／黏／超稠）共 9 種配方，對到 5 種噴發類型；\n高度是那一類噴發常見的大約數字，不是算出來的。",
+    "Bubble elevator\nPressure P = 0.101 MPa of air + magma density 2500 kg/m³ × 9.81 m/s² × depth\n(about 24.5 MPa, or roughly 242 atmospheres, for every kilometre down)\nBubble volume factor = P(4 km) ÷ P(current depth)  ← Boyle's law: for the same gas at the same temperature, volume is inversely proportional to pressure\nAt 4 km: about 969 atmospheres → about 969 times the volume at the vent, 9.9 times the radius\n\nEruption lab\nGas (a little / some / lots) × stickiness (runny / sticky / very thick) gives 9 recipes mapped to 5 eruption styles.\nHeights are typical rough figures for each style, not calculated."
   ],
   "limit": [
-    "單一假想氣體，固定1200K，壓力0.1–20MPa皆為絕對壓力。0.25mol/MPa溶解容量是自訂線性教具，非水、CO₂或SO₂的真岩漿溶解度；理想氣體在高壓是趨勢近似，非真火山體積預測。減壓／加壓立即達溶解平衡，不模擬成核、擴散延遲、表面張力、結晶或冷卻；加壓可讓未逸出氣體重新溶解，已逸出不返回。單包最多0.25mol，四固定起始高度，上升速率0.08/黏度倍率是自訂進度率，不是公尺／秒、Stokes定律或真黏度。到頂且通道開整包轉逸出；關通道仍可上升到頂、保留量，並不計壓力回饋或噴發。黏度1–10只是示例倍率，固定其他條件較高倍率較慢；不由泡量、倍率或通道開關推噴發日期、威力或安全。Canvas泡符號依四通道／高度區間合併，大小按各組理想體積立方根；不是實際泡數、合併物理、岩漿體積比例或完整火山剖面。圖外另列完整氣量／體積／時鐘。改初始氣量明示新樣本，改壓力／黏度／通道、語言／模式保留時計和逸出帳；重選目前狀態保留。60秒上限不是氣體已全部逸出；重播重開樣本。對照另開同氣量／壓力／通道的兩個樣本從0到60秒，只改倍率1／10，不複製目前歷史。EP126／66 metadata待核，只節目首頁／Logo。",
-    "One hypothetical gas at fixed 1200 K; absolute pressure 0.1–20 MPa. Custom linear capacity 0.25 mol/MPa is not measured magma solubility for water, CO₂ or SO₂. High-pressure ideal gas is a trend approximation, not a real volcanic volume prediction. Pressure edits instantly equilibrate dissolved and bubble gas, omitting nucleation, diffusion delays, surface tension, crystallization and cooling. Compression can redissolve unescaped gas; escaped gas does not return. Packets hold at most 0.25 mol with four initial heights. Custom rise progress rate 0.08/viscosity factor is neither m/s nor Stokes law or measured viscosity. An open route transfers whole packets at the top; a closed route retains them there, without pressure feedback or eruption. Factors 1–10 only demonstrate slower escape under otherwise fixed conditions. No eruption date, violence or safety inference follows. Canvas symbols group four lanes and height bins; radii follow cube roots of group ideal volumes. They are not actual bubble counts, physical coalescence, magma volume scale or a full volcano cross-section. Complete gas, volume and time ledgers are outside Canvas. Changing initial gas explicitly starts a new sample. Pressure, viscosity, route, language and mode preserve clock and escaped gas. The 60 s cap does not mean all gas escaped; replay starts a new sample. Comparison starts two fresh samples at the same gas amount/pressure/route for 60 s, changing only factors 1/10, without copying the current history. EP126/66 metadata await verification; homepage/Logo only."
+    "這是幫助理解的簡化模型。泡泡電梯只看「同一顆泡泡」：氣體量和溫度不變、當成理想氣體，壓力只算上面岩漿柱的重量；真的岩漿在上升時還會有更多溶解的氣體跑進泡泡，高壓下的氣體也不完全照理想氣體走，所以實際的膨脹和這裡的數字不會一樣，但「越靠近地面膨脹越快」是對的。噴發實驗把複雜的火山簡化成氣體多寡和黏度兩個旋鈕；真的噴發還跟岩漿上升的速度、火山管道的形狀、有沒有碰到地下水或海水有關，同一座火山也會換不同的噴法。畫面是示意圖，沒有照真實比例，噴發高度請看文字。這個實驗不能用來預測任何一座火山什麼時候噴、會多危險。",
+    "This is a simplified model to build intuition. The bubble elevator follows one bubble with a fixed amount of gas at a fixed temperature, treated as an ideal gas, under the weight of the magma column above it. In real magma more dissolved gas keeps entering the bubbles as it rises, and gas at high pressure is not perfectly ideal, so real expansion differs from these numbers. What holds true is that expansion gets much faster near the surface. The eruption lab reduces a complicated volcano to two knobs, gas and stickiness. Real eruptions also depend on how fast magma rises, the shape of the conduit and whether magma meets groundwater or seawater, and one volcano can switch styles. The picture is not to scale; read the text for heights. This lab cannot predict when any volcano will erupt or how dangerous it will be."
   ]
 };

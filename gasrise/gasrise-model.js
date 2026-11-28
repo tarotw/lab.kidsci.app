@@ -1,14 +1,45 @@
 'use strict';
-(function(root){const defaults={gas:3,pressure:20,viscosity:3,open:true},R=8.314,T=1200,end=60,capacity=.25,step=.1;
-function valid(p){if(!p||typeof p.open!=='boolean'||!Number.isFinite(p.gas)||p.gas<0||p.gas>5||Math.abs(p.gas*4-Math.round(p.gas*4))>1e-8||!Number.isFinite(p.pressure)||p.pressure<.1||p.pressure>20||Math.abs(p.pressure*10-Math.round(p.pressure*10))>1e-8||!Number.isInteger(p.viscosity)||p.viscosity<1||p.viscosity>10)throw RangeError('config');}
-function ledgerValid(p,s){if(!s||!Number.isFinite(s.time)||s.time<0||s.time>end||!Number.isFinite(s.dissolved)||s.dissolved< -1e-9||!Number.isFinite(s.escaped)||s.escaped<0||s.escaped>p.gas+1e-9||!Number.isInteger(s.nextId)||s.nextId<0||!Array.isArray(s.bubbles))throw RangeError('ledger');let sum=s.dissolved+s.escaped;for(const b of s.bubbles){if(!Number.isFinite(b.n)||b.n<=0||!Number.isFinite(b.y)||b.y<0||b.y>1||!Number.isInteger(b.id)||b.id<0||b.id>=s.nextId)throw RangeError('packet');sum+=b.n;}if(Math.abs(sum-p.gas)>1e-7)throw RangeError('balance');}
-function spawn(s,n){let i=s.nextId;const a=[];while(n>1e-12){const m=Math.min(.25,n);a.push({n:m,y:.05+(i%4)*.05,id:i++});n-=m;}return{...s,nextId:i,bubbles:[...s.bubbles,...a]};}
-function retune(p,s){valid(p);ledgerValid(p,s);const remaining=Math.max(0,p.gas-s.escaped),target=Math.min(remaining,capacity*p.pressure),delta=s.dissolved-target;if(delta>1e-12)return spawn({...s,dissolved:target},delta);if(delta< -1e-12){const total=s.bubbles.reduce((a,b)=>a+b.n,0),keep=remaining-target;return{...s,dissolved:target,bubbles:total>0?s.bubbles.map(b=>({...b,n:b.n*Math.max(0,keep)/total})).filter(b=>b.n>1e-12):[]};}return{...s,dissolved:target,bubbles:s.bubbles.map(b=>({...b}))};}
-function initial(p=defaults){valid(p);return retune(p,{time:0,dissolved:p.gas,escaped:0,nextId:0,bubbles:[]});}
-function tick(p,s,dt){const moved=[],v=.08/p.viscosity;let escaped=s.escaped;for(const b of s.bubbles){const y=Math.min(1,b.y+v*dt);if(p.open&&y>=1-1e-12)escaped+=b.n;else moved.push({...b,y});}return{...s,time:Math.min(end,s.time+dt),escaped,bubbles:moved};}
-function advance(p,s,dt){valid(p);if(!s||!Number.isFinite(s.time)||s.time<0||s.time>end||!Number.isFinite(dt)||dt<0)throw RangeError('time');let a=retune(p,s),remaining=Math.min(dt,end-a.time);while(remaining>1e-10){const d=Math.min(step,remaining);a=tick(p,a,d);remaining-=d;}if(Math.abs(a.time-end)<1e-8)a.time=end;return a;}
-function volume(n,pressure){return n*R*T/(pressure*1e6)*1000;}
-function snapshot(p,s){valid(p);const bubble=s.bubbles.reduce((a,b)=>a+b.n,0),liters=volume(bubble,p.pressure);return{time:s.time,dissolved:s.dissolved,bubble,escaped:s.escaped,total:s.dissolved+bubble+s.escaped,liters,rate:.08/p.viscosity,bubblePackets:s.bubbles.length};}
-function groups(p,s){const g=new Map();for(const b of s.bubbles){const k=(b.id%4)+4*Math.min(3,Math.floor(b.y*4));const a=g.get(k)||{lane:b.id%4,n:0,ny:0};a.n+=b.n;a.ny+=b.n*b.y;g.set(k,a);}return[...g.values()].map(a=>({...a,y:a.ny/a.n,liters:volume(a.n,p.pressure)}));}
-function compare(p){return[1,10].map(viscosity=>{const q={...p,viscosity},s=advance(q,initial(q),end);return{viscosity,...snapshot(q,s)};});}
-const api={defaults,R,T,end,capacity,step,valid,ledgerValid,initial,retune,advance,volume,snapshot,groups,compare};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.GasriseModel=api;})(typeof window!=='undefined'?window:globalThis);
+// 火山泡泡的教學模型：壓力、泡泡體積與噴發類型（純函式，畫面在 gasrise.js）。
+(function (root) {
+  const ATM = 0.101325;      // 地面的空氣壓力（MPa）
+  const DENSITY = 2500;      // 岩漿柱的密度（kg/m³）
+  const GRAVITY = 9.81;      // m/s²
+  const MAX_DEPTH = 4;       // 泡泡出發的深度（公里，從火山口往下算）
+
+  const clampDepth = (km) => Math.min(MAX_DEPTH, Math.max(0, km));
+  /** 這個深度的壓力（MPa）：上面空氣加上整根岩漿柱的重量。 */
+  function pressure(km) { return ATM + DENSITY * GRAVITY * clampDepth(km) * 1000 / 1e6; }
+  /** 壓力是地面的幾倍。 */
+  function pressureTimes(km) { return pressure(km) / ATM; }
+  /** 同一顆泡泡（氣體一樣多、溫度一樣）從 from 升到 km，體積變成幾倍：波以耳定律 V ∝ 1/P。 */
+  function growth(km, from = MAX_DEPTH) { return pressure(from) / pressure(km); }
+  /** 泡泡變成 k 倍大時在多深（公里）。 */
+  function depthForGrowth(k, from = MAX_DEPTH) {
+    if (!(k >= 1)) throw new RangeError('growth');
+    return clampDepth((pressure(from) / k - ATM) * 1e6 / (DENSITY * GRAVITY) / 1000);
+  }
+
+  // 噴發類型：氣體 0 少 1 普通 2 超多；黏度 0 稀 1 黏 2 超稠。height 是大約的噴發高度（公尺）。
+  const TYPES = ['flow', 'dome', 'fountain', 'strombolian', 'explosive'];
+  const TABLE = [
+    // 稀                               黏                                  超稠
+    [{ type: 'flow', height: 0, size: 0 }, { type: 'flow', height: 0, size: 1 }, { type: 'dome', height: 0, size: 0 }],              // 氣體少
+    [{ type: 'fountain', height: 50, size: 0 }, { type: 'strombolian', height: 200, size: 0 }, { type: 'explosive', height: 10000, size: 0 }], // 普通
+    [{ type: 'fountain', height: 500, size: 1 }, { type: 'explosive', height: 10000, size: 0 }, { type: 'explosive', height: 30000, size: 1 }], // 超多
+  ];
+  function outcome(gas, viscosity) {
+    if (![0, 1, 2].includes(gas) || ![0, 1, 2].includes(viscosity)) throw new RangeError('recipe');
+    return { gas, viscosity, ...TABLE[gas][viscosity] };
+  }
+  /** 氣體越多，泡泡在越深的地方就開始冒出來（公里）。 */
+  function bubbleStartDepth(gas) { return [0.6, 1.6, 3][gas]; }
+  /** 哪些配方會做出這一種噴發（給圖鑑提示用）。 */
+  function recipesFor(type) {
+    const out = [];
+    TABLE.forEach((row, gas) => row.forEach((cell, viscosity) => { if (cell.type === type) out.push({ gas, viscosity }); }));
+    return out;
+  }
+
+  const api = { ATM, DENSITY, GRAVITY, MAX_DEPTH, TYPES, pressure, pressureTimes, growth, depthForGrowth, outcome, bubbleStartDepth, recipesFor };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GasriseModel = api;
+})(typeof window !== 'undefined' ? window : globalThis);
