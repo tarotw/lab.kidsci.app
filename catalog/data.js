@@ -84,6 +84,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B14",
+    "title": [
+      "恐龍腳印偵探",
+      "Dinosaur footprint detective"
+    ],
+    "question": [
+      "泥地上一串大腳印：牠的腿有多高？是用走的還是用跑的？拿尺量一量就知道，再看看恐龍骨頭要過幾關才能變成化石！",
+      "A line of giant footprints in the mud: how tall were its legs? Was it walking or running? Measure them to find out, then see how many lucky steps a dinosaur bone needs to become a fossil!"
+    ],
+    "href": "../dinotrack/",
+    "topic": "animal",
+    "icon": "🦕"
+  },
+  {
     "id": "B13",
     "title": [
       "倒立吃飯的藤壺",
@@ -184,16 +198,16 @@ window.CATALOG=[
   {
     "id": "F03",
     "title": [
-      "河狸水壩實驗室",
-      "Beaver dam lab"
+      "河狸的水壩和祕密小屋",
+      "The beaver's dam and secret lodge"
     ],
     "question": [
-      "水壩留下的水，是從哪裡來？",
-      "Where does stored pond water come from?"
+      "河狸為什麼要蓋水壩？幫牠咬樹、堵住小溪，把家門藏到水面下，再蓋一間大野狼進不來的小屋！",
+      "Why do beavers build dams? Help one cut trees and block the stream to hide its front door under water, then build a lodge no wolf can get into!"
     ],
     "href": "../beaver/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🦫"
   },
   {
     "id": "H07",
@@ -1664,6 +1678,34 @@ window.CATALOG=[
     "href": "../circuit/",
     "topic": "physics",
     "icon": "💡"
+  },
+  {
+    "id": "J10",
+    "title": [
+      "地心探險記：切開洋蔥地球",
+      "Journey to the centre of the onion Earth"
+    ],
+    "question": [
+      "地球像洋蔥一樣一層一層的，可是人類最深的洞只鑽了大約 12 公里。開想像的鑽地船衝到地心，再用地震波幫神祕星球照 CT！",
+      "Earth has layers like an onion, but the deepest hole people have drilled is only about 12 km deep. Ride an imaginary drill ship to the centre, then scan mystery planets with earthquake waves!"
+    ],
+    "href": "../earthcore/",
+    "topic": "earth",
+    "icon": "🧅"
+  },
+  {
+    "id": "J09",
+    "title": [
+      "地球的五件空氣衣",
+      "Earth's five coats of air"
+    ],
+    "question": [
+      "地球穿了五件看不見的空氣衣！搭氣球和火箭一路飛上太空，看溫度計忽冷忽熱，再丟石頭試試看：哪一件是「流星終結者」？",
+      "Earth wears five invisible coats of air! Ride a balloon and a rocket all the way to space, watch the thermometer swing cold and hot, then throw rocks to find out which coat is the “meteor terminator”."
+    ],
+    "href": "../atmos/",
+    "topic": "earth",
+    "icon": "🎈"
   },
   {
     "id": "J11",

@@ -6,10 +6,14 @@ import html, json, os
 
 FEATURED = [
     # (資料夾, 集數標籤, 圖檔——省略就是 og.jpg)
+    ("beaver", "EP.259"),
     ("barnacle", "SP.65"),
     ("gasrise", "EP.126・127"),
     ("filter", "EP.260"),
+    ("atmos", "EP.124"),
+    ("earthcore", "EP.123"),
     ("magshield", "EP.122"),
+    ("dinotrack", "好奇號・恐龍 1"),
     ("plates", "EP.128"),
     ("seisloc", "EP.129"),
     ("solar-system", "EP.105・106"),
