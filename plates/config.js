@@ -3,37 +3,32 @@ window.CONFIG={
   "path": "plates",
   "status": "complete",
   "topic": "earth",
-  "icon": "🌋",
+  "icon": "🧩",
   "title": [
-    "板塊邊界的地形工廠",
-    "Plate boundary terrain factory"
+    "推一推板塊，山就長出來",
+    "Push the plates and grow a mountain"
   ],
   "question": [
-    "拉開、推近、擦肩：哪種邊界會形成山脈、裂谷或海溝？",
-    "Pull apart, push together, slide past: which boundaries form mountains, rifts or trenches?"
+    "地球表面是一塊塊會動的大拼圖。把兩塊板塊推擠、拉開、擦肩而過，看看會長出高山、火山、海溝還是大裂谷！",
+    "Earth's surface is a puzzle of moving plates. Push two plates together, pull them apart or slide them past each other to make mountains, volcanoes, trenches or a great rift!"
   ],
-  "defaults": {
-    "boundary": "converge",
-    "left": "ocean",
-    "right": "continent",
-    "dense": "left",
-    "vl": 3,
-    "vr": 2
-  },
   "extras": [
     "plates-model.js",
     "plates.css",
-    "plates.js",
-    "number-entry.css",
-    "number-entry.js"
+    "plates.js"
   ],
-  "date": "2026-10-14",
+  "date": "2026-11-28",
   "description": [
-    "改兩側板塊速度、海洋／大陸材料與海洋相對密度，對照三種邊界、地形與可能地震帶。用百萬年時計核對累計相對移動距離。",
-    "Change plate speeds, oceanic/continental material and relative oceanic density. Compare three boundary types, terrain and possible earthquake zones with a million-year displacement ledger."
+    "選兩塊板塊（大陸或海洋），用手指推擠、拉開或讓它們擦肩而過，看兩千萬年裡長出高山、火山山脈、火山島、中洋脊、大裂谷和斷層，收集六種地形，還會遇到地震。",
+    "Pick two plates (continent or ocean), then push, pull or slide them with your finger. Over twenty million years watch mountains, volcanic ranges, volcanic islands, mid-ocean ridges, rift valleys and faults appear. Collect six landforms and feel the earthquakes."
   ],
-  "keywords": "板塊,張裂,聚合,錯動,隱沒,海溝,中洋脊,大陸碰撞,裂谷,地震,plate tectonics,divergent boundary,convergent boundary,transform fault,subduction,trench,ridge,continental collision,rift,earthquake",
+  "keywords": "板塊,板塊構造,聚合,張裂,錯動,隱沒,海溝,中洋脊,裂谷,斷層,地震,火山,喜馬拉雅山,plate tectonics,convergent boundary,divergent boundary,transform fault,subduction,trench,mid-ocean ridge,rift valley,earthquake,volcano",
   "sources": [
+    [
+      "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+      "USGS《This Dynamic Earth》：三種板塊邊界",
+      "USGS This Dynamic Earth: understanding plate motions"
+    ],
     [
       "https://home.nps.gov/para/learn/nature/plate-tectonics.htm",
       "NPS：板塊與三類邊界",
@@ -41,46 +36,30 @@ window.CONFIG={
     ],
     [
       "https://home.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm",
-      "NPS：大陸碰撞山脈",
+      "NPS：大陸碰撞出來的山脈",
       "NPS: collisional mountain ranges"
     ],
     [
-      "https://pubs.usgs.gov/gip/earthq1/where.html",
-      "USGS：地震位置（搜尋摘要；原頁讀取403）",
-      "USGS: quake locations (search excerpt; page fetch 403)"
+      "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+      "USGS：地震是怎麼來的",
+      "USGS: the science of earthquakes"
     ]
   ],
   "podcast": {
     "ep": "EP.128",
-    "title": "地球大拼圖：板塊互進、告別與擦肩而過",
-    "url": "https://podcasts.apple.com/tw/podcast/id1812447277",
-    "verified": false
-  },
-  "mission": [
-    "每種板塊邊界都一定有火山嗎？",
-    "Does every plate boundary necessarily have volcanoes?"
-  ],
-  "options": [
-    [
-      "不一定",
-      "No"
+    "title": [
+      "地球大拼圖：板塊互進、告別與擦肩而過",
+      "Earth's big puzzle: plates that meet, part and slide past"
     ],
-    [
-      "每種都有",
-      "Yes, every type"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "錯動主要是沿斷層水平擦過；大陸碰撞主要擠皺、增厚。這個簡化圖不在這兩種情境加火山，也不能拿速度算火山爆發時刻。",
-    "Transform motion is horizontal fault slip; continental collision folds and thickens crust. This simplified diagram adds no volcano to those cases, and speed does not predict eruption times."
-  ],
+    "url": "https://play.kidsci.app/?isle=volcano",
+    "island": "https://play.kidsci.app/"
+  },
   "formula": [
-    "每側距離增量 km = 10 × 速度 cm/年 × 時間增量 百萬年\n相對移動距離 = 左距離＋右距離（相向／反向安排）\n張裂：左向左、右向右；聚合：左向右、右向左\n錯動俯視：左向上、右向下\n1 cm/年 × 100萬年 = 10 km\n圖像不按距離比例，也不推算山高或地震次數。",
-    "Each distance increment km = 10 × speed cm/year × time increment Myr\nRelative displacement = left distance + right distance (opposing directions)\nDivergence: left moves left, right moves right\nConvergence: left moves right, right moves left\nTransform plan view: left moves up, right moves down\n1 cm/year × 1 million years = 10 km\nDiagram is not to scale; no mountain height or quake count is predicted."
+    "時間：0 到 2000 萬年\n板塊相對移動的速度固定用每年 5 公分（跟指甲長的速度差不多；真的板塊大約每年 1 到 10 公分）\n移動距離 = 5 公分／年 × 時間　→　100 萬年 50 公里，2000 萬年 1000 公里\n\n兩塊板塊 × 三種動法 → 六種地形\n推擠：兩塊大陸＝高山；海洋＋大陸＝海溝和火山山脈；兩塊海洋＝海溝和火山島\n拉開：兩塊大陸＝大裂谷；有海洋板塊＝中洋脊（長出新的海底）\n擦肩：斷層，板塊卡住再突然滑動就是地震",
+    "Time: 0 to 20 million years\nThe plates' relative speed is fixed at 5 cm per year (about how fast fingernails grow; real plates move roughly 1 to 10 cm per year)\nDistance = 5 cm/year × time  →  50 km per million years, 1000 km in 20 million years\n\nTwo plates × three motions → six landforms\nPush: two continents = high mountains; ocean + continent = trench and volcanic range; two oceans = trench and volcanic islands\nPull: two continents = rift valley; with an ocean plate = mid-ocean ridge (new seafloor)\nSlide: a fault, where plates stick and then slip suddenly, which is an earthquake"
   ],
   "limit": [
-    "板塊包括地殼與上部剛性地函；海洋／大陸選項表示邊界附近的材料，不代表整塊板塊只有一類。速度0–10cm/年自訂，兩側反向、無共同平移；時計0–2百萬年，播放每秒0.1百萬年。累計距離按每次速度分段積分；速度改動保留過去帳，換邊界／材料／兩海洋密度假設會明示重開，重選現況不重開。地形是已形成邊界的靜態機制示意，移動標記只呈現方向，無物理比例或岩石力學，不能由時間或距離推山高、海溝深度、火山／地震時刻。兩海洋密度比較是自訂相對浮力情境，不是真密度或隱沒方向預測；相同假設時不任選隱沒側。海洋對大陸預設海洋隱沒；兩大陸顯示碰撞增厚，不畫典型隱沒火山弧。張裂兩海洋示意新地殼／中洋脊，兩大陸示意裂谷；混合張裂不指定唯一地形。錯動改為俯視，無地殼生成或消耗。橘點是可能地震帶的概念位置，不是事件次數、頻率或已觀測震源；零速度不代表既有邊界絕無地震。隱沒區流體促進上方地函部分熔融，不是整塊板塊立即融化。EP128／126 metadata未核，僅節目首頁與Logo。",
-    "Plates include crust and rigid upper mantle; material choices describe the local boundary, not an entire plate. Custom speeds 0–10 cm/year oppose each other, omitting common translation. Observe 0–2 Myr at 0.1 Myr per playback second. Piecewise speed integration preserves past distances; changing boundary, material or oceanic density assumption explicitly restarts, while reselecting the current choice preserves state. Terrain is a static schematic of an established boundary. Moving markers only show direction, without physical scale or rock mechanics. Time and distance do not predict height, trench depth, eruptions or earthquake timing. Oceanic relative buoyancy is a custom scenario, not measured density or a prediction of real subduction polarity. Equal oceanic assumptions leave the subducting side undetermined. Ocean/continent defaults to oceanic subduction; two continents show collision and thickening without a typical subduction arc. Ocean/ocean divergence shows a ridge/new crust; continent/continent a rift; mixed divergence leaves terrain unspecified. Transform uses plan view without crust creation or consumption. Orange dots mark conceptual potential earthquake zones, not events, rates or measured hypocenters. Zero speed does not prove an existing boundary has no earthquakes. Subduction fluids promote partial melting above the slab, rather than instantly melting the whole slab. EP128/126 metadata await verification; only show homepage and Logo."
+    "這是幫助理解的示意模型。畫面沒有照真實比例：真的板塊厚約一百公里、寬幾千公里，山的高度、海溝深度和火山的位置都被誇大了；時間和距離的數字是用固定的每年 5 公分算的，地形長多快則是畫出來的，不是算出來的。真實世界複雜得多：同一條邊界可能又推又擦，兩塊海洋板塊相撞時通常是比較老、比較重的那塊往下鑽；板塊被拉開的地方不一定剛好是海洋和大陸的交界；大陸裂開要很久才會變成新的海。地震的位置是示意，每一種邊界都會有地震，但這個實驗不能預測哪裡、什麼時候會發生地震或火山噴發。",
+    "This is a schematic model to build intuition. The picture is not to scale: real plates are about a hundred kilometres thick and thousands wide, and the mountain heights, trench depths and volcano positions are exaggerated. Times and distances use a fixed 5 cm per year, while how fast landforms grow is drawn, not calculated. The real world is messier: one boundary can both squeeze and slide, when two ocean plates meet it is usually the older, heavier one that sinks, plates do not necessarily pull apart exactly where ocean meets continent, and a continental rift takes a very long time to become a new sea. Earthquake positions are illustrative. Every kind of boundary has earthquakes, but this lab cannot predict where or when an earthquake or eruption will happen."
   ]
 };

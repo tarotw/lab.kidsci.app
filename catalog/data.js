@@ -1668,16 +1668,16 @@ window.CATALOG=[
   {
     "id": "J02",
     "title": [
-      "板塊邊界的地形工廠",
-      "Plate boundary terrain factory"
+      "推一推板塊，山就長出來",
+      "Push the plates and grow a mountain"
     ],
     "question": [
-      "拉開、推近、擦肩：哪種邊界會形成山脈、裂谷或海溝？",
-      "Pull apart, push together, slide past: which boundaries form mountains, rifts or trenches?"
+      "地球表面是一塊塊會動的大拼圖。把兩塊板塊推擠、拉開、擦肩而過，看看會長出高山、火山、海溝還是大裂谷！",
+      "Earth's surface is a puzzle of moving plates. Push two plates together, pull them apart or slide them past each other to make mountains, volcanoes, trenches or a great rift!"
     ],
     "href": "../plates/",
     "topic": "earth",
-    "icon": "🌋"
+    "icon": "🧩"
   },
   {
     "id": "J03",
