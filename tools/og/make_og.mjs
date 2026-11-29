@@ -48,7 +48,7 @@ const PREP = {
   gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.play(2); g.speed = 4; }); await p.waitForTimeout(6000); await p.evaluate(() => { window.__gasrise.speed = 1; }); await p.waitForTimeout(800); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
   plates: async (p) => { await p.evaluate(() => window.__plates.play(4)); await p.waitForTimeout(9500); },
-  seisloc: async (p) => { await p.evaluate(() => window.__seisloc.listen()); await p.waitForFunction(() => window.__seisloc.game.stage === 'measure', null, { timeout: 20000 }); await p.evaluate(() => { const g = window.__seisloc; g.game.readings.forEach((r, i) => g.setRadius(i, r.kmShown)); }); await p.waitForTimeout(1800); },
+  seisloc: async (p) => { await p.evaluate(() => { window.__seisloc.play(0); window.__seisloc.fast(2); }); await p.waitForTimeout(6500); },
 };
 const catalog = (() => { const raw = fs.readFileSync(path.join(root, 'catalog/data.js'), 'utf8'); return JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1)); })();
 const pageFile = (slug) => path.join(root, slug === '.' ? '' : slug, 'index.html');
