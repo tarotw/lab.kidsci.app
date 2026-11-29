@@ -23,6 +23,7 @@ const PREP = {
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
   atmos: async (p) => { await p.evaluate(() => window.__atmos.flyToKm(24)); await p.waitForTimeout(3200); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },
+  titanoboa: async (p) => { await p.evaluate(() => { const A = window.__titanoboa; A.fo.measured = true; A.goStage('temp'); A.setTemp(32); A.checkTemp(); }); await p.waitForTimeout(2200); },
   apollo: async (p) => { await p.evaluate(() => window.__apollo.act()); await p.waitForTimeout(7700); },
   kingcrab: async (p) => { await p.evaluate(() => { const k = window.__kingcrab; k.skipToMolt(); k.moltAction('swell'); for (let i = 0; i < 5; i++) k.pump(); k.moltAction('backout'); for (let i = 0; i < 6; i++) k.pull(); }); await p.waitForTimeout(1500); },
   starlight: async (p) => { await p.evaluate(() => { const s = window.__starlight; s.gl.tried.push('visible', 'infrared', 'xray', 'radio'); s.launch(); }); await p.waitForTimeout(3500); await p.evaluate(() => { const s = window.__starlight; s.setBand('xray'); s.moveLens(-20, 40); }); await p.waitForTimeout(1500); },

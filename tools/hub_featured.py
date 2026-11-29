@@ -23,6 +23,7 @@ FEATURED = [
     ("earthcore", "EP.123"),
     ("magshield", "EP.122"),
     ("dinotrack", "好奇號・恐龍 1"),
+    ("titanoboa", "SP.63"),
     ("plates", "EP.128"),
     ("seisloc", "EP.129"),
     ("moonface", "好奇號・太陽系 2"),

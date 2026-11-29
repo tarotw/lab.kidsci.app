@@ -238,6 +238,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B19",
+    "title": [
+      "泰坦巨蟒：比公車還長的化石溫度計",
+      "Titanoboa: the bus-length snake that became a fossil thermometer"
+    ],
+    "question": [
+      "六千萬年前有一條比公車還長的蛇。科學家只拿到幾節脊椎骨，怎麼知道牠有多長，還算出那時候的熱帶有多熱？",
+      "Sixty million years ago there was a snake longer than a bus. Scientists only found some of its backbones, so how did they work out its length, and even how hot the tropics were back then?"
+    ],
+    "href": "../titanoboa/",
+    "topic": "animal",
+    "icon": "🐍"
+  },
+  {
     "id": "B18",
     "title": [
       "帝王蟹偵探：假螃蟹與消失的雪蟹",
