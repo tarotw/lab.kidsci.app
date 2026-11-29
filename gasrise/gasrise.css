@@ -250,6 +250,48 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
   * { animation-duration: .01s !important; transition: none !important; }
 }
 
+/* ---------- 火山泡泡多出來的部分 ---------- */
+@media (min-width: 861px) { #scene { height: clamp(420px, calc(100vh - 300px), 660px); } }
+.stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.howto { margin: 0; padding: 8px 12px; border-radius: 12px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14.5px; line-height: 1.6; color: #d8ebf5; }
+.howto b { color: #ffe08a; }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 70px; padding: 6px 3px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 24px; line-height: 1.1; }
+.levels button i { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 1px; min-height: 14px; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.dex .row.recs { grid-template-columns: repeat(5, 1fr); }
+.dex .recs button { font-size: 11px; min-height: 92px; padding: 6px 2px; line-height: 1.25; }
+.dex .recs button b { font-size: 10.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 26px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.result .head .big { font-size: 42px; line-height: 1; flex: none; }
+.result .stars { margin: 6px 0 0; font-size: 30px; color: #ffd34d; letter-spacing: 3px; line-height: 1.2; }
+.result .stars small { display: block; letter-spacing: 0; font-size: 13px; color: var(--muted); }
+.missions li em { margin-left: auto; font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; font-size: 14px; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #f4c26f88; background: linear-gradient(120deg, #3a2a10, #1d2436); animation: slidein .35s ease-out; }
+.badge .big { font-size: 40px; line-height: 1; }
+.badge b { font-size: 19px; color: var(--gold); }
+.badge span:last-child { color: var(--muted); font-size: 14px; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+.meter b small { font-size: 13px; }
+.why .more { margin: 14px 2px 0; font-size: 15px; color: var(--muted); }
+.why .more b { color: var(--text); }
+@media (max-width: 860px) { .keys { display: none; } }
+@media (max-width: 380px) {
+  .levels button { font-size: 11.5px; }
+  .dex .recs button { font-size: 10px; }
+}
+
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
 @media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }

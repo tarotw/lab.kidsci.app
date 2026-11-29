@@ -44,7 +44,7 @@ const PREP = {
   spotid: async (p) => { await p.evaluate(() => { const g = window.__spotid; g.pick('ws1'); g.hint(); }); await p.waitForTimeout(700); },
   filter: async (p) => { await p.evaluate(() => { const g = window.__whaleshark; g.moveTo(-40); g.toggleMouth(); }); await p.waitForTimeout(2600); },
   barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },
-  gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.setTab('erupt'); }); await p.waitForTimeout(400); await p.evaluate(() => window.__gasrise.startRun?.()); await p.waitForTimeout(5200); },
+  gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.play(2); g.speed = 4; }); await p.waitForTimeout(6000); await p.evaluate(() => { window.__gasrise.speed = 1; }); await p.waitForTimeout(800); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
   plates: async (p) => { await p.evaluate(() => window.__plates.setProgress(0.85)); await p.waitForTimeout(700); },
   seisloc: async (p) => { await p.evaluate(() => window.__seisloc.listen()); await p.waitForFunction(() => window.__seisloc.game.stage === 'measure', null, { timeout: 20000 }); await p.evaluate(() => { const g = window.__seisloc; g.game.readings.forEach((r, i) => g.setRadius(i, r.kmShown)); }); await p.waitForTimeout(1800); },
