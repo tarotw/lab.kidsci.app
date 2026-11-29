@@ -16,6 +16,17 @@
 3. 收到回報後我自己看截圖（桌機＋手機），沒問題才 `tools/register.py`（新）或 `tools/sync.py`（重做）、`make_og.mjs`、`hub_featured.py`，推實驗室，再到宇宙島重建、推送、看 Actions。
 4. 回報給使用者：網址、兩個玩法、跟節目大綱有出入的地方（請他到 Firstory 確認）。
 
+## 遊戲感檢查（2026-11-29，對照 CLAUDE.md「遊戲感要強」）
+以「筷子夾火箭」為標準，29 個新版實驗分三級：
+- **A 已經是遊戲**（即時操作＋會輸＋關卡）：chopsticks、filter、beaver、earthcore、angler、sawfish、ringrace、cometchase、magshield、sunmaze、apollo、orbitlife、marsrover、titanoboa、seasnake、barnacle。
+- **B 偏解謎／偵探，要加遊戲層**（加關卡星星、時間壓力、會輸的情況、示範）：seisloc、spotid、dinotrack、kingcrab、moonface、dinotime、minimoon、starlight、penplanet、atmos。
+- **C 偏模擬器（拖一拖看數字），主玩法要重做**：gasrise、plates、hotplanet。
+
+修正批次（一次一批）：
+- [ ] **G1**：gasrise、plates、hotplanet（C 級，第一個分頁重做成真正的遊戲）
+- [ ] **G2**：seisloc、dinotrack、atmos、moonface、minimoon（B 級）
+- [ ] **G3**：spotid、kingcrab、dinotime、starlight、penplanet（B 級）
+
 ## 例行工作（小，隨時可以叫）
 - **「例行」**：集數上架後把實驗的「聽故事」按鈕改連單集頁 `https://play.kidsci.app/ep/<代碼>/`，並在宇宙島確認實驗按鈕出現。
   目前在等上架的：SP.65 藤壺（barnacle，11/30）、EP.127 火山（gasrise，12/2）、EP.259 河狸（beaver，12/4）、EP.260 鯨鯊（filter、spotid，12/7）、
