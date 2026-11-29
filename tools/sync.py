@@ -21,7 +21,7 @@ e=lambda x: html.escape(x,quote=True)
 new=card.replace(m.group(0), f'data-search="{C["id"].lower()} {e(C["title"][0].lower())} {e(C["title"][1].lower())} {e(C["question"][0].lower())} {e(C["question"][1].lower())} {tail}"')
 h=re.search(r'<h3>(\S+) ',new).group(1)
 new=new.replace(f'<h3>{h} {ot0}</h3>',f'<h3>{C["icon"]} {C["title"][0]}</h3>').replace(f'>{e(ot1)}</p>',f'>{e(C["title"][1])}</p>').replace(f'<p>{oq0}</p>',f'<p>{C["question"][0]}</p>').replace(f'>{e(oq1)}</p>',f'>{e(C["question"][1])}</p>')
-assert ot0 not in new and oq0 not in new and C['title'][0] in new and e(C['question'][1]) in new, new[:900]
+assert (ot0==C['title'][0] or ot0 not in new) and (oq0==C['question'][0] or oq0 not in new) and C['title'][0] in new and e(C['question'][1]) in new, new[:900]
 open(p,'w',encoding='utf-8').write(s[:i]+new+s[j:])
 p='../universe.kidsci.app/data/labs.json'; s=open(p,encoding='utf-8').read()
 for o,n,key in ((ot0,C['title'][0],'title'),(oq0,C['question'][0],'question')):

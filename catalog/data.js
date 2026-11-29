@@ -132,8 +132,8 @@ window.CATALOG=[
       "Which planet is the hottest?"
     ],
     "question": [
-      "水星離太陽最近，為什麼最熱的卻是金星？拖動行星、幫它蓋上二氧化碳毯子，做出水星、金星和地球，再派著陸器下去；最後幫小博在飆車的雲底下找回著陸器！",
-      "Mercury is closest to the Sun, so why is Venus the hottest? Drag a planet and tuck it under a carbon-dioxide blanket to make Mercury, Venus and Earth, send a lander down, then help Bo find his lander under Venus’s racing clouds!"
+      "水星離太陽最近，為什麼最熱的卻是金星？開探測車沿著水星的黃昏線冒險，跑太前面會烤焦、太後面會結冰；再到四百六十多度的金星，當金星 13 號搶時間拍照；最後幫小博在飆車的雲底下找回著陸器！",
+      "Mercury is closest to the Sun, so why is Venus the hottest? Drive a rover along Mercury's sunset line, where racing ahead fries you and falling behind freezes you, then land on 460 °C Venus as Venera 13 and race the heat to take photos. Finally, help Bo find his lander under Venus's racing clouds!"
     ],
     "href": "../hotplanet/",
     "topic": "space",
