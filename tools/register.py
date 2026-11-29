@@ -50,3 +50,6 @@ if not any(l["slug"] == slug for l in L):
     L.append({"id": C["id"], "slug": slug, "title": zh, "question": qz, "topic": topic, "url": f"https://lab.kidsci.app/{slug}/", "episodes": episodes, "game": True})
     open(p, "w", encoding="utf-8").write(json.dumps(L, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 print(f"已登記 {slug}（{C['id']}）：首頁 {n} 個實驗、目錄 {len(arr)} 個、集數 {episodes}")
+
+# 重建 sitemap.xml／robots.txt
+import subprocess as _sp; _sp.run(["python3", "tools/build_sitemap.py"], check=True)

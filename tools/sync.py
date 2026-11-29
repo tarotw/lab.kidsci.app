@@ -32,3 +32,6 @@ for l in L:
 s=json.dumps(L,ensure_ascii=False,indent=1)+'\n'
 open(p,'w',encoding='utf-8').write(s)
 print('synced', slug, tail)
+
+# 重建 sitemap.xml／robots.txt
+import subprocess as _sp; _sp.run(["python3", "tools/build_sitemap.py"], check=True)

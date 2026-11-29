@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /deployment/
+Disallow: /tools/
+
+Sitemap: https://lab.kidsci.app/sitemap.xml

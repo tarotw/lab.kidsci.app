@@ -43,7 +43,7 @@
    模型（純函式，可用 node 測）、樣式、主程式、`logo.png`、`captain.png`。可以參考 `barnacle/`、`filter/`（其他新版：gasrise、plates、seisloc、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase、angler、sawfish、seasnake、chopsticks、minimoon、starlight、kingcrab、apollo、titanoboa、orbitlife、dinotime）。
 2. `python3 tools/mkindex.py <代號> <css／js 檔…>` 產生 `index.html`；之後只改 css／js 就跑 `python3 tools/stamp.py <代號>` 更新 `?v=`（sha256 前 12 碼）。
 3. 登記：**全新的實驗**用 `python3 tools/register.py <代號> <集數代碼…>`，**重做既有的實驗**用 `python3 tools/sync.py <代號> <舊標題…>`，兩個都會一次改好首頁、目錄和宇宙島的 `labs.json`。它們做的事是：首頁 `index.html` 加卡片（同主題那一區，並把頁面上「N 個實驗」的數字都加一）、`catalog/data.js` 加一筆、
-   `catalog/index.html` 的 JSON-LD 加一筆並更新 `data.js?v=`。
+   `catalog/index.html` 的 JSON-LD 加一筆並更新 `data.js?v=`。最後會自動跑 `tools/build_sitemap.py` 重建根目錄的 `sitemap.xml`（首頁、目錄、每個實驗）和 `robots.txt`；手動加或刪資料夾時自己跑一次。
 4. **做分享圖**（上面那一節）。新版（像小遊戲的）實驗要放進首頁的「精選實驗」：在 `tools/hub_featured.py` 的 `FEATURED` 加一行，再跑 `python3 tools/hub_featured.py`。
 5. 用瀏覽器實際玩一輪（桌機和手機寬度、中英文、沒有 console 錯誤）再提交。
 6. 到宇宙島的 `data/labs.json` 加上 `{id, slug, title, question, topic, url, episodes}`，照那邊的 CLAUDE.md 重建、推送、看 Actions。
