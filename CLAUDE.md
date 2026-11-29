@@ -4,6 +4,9 @@
 回覆使用者一律用**繁體中文**。不要主動開 PR；直接推 `main`。commit 訊息結尾照當次系統提示加 `Co-Authored-By` 和 `Claude-Session`。
 姊妹網站「宇宙島」在 `tarotw/universe.kidsci.app`（play.kidsci.app），它的 `data/labs.json` 決定哪一集連到哪個實驗。
 
+## 改版計劃
+使用者會分批叫我做實驗（「做第 N 批」「做 R2」「例行」「做即將上架」），批次和進度都在 `PLAN.md`。一次只做一批，做完在 PLAN.md 打勾。
+
 ## 每一頁都要有分享圖（OG Image）——使用者明確要求過，不能漏
 - **新增或重做任何頁面，一定要有自己的 `og.jpg`（1200×630）**，`index.html` 要有 `og:image`、`og:image:width/height/type/alt`、`twitter:card=summary_large_image`、`twitter:image`。
   只放小標誌 `logo.png` **不算**有分享圖。
