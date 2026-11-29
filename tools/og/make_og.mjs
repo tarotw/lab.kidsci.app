@@ -21,7 +21,7 @@ const EXTRA = {
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
-  atmos: async (p) => { await p.evaluate(() => window.__atmos.flyToKm(24)); await p.waitForTimeout(3200); },
+  atmos: async (p) => { await p.evaluate(() => { window.__atmos.selectLevel(0); window.__atmos.play(1); }); await p.waitForFunction(() => window.__atmos.bg.s.t > 11, null, { timeout: 60000 }); await p.waitForTimeout(300); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },
   dinotime: async (p) => { await p.evaluate(() => { const d = window.__dinotime; d.pickTicket('t3'); d.setAge(150); d.travel(); }); await p.waitForTimeout(3000); },
   orbitlife: async (p) => { await p.evaluate(() => { const o = window.__orbitlife; o.setTab('orbit'); [['iss', 'leo'], ['camera', 'leo'], ['gps', 'meo'], ['weather', 'geo'], ['tv', 'geo']].forEach(([s, r]) => o.place(s, r)); }); await p.waitForTimeout(3500); },

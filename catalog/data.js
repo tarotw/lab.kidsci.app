@@ -1952,8 +1952,8 @@ window.CATALOG=[
       "Earth's five coats of air"
     ],
     "question": [
-      "地球穿了五件看不見的空氣衣！搭氣球和火箭一路飛上太空，看溫度計忽冷忽熱，再丟石頭試試看：哪一件是「流星終結者」？",
-      "Earth wears five invisible coats of air! Ride a balloon and a rocket all the way to space, watch the thermometer swing cold and hot, then throw rocks to find out which coat is the “meteor terminator”."
+      "地球穿了五件看不見的空氣衣！開著高空氣球往上飛，躲開雷雨雲和客機，別讓氣球脹破；再丟石頭試試看：哪一件是「流星終結者」？",
+      "Earth wears five invisible coats of air! Fly a high-altitude balloon upward, dodge thunderstorms and airliners and do not let it burst, then throw rocks to find out which coat is the “meteor terminator”."
     ],
     "href": "../atmos/",
     "topic": "earth",
