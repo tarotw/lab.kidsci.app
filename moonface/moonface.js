@@ -1,10 +1,11 @@
 'use strict';
-// 月亮變臉秀——拖著月亮繞地球收集月相，再用轉盤讓月亮自轉、守住永遠看不到的背面。規則和數字來自 moonface-model.js。
+// 月亮變臉秀——守住背面：月亮自己繞地球，按住讓它自轉，臉要一直朝著地球（4 關，最後一關是嫦娥四號）；
+// 月相天文台：限時把月亮拖到訂單上的月相。規則和數字來自 moonface-model.js。
 (() => {
   const C = window.CONFIG, M = window.MoonfaceModel;
   const $ = (s, el = document) => el.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = 0, tab = 'phase';
+  let lang = 0, tab = 'lock';
   const T = (zh, en) => (lang ? en : zh);
   const L = (pair) => pair[lang];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -12,29 +13,72 @@
   const TAU = Math.PI * 2, D = M.D;
   const load = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
   const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* 存不了也沒關係 */ } };
-  const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const starStr = (n, max = 3) => '★'.repeat(n) + '☆'.repeat(Math.max(0, max - n));
+
+  // ---------- 文字：守住背面 ----------
+  const LEVEL_TEXT = {
+    slow: { ico: '🌙', name: ['慢慢繞', 'Nice and slow'] },
+    fast: { ico: '⚡', name: ['越跑越快', 'Faster and faster'] },
+    oval: { ico: '🥚', name: ['橢圓軌道', 'Oval orbit'] },
+    change4: { ico: '🛰️', name: ['嫦娥四號', "Chang'e 4"] },
+  };
+  const READY = {
+    slow: ['月亮會自己<b>繞著地球走</b>。<b>按住 🔄</b> 月亮就會自己轉，放開就停。任務：繞一整圈，地球上的小朋友只能看到<b>笑臉</b>，不能看到<b>背面</b>！', 'The Moon will travel <b>round the Earth</b> by itself. <b>Hold 🔄</b> to make it spin, let go to stop. Mission: for a whole trip, the child on Earth may only see the <b>smiling face</b>, never the <b>far side</b>!'],
+    fast: ['這次月亮<b>越跑越快</b>，還要繞<b>兩圈</b>！月亮跑多快，你就要讓它轉多快。', 'This time the Moon goes <b>faster and faster</b>, for <b>two</b> trips! However fast it travels, it has to spin just as fast.'],
+    oval: ['月亮的軌道其實是<b>橢圓形</b>的！<b>靠近地球</b>的時候跑得<b>快</b>，要按久一點；<b>離得遠</b>的時候跑得<b>慢</b>，要多放開。', 'The Moon’s orbit is really an <b>oval</b>! <b>Close to Earth</b> it moves <b>fast</b>, so hold longer; <b>far away</b> it moves <b>slowly</b>, so let go more.'],
+    change4: ['最後一關：<b>嫦娥四號</b>降落在月亮背面了！背面永遠背對地球，無線電傳不過來，要靠月亮後面的<b>鵲橋中繼衛星</b>幫忙傳話。讓指針<b>一直待在綠色</b>，著陸器才對得到鵲橋：要傳回 <b>12 張照片</b>！', 'Last level: <b>Chang’e 4</b> has landed on the far side! The far side never faces Earth, so radio cannot get through. The <b>Queqiao relay satellite</b> behind the Moon passes the messages on. Keep the needle <b>in the green</b> so the lander can reach Queqiao, and send home <b>12 photos</b>!'],
+  };
+  const FAIL = {
+    still: ['<b>月亮完全沒轉！</b>走到一半，地球上的小朋友就看到它的<b>後腦勺</b>了。所以月亮<b>一定有在轉</b>！', '<b>The Moon did not spin at all!</b> Halfway round, the child on Earth saw the <b>back of its head</b>. So the Moon <b>must be spinning</b>!'],
+    slow: ['<b>轉太慢了！</b>月亮往前跑，臉被甩在後面，<b>背面</b>露出來了。', '<b>Too slow!</b> The Moon moved on and left its face behind, so the <b>far side</b> showed.'],
+    fast: ['<b>轉太快，轉過頭了！</b>臉轉走了，<b>背面</b>跑到前面來。', '<b>Too fast, it spun too far!</b> The face turned away and the <b>far side</b> came round.'],
+    signal: ['<b>照片傳不回來！</b>著陸器太常沒對準鵲橋，訊號一直斷掉。', '<b>The photos did not get home!</b> The lander was off target too often and kept losing Queqiao.'],
+  };
+  const FIX = {
+    still: ['改進：<b>按住 🔄</b>（或按住畫面），讓月亮跟著轉。', 'Fix: <b>hold 🔄</b> (or hold the picture) so the Moon spins as it goes.'],
+    slow: ['改進：看下面的錶，指針往<b>左（🐢）</b>就<b>按住</b>。', 'Fix: watch the dial below. When the needle swings <b>left (🐢)</b>, <b>hold</b>.'],
+    fast: ['改進：指針往<b>右（🌀）</b>就<b>放開</b>，等月亮跟上。', 'Fix: when the needle swings <b>right (🌀)</b>, <b>let go</b> and let the Moon catch up.'],
+    signal: ['改進：一看到指針離開<b>綠色</b>就馬上修，鵲橋才收得到。', 'Fix: the moment the needle leaves the <b>green</b>, correct it, so Queqiao can hear.'],
+  };
+  const FIX_OVAL = ['改進：<b>靠近地球</b>（橘色那一段）跑得快，要<b>按久一點</b>；離遠了就多放開。', 'Fix: <b>near Earth</b> (the orange part) the Moon is fast, so <b>hold longer</b>; far away, let go more.'];
+  const WIN = {
+    slow: [`<b>過關！</b>月亮繞一圈，自己也剛好轉一圈，所以地球上的人<b>永遠只看到同一面</b>。真的月亮大約 ${M.SIDEREAL_DAYS} 天繞地球一圈，也剛好自轉一圈。`, `<b>Cleared!</b> The Moon went round once and spun once, so people on Earth <b>only ever see one side</b>. The real Moon takes about ${M.SIDEREAL_DAYS} days to go round, and spins exactly once in that time.`],
+    fast: ['<b>跑再快也守住了！</b>不管月亮繞得多快，只要自轉跟繞行<b>一樣快</b>，臉就一直朝著地球。', '<b>Held, even at top speed!</b> However fast the Moon travels, if it spins <b>just as fast</b>, its face keeps looking at Earth.'],
+    oval: [`<b>橢圓軌道也難不倒你！</b>真的月亮自轉速度不變，可是繞的速度會變，所以臉會<b>左右晃一點點</b>。從地球前前後後，總共看得到大約 <b>${M.SEEN_PCT}%</b> 的月面。`, `<b>Even the oval orbit could not beat you!</b> The real Moon spins at a steady speed but travels at changing speeds, so its face <b>wobbles a little</b>. Over time we can see about <b>${M.SEEN_PCT}%</b> of the Moon from Earth.`],
+    change4: ['<b>照片傳回地球了！</b>2019 年 1 月 3 日，嫦娥四號成為第一艘降落在月球背面的太空船，靠著<b>鵲橋中繼衛星</b>把照片傳回地球。', '<b>The photos made it home!</b> On 3 January 2019 Chang’e 4 became the first spacecraft to land on the far side, and sent its pictures home through the <b>Queqiao relay satellite</b>.'],
+  };
+  const REC = {
+    luna3: { ico: '📷', name: ['第一次看到背面', 'First look at the far side'], text: ['蘇聯的「月球三號」繞到月亮後面，第一次拍到背面：坑坑洞洞，幾乎沒有暗暗的「海」，跟正面很不一樣。', 'The Soviet probe Luna 3 flew behind the Moon and took the first pictures of the far side: full of craters, with hardly any dark “seas”, very different from the near side.'], how: ['讓地球看到背面一次', 'Let Earth see the far side once'] },
+    apollo8: { ico: '👨‍🚀', name: ['人類親眼看到背面', 'Humans see the far side'], text: ['阿波羅 8 號的三位太空人繞到月亮後面，成為第一批親眼看到背面的人。那時候無線電也斷了，因為月亮擋在他們和地球中間。', 'The three Apollo 8 astronauts flew behind the Moon and became the first people to see the far side with their own eyes. Their radio went silent, because the Moon was in the way of Earth.'], how: ['過第 1 關', 'Clear level 1'] },
+    queqiao: { ico: '🌉', name: ['鵲橋出發', 'Queqiao sets off'], text: ['鵲橋中繼衛星發射，飛到月亮後面很遠的地方（地月 L2 點附近）繞圈圈，一邊看得到背面、一邊看得到地球，專門幫忙傳話。', 'The Queqiao relay satellite launched and flew to a spot far behind the Moon (near the Earth–Moon L2 point), where it circles and can see both the far side and Earth, passing messages between them.'], how: ['過第 3 關', 'Clear level 3'] },
+    change4: { ico: '🚀', name: ['第一次降落在背面', 'First far-side landing'], text: ['嫦娥四號降落在背面的馮·卡門撞擊坑，是第一艘在月球背面軟著陸的太空船，玉兔二號月球車也開下去探險了。', 'Chang’e 4 landed in Von Kármán crater on the far side, the first spacecraft ever to soft-land there, and the Yutu-2 rover drove off to explore.'], how: ['過第 4 關', 'Clear level 4'] },
+  };
 
   // ---------- 文字：八種月相 ----------
   const PH = {
-    new: { name: ['新月', 'New Moon'], fact: ['亮的那一半整個背對地球，所以<b>幾乎看不到</b>。這時候月亮和太陽一起待在白天的天空。', 'The lit half faces completely away from Earth, so we <b>can hardly see it</b>. It is up in the daytime sky with the Sun.'] },
-    wxc: { name: ['眉月', 'Waxing crescent'], fact: ['彎彎細細的，<b>亮在右邊</b>（台灣看到的樣子）。太陽下山後，在西邊的天空找得到它。', 'Thin and curved, <b>lit on the right</b> (as seen from Taiwan). Look for it in the western sky after sunset.'] },
-    fq: { name: ['上弦月', 'First quarter'], fact: ['<b>右邊一半亮</b>。月亮已經繞了大約四分之一圈，差不多是第 7 天。', '<b>The right half is lit.</b> The Moon has gone about a quarter of the way round, around day 7.'] },
-    wxg: { name: ['盈凸月', 'Waxing gibbous'], fact: ['比一半還胖！朝著地球的那一半，亮的地方<b>一天比一天多</b>。', 'Fatter than half! <b>More and more</b> of the half facing Earth is lit each day.'] },
-    full: { name: ['滿月', 'Full Moon'], fact: ['月亮和太陽在地球的<b>兩邊</b>，亮的那一半整個朝著我們。太陽下山時，它剛好從東邊升起。', 'The Moon and the Sun are on <b>opposite sides</b> of Earth, so the whole lit half faces us. It rises in the east just as the Sun sets.'] },
+    new: { name: ['新月', 'New Moon'], fact: ['亮的那一半整個背對地球，所以<b>幾乎看不到</b>。', 'The lit half faces completely away from Earth, so we <b>can hardly see it</b>.'] },
+    wxc: { name: ['眉月', 'Waxing crescent'], fact: ['彎彎細細的，<b>亮在右邊</b>（台灣看到的樣子）。', 'Thin and curved, <b>lit on the right</b> (as seen from Taiwan).'] },
+    fq: { name: ['上弦月', 'First quarter'], fact: ['<b>右邊一半亮</b>，月亮繞了大約四分之一圈。', '<b>The right half is lit.</b> The Moon has gone about a quarter of the way round.'] },
+    wxg: { name: ['盈凸月', 'Waxing gibbous'], fact: ['比一半還胖！亮的地方<b>一天比一天多</b>。', 'Fatter than half! <b>More</b> is lit each day.'] },
+    full: { name: ['滿月', 'Full Moon'], fact: ['月亮和太陽在地球的<b>兩邊</b>，亮的那一半整個朝著我們。', 'The Moon and the Sun are on <b>opposite sides</b> of Earth, so the whole lit half faces us.'] },
     wng: { name: ['虧凸月', 'Waning gibbous'], fact: ['開始變瘦了，<b>亮的那邊換到左邊</b>。', 'It starts to shrink, and <b>the bright side moves to the left</b>.'] },
-    lq: { name: ['下弦月', 'Last quarter'], fact: ['<b>左邊一半亮</b>。它常常半夜才升起，早上上學時還掛在天上。', '<b>The left half is lit.</b> It often rises around midnight and is still up in the morning.'] },
-    wnc: { name: ['殘月', 'Waning crescent'], fact: ['細細的，<b>亮在左邊</b>。清晨太陽出來以前，在東邊的天空。再過幾天又是新月了！', 'Thin and <b>lit on the left</b>, in the eastern sky before sunrise. In a few days it will be a new Moon again!'] },
+    lq: { name: ['下弦月', 'Last quarter'], fact: ['<b>左邊一半亮</b>，常常半夜才升起。', '<b>The left half is lit.</b> It often rises around midnight.'] },
+    wnc: { name: ['殘月', 'Waning crescent'], fact: ['細細的，<b>亮在左邊</b>，清晨才看得到。', 'Thin and <b>lit on the left</b>, seen in the early morning.'] },
   };
   const QUIZ = [0, 90, 180, 270];
 
   // ---------- 狀態 ----------
-  let album = load('kidsci-moonface-album', []); if (!Array.isArray(album)) album = []; album = album.filter((k) => PH[k]);
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  let records = arr(load('kidsci-moonface-records', [])).filter((k) => REC[k]);
+  let cleared = arr(load('kidsci-moonface-levels', [])).filter((i) => Number.isInteger(i) && M.LEVELS[i]);
+  let best = load('kidsci-moonface-stars', {}); if (typeof best !== 'object' || !best || Array.isArray(best)) best = {};
+  let album = arr(load('kidsci-moonface-album', [])).filter((k) => PH[k]);
   let guessed = load('kidsci-moonface-guess', false) === true;
-  let results = load('kidsci-moonface-spins', []); if (!Array.isArray(results)) results = []; results = results.filter((k) => ['slow', 'fast', 'lock'].includes(k));
-  const ph = { e: 30 * D, anim: null, wrong: [], lastMove: -9, note: '', noteT: 0, fresh: null, flash: 0, touched: false, tick: 0 };
-  const sp = { stage: 'ready', e: 0, spin: 0, out: null, view: 'face', hold: 0, touched: false, fresh: null, minSpin: 0 };
-  const allMain = () => M.PHASES.filter((p) => p.main).every((p) => album.includes(p.id));
-  const phaseDone = () => album.length >= M.PHASES.length;
+  let shiftBest = +load('kidsci-moonface-shift', 0) || 0;
+  const lk = { lv: 0, s: M.start(), stage: 'ready', result: null, tries: 1, fails: 0, demo: false, auto: false, held: { btn: false, cv: false, key: false }, endT: 0, fresh: null, showRec: null, stars: 0, zone: 'face', photoN: 0, tick: 0, acc: 0 };
+  const ob = { e: 30 * D, anim: null, wrong: [], lastMove: -9, stage: guessed ? 'ready' : 'guess', note: '', noteT: 0, flash: 0, touched: false, queue: [], left: 0, total: 0, n: 0, lives: M.LIVES, done: [], missed: {}, beep: 0, endT: 0, fresh: null };
+  const unlockedLevel = () => Math.min(M.LEVELS.length - 1, cleared.length ? Math.max(...cleared) + 1 : 0);
+  function unlock(id) { if (records.includes(id)) return false; records.push(id); lk.fresh = id; save('kidsci-moonface-records', records); return true; }
 
   // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
   const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
@@ -103,22 +147,24 @@
   function stopRoar() { setRoar(0, 100, 0.25); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   function shutter() { burst('highpass', 4000, 2500, 0.05, 0.22); burst('highpass', 3000, 1800, 0.07, 0.18, 0.09); }
+  /** 「啵～嗚」：被看到背面時好笑的失敗聲。 */
+  function boing() { tone('sine', 760, 150, 0.55, 0.16); tone('triangle', 380, 90, 0.6, 0.1, 0.05); burst('lowpass', 700, 120, 0.5, 0.22); }
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
   // 寬的畫面（桌機）和接近正方形的畫面（手機）各一種排法；太陽一律在左邊
   const GEO = {
+    lock: {
+      wide: { view: { x0: -340, x1: 340, y0: -235, y1: 235 }, E: [-90, 6], R: 150, MR: 25, ER: 32, IN: { x: 228, y: -92, r: 80 }, G: { x: 232, y: 172, r: 72 } },
+      tall: { view: { x0: -250, x1: 250, y0: -262, y1: 262 }, E: [-40, 26], R: 132, MR: 22, ER: 28, IN: { x: 150, y: -170, r: 64 }, G: { x: 160, y: 214, r: 60 } },
+    },
     phase: {
       wide: { view: { x0: -340, x1: 340, y0: -235, y1: 235 }, E: [-80, 0], R: 150, MR: 20, IN: { x: 228, y: -14, r: 98 } },
       tall: { view: { x0: -250, x1: 250, y0: -262, y1: 262 }, E: [-40, 34], R: 136, MR: 18, IN: { x: 150, y: -158, r: 72 } },
     },
-    spin: {
-      wide: { view: { x0: -340, x1: 340, y0: -235, y1: 235 }, E: [-80, 0], R: 150, MR: 22, IN: { x: 228, y: -78, r: 82 }, W: { x: 228, y: 146, r: 56 } },
-      tall: { view: { x0: -250, x1: 250, y0: -262, y1: 262 }, E: [-40, 28], R: 136, MR: 20, IN: { x: 150, y: -164, r: 68 }, W: { x: 168, y: 186, r: 50 } },
-    },
   };
   let mode = 'wide';
   const geo = () => GEO[tab][mode];
-  const view = { ...GEO.phase.wide.view };
+  const view = { ...GEO.lock.wide.view };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
     const w = view.x1 - view.x0, h = view.y1 - view.y0, s = Math.min(cw / w, ch / h);
@@ -148,9 +194,34 @@
   function floatText(text, x, y) {
     const box = $('#float'); if (!box) return;
     const el = document.createElement('span');
-    el.textContent = text; el.style.left = `${clamp(sx(x), 90, cw - 90)}px`; el.style.top = `${Math.max(64, sy(y))}px`;
+    el.textContent = text; el.style.left = `${clamp(sx(x), 90, cw - 90)}px`; el.style.top = `${clamp(sy(y), 64, ch - 40)}px`;
     box.append(el); setTimeout(() => el.remove(), 1600);
   }
+
+  // ---------- 粒子：彩帶、火花、星星 ----------
+  const parts = [];
+  function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.kind === 'confetti') { p.vy += 120 * dt; p.vx *= 1 - dt * 1.5; } else if (p.kind === 'spark') { p.vx *= 1 - dt * 2; p.vy *= 1 - dt * 2; }
+    }
+  }
+  function drawParts() {
+    for (const p of parts) {
+      const a = p.life / p.max;
+      if (p.kind === 'confetti') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a * 2); ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r); ctx.restore(); ctx.globalAlpha = 1; }
+      else if (p.kind === 'spark') { ctx.fillStyle = p.col ? `rgba(${p.col},${a})` : `rgba(255,230,120,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+    }
+  }
+  function confetti(x, y) {
+    const cols = ['#ffd34d', '#ff8a3d', '#94dfe1', '#ed9fba', '#9fe3b4', '#ffffff'];
+    for (let i = 0; i < 70; i++) { const a = rnd(-Math.PI, 0), v = rnd(80, 260); puff(x + rnd(-20, 20), y, Math.cos(a) * v, Math.sin(a) * v, 'confetti', rnd(3, 6), rnd(1.5, 2.6), cols[i % cols.length]); }
+    for (let i = 0; i < 24; i++) { const a = rnd(6.28), v = rnd(40, 160); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'spark', rnd(1.5, 3), rnd(0.3, 0.8)); }
+  }
+  function sparks(x, y, col, n = 26) { for (let i = 0; i < n; i++) { const a = rnd(6.28), v = rnd(40, 170); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'spark', rnd(1.5, 3.5), rnd(0.4, 0.9), col); } }
 
   // ---------- 共用的畫：太空、太陽、地球、月亮 ----------
   const STARS = Array.from({ length: 150 }, () => ({ x: rnd(-420, 420), y: rnd(-300, 300), r: rnd(0.5, 1.7), w: rnd(TAU), s: rnd(0.6, 2) }));
@@ -278,22 +349,20 @@
     ctx.restore();
     ctx.strokeStyle = '#f4c26f'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(I.x, I.y, I.r, 0, TAU); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(I.x, I.y, I.r - 5, 0, TAU); ctx.stroke();
-    if (mode === 'wide') label(title, I.x, I.y - I.r * 0.8, { size: 12.5, color: '#fff3d6' });
-    else label(title, I.x, I.y + I.r + 13, { size: 11, color: '#fff3d6' });
+    if (title) { if (mode === 'wide') label(title, I.x, I.y - I.r * 0.8, { size: 12.5, color: '#fff3d6' }); else label(title, I.x, I.y + I.r + 13, { size: 11, color: '#fff3d6' }); }
   }
-  function sightLine(E, mx, my) {
-    ctx.save(); ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(148,223,225,.45)'; ctx.lineWidth = 1.6;
+  function sightLine(E, mx, my, col = 'rgba(148,223,225,.45)') {
+    ctx.save(); ctx.setLineDash([4, 6]); ctx.strokeStyle = col; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(E[0], E[1]); ctx.lineTo(mx, my); ctx.stroke(); ctx.restore();
   }
-  function kid(E, er, a) {
+  function kid(E, er, a, emoji = '🧒') {
     // 站在地球上、朝著月亮看的小朋友
-    const x = E[0] + Math.cos(a) * (er + 7), y = E[1] + Math.sin(a) * (er + 7);
-    ctx.font = `${mode === 'wide' ? 17 : 15}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🧒', x, y);
+    const x = E[0] + Math.cos(a) * (er + 8), y = E[1] + Math.sin(a) * (er + 8);
+    ctx.font = `${mode === 'wide' ? 17 : 15}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(emoji, x, y);
   }
   function orbitRing(E, R) {
     ctx.save(); ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(E[0], E[1], R, 0, TAU); ctx.stroke(); ctx.restore();
-    // 逆時針的小箭頭
     ctx.fillStyle = 'rgba(255,255,255,.45)';
     for (const e of [0.55, 2.12, 3.69, 5.26]) {
       const [dx, dy] = M.moonPos(e, R), t = Math.atan2(R * Math.cos(e), R * Math.sin(e));
@@ -305,53 +374,266 @@
     ctx.font = '38px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', x, y + 26 - t * 14); ctx.globalAlpha = 1;
   }
 
-  // ---------- 玩法一：月亮變臉秀 ----------
+  // ---------- 玩法一：守住背面 ----------
+  const DT = 1 / 120;
+  const lvNow = () => M.level(lk.lv);
+  const hints = {};
+  /** 這一關的軌道大小：越扁就畫小一點，才放得進畫面。 */
+  const orbitA = (lv) => geo().R * (lv.ecc >= 0.4 ? 0.8 : lv.ecc > 0 ? 0.88 : 1);
+  /** 繞過 e 角度時月亮的畫面位置（從右邊的遠地點出發，逆時針）。 */
+  function lockPos(e, lv) {
+    const G = geo(), r = orbitA(lv) * M.distance(e, lv.ecc), [dx, dy] = M.moonPos(e + Math.PI, r);
+    return [G.E[0] + dx, G.E[1] + dy, r];
+  }
+  const holding = () => lk.held.btn || lk.held.cv || lk.held.key;
+  function resetRun() {
+    Object.assign(lk, { s: M.start(), stage: 'ready', result: null, demo: false, auto: false, endT: 0, stars: 0, zone: 'face', photoN: 0, tick: 0, acc: 0 });
+    lk.held = { btn: false, cv: false, key: false }; parts.length = 0; stopRoar();
+  }
+  function selectLevel(i) {
+    if (i > unlockedLevel() || lk.stage === 'run' || !M.LEVELS[i]) return;
+    ac(); lk.lv = i; lk.tries = 1; lk.fails = 0; lk.showRec = null; resetRun(); pop(560, 0.1); renderPanel();
+  }
+  function startRun(demo = false) {
+    if (lk.stage === 'run') return;
+    ac(); if (lk.stage !== 'ready') resetRun();
+    lk.demo = !!demo; lk.stage = 'run'; lk.showRec = null; lk.fresh = null;
+    tone('sine', 300, 700, 0.35, 0.1); renderPanel();
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function retry() { if (lk.stage === 'run') return; lk.tries++; resetRun(); startRun(); }
+  function demo() { if (lk.stage === 'run') return; resetRun(); startRun(true); }
+  function finish(r) {
+    const lv = lvNow(); lk.result = r; lk.endT = 0; stopRoar();
+    lk.held = { btn: false, cv: false, key: false }; lk.fresh = null;
+    const [mx, my] = lockPos(lk.s.e, lv);
+    if (r === 'ok') {
+      lk.stage = 'win'; lk.stars = M.stars(lk.s);
+      confetti(mx, my); ding(); setTimeout(ding, 260); boom(0.22);
+      floatText(starStr(lk.stars), mx, my - 50);
+      if (!lk.demo) {
+        if (!cleared.includes(lk.lv)) { cleared.push(lk.lv); save('kidsci-moonface-levels', cleared); }
+        if ((best[lk.lv] || 0) < lk.stars) { best[lk.lv] = lk.stars; save('kidsci-moonface-stars', best); }
+        if (lv.id === 'slow') unlock('apollo8');
+        if (lv.id === 'oval') unlock('queqiao');
+        if (lv.id === 'change4') unlock('change4');
+      }
+    } else {
+      lk.stage = 'fail'; lk.fails++;
+      if (!lk.demo) hints[lk.lv] = true;
+      boing(); if (!reduce) shake = 0.4;
+      sparks(mx, my, '255,110,90');
+      const G = geo();
+      floatText(r === 'signal' ? T('📡 訊號斷了！', '📡 Signal lost!') : T('😱 月亮的後腦勺！', '😱 The back of its head!'), G.E[0], G.E[1] - 60);
+      if (!lk.demo && r !== 'signal') unlock('luna3');
+    }
+    renderPanel();
+  }
+  function stepLock(dt) {
+    stepParts(dt);
+    const lv = lvNow();
+    if (lk.stage === 'run') {
+      const hold = lk.demo || lk.auto ? M.autopilot(lk.s, lv) : holding();
+      lk.acc += dt;
+      while (lk.acc >= DT && lk.stage === 'run') {
+        lk.acc -= DT;
+        lk.s = M.step(lk.s, hold, DT, lv);
+        const end = M.checkEnd(lk.s, lv);
+        if (end) { finish(end); break; }
+      }
+      if (lk.stage === 'run') {
+        const z = M.zone(lk.s.d, lv);
+        if (z === 'edge' && lk.zone === 'face') tone('triangle', 520, 420, 0.12, 0.08);
+        lk.zone = z;
+        if (hold) { lk.tick -= dt; if (lk.tick <= 0) { lk.tick = 0.12; tone('sine', 300, 360, 0.06, 0.03); } }
+        if (lv.link) {
+          const n = M.photos(lk.s);
+          if (n > lk.photoN) { lk.photoN = n; pop(1180 + n * 30, 0.07); const G = geo(); sparks(G.E[0], G.E[1], '148,223,225', 8); }
+        }
+      }
+    } else if (lk.stage === 'win' || lk.stage === 'fail') lk.endT += dt;
+    updateLock();
+  }
+  /** 鵲橋中繼衛星：金色的身體、兩片太陽能板、一把大天線。 */
+  function queqiao(x, y, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = '#3d6fb8'; ctx.fillRect(-4, -22, 8, 14); ctx.fillRect(-4, 8, 8, 14);
+    ctx.strokeStyle = '#9cc4f0'; ctx.lineWidth = 0.8; for (const yy of [-18, -13, 12, 17]) { ctx.beginPath(); ctx.moveTo(-4, yy); ctx.lineTo(4, yy); ctx.stroke(); }
+    ctx.fillStyle = '#f4c26f'; ctx.fillRect(-6, -7, 12, 14);
+    ctx.fillStyle = '#e8e8ee'; ctx.beginPath(); ctx.arc(-10, 0, 8, -Math.PI / 2, Math.PI / 2, true); ctx.fill();
+    ctx.restore();
+  }
+  function gauge(G, lv) {
+    const s = lk.s, failR = lv.fail * D, v = clamp(s.d / failR, -1.15, 1.15), A = (u) => -Math.PI / 2 + u * (Math.PI / 2) * 0.92;
+    ctx.fillStyle = 'rgba(7,14,28,.82)'; ctx.beginPath(); ctx.roundRect(G.x - G.r - 14, G.y - G.r - 16, (G.r + 14) * 2, G.r + 44, 14); ctx.fill();
+    const band = (u0, u1, col, w = 12) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.arc(G.x, G.y, G.r - 6, A(u0), A(u1)); ctx.stroke(); };
+    const g = M.GREEN / lv.fail;
+    band(-1, 1, '#ffb347'); band(-g, g, '#5be28a');
+    if (lv.link) band(-lv.link / lv.fail, lv.link / lv.fail, 'rgba(148,223,225,.9)', 4);
+    band(-1.08, -1, '#ff6b5a'); band(1, 1.08, '#ff6b5a');
+    const a = A(v), col = Math.abs(s.d) / D <= M.GREEN ? '#7dffb0' : Math.abs(s.d) / D <= lv.fail ? '#ffc34d' : '#ff6b5a';
+    ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(G.x, G.y); ctx.lineTo(G.x + Math.cos(a) * (G.r - 2), G.y + Math.sin(a) * (G.r - 2)); ctx.stroke();
+    ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.arc(G.x, G.y, 5, 0, TAU); ctx.fill();
+    const fs = mode === 'wide' ? 12 : 10.5;
+    label(T('🐢 太慢', '🐢 Slow'), G.x - G.r + 8, G.y + 14, { size: fs, color: '#ffd9a8' });
+    label(T('太快 🌀', 'Fast 🌀'), G.x + G.r - 8, G.y + 14, { size: fs, color: '#ffd9a8' });
+    label(T('臉有沒有朝著地球？', 'Face toward Earth?'), G.x, G.y - G.r - 4, { size: fs, color: '#d9f6f7' });
+  }
+  function drawLock() {
+    space();
+    const G = geo(), lv = lvNow(), s = lk.s, [ex, ey] = G.E, A = orbitA(lv);
+    // 軌道
+    ctx.save(); ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (let k = 0; k <= 120; k++) { const [px, py] = lockPos((k / 120) * TAU, lv); ctx.lineTo(px, py); } ctx.stroke(); ctx.restore();
+    if (lv.ecc) {
+      // 靠近地球、跑得快的那一段畫成橘色
+      ctx.strokeStyle = hints[lk.lv] ? 'rgba(255,150,60,.85)' : 'rgba(255,150,60,.35)'; ctx.lineWidth = hints[lk.lv] ? 5 : 3; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let k = 0; k <= 40; k++) { const [px, py] = lockPos(Math.PI + ((k / 40) - 0.5) * 1.6, lv); ctx.lineTo(px, py); } ctx.stroke();
+      const [px, py] = lockPos(Math.PI, lv), [qx, qy] = lockPos(0, lv);
+      const [cx, cy] = lockPos(lk.stage === 'win' ? 0 : s.e, lv), far = (x, y) => Math.hypot(cx - x, cy - y) > 70;
+      if (far(px - 34, py - 34)) label(T('近：跑得快', 'Near: fast'), px - 34, py - 34, { size: mode === 'wide' ? 12.5 : 10.5, color: '#ffc58a' });
+      if (far(qx + 6, qy + 46)) label(T('遠：跑得慢', 'Far: slow'), qx + 6, qy + 46, { size: mode === 'wide' ? 12.5 : 10.5, color: '#cfe3f1' });
+    }
+    // 走過的路：金色
+    if (lk.stage !== 'ready') {
+      const done = Math.min(s.e, TAU), lap = Math.floor(s.e / TAU - 1e-9);
+      ctx.strokeStyle = lk.stage === 'fail' ? 'rgba(255,107,90,.8)' : '#ffd75a'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
+      const end = lap >= 1 ? s.e - TAU : done;
+      for (let k = 0; k <= 60; k++) { const [px, py] = lockPos((end * k) / 60, lv); ctx.lineTo(px, py); } ctx.stroke();
+    }
+    const e = lk.stage === 'win' ? 0 : s.e, [mx, my, r] = lockPos(e, lv);
+    const face = Math.PI - (lk.stage === 'win' ? 0 : s.spin), toE = Math.atan2(ey - my, ex - mx), d = lk.stage === 'win' ? 0 : s.d;
+    const z = M.zone(d, lv), col = z === 'face' ? '#7dffb0' : z === 'edge' ? '#ffb347' : '#ff6b5a';
+    sightLine(G.E, mx, my);
+    earth(ex, ey, G.ER);
+    kid(G.E, G.ER, Math.atan2(my - ey, mx - ex), lk.stage === 'fail' ? '😱' : lk.stage === 'win' ? '🥳' : '🧒');
+    // 嫦娥四號：著陸器在背面，鵲橋在月亮後面
+    if (lv.link) {
+      const out = Math.atan2(my - ey, mx - ex), qd = r + (mode === 'wide' ? 50 : 44), off = 26 + 6 * Math.sin(time * 1.4);
+      const qx = ex + Math.cos(out) * qd - Math.sin(out) * off, qy = ey + Math.sin(out) * qd + Math.cos(out) * off;
+      const lx = mx + Math.cos(face + Math.PI) * (G.MR + 2), ly = my + Math.sin(face + Math.PI) * (G.MR + 2);
+      const on = lk.stage === 'run' ? M.linked(s, lv) : lk.stage === 'win';
+      ctx.save(); ctx.setLineDash([5, 6]); ctx.lineDashOffset = reduce ? 0 : -time * 40; ctx.lineWidth = 2;
+      ctx.strokeStyle = on ? 'rgba(125,255,176,.9)' : 'rgba(255,107,90,.55)'; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(qx, qy); ctx.stroke();
+      ctx.strokeStyle = on ? 'rgba(148,223,225,.7)' : 'rgba(148,223,225,.25)'; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.restore();
+      queqiao(qx, qy, out);
+      label(T('鵲橋', 'Queqiao'), qx + Math.cos(out) * 26 - Math.sin(out) * 14, qy + Math.sin(out) * 26 + Math.cos(out) * 14, { size: mode === 'wide' ? 12 : 10.5, color: '#ffe9a8' });
+      if (!on && lk.stage === 'run') label('✕', (lx + qx) / 2, (ly + qy) / 2, { size: 16, color: '#ff8a7a' });
+    }
+    // 該朝的方向（失敗過一次就出現）
+    if ((hints[lk.lv] || lk.demo) && lk.stage === 'run') {
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(255,150,60,.95)'; ctx.lineWidth = 3;
+      const bx = mx + Math.cos(toE) * (G.MR + 26), by = my + Math.sin(toE) * (G.MR + 26);
+      ctx.beginPath(); ctx.moveTo(mx + Math.cos(toE) * (G.MR + 4), my + Math.sin(toE) * (G.MR + 4)); ctx.lineTo(bx, by); ctx.stroke(); ctx.restore();
+    }
+    // 月亮（從上面看）和臉朝的方向
+    if (holding() && lk.stage === 'run' && !lk.demo) { ctx.strokeStyle = `rgba(255,215,90,${0.5 + 0.3 * Math.sin(time * 12)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, my, G.MR + 9, 0, TAU); ctx.stroke(); }
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#7fe0ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, my, G.MR + 5, toE - Math.PI / 2, toE + Math.PI / 2); ctx.stroke(); ctx.restore();
+    moonTop(mx, my, G.MR, face);
+    if (lv.link) { const lx = mx + Math.cos(face + Math.PI) * G.MR, ly = my + Math.sin(face + Math.PI) * G.MR; ctx.fillStyle = '#ffd75a'; ctx.strokeStyle = '#7a4a00'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, TAU); ctx.fill(); ctx.stroke(); }
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    const ax = mx + Math.cos(face) * (G.MR + 4), ay = my + Math.sin(face) * (G.MR + 4), bx = mx + Math.cos(face) * (G.MR + 20), by = my + Math.sin(face) * (G.MR + 20);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(face); ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-4, -6); ctx.lineTo(-4, 6); ctx.closePath(); ctx.fill(); ctx.restore();
+    drawParts();
+    // 望遠鏡：整個照亮，看臉朝哪裡
+    const I = G.IN;
+    scope(I, () => {
+      moonDisc(ctx, I.x, I.y + I.r * 0.02, I.r * 0.62, d, null);
+      if (lk.stage === 'fail' && lk.result !== 'signal') { ctx.fillStyle = `rgba(255,70,60,${0.18 + 0.1 * Math.sin(time * 8)})`; ctx.fillRect(I.x - I.r, I.y - I.r, 2 * I.r, 2 * I.r); }
+    }, T('🔭 地球上看到', '🔭 Seen from Earth'));
+    const vt = lk.stage === 'fail' && lk.result !== 'signal' ? T('😱 背面！', '😱 Far side!') : z === 'face' ? T('😊 正面', '😊 Front face') : T('⚠️ 臉快不見了', '⚠️ Face slipping away');
+    label(vt, I.x, I.y + I.r + (mode === 'wide' ? 15 : 31), { size: mode === 'wide' ? 16 : 13, color: lk.stage === 'fail' ? '#ff8a7a' : col });
+    gauge(G.G, lv);
+    // 上方：關卡、進度
+    const v = G.view, fs = mode === 'wide' ? 15 : 12.5, topY = v.y0 + (mode === 'wide' ? 20 : 18);
+    const lt = LEVEL_TEXT[lv.id];
+    label(`${lt.ico} ${T(`第 ${lk.lv + 1} 關：`, `Level ${lk.lv + 1}: `)}${L(lt.name)}`, ex + 10, topY, { size: fs });
+    const pct = Math.round(M.progress(s, lv) * 100);
+    let sub = T(`🛰️ 繞地球 ${pct}%`, `🛰️ Orbit ${pct}%`);
+    if (lv.laps > 1) sub += T(`・第 ${Math.min(lv.laps, Math.floor(s.m / TAU) + 1)}/${lv.laps} 圈`, ` · lap ${Math.min(lv.laps, Math.floor(s.m / TAU) + 1)}/${lv.laps}`);
+    if (lv.link) sub += `・📷 ${M.photos(s)}/${lv.need}`;
+    label(sub, ex + 10, topY + (mode === 'wide' ? 22 : 19), { size: mode === 'wide' ? 13 : 11.5, color: '#ffe9a8' });
+    if (lk.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「▶ 出發」', 'Press “▶ Go”'), ex, ey + G.ER + 26, { size: mode === 'wide' ? 17 : 14, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (lk.stage === 'run' && !lk.demo && s.held === 0 && s.t > 0.6 && !hints[lk.lv]) hand(mx + 26, my + 6);
+  }
+
+  // ---------- 玩法二：月相天文台 ----------
+  const order = () => ob.queue[0] || null;
   function moveMoon(e) {
-    const before = ph.e; ph.e = M.norm(e); ph.lastMove = time; ph.touched = true;
-    const step = 15 * D; if (Math.floor(before / step) !== Math.floor(ph.e / step)) tone('sine', 640 + 260 * M.litFraction(ph.e), 500, 0.05, 0.035);
+    const before = ob.e; ob.e = M.norm(e); ob.lastMove = time; ob.touched = true;
+    const step = 15 * D; if (Math.floor(before / step) !== Math.floor(ob.e / step)) tone('sine', 640 + 260 * M.litFraction(ob.e), 500, 0.05, 0.035);
   }
   function guess(deg) {
-    if (guessed || ph.anim || ph.wrong.includes(deg)) return;
+    if (guessed || ob.anim || ob.wrong.includes(deg)) return;
     ac(); pop(520, 0.1);
-    ph.anim = { from: ph.e, to: deg * D, t: 0, deg };
+    ob.anim = { from: ob.e, to: deg * D, t: 0, deg };
     renderPanel();
   }
   function settleGuess(deg) {
     if (M.guessRight(deg)) {
-      guessed = true; save('kidsci-moonface-guess', true); ph.note = 'right'; ph.noteT = 6;
+      guessed = true; save('kidsci-moonface-guess', true); ob.note = 'right'; ob.noteT = 8; ob.stage = 'ready';
       ding(); floatText(T('答對了！🌕', 'Correct! 🌕'), geo().E[0], geo().E[1] - geo().R * 0.5);
     } else {
-      ph.wrong.push(deg); ph.note = `wrong:${deg}`; ph.noteT = 99;
+      ob.wrong.push(deg); ob.note = `wrong:${deg}`; ob.noteT = 99;
       tone('sine', 330, 200, 0.35, 0.14); if (!reduce) shake = 0.15;
     }
     renderPanel();
   }
-  function snap(p) {
-    album.push(p.id); save('kidsci-moonface-album', album);
-    ph.fresh = p.id; ph.note = 'snap'; ph.noteT = 5; ph.flash = 1;
-    shutter(); floatText(`📸 ${L(PH[p.id].name)}`, geo().E[0], geo().E[1] - geo().R * 0.5);
-    if (phaseDone()) { setTimeout(() => { ding(); boom(0.28); }, 250); }
-    else if (allMain() && M.PHASES.filter((q) => q.main).some((q) => q.id === p.id)) setTimeout(ding, 250);
+  function startShift() {
+    if (!guessed || ob.stage === 'run') return;
+    ac(); Object.assign(ob, { stage: 'run', queue: M.shuffleOrders(), n: 0, lives: M.LIVES, done: [], missed: {}, note: '', noteT: 0, endT: 0, fresh: null, beep: 0 });
+    newOrder(); tone('sine', 300, 620, 0.4, 0.12); renderPanel();
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function newOrder() { ob.total = ob.left = M.orderSec(ob.n); ob.beep = 3; ob.lastMove = time; }
+  function deliver() {
+    const id = order(); ob.queue.shift(); ob.done.push(id); ob.n++;
+    if (!album.includes(id)) { album.push(id); save('kidsci-moonface-album', album); ob.fresh = id; } else ob.fresh = null;
+    ob.note = `got:${id}`; ob.noteT = 3; ob.flash = 1; delete ob.missed[id];
+    shutter(); setTimeout(() => pop(1320, 0.08), 90);
+    const G = geo(), [dx, dy] = M.moonPos(ob.e, G.R); sparks(G.E[0] + dx, G.E[1] + dy, '255,215,90', 20);
+    floatText(`📸 ${L(PH[id].name)}`, G.E[0], G.E[1] - G.R * 0.5);
+    if (!ob.queue.length) endShift(true); else { newOrder(); renderPanel(); }
+  }
+  function missOrder() {
+    const id = order(); ob.queue.push(ob.queue.shift()); ob.lives--; ob.n++; ob.missed[id] = true;
+    ob.note = `miss:${id}`; ob.noteT = 4; boing(); if (!reduce) shake = 0.25;
+    floatText(T('⏰ 來不及了！', '⏰ Too late!'), geo().E[0], geo().E[1] - geo().R * 0.5);
+    if (ob.lives <= 0) endShift(false); else { newOrder(); renderPanel(); }
+  }
+  function endShift(win) {
+    ob.stage = win ? 'win' : 'fail'; ob.endT = 0;
+    if (win) {
+      const st = M.shiftStars(ob.lives); if (st > shiftBest) { shiftBest = st; save('kidsci-moonface-shift', shiftBest); }
+      ding(); setTimeout(ding, 260); boom(0.25); confetti(geo().E[0], geo().E[1] - 40);
+    } else tone('sawtooth', 300, 90, 0.7, 0.12);
     renderPanel();
   }
-  function nudge(dir) { if (!guessed) return; ac(); moveMoon(ph.e + dir * 15 * D); }
-  function resetAlbum() { album = []; save('kidsci-moonface-album', album); ph.fresh = null; ph.note = ''; ph.noteT = 0; renderPanel(); }
+  function nudge(dir) { if (!guessed || ob.anim) return; ac(); moveMoon(ob.e + dir * 15 * D); }
   function stepPhase(dt) {
-    ph.noteT = Math.max(0, ph.noteT - dt); ph.flash = Math.max(0, ph.flash - dt * 2.5);
-    if (ph.anim) {
-      const a = ph.anim; a.t += dt / (reduce ? 0.25 : 1.1);
+    stepParts(dt);
+    ob.noteT = Math.max(0, ob.noteT - dt); ob.flash = Math.max(0, ob.flash - dt * 2.5);
+    if (ob.anim) {
+      const a = ob.anim; a.t += dt / (reduce ? 0.25 : 1.1);
       const k = Math.min(1, a.t), ease = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-      ph.e = M.norm(a.from + M.wrap(a.to - a.from) * ease);
-      if (k >= 1) { ph.anim = null; ph.e = M.norm(a.to); settleGuess(a.deg); }
-    } else if (guessed && !phaseDone()) {
-      const p = M.phaseAt(ph.e);
-      if (p && !album.includes(p.id) && time - ph.lastMove > 0.4) snap(p);   // 停在月相附近一下下就拍照
-    }
+      ob.e = M.norm(a.from + M.wrap(a.to - a.from) * ease);
+      if (k >= 1) { ob.anim = null; ob.e = M.norm(a.to); settleGuess(a.deg); }
+    } else if (ob.stage === 'run') {
+      const p = M.phaseAt(ob.e);
+      if (p && p.id === order() && time - ob.lastMove > M.STILL_SEC) deliver();
+      else {
+        ob.left -= dt;
+        if (ob.left <= ob.beep && ob.beep > 0) { tone('square', 880, 860, 0.06, 0.05); ob.beep--; }
+        if (ob.left <= 0) missOrder();
+      }
+    } else if (ob.stage === 'win' || ob.stage === 'fail') ob.endT += dt;
     updatePhase();
   }
   function drawPhase() {
     space();
-    const G = geo(), [ex, ey] = G.E, [dx, dy] = M.moonPos(ph.e, G.R), mx = ex + dx, my = ey + dy;
+    const G = geo(), [ex, ey] = G.E, [dx, dy] = M.moonPos(ob.e, G.R), mx = ex + dx, my = ey + dy;
     orbitRing(G.E, G.R);
     // 收進相簿的月相，貼在軌道內側（從地球看的樣子）
     for (const p of M.PHASES) {
@@ -360,240 +642,194 @@
       ctx.fillStyle = 'rgba(244,194,111,.25)'; ctx.beginPath(); ctx.arc(ex + qx, ey + qy, rr + 3, 0, TAU); ctx.fill();
       moonDisc(ctx, ex + qx, ey + qy, rr, 0, p.deg * D);
     }
+    // 漏掉過的訂單：橘色圈圈告訴你位置在哪裡
+    const want = ob.stage === 'run' ? order() : null;
+    if (want && ob.missed[want]) {
+      const [tx, ty] = M.moonPos(M.phase(want).deg * D, G.R);
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = `rgba(255,150,60,${0.6 + 0.4 * Math.sin(time * 6)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ex + tx, ey + ty, G.MR + 10, 0, TAU); ctx.stroke(); ctx.restore();
+      label(T('這裡！', 'Here!'), ex + tx, ey + ty - G.MR - 20, { size: 13, color: '#ffc58a' });
+    }
     sightLine(G.E, mx, my);
     earth(ex, ey, mode === 'wide' ? 32 : 28);
-    kid(G.E, mode === 'wide' ? 32 : 28, Math.atan2(dy, dx));
+    kid(G.E, mode === 'wide' ? 32 : 28, Math.atan2(dy, dx), ob.stage === 'win' ? '🥳' : ob.stage === 'fail' ? '😢' : '🧒');
     // 地球看得到的那一半：藍色虛線
     const toE = Math.atan2(-dy, -dx);
     ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#7fe0ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, my, G.MR + 6, toE - Math.PI / 2, toE + Math.PI / 2); ctx.stroke(); ctx.restore();
     moonTop(mx, my, G.MR, toE);
     if (drag && tab === 'phase') { ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, G.MR + 12 + Math.sin(time * 8) * 2, 0, TAU); ctx.stroke(); }
+    drawParts();
     // 望遠鏡
-    const I = G.IN, p = M.nearest(ph.e), exact = M.phaseAt(ph.e);
+    const I = G.IN, p = M.nearest(ob.e), exact = M.phaseAt(ob.e);
     scope(I, () => {
-      moonDisc(ctx, I.x, I.y + I.r * 0.02, I.r * 0.62, 0, ph.e);
-      if (ph.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${ph.flash * 0.8})`; ctx.fillRect(I.x - I.r, I.y - I.r, 2 * I.r, 2 * I.r); }
+      moonDisc(ctx, I.x, I.y + I.r * 0.02, I.r * 0.62, 0, ob.e);
+      if (ob.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${ob.flash * 0.8})`; ctx.fillRect(I.x - I.r, I.y - I.r, 2 * I.r, 2 * I.r); }
     }, T('🔭 從地球看到的月亮', '🔭 Seen from Earth'));
-    const pct = Math.round(M.litFraction(ph.e) * 100);
     const below = mode === 'wide' ? 16 : 31;
-    label(exact ? L(PH[exact.id].name) : T(`快到${PH[p.id].name[0]}了`, `Nearly ${PH[p.id].name[1].toLowerCase()}`), I.x, I.y + I.r + below, { size: mode === 'wide' ? 17 : 14, color: exact ? '#ffe9a8' : '#ffffff' });
-    label(T(`看到亮的 ${pct}%`, `${pct}% lit`), I.x, I.y + I.r + below + (mode === 'wide' ? 20 : 16), { size: mode === 'wide' ? 12 : 11, color: '#cfe3f1' });
-    label(T('☀️ 亮的一半永遠朝著太陽　┅ 藍線：地球看得到的一半', '☀️ Lit half always faces the Sun  ┅ Blue: the half Earth can see'), G.E[0] + (mode === 'wide' ? 40 : 30), G.view.y1 - (mode === 'wide' ? 14 : 44), { size: mode === 'wide' ? 12.5 : 10.5, color: '#d9e6f2', weight: 600 });
-    if (guessed && !ph.touched && !phaseDone()) hand(mx + 24, my + 4);
-  }
-
-  // ---------- 玩法二：永遠看不到的背面 ----------
-  const HOLD_RATE = (TAU / M.ORBIT_SEC) * 1.5;
-  function start() {
-    if (sp.stage === 'run') return;
-    ac(); Object.assign(sp, { stage: 'run', e: 0, spin: 0, out: null, view: 'face', fresh: null, minSpin: 0 });
-    tone('sine', 300, 620, 0.4, 0.12); renderPanel();
-  }
-  function twist(a) {
-    if (sp.stage === 'win' || sp.stage === 'fail' || sp.stage === 'real') return;
-    if (sp.stage === 'ready') start();
-    sp.spin += a; sp.touched = true;
-  }
-  function record(k) {
-    sp.fresh = results.includes(k) ? null : k;
-    if (sp.fresh) { results.push(k); save('kidsci-moonface-spins', results); }
-  }
-  function fail() {
-    sp.stage = 'fail'; sp.out = M.outcome(sp.spin, sp.e); sp.hold = 0; record(sp.out);
-    tone('sawtooth', 260, 90, 0.5, 0.14); burst('lowpass', 600, 120, 0.5, 0.25);
-    if (!reduce) shake = 0.3;
-    floatText(T('被看到背面了！', 'The far side shows!'), geo().E[0], geo().E[1] - geo().R * 0.5);
-    renderPanel();
-  }
-  function win() {
-    sp.e = TAU; sp.stage = 'win'; sp.hold = 0; record('lock');
-    ding(); boom(0.3); floatText(T('一直是正面！', 'Face the whole way!'), geo().E[0], geo().E[1] - geo().R * 0.5);
-    renderPanel();
-  }
-  function real(on = sp.stage !== 'real') {
-    if (on) { ac(); Object.assign(sp, { stage: 'real', e: 0, spin: 0, hold: 0 }); pop(600, 0.1); } else { Object.assign(sp, { stage: 'win', e: TAU, spin: TAU }); }
-    renderPanel();
-  }
-  function retry() { Object.assign(sp, { stage: 'ready', e: 0, spin: 0, out: null, view: 'face', fresh: null, hold: 0 }); renderPanel(); }
-  function stepSpin(dt) {
-    if (sp.hold) twist(sp.hold * HOLD_RATE * dt);
-    if (sp.stage === 'run') {
-      sp.e += (TAU / M.ORBIT_SEC) * dt;
-      const v = M.view(sp.spin, sp.e);
-      if (v === 'edge' && sp.view === 'face') tone('triangle', 520, 420, 0.12, 0.08);
-      sp.view = v;
-      if (v === 'back') fail(); else if (sp.e >= TAU) win();
-    } else if (sp.stage === 'real') {
-      sp.e += (TAU / M.ORBIT_SEC) * dt; sp.spin = sp.e;
-      const box = $('#m-days'); if (box) box.innerHTML = realText();
-    } else sp.view = M.view(sp.spin, sp.e);
-    updateSpin();
-  }
-  const realText = () => { const n = sp.e / TAU, d = (n % 1) * M.SIDEREAL_DAYS; return T(`第 ${fmt1(d)} 天｜繞地球 ${Math.floor(n)} 圈・自轉 ${Math.floor(n)} 圈`, `Day ${fmt1(d)} | ${Math.floor(n)} orbits, ${Math.floor(n)} spins`); };
-  function drawSpin() {
-    space();
-    const G = geo(), [ex, ey] = G.E, e = sp.stage === 'win' ? 0 : sp.e % TAU, [dx, dy] = M.moonPos(e, G.R), mx = ex + dx, my = ey + dy;
-    orbitRing(G.E, G.R);
-    // 走過的路：金色
-    if (sp.stage === 'run' || sp.stage === 'win' || sp.stage === 'fail') {
-      const done = sp.stage === 'win' ? TAU : sp.e;
-      ctx.strokeStyle = sp.stage === 'fail' ? 'rgba(255,107,90,.8)' : '#ffd75a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-      ctx.beginPath(); for (let k = 0; k <= 60; k++) { const [px, py] = M.moonPos((done * k) / 60, G.R); ctx.lineTo(ex + px, ey + py); } ctx.stroke();
+    const good = exact && exact.id === want;
+    label(exact ? L(PH[exact.id].name) + (good ? ' ✓' : '') : T(`快到${PH[p.id].name[0]}了`, `Nearly ${PH[p.id].name[1].toLowerCase()}`), I.x, I.y + I.r + below, { size: mode === 'wide' ? 17 : 14, color: good ? '#7dffb0' : exact ? '#ffe9a8' : '#ffffff' });
+    if (good) label(T('停住，拍照！', 'Hold still: snap!'), I.x, I.y + I.r + below + (mode === 'wide' ? 20 : 16), { size: mode === 'wide' ? 12 : 11, color: '#7dffb0' });
+    // 訂單和倒數
+    if (ob.stage === 'run' && want) {
+      const v = G.view, fs = mode === 'wide' ? 16 : 13, topY = v.y0 + (mode === 'wide' ? 22 : 20), k = clamp(ob.left / ob.total, 0, 1);
+      label(T(`📋 訂單：${PH[want].name[0]}`, `📋 Order: ${PH[want].name[1]}`), ex + 20, topY, { size: fs, color: '#fff3d6' });
+      screen();
+      const w = Math.min(220, cw * 0.4), bx = clamp(sx(ex + 20) - w / 2, 8, cw - w - 8), by = sy(topY) + 14;
+      ctx.fillStyle = 'rgba(7,14,28,.8)'; ctx.beginPath(); ctx.roundRect(bx, by, w, 10, 5); ctx.fill();
+      ctx.fillStyle = k > 0.5 ? '#5be28a' : k > 0.25 ? '#ffc34d' : '#ff6b5a'; ctx.beginPath(); ctx.roundRect(bx, by, Math.max(4, w * k), 10, 5); ctx.fill();
+      world();
     }
-    sightLine(G.E, mx, my);
-    earth(ex, ey, mode === 'wide' ? 32 : 28);
-    kid(G.E, mode === 'wide' ? 32 : 28, Math.atan2(dy, dx));
-    const face = -sp.spin, toE = Math.atan2(-dy, -dx), v = sp.stage === 'real' ? 'face' : M.view(sp.spin, sp.stage === 'win' ? TAU : sp.e);
-    const col = v === 'face' ? '#7dffb0' : v === 'edge' ? '#ffb347' : '#ff6b5a';
-    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#7fe0ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, my, G.MR + 6, toE - Math.PI / 2, toE + Math.PI / 2); ctx.stroke(); ctx.restore();
-    moonTop(mx, my, G.MR, face);
-    // 臉朝的方向：小箭頭
-    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    const ax = mx + Math.cos(face) * (G.MR + 4), ay = my + Math.sin(face) * (G.MR + 4), bx = mx + Math.cos(face) * (G.MR + 20), by = my + Math.sin(face) * (G.MR + 20);
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.save(); ctx.translate(bx, by); ctx.rotate(face); ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-4, -6); ctx.lineTo(-4, 6); ctx.closePath(); ctx.fill(); ctx.restore();
-    // 望遠鏡：整個照亮，看臉朝哪裡
-    const I = G.IN, turn = sp.stage === 'real' ? 0 : M.misalign(sp.spin, sp.stage === 'win' ? TAU : sp.e);
-    scope(I, () => {
-      moonDisc(ctx, I.x, I.y + I.r * 0.02, I.r * 0.62, turn, null);
-      if (sp.stage === 'fail') { ctx.fillStyle = `rgba(255,70,60,${0.18 + 0.1 * Math.sin(time * 8)})`; ctx.fillRect(I.x - I.r, I.y - I.r, 2 * I.r, 2 * I.r); }
-    }, T('🔭 地球上的人看到', '🔭 Seen from Earth'));
-    const vt = v === 'face' ? T('😊 正面', '😊 Front face') : v === 'edge' ? T('⚠️ 臉快不見了', '⚠️ Face slipping away') : T('😱 背面！', '😱 Far side!');
-    label(vt, I.x, I.y + I.r + (mode === 'wide' ? 15 : 30), { size: mode === 'wide' ? 16 : 13.5, color: col });
-    // 轉盤
-    const W = G.W;
-    ctx.fillStyle = '#16233d'; ctx.beginPath(); ctx.arc(W.x, W.y, W.r, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#94dfe1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W.x, W.y, W.r, 0, TAU); ctx.stroke();
-    ctx.strokeStyle = 'rgba(148,223,225,.45)'; ctx.lineWidth = 2;
-    for (let k = 0; k < 12; k++) { const a = face + (k * TAU) / 12; ctx.beginPath(); ctx.moveTo(W.x + Math.cos(a) * W.r * 0.8, W.y + Math.sin(a) * W.r * 0.8); ctx.lineTo(W.x + Math.cos(a) * W.r * 0.93, W.y + Math.sin(a) * W.r * 0.93); ctx.stroke(); }
-    moonTop(W.x, W.y, W.r * 0.5, face);
-    const kx = W.x + Math.cos(face) * W.r, ky = W.y + Math.sin(face) * W.r;
-    ctx.fillStyle = '#ffd75a'; ctx.strokeStyle = '#7a4a00'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(kx, ky, mode === 'wide' ? 13 : 12, 0, TAU); ctx.fill(); ctx.stroke();
-    label(T('⟲ 轉盤：讓月亮自己轉', '⟲ Wheel: spin the Moon'), W.x, W.y + W.r + 15, { size: mode === 'wide' ? 12.5 : 11, color: '#d9f6f7' });
-    const pct = Math.min(100, Math.round((sp.e / TAU) * 100));
-    const topY = G.view.y0 + (mode === 'wide' ? 22 : 20);
-    if (sp.stage === 'run') label(T(`🛰️ 繞地球 ${pct}%`, `🛰️ Orbit ${pct}%`), ex, topY, { size: mode === 'wide' ? 15 : 13, color: '#ffe9a8' });
-    if (sp.stage === 'real') label(T(`第 ${fmt1(((sp.e / TAU) % 1) * M.SIDEREAL_DAYS)} 天`, `Day ${fmt1(((sp.e / TAU) % 1) * M.SIDEREAL_DAYS)}`), ex, topY, { size: mode === 'wide' ? 15 : 13, color: '#ffe9a8' });
-    if (!sp.touched && (sp.stage === 'ready' || sp.stage === 'run')) hand(kx, ky + 8);
+    label(T('☀️ 亮的一半永遠朝著太陽　┅ 藍線：地球看得到的一半', '☀️ Lit half always faces the Sun  ┅ Blue: the half Earth can see'), G.E[0] + (mode === 'wide' ? 140 : 30), G.view.y1 - (mode === 'wide' ? 14 : 44), { size: mode === 'wide' ? 12.5 : 10.5, color: '#d9e6f2', weight: 600 });
+    if (guessed && !ob.touched && ob.stage === 'run') hand(mx + 24, my + 4);
   }
 
   // ---------- 版面 ----------
+  function lockTalk() {
+    const lv = lvNow(), s = lk.s;
+    if (lk.stage === 'ready') return L(READY[lv.id]) + (hints[lk.lv] ? T(' 橘色的<b>箭頭</b>會告訴你臉該朝哪裡。', ' The orange <b>arrow</b> shows where the face should point.') : '');
+    if (lk.stage === 'win') return lk.demo ? T('看到了嗎？<b>指針往左就按住、往右就放開</b>，讓月亮轉得跟它繞得一樣快。<b>換你試試看！</b>', 'See? <b>Needle left, hold; needle right, let go</b>, so the Moon spins as fast as it travels. <b>Your turn!</b>') : L(WIN[lv.id]);
+    if (lk.stage === 'fail') {
+      const fix = lv.ecc && lk.result !== 'signal' && lk.result !== 'still' ? FIX_OVAL : FIX[lk.result];
+      return `${L(FAIL[lk.result])} ${L(fix)}${lk.fresh === 'luna3' ? T(' 真的背面要到 1959 年才第一次被太空船拍到，你拿到一張<b>紀錄卡</b>！', ' The real far side was first photographed by a spacecraft in 1959. You got a <b>record card</b>!') : ''}`;
+    }
+    if (lk.demo) return T('看隊長示範：<b>指針往左就按住、往右就放開</b>，讓臉一直對著地球。', 'Watch the Captain: <b>needle left, hold; needle right, let go</b>, so the face keeps looking at Earth.');
+    const z = M.zone(s.d, lv);
+    if (s.held === 0 && s.t < 4) return T('月亮出發了！臉開始被甩到後面……<b>按住 🔄</b>，讓它轉起來！', 'Off it goes! The face is getting left behind… <b>Hold 🔄</b> to make it spin!');
+    if (z === 'edge') return s.d < 0 ? T('<b>臉被甩在後面了！按住 🔄！</b>', '<b>The face is falling behind! Hold 🔄!</b>') : T('<b>轉過頭了！放開</b>，等月亮跟上。', '<b>Too far! Let go</b> and let the Moon catch up.');
+    if (lv.link && !M.linked(s, lv)) return T('著陸器<b>對不到鵲橋</b>了！讓指針回到正中間。', 'The lander <b>cannot reach Queqiao</b>! Bring the needle back to the middle.');
+    if (lv.ecc) { const f = M.speedFactor(s.e, lv.ecc); if (f > 1.5) return T('靠近地球，月亮<b>跑得好快</b>！要<b>按久一點</b>。', 'Close to Earth the Moon is <b>racing</b>! <b>Hold longer</b>.'); if (f < 0.7) return T('離地球遠，月亮<b>慢吞吞</b>，要<b>多放開</b>。', 'Far from Earth the Moon is <b>slow</b>, so <b>let go more</b>.'); }
+    if (lv.id === 'fast' && M.progress(s, lv) > 0.45) return T('<b>越來越快了！</b>按和放開也要越來越快。', '<b>Faster and faster!</b> Hold and let go faster too.');
+    return T('很好，臉一直朝著地球！指針保持在<b>綠色</b>。', 'Good, the face keeps looking at Earth! Keep the needle in the <b>green</b>.');
+  }
   function phaseTalk() {
     if (!guessed) {
-      if (ph.anim) return T('月亮出發囉……看看望遠鏡裡會變成什麼樣子！', 'Off goes the Moon… watch what happens in the telescope!');
-      if (ph.note.startsWith('wrong:')) {
-        const deg = +ph.note.slice(6), id = M.nearest(deg * D).id;
+      if (ob.anim) return T('月亮出發囉……看看望遠鏡裡會變成什麼樣子！', 'Off goes the Moon… watch what happens in the telescope!');
+      if (ob.note.startsWith('wrong:')) {
+        const deg = +ob.note.slice(6), id = M.nearest(deg * D).id;
         const why = id === 'new' ? T('月亮跑到太陽和地球<b>中間</b>，亮的那一半背對著我們，<b>幾乎看不到</b>！', 'The Moon is <b>between</b> the Sun and Earth, so its lit half faces away and we <b>can hardly see it</b>!')
           : T('從地球只看得到亮的那一半的<b>一半</b>，像切開的月餅。', 'From Earth we see only <b>half</b> of the lit half, like a mooncake cut in two.');
         return T(`這裡看到的是<b>${PH[id].name[0]}</b>。${why}再猜一次：哪裡才是滿月？`, `From here it is a <b>${PH[id].name[1].toLowerCase()}</b>. ${why} Guess again: where is the full Moon?`);
       }
-      return T('從太空往下看：<b>太陽在左邊</b>，月亮繞著地球走。先猜猜看，月亮走到哪一個 <b>❓</b>，地球上的小朋友會看到<b>圓圓的滿月</b>？', 'Looking down from space: <b>the Sun is on the left</b> and the Moon goes round the Earth. First, guess: at which <b>❓</b> will the child on Earth see a <b>round full Moon</b>?');
+      return T('歡迎來到<b>月相天文台</b>！從太空往下看：<b>太陽在左邊</b>。先考考你：月亮走到哪一個 <b>❓</b>，地球上的小朋友會看到<b>圓圓的滿月</b>？', 'Welcome to the <b>Moon-phase observatory</b>! Looking down from space, <b>the Sun is on the left</b>. Quick test: at which <b>❓</b> will the child on Earth see a <b>round full Moon</b>?');
     }
-    if (phaseDone()) return T('八種月相都收齊了！月亮自己不會發光，<b>永遠是朝著太陽的那一半亮</b>；我們看到的形狀，是那一半有多少朝著地球。新月到下一次新月大約 <b>29.5 天</b>。下一關：為什麼我們永遠看不到月亮的<b>背面</b>？', 'All eight phases collected! The Moon makes no light of its own: <b>the half facing the Sun is always lit</b>, and the shape we see is how much of that half faces Earth. New Moon to new Moon takes about <b>29.5 days</b>. Next: why do we never see the Moon\'s <b>far side</b>?');
-    if (ph.noteT > 0 && ph.note === 'right') return T('答對了！月亮跑到地球的另一邊，<b>亮的那一半整個朝著地球</b>，就是滿月。現在<b>用手指拖著月亮</b>繞地球走，停一下就會拍照，把 8 種月相收進相簿！', 'Correct! On the far side of Earth, <b>the whole lit half faces us</b>, and that is a full Moon. Now <b>drag the Moon</b> around the Earth. Pause for a moment to take a photo, and collect all 8 phases!');
-    if (ph.noteT > 0 && ph.note === 'snap' && ph.fresh) return T(`📸 拍到<b>${PH[ph.fresh].name[0]}</b>！`, `📸 Got the <b>${PH[ph.fresh].name[1].toLowerCase()}</b>!`) + ' ' + L(PH[ph.fresh].fact);
-    const left = M.PHASES.length - album.length;
-    return T(`拖著月亮慢慢走，<b>停一下</b>就會自動拍照。注意看：月亮被照亮的永遠是<b>左邊（朝太陽）</b>那一半。還差 <b>${left}</b> 種。`, `Drag the Moon slowly and <b>pause</b> to take a photo. Notice that the lit half always faces <b>left, toward the Sun</b>. <b>${left}</b> to go.`);
-  }
-  function spinTalk() {
-    const d = M.misalign(sp.spin, sp.e);
-    if (sp.stage === 'real') return T(`這是真的月亮：大約 <b>${M.SIDEREAL_DAYS} 天</b>繞地球一圈，也剛好自己轉一圈。地球的引力在很久很久以前，就把月亮「鎖」成這樣了，所以叫<b>潮汐鎖定</b>。`, `This is the real Moon: it goes round the Earth in about <b>${M.SIDEREAL_DAYS} days</b> and spins exactly once in that time. Long, long ago Earth's gravity “locked” it this way, which is called <b>tidal locking</b>.`);
-    if (sp.stage === 'win') return T('<b>過關！</b>月亮繞地球一圈，自己也剛好轉一圈，所以地球上的人<b>永遠只看到同一面</b>。原來月亮不是不轉，是轉得<b>剛剛好</b>！', '<b>You did it!</b> The Moon went round once and spun once, so people on Earth <b>only ever see one side</b>. The Moon does spin. It just spins at <b>exactly the right speed</b>!');
-    if (sp.stage === 'fail') {
-      if (sp.out === 'fast') return T('<b>轉太快了！</b>臉轉過了頭，背面跑到前面來了。轉盤要<b>慢慢的</b>，跟著月亮走的速度。', '<b>Too fast!</b> The face spun past Earth and the far side came round. Turn the wheel <b>slowly</b>, at the speed the Moon travels.');
-      return Math.abs(sp.spin) < 0.2 ? T('<b>被看到背面了！</b>月亮如果都<b>不轉</b>，走到一半，地球上的人就看到它的後腦勺了。所以月亮<b>一定有在轉</b>！這次用轉盤試試看。', '<b>The far side shows!</b> If the Moon <b>does not spin</b>, people on Earth see the back of its head halfway round. So the Moon <b>must be spinning</b>! Try the wheel this time.')
-        : T('<b>轉太慢了！</b>月亮往前走，臉被甩在後面，背面就露出來了。月亮走多少，臉就要<b>跟著轉多少</b>。', '<b>Too slow!</b> The Moon moved on and left its face behind, so the far side showed. Turn the face <b>as much as the Moon moves</b>.');
+    if (ob.stage === 'ready') {
+      if (ob.noteT > 0 && ob.note === 'right') return T('答對了！月亮在地球的另一邊，<b>亮的那一半整個朝著地球</b>，就是滿月。天文台開門囉：訂單一張張來，<b>在時間內把月亮拖到對的位置、停住拍照</b>！', 'Correct! On the far side of Earth, <b>the whole lit half faces us</b>: full Moon. The observatory is open! Orders arrive one by one: <b>drag the Moon to the right spot in time and hold still</b> to snap it!');
+      return T(`天文台要 <b>8 種月相</b>的照片，每張訂單都有<b>時間限制</b>，而且越來越趕！漏掉 ${M.LIVES} 張就關門。記得：<b>亮的一半永遠朝著太陽</b>。`, `The observatory needs photos of all <b>8 phases</b>. Every order has a <b>time limit</b>, and they get faster! Miss ${M.LIVES} and it closes. Remember: <b>the lit half always faces the Sun</b>.`);
     }
-    if (sp.stage === 'ready') return results.length ? T('按「出發」，一邊看月亮走，一邊<b>慢慢轉轉盤</b>（⟲ 逆時針），讓臉<b>一直看著地球</b>，繞完一整圈！', 'Press Go, watch the Moon travel and <b>turn the wheel slowly</b> (⟲ anticlockwise) to keep its face <b>looking at Earth</b> all the way round!')
-      : T('月亮會自己<b>繞著地球走</b>，你用<b>轉盤</b>讓月亮自己轉。任務：繞一整圈，都只能讓地球看到<b>笑臉</b>。想先看看<b>不轉</b>會怎樣嗎？按「出發」，什麼都不要動！', 'The Moon will travel <b>round the Earth</b> by itself, and you spin it with the <b>wheel</b>. Mission: for a whole trip, Earth must only see the <b>smiling face</b>. Want to see what happens if it <b>does not spin</b>? Press Go and touch nothing!');
-    if (sp.view === 'edge') return d < 0 ? T('<b>臉快轉走了！</b>月亮往前走了，臉也要<b>往同一個方向轉</b>（⟲ 逆時針）。', '<b>The face is slipping away!</b> The Moon moved on, so turn the face <b>the same way</b> (⟲ anticlockwise).') : T('<b>轉過頭了！</b>往回轉一點（⟳）。', '<b>Too far!</b> Turn back a little (⟳).');
-    return T('很好，臉朝著地球！月亮走多少，就<b>跟著轉多少</b>。', 'Good, the face is towards Earth! Turn it <b>as much as the Moon moves</b>.');
+    if (ob.stage === 'win') return T(`<b>八張訂單都交貨了！</b>月亮自己不會發光，<b>永遠是朝著太陽的那一半亮</b>；我們看到的形狀，是那一半有多少朝著地球。新月到下一次新月大約 <b>${M.SYNODIC_DAYS} 天</b>。`, `<b>All eight orders delivered!</b> The Moon makes no light: <b>the half facing the Sun is always lit</b>, and the shape we see is how much of that half faces Earth. New Moon to new Moon takes about <b>${M.SYNODIC_DAYS} days</b>.`);
+    if (ob.stage === 'fail') return T('<b>天文台關門了……</b>漏掉太多張了。小祕訣：<b>新月在太陽那一邊、滿月在對面</b>；右邊亮的（上弦）在下面，左邊亮的（下弦）在上面。', '<b>The observatory has closed…</b> Too many orders missed. Tip: <b>new Moon is on the Sun’s side, full Moon opposite</b>; lit on the right (first quarter) is below, lit on the left (last quarter) is above.');
+    if (ob.noteT > 0 && ob.note.startsWith('got:')) { const id = ob.note.slice(4); return T(`📸 <b>${PH[id].name[0]}</b>交貨！`, `📸 <b>${PH[id].name[1]}</b> delivered!`) + ' ' + L(PH[id].fact); }
+    if (ob.noteT > 0 && ob.note.startsWith('miss:')) { const id = ob.note.slice(5); return T(`<b>來不及了！</b>${PH[id].name[0]}的訂單排到後面，等一下會再來，橘色圈圈告訴你在哪裡。`, `<b>Too late!</b> The ${PH[id].name[1].toLowerCase()} order goes to the back of the line; next time an orange ring shows where it is.`); }
+    const id = order(), p = M.phaseAt(ob.e);
+    if (p && p.id === id) return T('<b>就是這裡！停住別動</b>，拍照！', '<b>Right there! Hold still</b> and snap!');
+    return T(`把月亮拖到會看到<b>${PH[id].name[0]}</b>的地方，停住拍照！`, `Drag the Moon to where Earth sees a <b>${PH[id].name[1].toLowerCase()}</b>, then hold still!`);
   }
-  const OUTS = { slow: ['🐢', ['不轉或轉太慢', 'No spin or too slow']], fast: ['🌀', ['轉太快', 'Too fast']], lock: ['🌕', ['剛剛好：只看到正面', 'Just right: face only']] };
+  function dexHtml() {
+    return `<div class="dex"><h3>${T('月球背面紀錄卡', 'Far-side record cards')}<span>${records.length} / ${M.RECORDS.length}</span></h3>
+      <div class="row recs">${M.RECORDS.map((r) => { const R = REC[r.id], got = records.includes(r.id), d = r.date.split('-'); return `<button type="button" data-rec="${r.id}" class="${got ? 'got' : 'locked'}${lk.fresh === r.id ? ' fresh' : ''}${lk.showRec === r.id ? ' on' : ''}" aria-pressed="${lk.showRec === r.id}"><span class="big">${got ? R.ico : '❔'}</span><b>${d[0]}/${+d[1]}/${+d[2]}</b><span>${got ? L(R.name) : L(R.how)}</span></button>`; }).join('')}</div>
+      ${lk.showRec ? `<p class="fact">${REC[lk.showRec].ico} ${records.includes(lk.showRec) ? L(REC[lk.showRec].text) : T(`還沒拿到。${L(REC[lk.showRec].how)}就會得到這張卡。`, `Not yet. ${L(REC[lk.showRec].how)} to get this card.`)}</p>` : ''}</div>`;
+  }
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
     const focus = document.activeElement?.id;
     const talk = `<div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite"></p></div>`;
-    if (tab === 'phase') {
-      const done = phaseDone();
+    if (tab === 'lock') {
+      const lv = lvNow(), top = unlockedLevel(), st = lk.stage, last = lk.lv === M.LEVELS.length - 1;
       panel.innerHTML = `${talk}
-        ${!guessed ? `<div class="quiz" role="group" aria-label="${T('滿月在哪裡？', 'Where is the full Moon?')}">${QUIZ.map((deg, i) => `<button type="button" id="q-${deg}" data-q="${deg}" ${ph.wrong.includes(deg) || ph.anim ? 'disabled' : ''} class="${ph.wrong.includes(deg) ? 'no' : ''}">${ph.wrong.includes(deg) ? '✗' : '❓'} ${T(`位置 ${i + 1}`, `Spot ${i + 1}`)}</button>`).join('')}</div>`
-    : done ? `<button class="cta next" id="next" type="button">${T('下一關：永遠看不到的背面 →', 'Next: the hidden far side →')}</button><button class="ghost" id="reset" type="button">⟲ ${T('清空相簿，再收集一次', 'Empty the album and collect again')}</button>`
-      : `<div class="pair"><button class="ghost big" id="back" type="button">◀ ${T('往回走', 'Back')}</button><button class="ghost big" id="fwd" type="button">${T('往前走', 'Forward')} ▶</button></div>`}
+        ${st === 'ready' ? `<button class="cta" id="go" type="button">▶ ${T('出發！', 'Go!')}</button>` : ''}
+        ${st === 'run' ? `<button class="cta hold spinbtn" id="spinbtn" type="button" ${lk.demo ? 'disabled' : ''}>🔄 ${T('按住讓月亮轉', 'Hold to spin the Moon')}</button>
+          <p class="keys">${T('也可以按住畫面，或按住空白鍵。', 'You can also hold the picture, or hold the Space bar.')}</p>` : ''}
+        ${st === 'win' ? `<div class="result"><div class="head"><span class="big">🌕</span><h3>${lk.demo ? T('隊長示範完成', 'Captain’s demo done') : T('守住了！只露出正面', 'Held! Face only')}<small class="stars" aria-label="${T(`${lk.stars} 顆星`, `${lk.stars} stars`)}">${starStr(lk.stars)}</small></h3></div>
+          <p>${T(`臉在綠色裡的時間：<b class="tall">${Math.round((lk.s.green / Math.max(0.01, lk.s.t)) * 100)}%</b>（85% 以上三顆星）`, `Time with the face in the green: <b class="tall">${Math.round((lk.s.green / Math.max(0.01, lk.s.t)) * 100)}%</b> (85%+ for three stars)`)}${lv.link ? T(`・傳回 <b class="tall">${M.photos(lk.s)}</b> 張照片`, ` · <b class="tall">${M.photos(lk.s)}</b> photos sent`) : ''}</p></div>
+          ${lk.demo ? `<button class="cta" id="retry" type="button">🙋 ${T('換我試試看', 'My turn')}</button>`
+    : !last ? `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LEVEL_TEXT[M.LEVELS[lk.lv + 1].id].name)} →`, `Next level: ${L(LEVEL_TEXT[M.LEVELS[lk.lv + 1].id].name)} →`)}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次，拿更多星星', 'Play again for more stars')}</button>`
+      : `<button class="cta next" id="next" type="button">${T('下一步：月相天文台 →', 'Next: the Moon-phase observatory →')}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>`}` : ''}
+        ${st === 'fail' ? `<div class="result bad"><div class="head"><span class="big">${lk.result === 'signal' ? '📡' : lk.result === 'fast' ? '🌀' : '🐢'}</span><h3>${lk.result === 'signal' ? T('訊號斷太久了！', 'Signal lost too long!') : T('被看到背面了！', 'The far side showed!')}${lk.fresh ? `<span class="new">${T('新紀錄卡', 'New card')}</span>` : ''}<small>${T(`第 ${lk.tries} 次嘗試`, `Attempt ${lk.tries}`)}</small></h3></div></div>
+          <button class="cta" id="retry" type="button">🔧 ${T('再試一次', 'Try again')}</button>${lk.fails >= 2 && !lk.demo ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}` : ''}
+        <div class="levels" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" class="${cleared.includes(i) ? 'got' : ''}" aria-pressed="${lk.lv === i}" ${i > top || st === 'run' ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].name)}</span><i class="st">${best[i] ? starStr(best[i]) : ''}</i></button>`).join('')}</div>
+        ${dexHtml()}`;
+      $('#go')?.addEventListener('click', () => startRun());
+      $('#retry')?.addEventListener('click', retry);
+      $('#demo')?.addEventListener('click', demo);
+      $('#nextlv')?.addEventListener('click', () => selectLevel(lk.lv + 1));
+      $('#next')?.addEventListener('click', () => setTab('phase'));
+      bindHold($('#spinbtn'), (on) => { lk.held.btn = on; });
+      panel.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => selectLevel(+b.dataset.lv); });
+      panel.querySelectorAll('[data-rec]').forEach((b) => { b.onclick = () => { lk.showRec = lk.showRec === b.dataset.rec ? null : b.dataset.rec; pop(700, 0.06); renderPanel(); }; });
+      lockKey = ''; updateLock();
+    } else {
+      const st = ob.stage, want = order();
+      panel.innerHTML = `${talk}
+        ${!guessed ? `<div class="quiz" role="group" aria-label="${T('滿月在哪裡？', 'Where is the full Moon?')}">${QUIZ.map((deg, i) => `<button type="button" id="q-${deg}" data-q="${deg}" ${ob.wrong.includes(deg) || ob.anim ? 'disabled' : ''} class="${ob.wrong.includes(deg) ? 'no' : ''}">${ob.wrong.includes(deg) ? '✗' : '❓'} ${T(`位置 ${i + 1}`, `Spot ${i + 1}`)}</button>`).join('')}</div>` : ''}
+        ${guessed && st === 'ready' ? `<button class="cta" id="shift" type="button">📋 ${T('開始接訂單！', 'Take orders!')}</button>` : ''}
+        ${st === 'run' && want ? `<div class="order"><canvas width="96" height="96" id="ordcv" aria-hidden="true"></canvas><div class="o-body"><b>${T(`訂單 ${ob.done.length + 1} / 8：${PH[want].name[0]}`, `Order ${ob.done.length + 1} / 8: ${PH[want].name[1]}`)}</b><span class="bar"><i id="ordbar"></i></span><span class="lives" aria-label="${T(`還可以漏掉 ${ob.lives} 張`, `${ob.lives} misses left`)}">${'❤️'.repeat(ob.lives)}${'🤍'.repeat(M.LIVES - ob.lives)}</span></div></div>
+          <div class="pair"><button class="ghost big" id="back" type="button">◀ ${T('往回走', 'Back')}</button><button class="ghost big" id="fwd" type="button">${T('往前走', 'Forward')} ▶</button></div>` : ''}
+        ${st === 'win' ? `<div class="badge"><span class="big">🔭</span><b>${T('月相天文台台長', 'Observatory director')}</b><span class="stars">${starStr(M.shiftStars(ob.lives))}</span></div><button class="ghost" id="shift" type="button">⟲ ${T('再開一晚', 'Open another night')}</button>` : ''}
+        ${st === 'fail' ? `<div class="result bad"><div class="head"><span class="big">🌧️</span><h3>${T('天文台關門了', 'The observatory closed')}<small>${T(`交了 ${ob.done.length} / 8 張`, `${ob.done.length} / 8 delivered`)}</small></h3></div></div><button class="cta" id="shift" type="button">🔧 ${T('再開一晚', 'Try another night')}</button>` : ''}
         <div class="meter"><span>${T('從地球看到亮的部分', 'Lit part seen from Earth')}</span><b id="m-lit"></b><span class="bar"><i id="m-litbar"></i></span></div>
         <div class="dex"><h3>${T('月相相簿', 'Moon phase album')}<span>${album.length} / ${M.PHASES.length}</span></h3>
-          <div class="row album">${M.PHASES.map((p) => `<div class="${album.includes(p.id) ? 'got' : 'locked'}${ph.fresh === p.id ? ' fresh' : ''}"><canvas width="96" height="96" data-ph="${p.id}" aria-hidden="true"></canvas><b>${album.includes(p.id) ? L(PH[p.id].name) : '？'}</b><small>${T(`約第 ${Math.round((p.deg / 360) * M.SYNODIC_DAYS)} 天`, `≈ day ${Math.round((p.deg / 360) * M.SYNODIC_DAYS)}`)}</small></div>`).join('')}</div>
-          <p class="dex-hint">${T('灰色的格子：先看看形狀，再去找月亮要走到哪裡才會變成這樣。', 'Grey boxes: look at the shape, then find where the Moon must go to look like that.')}</p></div>
+          <div class="row album">${M.PHASES.map((p) => `<div class="${album.includes(p.id) ? 'got' : 'locked'}${ob.fresh === p.id ? ' fresh' : ''}"><canvas width="96" height="96" data-ph="${p.id}" aria-hidden="true"></canvas><b>${album.includes(p.id) ? L(PH[p.id].name) : '？'}</b><small>${T(`約第 ${Math.round((p.deg / 360) * M.SYNODIC_DAYS)} 天`, `≈ day ${Math.round((p.deg / 360) * M.SYNODIC_DAYS)}`)}</small></div>`).join('')}</div></div>
         <ul class="missions" aria-label="${T('任務', 'Missions')}">
-          <li id="ms-0">${T('猜對：滿月時月亮在哪裡', 'Guess where the Moon is at full Moon')}</li><li id="ms-1">${T('拍到新月、上弦月、滿月、下弦月', 'Photograph new, first quarter, full and last quarter')}</li><li id="ms-2">${T('8 種月相全部收齊', 'Collect all 8 phases')}</li>
+          <li class="${guessed ? 'done' : ''}">${T('猜對：滿月時月亮在哪裡', 'Guess where the Moon is at full Moon')}</li>
+          <li class="${album.length >= M.PHASES.length ? 'done' : ''}">${T('8 種月相都交過貨', 'Deliver all 8 phases')}<em>${album.length} / 8</em></li>
+          <li class="${shiftBest >= 1 ? 'done' : ''}">${T('一個晚上交完 8 張訂單', 'Finish all 8 orders in one night')}<em>${shiftBest ? starStr(shiftBest) : ''}</em></li>
         </ul>`;
       panel.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => guess(+b.dataset.q); });
       panel.querySelectorAll('[data-ph]').forEach((cv) => { const g = cv.getContext('2d'); g.clearRect(0, 0, 96, 96); moonDisc(g, 48, 48, 42, 0, M.phase(cv.dataset.ph).deg * D); });
-      $('#next')?.addEventListener('click', () => setTab('spin'));
-      $('#reset')?.addEventListener('click', resetAlbum);
+      const oc = $('#ordcv'); if (oc && want) { const g = oc.getContext('2d'); g.clearRect(0, 0, 96, 96); moonDisc(g, 48, 48, 42, 0, M.phase(want).deg * D); }
+      $('#shift')?.addEventListener('click', startShift);
       for (const [id, dir] of [['back', -1], ['fwd', 1]]) $(`#${id}`)?.addEventListener('click', () => nudge(dir));
-      $('#ms-0').classList.toggle('done', guessed); $('#ms-1').classList.toggle('done', allMain()); $('#ms-2').classList.toggle('done', done);
       phaseKey = ''; updatePhase();
-    } else {
-      const st = sp.stage, turnsNow = fmt1(Math.abs(M.turns(sp.spin)));
-      panel.innerHTML = `${talk}
-        ${st === 'ready' ? `<button class="cta" id="go" type="button">▶ ${T('出發！', 'Go!')}</button>` : ''}
-        ${st === 'run' ? `<div class="pair spin"><button class="ghost big" id="ccw" type="button" aria-label="${T('逆時針轉', 'Spin anticlockwise')}">⟲ ${T('轉', 'Spin')}</button><button class="ghost big" id="cw" type="button" aria-label="${T('順時針轉', 'Spin clockwise')}">⟳ ${T('轉回來', 'Back')}</button></div><p class="tip">${T('按住按鈕會一直轉；也可以直接轉畫面上的轉盤，或用鍵盤 ← →。', 'Hold a button to keep turning, or turn the wheel on the picture, or use ← → on a keyboard.')}</p>` : ''}
-        ${st === 'fail' ? `<div class="result bad"><div class="head"><span class="big">${OUTS[sp.out][0]}</span><h3>${T('被看到背面了！', 'The far side showed!')}${sp.fresh ? `<span class="new">${T('新紀錄', 'New result')}</span>` : ''}<small>${L(OUTS[sp.out][1])}・${T(`月亮自己轉了 ${turnsNow} 圈`, `the Moon spun ${turnsNow} times`)}</small></h3></div></div>
-          <button class="cta" id="retry" type="button">⟲ ${T('再試一次', 'Try again')}</button>` : ''}
-        ${st === 'win' || st === 'real' ? `<div class="result"><div class="head"><span class="big">🌕</span><h3>${T('繞一整圈，只露出正面！', 'A whole trip, face only!')}${sp.fresh === 'lock' ? `<span class="new">${T('過關！', 'Cleared!')}</span>` : ''}<small>${T('月亮的同步自轉', "The Moon's matched spin")}</small></h3></div>
-          <p>${T(`月亮繞地球 <b class="tall">1 圈</b>，自己也轉了差不多 <b class="tall">1 圈</b>。真的月亮：繞地球一圈大約 ${M.SIDEREAL_DAYS} 天，自轉一圈也是大約 ${M.SIDEREAL_DAYS} 天，所以我們<b>永遠只看到同一面</b>。`, `The Moon went round <b class="tall">once</b> and spun about <b class="tall">once</b> too. The real Moon takes about ${M.SIDEREAL_DAYS} days to go round the Earth and about ${M.SIDEREAL_DAYS} days to spin once, so we <b>always see the same side</b>.`)}</p>
-          <p class="real">🏃 ${T(`<b>離家出走的祕密：</b>月亮每年離地球遠大約 <b>${M.RECEDE_CM} 公分</b>，差不多是你的指甲一年長的長度。科學家用雷射打到阿波羅太空人留在月亮上的鏡子，量出來的。`, `<b>The leaving-home secret:</b> the Moon moves about <b>${M.RECEDE_CM} cm</b> farther from Earth every year, about as much as your fingernails grow in a year. Scientists measured it by bouncing lasers off mirrors left on the Moon by Apollo astronauts.`)}</p>
-          ${st === 'real' ? `<p class="days" id="m-days">${realText()}</p>` : ''}</div>
-          <button class="cta next" id="real" type="button">${st === 'real' ? `■ ${T('停下來', 'Stop')}` : `🌙 ${T('看真的月亮怎麼轉', 'Watch the real Moon')}`}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>` : ''}
-        <div class="dex"><h3>${T('實驗紀錄', 'Results')}<span>${results.length} / 3</span></h3>
-          <div class="row three">${['slow', 'fast', 'lock'].map((k) => `<div class="${results.includes(k) ? 'got' : 'locked'}${sp.fresh === k ? ' fresh' : ''}"><span class="big">${results.includes(k) ? OUTS[k][0] : '❔'}</span><span>${L(OUTS[k][1])}</span></div>`).join('')}</div>
-          <p class="dex-hint">${T('三種都試試看：不轉、轉太快，還有剛剛好。', 'Try all three: no spin, too fast and just right.')}</p></div>`;
-      $('#go')?.addEventListener('click', start);
-      $('#retry')?.addEventListener('click', retry);
-      $('#real')?.addEventListener('click', () => real());
-      for (const [id, dir] of [['ccw', 1], ['cw', -1]]) {
-        const b = $(`#${id}`); if (!b) continue;
-        b.onpointerdown = (e) => { e.preventDefault(); ac(); sp.hold = dir; b.setPointerCapture?.(e.pointerId); };
-        b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { sp.hold = 0; };
-        b.onclick = (e) => { if (e.detail === 0) twist(dir * 8 * D); };
-        b.oncontextmenu = (e) => e.preventDefault();
-      }
-      spinKey = ''; updateSpin();
     }
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
     placeSpots(true);
   }
-  let phaseKey = '', spinKey = '';
+  function bindHold(el, set) {
+    if (!el) return;
+    const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
+    const off = () => { set(false); el.classList.remove('down'); };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); e.stopPropagation(); set(true); el.classList.add('down'); } });
+    el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); off(); } });
+  }
+  let phaseKey = '', lockKey = '';
+  function updateLock() {
+    if (tab !== 'lock' || !$('#talk')) return;
+    const talk = lockTalk(), h = holding() && lk.stage === 'run';
+    const key = `${talk}|${h}`;
+    if (key === lockKey) return; lockKey = key;
+    if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
+    $('#spinbtn')?.classList.toggle('on', h);
+    const lv = lvNow();
+    canvas?.setAttribute('aria-label', T(`從太空往下看：月亮繞著地球走，箭頭是月亮的臉朝的方向。第 ${lk.lv + 1} 關${L(LEVEL_TEXT[lv.id].name)}，繞了 ${Math.round(M.progress(lk.s, lv) * 100)}%，臉偏了 ${Math.round(Math.abs(lk.s.d) / D)} 度。`, `Seen from space: the Moon goes round the Earth and the arrow shows where its face points. Level ${lk.lv + 1}, ${L(LEVEL_TEXT[lv.id].name)}: ${Math.round(M.progress(lk.s, lv) * 100)}% of the way, face off by ${Math.round(Math.abs(lk.s.d) / D)} degrees.`));
+  }
   function updatePhase() {
     if (tab !== 'phase' || !$('#m-lit')) return;
-    const talk = phaseTalk(), pct = Math.round(M.litFraction(ph.e) * 100), key = `${talk}|${pct}`;
+    const bar = $('#ordbar'); if (bar && ob.stage === 'run') { const k = clamp(ob.left / ob.total, 0, 1); bar.style.width = `${k * 100}%`; bar.className = k > 0.5 ? '' : k > 0.25 ? 'mid' : 'low'; }
+    const talk = phaseTalk(), pct = Math.round(M.litFraction(ob.e) * 100), key = `${talk}|${pct}`;
     if (key === phaseKey) return; phaseKey = key;
     if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
     $('#m-lit').innerHTML = `${pct}<small>%</small>`;
     $('#m-litbar').style.width = `${pct}%`;
-    const p = M.nearest(ph.e);
-    canvas?.setAttribute('aria-label', T(`從太空往下看：太陽在左邊，月亮在地球的${['左邊（太陽那邊）', '下面', '右邊（背對太陽）', '上面'][Math.round(ph.e / (Math.PI / 2)) % 4]}。從地球看是${PH[p.id].name[0]}，亮的部分 ${pct}%。`, `Seen from space: the Sun is on the left and the Moon is ${['left of Earth, toward the Sun', 'below Earth', 'right of Earth, away from the Sun', 'above Earth'][Math.round(ph.e / (Math.PI / 2)) % 4]}. From Earth it is a ${PH[p.id].name[1].toLowerCase()}, ${pct}% lit.`));
-  }
-  function updateSpin() {
-    if (tab !== 'spin' || !$('#talk')) return;
-    const talk = spinTalk();
-    if (talk === spinKey) return; spinKey = talk;
-    $('#talk').innerHTML = talk;
-    canvas?.setAttribute('aria-label', T('從太空往下看：月亮繞著地球走，箭頭是月亮的臉朝的方向；右邊的望遠鏡是地球上的人看到的月亮，下面是控制月亮自轉的轉盤。', "Seen from space: the Moon goes round the Earth and the arrow shows where its face points. The telescope shows the Moon as seen from Earth, and the wheel below spins the Moon."));
+    const p = M.nearest(ob.e);
+    canvas?.setAttribute('aria-label', T(`從太空往下看：太陽在左邊，月亮在地球的${['左邊（太陽那邊）', '下面', '右邊（背對太陽）', '上面'][Math.round(ob.e / (Math.PI / 2)) % 4]}。從地球看是${PH[p.id].name[0]}，亮的部分 ${pct}%。`, `Seen from space: the Sun is on the left and the Moon is ${['left of Earth, toward the Sun', 'below Earth', 'right of Earth, away from the Sun', 'above Earth'][Math.round(ob.e / (Math.PI / 2)) % 4]}. From Earth it is a ${PH[p.id].name[1].toLowerCase()}, ${pct}% lit.`));
   }
   function placeSpots(force) {
     QUIZ.forEach((deg) => {
       const el = $(`#s-${deg}`); if (!el) return;
-      el.hidden = tab !== 'phase' || guessed || ph.wrong.includes(deg) || !!ph.anim;
+      el.hidden = tab !== 'phase' || guessed || ob.wrong.includes(deg) || !!ob.anim;
       if (el.hidden && !force) return;
-      const G = geo(), [dx, dy] = M.moonPos(deg * D, G.R);
+      const G = GEO.phase[mode], [dx, dy] = M.moonPos(deg * D, G.R);
       el.style.left = `${sx(G.E[0] + dx)}px`; el.style.top = `${sy(G.E[1] + dy)}px`;
     });
   }
   function setTab(next) {
     if (tab === next) return;
-    tab = next; stopRoar(); sp.hold = 0; drag = null; $('#float').replaceChildren();
+    if (lk.stage === 'run') resetRun();
+    if (ob.stage === 'run') ob.stage = 'ready';
+    tab = next; stopRoar(); drag = null; parts.length = 0; $('#float').replaceChildren();
+    lk.held = { btn: false, cv: false, key: false };
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     renderPanel();
     if (matchMedia('(max-width: 860px)').matches) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -614,11 +850,11 @@
         <section class="hero">
           <p class="eyebrow">🎧 ${T(C.podcast.ep, 'Curiosity · Solar System 2')} · ${T('好奇號登月', 'The Curiosity lands on the Moon')}</p>
           <h1>${T('月亮的<em>變臉秀</em>和<em>看不到的背面</em>', "The Moon's <em>changing face</em> and its <em>hidden side</em>")}</h1>
-          <p class="sub">${T('拖著月亮繞地球走，看它怎麼一下圓、一下彎；再讓它一邊繞、一邊轉，守住永遠看不到的背面。', 'Walk the Moon around the Earth to see why it changes shape, then make it spin as it goes and keep its far side hidden.')}</p>
+          <p class="sub">${T('按住按鈕讓月亮自轉，繞地球一整圈都不能讓地球看到背面；再到天文台接訂單，在時間內把月亮拖到對的月相。', 'Hold the button to spin the Moon and never let Earth see its far side; then take orders at the observatory and drag the Moon to the right phase in time.')}</p>
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
-          <button type="button" role="tab" data-tab="phase" aria-selected="${tab === 'phase'}"><span class="n">1</span><span class="t">🌗 ${T('月亮變臉秀', 'Moon face show')}<small>${T('收集八種月相', 'Collect eight phases')}</small></span></button>
-          <button type="button" role="tab" data-tab="spin" aria-selected="${tab === 'spin'}"><span class="n">2</span><span class="t">🙈 ${T('看不到的背面', 'The hidden side')}<small>${T('一邊繞、一邊轉', 'Orbit and spin')}</small></span></button>
+          <button type="button" role="tab" data-tab="lock" aria-selected="${tab === 'lock'}"><span class="n">1</span><span class="t">🙈 ${T('守住背面', 'Hide the far side')}<small>${T('月亮繞、你來轉', 'It orbits, you spin it')}</small></span></button>
+          <button type="button" role="tab" data-tab="phase" aria-selected="${tab === 'phase'}"><span class="n">2</span><span class="t">🔭 ${T('月相天文台', 'Moon-phase observatory')}<small>${T('限時接訂單', 'Orders against the clock')}</small></span></button>
         </div>
         <div class="lab">
           <section class="stage" aria-label="${T('太陽、地球和月亮', 'Sun, Earth and Moon')}">
@@ -633,10 +869,11 @@
         <section class="why">
           <h2>${T('月亮的三個祕密', 'Three Moon secrets')}</h2>
           <div class="steps">
-            <article><div class="ico">💡</div><h3>${T('月亮自己不會發光', 'The Moon makes no light')}</h3><p>${T('月光其實是月亮反射的太陽光。月亮永遠有一半被太陽照亮，我們看到它「變臉」，只是那亮的一半有多少朝著地球。', 'Moonlight is really sunlight bouncing off the Moon. Half of the Moon is always lit by the Sun; its “changing face” is just how much of that lit half is turned toward Earth.')}</p></article>
-            <article><div class="ico">🙈</div><h3>${T('永遠看不到的背面', 'The side we never see')}</h3><p>${T(`月亮繞地球一圈大約 ${M.SIDEREAL_DAYS} 天，自己轉一圈也是大約 ${M.SIDEREAL_DAYS} 天，所以永遠同一面朝著地球。背面直到 1959 年才第一次被太空船拍到：那裡坑坑洞洞，幾乎沒有暗暗的「海」。`, `The Moon takes about ${M.SIDEREAL_DAYS} days to go round the Earth and about ${M.SIDEREAL_DAYS} days to spin once, so the same side always faces us. The far side was first photographed by a spacecraft in 1959: it is covered in craters, with hardly any dark “seas”.`)}</p></article>
-            <article><div class="ico">🏃</div><h3>${T('每年離家出走一點點', 'Leaving home, bit by bit')}</h3><p>${T(`月亮每年離地球遠大約 ${M.RECEDE_CM} 公分，差不多是指甲一年長的長度。阿波羅 11 號的太空人在月亮上放了反射鏡，科學家從地球打雷射過去，量光來回的時間，就知道月亮有多遠。`, `The Moon drifts about ${M.RECEDE_CM} cm farther from Earth each year, about as much as a fingernail grows. Apollo 11 astronauts left a mirror on the Moon; scientists fire lasers at it from Earth and time the light's round trip to measure the distance.`)}</p></article>
+            <article><div class="ico">🙈</div><h3>${T('轉得剛剛好', 'Spinning just right')}</h3><p>${T(`月亮不是不轉！它繞地球一圈大約 ${M.SIDEREAL_DAYS} 天，自己轉一圈也是大約 ${M.SIDEREAL_DAYS} 天，所以永遠同一面朝著地球，這叫<b>潮汐鎖定</b>。軌道有一點橢圓，臉會左右晃一點點，前前後後總共看得到大約 ${M.SEEN_PCT}% 的月面。`, `The Moon does spin! It takes about ${M.SIDEREAL_DAYS} days to go round the Earth and about ${M.SIDEREAL_DAYS} days to spin once, so the same side always faces us. This is called <b>tidal locking</b>. Its orbit is slightly oval, so the face wobbles a little and over time we can see about ${M.SEEN_PCT}% of the Moon.`)}</p></article>
+            <article><div class="ico">📡</div><h3>${T('背面怎麼打電話回家', 'Phoning home from the far side')}</h3><p>${T('背面永遠背對地球，無線電傳不過來。2018 年，鵲橋中繼衛星先飛到月亮後面；2019 年 1 月 3 日，嫦娥四號成為第一艘降落在背面的太空船，照片就靠鵲橋傳回地球。', 'The far side never faces Earth, so radio cannot reach it directly. In 2018 the Queqiao relay satellite went out behind the Moon, and on 3 January 2019 Chang’e 4 became the first spacecraft to land on the far side, sending its pictures home through Queqiao.')}</p></article>
+            <article><div class="ico">💡</div><h3>${T('月亮自己不會發光', 'The Moon makes no light')}</h3><p>${T(`月光是月亮反射的太陽光。月亮永遠有一半被太陽照亮，我們看到它「變臉」，只是那亮的一半有多少朝著地球；一輪大約 ${M.SYNODIC_DAYS} 天。`, `Moonlight is sunlight bouncing off the Moon. Half of the Moon is always lit; its “changing face” is how much of that lit half is turned toward Earth. One round takes about ${M.SYNODIC_DAYS} days.`)}</p></article>
           </div>
+          <p class="more">${T(`還有一個祕密：月亮每年離地球遠大約 ${M.RECEDE_CM} 公分，差不多是指甲一年長的長度。科學家用雷射打到阿波羅太空人留在月亮上的反射鏡，量光來回的時間，才知道的。`, `One more secret: the Moon drifts about ${M.RECEDE_CM} cm farther from Earth every year, about as much as a fingernail grows. Scientists found out by bouncing lasers off mirrors that Apollo astronauts left on the Moon.`)}</p>
         </section>
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
@@ -651,38 +888,51 @@
       </main>
       <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
-    canvas = $('#scene'); ctx = canvas.getContext('2d'); phaseKey = ''; spinKey = '';
+    canvas = $('#scene'); ctx = canvas.getContext('2d'); phaseKey = ''; lockKey = '';
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };
     $('#en').onclick = () => { if (!lang) { lang = 1; render(); } };
     document.querySelectorAll('[role=tab]').forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
     $('#sound').onclick = () => { if (audio.on) stopRoar(); audio.on = !audio.on; $('#sound').textContent = audio.on ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', audio.on); if (audio.on) pop(600, 0.1); };
     QUIZ.forEach((deg) => { $(`#s-${deg}`).onclick = () => guess(deg); });
     canvas.onpointerdown = (e) => {
-      const [x, y] = toWorld(e), G = geo();
-      if (tab === 'phase') {
-        if (!guessed) { if (!ph.anim) tone('sine', 300, 240, 0.12, 0.08); return; }   // 先猜，才能拖
-        if (phaseDone()) return;
-        ac(); drag = { tab }; canvas.setPointerCapture(e.pointerId); moveMoon(M.angleOf(x - G.E[0], y - G.E[1]));
-      } else {
-        if (sp.stage === 'win' || sp.stage === 'fail' || sp.stage === 'real') return;
-        ac(); drag = { tab, a: Math.atan2(y - G.W.y, x - G.W.x) }; canvas.setPointerCapture(e.pointerId);
+      if (tab === 'lock') {
+        if (lk.stage === 'ready') { startRun(); return; }
+        if (lk.stage === 'run' && !lk.demo) { ac(); lk.held.cv = true; try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } }
+        return;
       }
+      const [x, y] = toWorld(e), G = geo();
+      if (!guessed) { if (!ob.anim) tone('sine', 300, 240, 0.12, 0.08); return; }   // 先猜，才能拖
+      ac(); drag = { tab }; try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } moveMoon(M.angleOf(x - G.E[0], y - G.E[1]));
     };
     canvas.onpointermove = (e) => {
-      if (!drag || drag.tab !== tab) return;
+      if (!drag || drag.tab !== tab || tab !== 'phase') return;
       const [x, y] = toWorld(e), G = geo();
-      if (tab === 'phase') moveMoon(M.angleOf(x - G.E[0], y - G.E[1]));
-      else { const a = Math.atan2(y - G.W.y, x - G.W.x); twist(-M.wrap(a - drag.a)); drag.a = a; }
+      moveMoon(M.angleOf(x - G.E[0], y - G.E[1]));
     };
-    canvas.onpointerup = canvas.onpointercancel = () => { drag = null; if (tab === 'phase') ph.lastMove = Math.min(ph.lastMove, time); };
+    canvas.onpointerup = canvas.onpointercancel = () => { drag = null; lk.held.cv = false; };
     canvas.onkeydown = (e) => {
       const k = e.key;
-      if (tab === 'phase') { if (k === 'ArrowRight' || k === 'ArrowUp') { nudge(1 / 3); e.preventDefault(); } else if (k === 'ArrowLeft' || k === 'ArrowDown') { nudge(-1 / 3); e.preventDefault(); } }
-      else if (k === 'ArrowLeft') { twist(8 * D); e.preventDefault(); } else if (k === 'ArrowRight') { twist(-8 * D); e.preventDefault(); } else if ((k === ' ' || k === 'Enter') && sp.stage === 'ready') { start(); e.preventDefault(); }
+      if (tab === 'phase') {
+        if (k === 'ArrowRight' || k === 'ArrowUp') { nudge(1 / 3); e.preventDefault(); } else if (k === 'ArrowLeft' || k === 'ArrowDown') { nudge(-1 / 3); e.preventDefault(); }
+        else if (k === 'Enter' && guessed && ob.stage !== 'run') { startShift(); e.preventDefault(); }
+      }
     };
     new ResizeObserver(resize).observe(canvas);
     resize(); renderPanel();
   }
+  // 鍵盤（守住背面）：空白鍵或 ↑ 按住讓月亮轉；Enter 出發／再試
+  const K_SPIN = [' ', 'ArrowUp', 'w', 'W'];
+  window.addEventListener('keydown', (e) => {
+    if (tab !== 'lock' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, onBody = t === document.body || t === canvas;
+    if (lk.stage === 'run' && !lk.demo) {
+      if (t.closest && t.closest('a, summary, [role=tab], .switch, [data-lv], [data-rec]')) return;
+      if (K_SPIN.includes(e.key)) { lk.held.key = true; e.preventDefault(); }
+    } else if (lk.stage === 'ready' && onBody && (e.key === ' ' || e.key === 'Enter')) { startRun(); e.preventDefault(); }
+    else if (lk.stage === 'fail' && onBody && e.key === 'Enter') { retry(); e.preventDefault(); }
+  });
+  window.addEventListener('keyup', (e) => { if (K_SPIN.includes(e.key)) lk.held.key = false; });
+  window.addEventListener('blur', () => { lk.held = { btn: false, cv: false, key: false }; });
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
@@ -690,12 +940,14 @@
       const target = geo().view, k = reduce ? 1 : 1 - Math.exp(-dt * 6);
       for (const key of ['x0', 'x1', 'y0', 'y1']) view[key] += (target[key] - view[key]) * k;
       fit(); shake = Math.max(0, shake - dt);
-      if (tab === 'phase') { stepPhase(dt); drawPhase(); } else { stepSpin(dt); drawSpin(); }
+      world();
+      if (tab === 'lock') { stepLock(dt); drawLock(); } else { stepPhase(dt); drawPhase(); }
       screen(); placeSpots();
     }
     requestAnimationFrame(frame);
   }
+  if (cleared.length) lk.lv = unlockedLevel();
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__moonface = { ph, sp, M, guess, moveMoon, nudge, snap, resetAlbum, start, twist, retry, real, setTab, geo, get album() { return album; }, get guessed() { return guessed; }, get results() { return results; }, get cam() { return cam; }, get mode() { return mode; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__moonface = { lk, ob, M, startRun, retry, demo, selectLevel, finish, setTab, guess, moveMoon, nudge, startShift, deliver, missOrder, geo, hints, play(i) { if (i !== undefined) lk.lv = i; resetRun(); lk.auto = true; startRun(); }, hold(on) { lk.held.btn = !!on; }, get album() { return album; }, get guessed() { return guessed; }, get records() { return records; }, get cleared() { return cleared; }, get best() { return best; }, get cam() { return cam; }, get mode() { return mode; } };
 })();

@@ -40,7 +40,7 @@ const PREP = {
   sunmaze: async (p) => { await p.evaluate(() => window.__sunmaze.fuse()); await p.waitForTimeout(2600); for (let i = 0; i < 6; i++) { await p.evaluate(() => window.__sunmaze.hopOut()); await p.waitForTimeout(700); } await p.waitForTimeout(500); },
   hotplanet: async (p) => { await p.evaluate(() => window.__hotplanet.play(3)); await p.waitForFunction(() => window.__hotplanet.vn.stage === 'alive', null, { timeout: 30000 }); await p.waitForTimeout(1800); },
   marsrover: async (p) => { await p.evaluate(() => localStorage.setItem('kidsci-marsrover-stars', '[3,3,0]')); await p.reload({ waitUntil: 'networkidle' }); await p.waitForFunction(() => window.__marsrover); await p.evaluate(() => { __marsrover.pickLevel(2); __marsrover.program(['L', 'F', 'F', 'F', 'F', 'R', 'F', 'F', 'F', 'L', 'F', 'F', 'R', 'F', 'F', 'F', 'F', 'S']); }); await p.waitForTimeout(1200); },
-  moonface: async (p) => { await p.evaluate(() => window.__moonface.guess(180)); await p.waitForTimeout(1500); await p.evaluate(() => { const m = window.__moonface; for (const id of ['new', 'wxc', 'fq', 'wxg', 'full']) { const ph = m.M.phase(id); m.moveMoon(ph.deg * Math.PI / 180); m.snap(ph); } m.moveMoon(115 * Math.PI / 180); }); await p.waitForTimeout(2000); },
+  moonface: async (p) => { await p.evaluate(() => window.__moonface.play(3)); await p.waitForTimeout(6000); },
   spotid: async (p) => { await p.evaluate(() => { const g = window.__spotid; g.pick('ws1'); g.hint(); }); await p.waitForTimeout(700); },
   filter: async (p) => { await p.evaluate(() => { const g = window.__whaleshark; g.moveTo(-40); g.toggleMouth(); }); await p.waitForTimeout(2600); },
   barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },

@@ -160,8 +160,8 @@ window.CATALOG=[
       "The Moon's changing face and its hidden side"
     ],
     "question": [
-      "月亮為什麼一下圓、一下彎？我們為什麼永遠看不到月亮的背面？拖著月亮繞地球走一圈，再讓它一邊繞一邊轉，就知道了！",
-      "Why does the Moon change shape, and why do we never see its far side? Walk the Moon around the Earth, then make it spin as it goes, and find out!"
+      "月亮為什麼一下圓、一下彎？我們為什麼永遠看不到月亮的背面？讓月亮一邊繞地球一邊轉、守住背面，再到天文台把月亮拖到對的月相，就知道了！",
+      "Why does the Moon change shape, and why can we never see its far side? Spin the Moon as it circles Earth to keep its far side hidden, then drag it into the right phase at the observatory to find out!"
     ],
     "href": "../moonface/",
     "topic": "space",

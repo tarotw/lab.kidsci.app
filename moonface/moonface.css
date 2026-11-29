@@ -301,6 +301,59 @@ body { background: radial-gradient(ellipse at 10% -10%, #2a2a5a 0, transparent 5
 }
 @media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
 
+/* ---------- 守住背面（遊戲） ---------- */
+@media (min-width: 861px) { #scene { height: clamp(400px, calc(100vh - 330px), 640px); } }
+.cta.hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.cta.spinbtn { min-height: 76px; font-size: 22px; background: linear-gradient(180deg, #ffe58a, #f4c26f); color: #2a1a06; box-shadow: 0 6px 0 #9a6b15, 0 12px 22px #0007; }
+.cta.spinbtn.down, .cta.spinbtn.on { transform: translateY(4px); box-shadow: 0 2px 0 #9a6b15, 0 0 26px #ffd75a; filter: brightness(1.12); }
+.cta.spinbtn:disabled { opacity: .5; cursor: default; }
+.keys { margin: -4px 2px 0; font-size: 13px; color: var(--muted); }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 72px; padding: 6px 3px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 24px; line-height: 1.1; }
+.levels button .st { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 1px; min-height: 14px; }
+.levels button[aria-pressed=true] { border-color: var(--gold); background: linear-gradient(180deg, #3a3016, #22243a); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.result .stars, .badge .stars { display: block; color: var(--gold); font-size: 22px; letter-spacing: 3px; }
+.dex .row.recs { grid-template-columns: repeat(4, 1fr); }
+.dex .recs button { font-size: 11.5px; min-height: 88px; }
+.dex .recs button b { font-size: 11.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 26px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+.why .more { margin: 14px 2px 0; font-size: 15px; color: var(--muted); }
+.steps p b { color: var(--gold); }
+/* ---------- 月相天文台 ---------- */
+.order { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; border: 2px solid var(--gold); background: linear-gradient(120deg, #3a2f16, #1d2436); animation: slidein .3s ease-out; }
+.order canvas { width: 64px; height: 64px; flex: none; }
+.order .o-body { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.order b { font-size: 18px; line-height: 1.3; }
+.order .bar { display: block; height: 12px; border-radius: 8px; background: #0b1626; overflow: hidden; }
+.order .bar i { display: block; height: 100%; width: 100%; border-radius: 8px; background: #5be28a; }
+.order .bar i.mid { background: #ffc34d; }
+.order .bar i.low { background: #ff6b5a; }
+.order .lives { font-size: 16px; letter-spacing: 2px; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #f4c26f88; background: linear-gradient(120deg, #3a2a10, #1d2436); animation: slidein .35s ease-out; flex-wrap: wrap; }
+.badge .big { font-size: 40px; line-height: 1; }
+.badge b { font-size: 19px; color: var(--gold); }
+.missions li em { margin-left: auto; font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; font-size: 14px; }
+@media (max-width: 860px) {
+  .cta.spinbtn { min-height: 70px; font-size: 20px; }
+  .keys { display: none; }
+  .order canvas { width: 54px; height: 54px; }
+}
+@media (max-width: 380px) {
+  .levels button { font-size: 11.5px; }
+  .dex .recs button { font-size: 10.5px; }
+}
+
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
 @media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }
