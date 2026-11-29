@@ -251,14 +251,67 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 }
 
 /* ---------- 板塊實驗 ---------- */
-#scene { touch-action: pan-y pinch-zoom; cursor: grab; }
-#scene:active { cursor: grabbing; }
+#scene { cursor: pointer; }
+#scene:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+@media (min-width: 861px) { #scene { height: clamp(400px, calc(100vh - 300px), 640px); } }
 .pick button .ico { letter-spacing: 0; font-size: 21px; }
+.pick legend i { font-style: normal; }
 .dex .row.six { grid-template-columns: repeat(6, 1fr); gap: 5px; }
 .dex .row.six button { font-size: 10.5px; min-height: 72px; padding: 5px 1px; }
 .dex .row.six button svg { width: 36px; height: 36px; }
 .slider label { line-height: 1.45; margin-bottom: 0; }
 @media (max-width: 380px) { .dex .row.six { grid-template-columns: repeat(3, 1fr); } }
+
+/* 板塊任務 */
+.mission { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1.5px dashed #ffb45c99; background: linear-gradient(120deg, #2e2214, #1a2334); }
+.mission .big { font-size: 36px; line-height: 1; flex: none; }
+.mission small { display: block; font-size: 12.5px; color: var(--muted); }
+.mission b { display: block; font-size: 17px; line-height: 1.35; color: #fff3d6; }
+.cta.hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; min-height: 78px; font-size: 22px; }
+.cta.hold.down, .cta.hold.on { transform: translateY(4px); box-shadow: 0 2px 0 #9a3415, 0 0 26px #ffb45c; filter: brightness(1.15); }
+.cta.hold:disabled, .cta.duck:disabled { opacity: .5; cursor: default; }
+.cta.duck { background: linear-gradient(180deg, #b8e4ff, #6fb8ea); color: #06203a; box-shadow: 0 6px 0 #2a6a9a, 0 12px 22px #0007; font-size: 21px; min-height: 60px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cta.duck:active { box-shadow: 0 2px 0 #2a6a9a; }
+.cta.duck.alert { background: linear-gradient(180deg, #ffb0a4, #ff5d48); color: #2a0703; box-shadow: 0 6px 0 #8f2416, 0 0 30px #ff6a4d; animation: alertpulse .3s ease-in-out infinite alternate; }
+@keyframes alertpulse { from { filter: brightness(1); transform: scale(1); } to { filter: brightness(1.2) saturate(1.3); transform: scale(1.03); } }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
+.stars { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: middle; }
+.stars i { font-style: normal; font-size: 22px; color: #ffffff33; line-height: 1; }
+.stars i.on { color: var(--gold); text-shadow: 0 0 10px #ffd34d88; animation: starpop .5s ease-out both; }
+.stars i.on:nth-child(2) { animation-delay: .15s; } .stars i.on:nth-child(3) { animation-delay: .3s; }
+.result .head .big { font-size: 42px; line-height: 1; flex: none; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 66px; padding: 6px 2px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.2; text-align: center;
+}
+.levels button .big { font-size: 22px; line-height: 1.1; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button i { font-style: normal; color: var(--gold); font-size: 10.5px; letter-spacing: -1px; }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.dex .row.recs { grid-template-columns: repeat(3, 1fr); }
+.dex .recs button { font-size: 11.5px; min-height: 84px; }
+.dex .recs button b { font-size: 11.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 26px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #f4c26f88; background: linear-gradient(120deg, #3a2a10, #1d2436); animation: slidein .35s ease-out; }
+.badge .big { font-size: 40px; line-height: 1; }
+.badge b { font-size: 19px; color: var(--gold); }
+.badge span:last-child { color: var(--muted); font-size: 14px; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+@media (max-width: 860px) {
+  .keys { display: none; }
+  .cta.hold { min-height: 70px; font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .levels button { font-size: 11px; }
+  .dex .recs button { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cta.duck.alert, .stars i.on { animation: none; } }
 
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }

@@ -23,7 +23,7 @@
 - **C 偏模擬器（拖一拖看數字），主玩法要重做**：gasrise、plates、hotplanet。
 
 修正批次（一次一批）：
-- [ ] **G1**：gasrise、plates、hotplanet（C 級，第一個分頁重做成真正的遊戲）
+- [x] **G1**：gasrise、plates、hotplanet（C 級，第一個分頁重做成真正的遊戲）— 2026-11-29 完成：泡泡快逃！、板塊任務、冰火探測車
 - [ ] **G2**：seisloc、dinotrack、atmos、moonface、minimoon（B 級）
 - [ ] **G3**：spotid、kingcrab、dinotime、starlight、penplanet（B 級）
 
