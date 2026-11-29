@@ -874,11 +874,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -911,15 +911,15 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${T('好奇號・太陽系 第 7、8 集', 'Curiosity · Solar System episodes 7 and 8')}</h2>
-            <p>${T('這個實驗來自《科學好好聽：好奇號・宇宙大冒險》這兩集：第 7 集〈好奇號闖木星！窗外空空的小行星帶，和一片鬆餅大紅斑〉，第 8 集〈好奇號訪土星！會下雨的呼拉圈，降落甲烷湖邊的泰坦〉。小可和小博還去看了木衛埃歐的火山、土星北極的六邊形雲、噴水的恩克拉多斯和泰坦的甲烷湖。', 'This lab goes with two episodes of Science Good Listen: Curiosity\'s Space Adventures. Episode 7, “The Curiosity storms Jupiter! An empty asteroid belt and a pancake Great Red Spot”, and episode 8, “The Curiosity visits Saturn! A hula hoop that rains, and landing by Titan\'s methane lakes”. Xiao Ke and Xiao Bo also visit the volcanoes of Io, the hexagon cloud over Saturn\'s north pole, spraying Enceladus and Titan\'s methane lakes.')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽：好奇號・宇宙大冒險》這兩集：第 7 集〈好奇號闖木星！窗外空空的小行星帶，和一片鬆餅大紅斑〉，第 8 集〈好奇號訪土星！會下雨的呼拉圈，降落甲烷湖邊的泰坦〉。小可和小博還去看了木衛埃歐的火山、土星北極的六邊形雲、噴水的恩克拉多斯和泰坦的甲烷湖。', 'This experiment game goes with two episodes of Science Good Listen: Curiosity\'s Space Adventures. Episode 7, “The Curiosity storms Jupiter! An empty asteroid belt and a pancake Great Red Spot”, and episode 8, “The Curiosity visits Saturn! A hula hoop that rains, and landing by Titan\'s methane lakes”. Xiao Ke and Xiao Bo also visit the volcanoes of Io, the hexagon cloud over Saturn\'s north pole, spraying Enceladus and Titan\'s methane lakes.')}</p>
             <div class="links"><a class="link-btn" href="https://play.kidsci.app/ep/hs7/">${T('到宇宙島的行星島聽第 7 集', 'Listen to episode 7 on Planet Island')}</a><a class="link-btn alt" href="${C.podcast.url}">${T('到宇宙島的行星島聽第 8 集', 'Listen to episode 8 on Planet Island')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d');
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };

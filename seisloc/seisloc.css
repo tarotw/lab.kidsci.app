@@ -271,3 +271,7 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 .st input[type=range][hidden] { display: none; }
 #scene { height: clamp(400px, calc(100vh - 250px), 640px); }
 @media (max-width: 860px) { #scene { height: clamp(260px, 46vh, 440px); } .seis { height: 46px; } }
+
+/* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
+.topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
+@media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }

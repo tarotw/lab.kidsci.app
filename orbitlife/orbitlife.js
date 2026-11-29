@@ -913,11 +913,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -951,15 +951,15 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${C.podcast.ep}｜${L(C.podcast.title)}</h2>
-            <p>${T('這個實驗來自《科學好好聽》這一集：太空人怎麼在無重力裡生活、人造衛星的三種軌道，還有五十萬件太空垃圾的大麻煩。想認識機器人探險家和最強火箭，再聽 EP.113〈太空先鋒部隊〉！', 'This lab goes with this episode of Science Good Listen: how astronauts live without weight, the three kinds of satellite orbit and the big problem of half a million pieces of space junk. To meet robot explorers and the mightiest rocket, listen to EP.113, “Space pioneers”, too!')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽》這一集：太空人怎麼在無重力裡生活、人造衛星的三種軌道，還有五十萬件太空垃圾的大麻煩。想認識機器人探險家和最強火箭，再聽 EP.113〈太空先鋒部隊〉！', 'This experiment game goes with this episode of Science Good Listen: how astronauts live without weight, the three kinds of satellite orbit and the big problem of half a million pieces of space junk. To meet robot explorers and the mightiest rocket, listen to EP.113, “Space pioneers”, too!')}</p>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的月亮島聽故事', 'Listen on Moon Island')}</a><a class="link-btn alt" href="https://play.kidsci.app/ep/113/">${T('EP.113 太空先鋒部隊', 'EP.113 Space pioneers')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d'); dayKey = ''; junkKey = '';
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };

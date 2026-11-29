@@ -11,11 +11,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(new URL('../../', import.meta.url).pathname), dir = path.join(root, 'tools/og/');
 const BASE = process.env.LAB_BASE || 'http://localhost:8100', SITE = 'https://lab.kidsci.app';
-const TOPIC = { animal: '🐾 動物機制', biology: '🌱 生物與生命', digital: '💻 數位與推理', earth: '🌏 地球與環境', math: '🔢 數學', physics: '⚙️ 物理與工程', space: '🚀 太空' };
+const TOPIC = { animal: '🐾 動物實驗遊戲', biology: '🌱 生命實驗遊戲', digital: '💻 數位實驗遊戲', earth: '🌏 地球實驗遊戲', math: '🔢 數學實驗遊戲', physics: '⚙️ 物理實驗遊戲', space: '🚀 太空實驗遊戲' };
 // 沒在目錄裡的頁面，或想指定文字的頁面
 const EXTRA = {
-  '.': { title: '科學好好聽 互動實驗室', en: 'Science Good Listen interactive labs', q: '一百多個可以動手玩的科學實驗：邊聽 Podcast，邊探索動物、地球、太空和物理。', kicker: '🧪 動手玩科學', icon: '🔬' },
-  catalog: { title: '全部互動實驗', en: 'All interactive labs', q: '選一個問題，改變條件，看看會發生什麼事。', kicker: '🧪 互動實驗目錄', icon: '🗂️' },
+  '.': { title: '科學好好聽 實驗遊戲', en: 'Science Good Listen experiment games', q: '聽完故事，動手玩科學！闖關、收集、破案的實驗遊戲：動物、地球、太空和物理。', kicker: '🎮 實驗遊戲', icon: '🎮' },
+  catalog: { title: '全部實驗遊戲', en: 'All experiment games', q: '選一個問題，動手玩玩看，看看會發生什麼事。', kicker: '🎮 實驗遊戲目錄', icon: '🗂️' },
   batch01: { title: '動物機制實驗室', en: 'Animal science labs', q: '可以直接動手操作的動物科學模型，中英雙語。', kicker: '🐾 動物機制', icon: '🐾' },
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）

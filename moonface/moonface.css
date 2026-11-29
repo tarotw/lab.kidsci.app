@@ -300,3 +300,7 @@ body { background: radial-gradient(ellipse at 10% -10%, #2a2a5a 0, transparent 5
   .dex .row > div canvas { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
+
+/* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
+.topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
+@media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }

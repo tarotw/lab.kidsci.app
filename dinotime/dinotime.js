@@ -1005,11 +1005,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -1043,16 +1043,16 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${T(C.podcast.ep, 'Curiosity: dinosaurs 2–7')}｜${L(C.podcast.title)}</h2>
-            <p>${T('這個實驗來自《科學好好聽：好奇號・宇宙大冒險》的恐龍時光大冒險，第 2 到第 7 集：', 'This lab goes with episodes 2 to 7 of the dinosaur time adventure in Science Good Listen: Curiosity’s Space Adventure:')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽：好奇號・宇宙大冒險》的恐龍時光大冒險，第 2 到第 7 集：', 'This experiment game goes with episodes 2 to 7 of the dinosaur time adventure in Science Good Listen: Curiosity’s Space Adventure:')}</p>
             <ol class="eps">${Object.keys(EP).map((k) => `<li><a href="https://play.kidsci.app/ep/${k}/">${T(`第 ${EP[k].n} 集`, `Ep. ${EP[k].n}`)}：${L(EP[k].title)}</a></li>`).join('')}</ol>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的恐龍化石島聽故事', 'Listen on Dinosaur Fossil Island')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d'); $('#note').textContent = noteText();
     canvas.style.touchAction = tab === 'time' ? 'pan-y' : 'manipulation';

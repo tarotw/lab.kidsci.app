@@ -26,5 +26,9 @@ open(p,'w',encoding='utf-8').write(s[:i]+new+s[j:])
 p='../universe.kidsci.app/data/labs.json'; s=open(p,encoding='utf-8').read()
 for o,n,key in ((ot0,C['title'][0],'title'),(oq0,C['question'][0],'question')):
     a=f'"{key}": {J(o)}'; assert s.count(a)==1 or J(n) in s, a; s=s.replace(a,f'"{key}": {J(n)}')
+L=json.loads(s)
+for l in L:
+    if l['slug']==slug: l['game']=True   # 重做成新版＝實驗遊戲
+s=json.dumps(L,ensure_ascii=False,indent=1)+'\n'
 open(p,'w',encoding='utf-8').write(s)
 print('synced', slug, tail)

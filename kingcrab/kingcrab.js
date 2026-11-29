@@ -900,11 +900,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -937,15 +937,15 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${C.podcast.ep}–C.36｜${T('深海霸主帝王蟹（上）（下）', 'King crab, ruler of the deep (parts 1 and 2)')}</h2>
-            <p>${T('這個實驗來自《科學好好聽》的兩集：上集講披著鎧甲的「假螃蟹」、八隻腳和脫殼大冒險；下集講白令海的捕蟹人，和百億雪蟹消失之謎。', 'This lab goes with two episodes of Science Good Listen: part 1 is about the armoured "fake crab", its eight legs and its big molt; part 2 is about Bering Sea crab crews and the mystery of ten billion missing snow crabs.')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽》的兩集：上集講披著鎧甲的「假螃蟹」、八隻腳和脫殼大冒險；下集講白令海的捕蟹人，和百億雪蟹消失之謎。', 'This experiment game goes with two episodes of Science Good Listen: part 1 is about the armoured "fake crab", its eight legs and its big molt; part 2 is about Bering Sea crab crews and the mystery of ten billion missing snow crabs.')}</p>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的深海島聽上集', 'Listen to part 1 on Deep Sea Island')}</a><a class="link-btn alt" href="https://play.kidsci.app/ep/c36/">${T('聽下集', 'Listen to part 2')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d');
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };

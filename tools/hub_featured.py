@@ -1,8 +1,8 @@
-"""重新產生首頁最上面的「精選實驗」區塊（index.html 裡 <!-- FEATURED:START --> 到 <!-- FEATURED:END --> 之間）。
+"""重新產生首頁最上面的「實驗遊戲」區塊（只放新版、像遊戲的實驗）（index.html 裡 <!-- FEATURED:START --> 到 <!-- FEATURED:END --> 之間）。
 用法（在專案根目錄）：python3 tools/hub_featured.py
 要加一個精選實驗：在下面的 FEATURED 加一行（資料夾, 集數標籤），那個資料夾要先有 og.jpg（或在第三欄指定別的 1200×630 圖檔）。
 標題和問題取自 catalog/data.js。"""
-import html, json, os
+import html, json, os, re
 
 FEATURED = [
     # (資料夾, 集數標籤, 圖檔——省略就是 og.jpg)
@@ -35,9 +35,6 @@ FEATURED = [
     ("ringrace", "好奇號・太陽系 7・8"),
     ("penplanet", "好奇號・太陽系 9・10・11"),
     ("cometchase", "好奇號・太陽系 12"),
-    ("solar-system", "EP.105・106"),
-    ("taipei-101", "企劃"),
-    ("tesla-roaster", "企劃", "og-wall.jpg"),
 ]
 
 raw = open("catalog/data.js", encoding="utf-8").read()
@@ -56,5 +53,7 @@ block = "<!-- FEATURED:START -->\n" + "\n".join(tiles) + "\n<!-- FEATURED:END --
 p = "index.html"
 s = open(p, encoding="utf-8").read()
 a, b = s.index("<!-- FEATURED:START -->"), s.index("<!-- FEATURED:END -->") + len("<!-- FEATURED:END -->")
-open(p, "w", encoding="utf-8").write(s[:a] + block + s[b:])
-print(f"精選實驗 {len(tiles)} 個")
+s = s[:a] + block + s[b:]
+s = re.sub(r"\d+ 個實驗遊戲", f"{len(tiles)} 個實驗遊戲", s)
+open(p, "w", encoding="utf-8").write(s)
+print(f"實驗遊戲 {len(tiles)} 個")

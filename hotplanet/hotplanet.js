@@ -799,11 +799,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -839,15 +839,15 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${T(C.podcast.ep, 'Curiosity · Solar System 5')}｜${L(C.podcast.title)}</h2>
-            <p>${T('這個實驗來自《科學好好聽：好奇號・宇宙大冒險》的兩集：小可和小博先闖水星（第 4 集）——最近卻最難到的小不點，再探金星（第 5 集）——硫酸做的雲、四百六十多度的地面，還有飆車的雲。', 'This lab goes with two episodes of Curiosity’s Space Adventure: Ke and Bo dash to Mercury (episode 4), the closest planet yet the hardest to reach, then explore Venus (episode 5), with clouds of sulfuric acid, ground at over 460 °C and racing clouds.')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽：好奇號・宇宙大冒險》的兩集：小可和小博先闖水星（第 4 集）——最近卻最難到的小不點，再探金星（第 5 集）——硫酸做的雲、四百六十多度的地面，還有飆車的雲。', 'This experiment game goes with two episodes of Curiosity’s Space Adventure: Ke and Bo dash to Mercury (episode 4), the closest planet yet the hardest to reach, then explore Venus (episode 5), with clouds of sulfuric acid, ground at over 460 °C and racing clouds.')}</p>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的行星島聽故事', 'Listen on Planet Island')}</a><a class="link-btn alt" href="https://play.kidsci.app/ep/hs4/">${T('水星那一集（第 4 集）', 'The Mercury episode (4)')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d'); heatKey = landerKey = cloudKey = '';
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };

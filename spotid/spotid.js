@@ -324,7 +324,7 @@
           ${all ? `<button class="cta next" id="go-map" type="button">${T('下一步：把牠們的旅行連起來 →', 'Next: join up their journeys →')}</button><button class="ghost" id="next-case" type="button">⟲ ${T('再看一次照片', 'Look at the photos again')}</button>` : `<button class="cta" id="next-case" type="button">📸 ${T('下一張照片', 'Next photo')}</button>`}` : ''}
         <div class="dex"><h3>${T('破案的照片', 'Photos solved')}<span>${solved.length} / ${M.CASES.length}</span></h3>
           <div class="row five">${M.CASES.map((cs, i) => `<div class="${solved.includes(i) ? 'got' : 'locked'}${mt.fresh && mt.stage === 'matched' && i === mt.k ? ' fresh' : ''}"><span class="big">${solved.includes(i) ? '🦈' : '❔'}</span><span>${solved.includes(i) ? L(nameOf(cs.shark)) : T(`第 ${i + 1} 張`, `No. ${i + 1}`)}</span></div>`).join('')}</div>
-          <p class="dex-hint">${T('這些鯨鯊、名字和照片是為了這個實驗編出來的；地點是真的有鯨鯊出沒的地方。', 'These sharks, names and photos were made up for this lab. The places are real whale shark spots.')}</p></div>`;
+          <p class="dex-hint">${T('這些鯨鯊、名字和照片是為了這個遊戲編出來的；地點是真的有鯨鯊出沒的地方。', 'These sharks, names and photos were made up for this game. The places are real whale shark spots.')}</p></div>`;
       panel.querySelectorAll('[data-cand]').forEach((b) => { thumb(b.querySelector('canvas'), b.dataset.cand); b.onclick = () => pick(b.dataset.cand); });
       panel.querySelectorAll('[data-size]').forEach((b) => { b.onclick = () => setSize(+b.dataset.size); });
       panel.querySelectorAll('[data-name]').forEach((b) => { b.onclick = () => nameIt(+b.dataset.name); });
@@ -346,7 +346,7 @@
           <p>${T(`四個地方用直線連起來大約 <b class="tall">${fmt(M.roundTo(total))} 公里</b>，差不多是繞地球 ${Math.round((total / M.EARTH_ROUND) * 100)}% 圈。真的鯨鯊不會走直線，游的路只會更長。`, `Joined by straight lines, the four places are about <b class="tall">${fmt(M.roundTo(total))} km</b> apart, around ${Math.round((total / M.EARTH_ROUND) * 100)}% of the way round the Earth. A real whale shark does not swim in straight lines, so its path is even longer.`)}</p>
           <p class="real">📍 ${L(TRIP_FACTS[jr.id])}</p></div>` : ''}
         <div class="dex"><h3>${T('連好的旅行', 'Journeys joined')}<span>${trips.length} / ${M.JOURNEYS.length}</span></h3>
-          <p class="dex-hint">${T('旅行紀錄是為了這個實驗編出來的；地點都是真的有鯨鯊出沒的地方。', 'The sighting records were made up for this lab. The places are all real whale shark spots.')}</p></div>`;
+          <p class="dex-hint">${T('旅行紀錄是為了這個遊戲編出來的；地點都是真的有鯨鯊出沒的地方。', 'The sighting records were made up for this game. The places are all real whale shark spots.')}</p></div>`;
       panel.querySelectorAll('[data-trip]').forEach((b) => { b.onclick = () => chooseTrip(b.dataset.trip); });
       panel.querySelectorAll('[data-place]').forEach((b) => { b.onclick = () => visit(b.dataset.place); });
       canvas?.setAttribute('aria-label', T('世界地圖，上面有寫著年份的圖釘，標出這隻鯨鯊被拍到的地方。', 'A world map with pins showing the years and places where this whale shark was photographed.'));
@@ -375,11 +375,11 @@
 
   function render() {
     document.documentElement.lang = lang ? 'en' : 'zh-Hant';
-    document.title = `${L(C.title)}｜${T('科學好好聽', 'Science Good Listen')}`;
+    document.title = `${L(C.title)}｜${T('科學好好聽實驗遊戲', 'Science Good Listen experiment game')}`;
     const open = $('#grown')?.open;
     $('#app').innerHTML = `
       <header class="topbar">
-        <a class="brand" href="../catalog/" aria-label="${T('全部互動實驗', 'All interactive labs')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a>
+        <a class="brand" href="../catalog/" aria-label="${T('全部實驗遊戲', 'All experiment games')}"><img src="logo.png" alt="${T('科學好好聽', 'Science Good Listen')}" width="116" height="46"></a><span class="gamepill">🎮 ${T('實驗遊戲', 'Experiment game')}</span>
         <div class="switch" role="group" aria-label="${T('語言', 'Language')}"><button type="button" id="zh" aria-pressed="${!lang}">中文</button><button type="button" id="en" aria-pressed="${!!lang}">EN</button></div>
       </header>
       <main class="wrap">
@@ -413,15 +413,15 @@
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${C.podcast.ep}｜${L(C.podcast.title)}</h2>
-            <p>${T('這個實驗來自《科學好好聽》這一集：獨一無二的星空密碼、借用天文學的辨識方法，還有游上萬公里的環球旅行家。', 'This lab goes with this episode of Science Good Listen: the one-of-a-kind star code, an identification method borrowed from astronomy and travellers that swim tens of thousands of kilometres.')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽》這一集：獨一無二的星空密碼、借用天文學的辨識方法，還有游上萬公里的環球旅行家。', 'This experiment game goes with this episode of Science Good Listen: the one-of-a-kind star code, an identification method borrowed from astronomy and travellers that swim tens of thousands of kilometres.')}</p>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的深海島聽故事', 'Listen on Deep Sea Island')}</a></div></div>
         </section>
-        <details class="grown" id="grown"><summary>${T('給大人：這個實驗怎麼簡化、資料哪裡來', 'For grown-ups: how this lab simplifies things, and sources')}</summary>
+        <details class="grown" id="grown"><summary>${T('給大人：這個實驗遊戲怎麼簡化、資料哪裡來', 'For grown-ups: how this game simplifies things, and sources')}</summary>
           <p>${L(C.limit)}</p><pre>${L(C.formula)}</pre>
           <ul>${C.sources.map((s) => `<li><a href="${s[0]}" target="_blank" rel="noopener">${lang ? s[2] : s[1]}</a></li>`).join('')}</ul>
         </details>
       </main>
-      <footer><a href="../catalog/">${T('全部互動實驗', 'All interactive labs')}</a> · ${T('科學好好聽互動實驗室', 'Science Good Listen interactive labs')}</footer>`;
+      <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d'); $('#note').textContent = noteText();
     canvas.style.touchAction = tab === 'match' ? 'none' : 'manipulation';

@@ -40,13 +40,13 @@ if f'class="card new-card" href="/{slug}/"' not in s:
             f'<h3>{C["icon"]} {e(zh)}</h3><p class="en-title" lang="en">{e(en)}</p><p>{e(qz)}</p><p class="en-question" lang="en">{e(qe)}</p><span class="go">開始探索 / Explore →</span></a>')
     s = s[:first.start()] + card + s[first.start():]
 n = len(re.findall(r'class="card new-card"', s))
-s = re.sub(r"\d+ 個實驗", f"{n} 個實驗", s)
+s = re.sub(r"\d+ 個實驗(?!遊戲)", f"{n} 個實驗", s)
 s = re.sub(r"\d+ labs</p>", f"{n} labs</p>", s)
 open(p, "w", encoding="utf-8").write(s)
 
 # 4) 宇宙島
 p = "../universe.kidsci.app/data/labs.json"; raw = open(p, encoding="utf-8").read(); L = json.loads(raw)
 if not any(l["slug"] == slug for l in L):
-    L.append({"id": C["id"], "slug": slug, "title": zh, "question": qz, "topic": topic, "url": f"https://lab.kidsci.app/{slug}/", "episodes": episodes})
+    L.append({"id": C["id"], "slug": slug, "title": zh, "question": qz, "topic": topic, "url": f"https://lab.kidsci.app/{slug}/", "episodes": episodes, "game": True})
     open(p, "w", encoding="utf-8").write(json.dumps(L, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 print(f"已登記 {slug}（{C['id']}）：首頁 {n} 個實驗、目錄 {len(arr)} 個、集數 {episodes}")

@@ -293,3 +293,7 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 .log button i { font-style: normal; font-size: 12.5px; color: #9fe3b4; }
 .log button.seen { opacity: .7; border-style: dashed; cursor: default; }
 @media (max-width: 860px) { .cands.six { grid-template-columns: repeat(3, 1fr); } .sizes { grid-template-columns: repeat(3, 1fr); } .sizes > span { grid-column: 1 / -1; } }
+
+/* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
+.topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
+@media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }
