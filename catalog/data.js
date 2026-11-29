@@ -1,5 +1,33 @@
 window.CATALOG=[
   {
+    "id": "K17",
+    "title": [
+      "迷你月亮偵探：石頭還是火箭殼？",
+      "Mini-moon detective: rock or rocket?"
+    ],
+    "question": [
+      "地球偷偷多了一顆迷你月亮！它是真的小石頭，還是被陽光推著走的空火箭殼？當一次太空偵探，再看它被地球抓住、繞圈圈、說再見。",
+      "Earth secretly gained a mini-moon! Is it a real little rock, or an empty rocket shell pushed around by sunlight? Be a space detective, then watch it get caught by Earth, loop around and say goodbye."
+    ],
+    "href": "../minimoon/",
+    "topic": "space",
+    "icon": "🌑"
+  },
+  {
+    "id": "K18",
+    "title": [
+      "星光偵探：看見看不見的宇宙",
+      "Starlight detective: seeing the unseen universe"
+    ],
+    "question": [
+      "宇宙裡有眼睛看不見的光，而且每一道星光都是從過去寄來的信。戴上四副宇宙眼鏡找出藏起來的東西，再用北斗七星找北極星、打開星星的時光膠囊！",
+      "Space is full of light our eyes cannot see, and every beam of starlight is a letter from the past. Put on four pairs of cosmic glasses to find hidden secrets, then use the Big Dipper to find Polaris and open the stars’ time capsules!"
+    ],
+    "href": "../starlight/",
+    "topic": "space",
+    "icon": "🔭"
+  },
+  {
     "id": "K16",
     "title": [
       "用筷子夾火箭",
