@@ -1,5 +1,6 @@
 'use strict';
-// 迷你月亮偵探——陽光風扇和追蹤神祕光點（石頭還是火箭殼？），再拖時間軸看暫時的鄰居。規則和數字來自 minimoon-model.js。
+// 迷你月亮偵探——光點獵人（天亮前在星星裡點出會跳的小光點，追幾晚、看陽光推不推得動它：石頭還是火箭殼？），
+// 再拖時間軸看暫時的鄰居。規則和數字來自 minimoon-model.js。
 (() => {
   const C = window.CONFIG, M = window.MinimoonModel;
   const $ = (s, el = document) => el.querySelector(s);
@@ -14,30 +15,49 @@
   const load = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
   const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* 存不了也沒關係 */ } };
 
-  // ---------- 文字：四個案件 ----------
-  const CASE = {
-    qq8: {
-      name: '2026 QQ8', when: ['2026 年 8 月・匈牙利', 'August 2026 · Hungary'],
-      intro: ['2026 年 8 月，匈牙利的天文學家在星星中間發現一個<b>會動的小光點</b>，暫時叫它「Sar2901」。小行星中心懷疑：會不會是用完的火箭殼這種<b>太空垃圾</b>？', 'In August 2026 an astronomer in Hungary spotted a <b>moving dot</b> among the stars and nicknamed it “Sar2901”. The Minor Planet Center wondered: could it be <b>space junk</b>, like a used-up rocket shell?'],
-      fact: ['2026 年 10 月 29 日，小行星中心公告：它<b>暫時被地球抓住</b>，也沒有找到它跟任何已知的人造物體有關。它是一顆真正的小石頭，名字叫 2026 QQ8！', 'On 29 October 2026 the Minor Planet Center announced that it is <b>temporarily captured by Earth</b>, and no link to any known artificial object was found. It is a real little rock, named 2026 QQ8!'],
-    },
-    so: {
-      name: '2020 SO', when: ['2020 年 9 月・夏威夷', 'September 2020 · Hawaiʻi'],
-      intro: ['2020 年 9 月，夏威夷的泛星計畫發現一個靠近地球的小光點，大家一開始也以為它是<b>新的迷你月亮</b>。', 'In September 2020 the Pan-STARRS survey in Hawaiʻi found a small dot near Earth, and at first people thought it was a <b>new mini-moon</b> too.'],
-      fact: ['它被陽光推得太明顯了！2020 年 12 月美國太空總署確認：它是 1966 年送「測量員二號」去月球的<b>半人馬座火箭</b>上半截，在太空流浪了 50 幾年。', 'Sunlight pushed it far too much! In December 2020 NASA confirmed it was the upper stage of the <b>Centaur rocket</b> that sent Surveyor 2 to the Moon in 1966, after more than 50 years drifting in space.'],
-    },
-    rh120: {
-      name: '2006 RH120', when: ['2006 年 9 月・美國', 'September 2006 · USA'],
-      intro: ['2006 年 9 月，美國的卡塔利娜巡天計畫發現一個<b>繞著地球轉</b>的小光點。它的路線很像阿波羅時代的火箭，有人懷疑它是火箭殼。', 'In September 2006 the Catalina Sky Survey in the USA found a small dot <b>circling Earth</b>. Its path looked like the Apollo-era rockets, so some suspected a rocket shell.'],
-      fact: ['後來確認它是天然的小行星，是<b>第一個被確認的迷你月亮</b>！它陪地球繞了大約一年，2007 年年中離開。', 'It turned out to be a natural asteroid, the <b>first confirmed mini-moon</b>! It went around with Earth for about a year and left in mid-2007.'],
-    },
-    j002: {
-      name: 'J002E3', when: ['2002 年 9 月・業餘天文學家', 'September 2002 · an amateur astronomer'],
-      intro: ['2002 年 9 月，一位<b>業餘天文學家</b>發現一個繞著地球的小光點。它是被抓住的小石頭，還是誰丟在太空的東西？', 'In September 2002 an <b>amateur astronomer</b> found a small dot circling Earth. Was it a captured rock, or something someone left in space?'],
-      fact: ['把它的路線往回算，原來是 1969 年<b>阿波羅 12 號</b>的第三節火箭！它的顏色（光譜）也很像白色的油漆。', 'Tracing its path back showed it was the third stage of <b>Apollo 12</b> from 1969! Its colours (spectrum) also look like white paint.'],
-    },
+  // ---------- 文字：五關 ----------
+  const LV = {
+    lulin: { ico: '🔭', name: ['第一個光點', 'The first dot'], short: ['練習', 'Practice'], obj: ['神祕光點', 'Mystery dot'] },
+    rh120: { ico: '☁️', name: ['2006 RH120・有雲', '2006 RH120 · clouds'], short: ['有雲', 'Clouds'], obj: ['2006 RH120', '2006 RH120'] },
+    j002: { ico: '🛰️', name: ['J002E3・衛星亂入', 'J002E3 · satellites'], short: ['衛星', 'Satellites'], obj: ['J002E3', 'J002E3'] },
+    so: { ico: '🌘', name: ['2020 SO・越來越暗', '2020 SO · fading'], short: ['變暗', 'Fading'], obj: ['2020 SO', '2020 SO'] },
+    qq8: { ico: '⭐', name: ['2026 QQ8・真實事件', '2026 QQ8 · the real case'], short: ['真實事件', 'Real case'], obj: ['2026 QQ8', '2026 QQ8'] },
   };
-  const VERDICT = { rock: ['🪨', ['天然的小石頭', 'A natural little rock']], shell: ['🚀', ['空心的火箭殼', 'An empty rocket shell']] };
+  const READY = {
+    lulin: ['天文學家怎麼找小行星？同一片天空拍<b>兩張照片</b>，一直換來換去看。<b>星星不會動</b>，會<b>跳來跳去</b>的就是小行星！<b>天亮前</b>把它點出來，連續找 3 晚。', 'How do astronomers find asteroids? They take <b>two photos</b> of the same patch of sky and flip between them. <b>Stars stay put</b>; the dot that <b>jumps back and forth</b> is the asteroid! Tap it <b>before dawn</b>, three nights in a row.'],
+    rh120: ['2006 年，美國的望遠鏡發現一個<b>繞著地球</b>的光點。它是石頭還是火箭殼？每晚找到它，看黃點跟著<b>哪一條路</b>走，再按<b>判決</b>。小心<b>雲</b>飄過來擋住！', 'In 2006 a telescope in the USA found a dot <b>circling Earth</b>. Rock or rocket shell? Find it every night, see which <b>path</b> the yellow marks follow, then press a <b>verdict</b>. Watch out for <b>clouds</b>!'],
+    j002: ['2002 年，一位<b>業餘天文學家</b>發現新的光點。今晚天上會有<b>人造衛星咻一下劃過去</b>：那不是要找的！', 'In 2002 an <b>amateur astronomer</b> found a new dot. Tonight <b>satellites will zoom across</b> the sky: they are not what you are looking for!'],
+    so: ['2020 年的神祕光點，大家以為是<b>新的迷你月亮</b>……它離地球越來越遠，會<b>一晚比一晚暗</b>，要在看不見之前破案！', 'A mystery dot from 2020 that everyone thought was a <b>new mini-moon</b>… It is moving away, so it gets <b>fainter every night</b>. Crack the case before it disappears!'],
+    qq8: ['<b>真實事件！</b>2026 年 8 月 20 日，匈牙利的天文學家在它<b>最靠近、最亮</b>的時候發現它。小行星中心懷疑它是<b>太空垃圾</b>。好幾個國家的望遠鏡接力追蹤，換你來破案！', '<b>The real case!</b> On 20 August 2026 an astronomer in Hungary found it when it was <b>closest and brightest</b>. The Minor Planet Center wondered if it was <b>space junk</b>. Telescopes in several countries took turns tracking it. Now crack the case!'],
+  };
+  const WON = {
+    lulin: ['<b>找到了！</b>這就是天文學家找小行星的方法。台灣的鹿林天文台也是這樣，同一片天空拍好幾張，找會動的光點，發現了 800 多顆小行星！', '<b>Found it!</b> That is how astronomers hunt asteroids. Taiwan\'s Lulin Observatory did exactly this, photographing the same sky several times to spot moving dots, and found more than 800 asteroids!'],
+    rh120: ['<b>破案：天然的小石頭！</b>2006 RH120 是<b>第一個被確認的迷你月亮</b>，陪地球繞了大約一年才離開。', '<b>Solved: a natural rock!</b> 2006 RH120 was the <b>first confirmed mini-moon</b>. It went around with Earth for about a year before leaving.'],
+    j002: ['<b>破案：火箭殼！</b>J002E3 被陽光推得很明顯。把路線往回算，它很可能是 1969 年<b>阿波羅 12 號</b>的第三節火箭，顏色也很像白色油漆。', '<b>Solved: a rocket shell!</b> Sunlight pushed J002E3 a lot. Tracing its path back showed it was most likely the third stage of <b>Apollo 12</b> from 1969, and its colours look like white paint.'],
+    so: ['<b>破案：假月亮！</b>2020 SO 被陽光推得太明顯了。美國太空總署 2020 年 12 月確認：它是 1966 年送「測量員二號」去月球的<b>半人馬座火箭</b>。', '<b>Solved: a fake moon!</b> Sunlight pushed 2020 SO far too much. In December 2020 NASA confirmed it was the <b>Centaur rocket</b> stage that launched Surveyor 2 towards the Moon in 1966.'],
+    qq8: ['<b>你破案了！</b>2026 年 10 月 29 日，小行星中心把陽光推力算進去：它<b>暫時被地球抓住</b>，也沒有跟任何人造物體對上。它是一顆真正的小石頭，名字叫 <b>2026 QQ8</b>！', '<b>You cracked it!</b> On 29 October 2026 the Minor Planet Center included the push of sunlight: it is <b>temporarily captured by Earth</b>, and it matched no artificial object. It is a real little rock named <b>2026 QQ8</b>!'],
+  };
+  const FAIL = {
+    dawn: ['<b>天亮了！</b>太陽一出來，天空太亮，小光點就看不見了。', '<b>Dawn!</b> Once the Sun is up the sky is too bright and the little dot disappears.'],
+    alarm: ['<b>假警報太多了！</b>小行星中心收到三次錯的通報，不相信你了。', '<b>Too many false alarms!</b> The Minor Planet Center got three wrong reports and stopped believing you.'],
+    wrongRock: ['<b>抓錯了！</b>報紙登出「是石頭！」，結果它是空心的火箭殼……', '<b>Wrong!</b> The newspaper said “It\'s a rock!”, but it was an empty rocket shell…'],
+    wrongShell: ['<b>抓錯了！</b>報紙登出「是火箭殼！」，結果它是天然的小石頭……', '<b>Wrong!</b> The newspaper said “It\'s a rocket!”, but it was a natural little rock…'],
+  };
+  const FIX = {
+    dawn: ['改進：看哪一點在兩張照片裡<b>跳來跳去</b>；順著前幾晚<b>黃點的方向</b>找最快！', 'Fix: look for the dot that <b>jumps back and forth</b> between the two photos, and search along the line of the <b>yellow marks</b>!'],
+    alarm: ['改進：星星<b>不會跳</b>；衛星會<b>咻一下劃過整片天空</b>。要點的是<b>每張照片只移一點點</b>的那個。', 'Fix: stars <b>do not jump</b>; satellites <b>zoom right across</b>. Tap the one that moves <b>just a little</b> between photos.'],
+    wrongRock: ['改進：黃點被陽光往<b>橘色的路</b>推開了。又大又輕、空心的東西才推得動。', 'Fix: the yellow marks were pushed onto the <b>orange path</b> by sunlight. Only big, light, hollow things get pushed like that.'],
+    wrongShell: ['改進：黃點貼著<b>藍色的路</b>（只有重力）走，陽光推不動它：是<b>實心的石頭</b>。', 'Fix: the yellow marks stayed on the <b>blue path</b> (gravity only), so sunlight could not push it: a <b>solid rock</b>.'],
+  };
+  const REC = {
+    lulin: { ico: '🔭', name: ['鹿林巡天', 'Lulin Sky Survey'], text: ['台灣中央大學的鹿林天文台，同一片天空拍好幾張照片、找會動的光點，2006 到 2009 年發現了 800 多顆小行星。', 'Lulin Observatory in Taiwan photographed the same sky several times to find moving dots, and discovered more than 800 asteroids from 2006 to 2009.'], how: ['過第 1 關', 'Clear level 1'] },
+    rh120: { ico: '🌑', name: ['第一個迷你月亮', 'First mini-moon'], text: ['美國的卡塔利娜巡天發現 2006 RH120：第一個被確認的迷你月亮，被地球抓住大約一年。', 'The Catalina Sky Survey in the USA found 2006 RH120, the first confirmed mini-moon, held by Earth for about a year.'], how: ['過第 2 關', 'Clear level 2'] },
+    j002: { ico: '🚀', name: ['阿波羅火箭回來了', 'Apollo stage returns'], text: ['業餘天文學家發現繞著地球的 J002E3，很可能是 1969 年阿波羅 12 號的第三節火箭，表面像白色油漆。', 'An amateur astronomer found J002E3 circling Earth. It is most likely Apollo 12\'s third stage from 1969, with a surface like white paint.'], how: ['過第 3 關', 'Clear level 3'] },
+    so: { ico: '🛰️', name: ['假月亮被抓包', 'Fake moon caught'], text: ['泛星計畫發現 2020 SO。陽光推得太明顯，美國太空總署確認它是 1966 年的半人馬座火箭。', 'Pan-STARRS found 2020 SO. Sunlight pushed it too much, and NASA confirmed it was a Centaur rocket stage from 1966.'], how: ['過第 4 關', 'Clear level 4'] },
+    qq8: { ico: '⭐', name: ['2026 QQ8', '2026 QQ8'], text: ['匈牙利的薩內茨基發現 Sar2901。好幾個國家的望遠鏡接力追蹤，10 月 29 日公告：暫時被地球抓住的小石頭 2026 QQ8。', 'Sárneczky in Hungary spotted “Sar2901”. Telescopes in several countries tracked it, and on 29 October it was announced as 2026 QQ8, a little rock temporarily captured by Earth.'], how: ['過第 5 關', 'Clear level 5'] },
+    rosetta: { ico: '🙈', name: ['科學家也認錯', 'Even experts slip'], text: ['2007 年小行星中心發出警報：「2007 VN84」要從地球旁邊飛過。結果它是歐洲的太空船<b>羅塞塔號</b>！認錯了就更正，這也是科學。', 'In 2007 the Minor Planet Center warned that “2007 VN84” would fly past Earth. It turned out to be Europe\'s <b>Rosetta</b> spacecraft! Correcting mistakes is part of science too.'], how: ['失敗一次', 'Fail once'] },
+  };
+  const VERDICT = { rock: ['🪨', ['天然的小石頭', 'A natural rock']], shell: ['🚀', ['空心的火箭殼', 'An empty rocket shell']] };
 
   // ---------- 文字：暫時的鄰居的四個任務 ----------
   const MIS = {
@@ -64,13 +84,17 @@
   };
 
   // ---------- 狀態 ----------
-  let solved = load('kidsci-minimoon-cases', []).filter((id) => CASE[id]);
+  let best = load('kidsci-minimoon-hunt', {}); if (typeof best !== 'object' || !best || Array.isArray(best)) best = {};
+  let records = load('kidsci-minimoon-records', []).filter((k) => REC[k]);
+  let fanSeen = !!load('kidsci-minimoon-fan', false);
   let stamps = load('kidsci-minimoon-stamps', []).filter((id) => MIS[id]);
-  const firstOpen = (list) => list.findIndex((c) => !solved.includes(c.id));
-  const cs = { stage: solved.length ? 'night' : 'fan', k: Math.max(0, firstOpen(M.CASES)), n: 0, obs: [], fan: 0, hold: false, holdT: 0, hop: 1, wait: 0, note: '', hint: 0, fresh: false, burst: 0, pressed: false };
+  const cleared = () => M.HUNT.map((_, i) => i).filter((i) => best[i] > 0);
+  const unlockedLevel = () => Math.min(M.HUNT.length - 1, cleared().length ? Math.max(...cleared()) + 1 : 0);
+  const hg = { lv: 0, stage: 'ready', n: 0, obs: [], t: 0, strikes: 0, tries: 1, fails: 0, demo: false, result: null, endT: 0, note: '', noteT: 0, blinkT: 0, frame: 0, clouds: [], sats: [], satT: 0, fresh: null, showRec: null, burst: 0, cursor: [0, 0], kb: false, demoT: 0, rating: 0, wait: 0, fan: 0, hold: false, pressed: false, guess: null, tapFx: [] };
   const nb = { day: 0, playing: false, mi: Math.max(0, M.MISSIONS.findIndex((m) => !stamps.includes(m.id))), note: '', fresh: null, flash: 0 };
   if (stamps.length >= M.MISSIONS.length) nb.mi = M.MISSIONS.length;
-  let obsAll = M.observe(M.CASES[cs.k], M.NIGHTS);
+  const hints = {};
+  function unlock(id) { if (records.includes(id)) return false; records.push(id); hg.fresh = id; save('kidsci-minimoon-records', records); return true; }
 
   // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
   const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
@@ -148,6 +172,7 @@
     cam = { s, ox: cw / 2 - (view.x0 + w / 2) * s, oy: ch / 2 - (view.y0 + h / 2) * s };
   }
   const sx = (x) => cam.ox + x * cam.s, sy = (y) => cam.oy + y * cam.s;
+  const wy = (py) => (py - cam.oy) / cam.s;   // 螢幕上第 py 點對應的世界座標
   function resize() {
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -167,10 +192,11 @@
     ctx.fillStyle = color; ctx.fillText(text, px, sy(y));
     world();
   }
-  function floatText(text, x, y) {
+  function floatText(text, x, y, cls = '') {
     const box = $('#float'); if (!box) return;
     const el = document.createElement('span');
-    el.textContent = text; el.style.left = `${clamp(sx(x), 70, cw - 70)}px`; el.style.top = `${Math.max(64, sy(y))}px`;
+    if (cls) el.className = cls;
+    el.textContent = text; el.style.left = `${clamp(sx(x), 90, cw - 90)}px`; el.style.top = `${clamp(sy(y), 130, ch - 50)}px`;
     box.append(el); setTimeout(() => el.remove(), 1600);
   }
   // 星空背景：顏色漸層、一點點星雲、會眨眼的星星
@@ -185,27 +211,51 @@
   }
   function twinkle(stars, k = 1) { for (const s of stars) { ctx.globalAlpha = (0.45 + 0.4 * Math.sin(time * 1.7 + s.w)) * k; ctx.fillStyle = '#e8f0ff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
 
+  // ---------- 粒子：彩帶、火花 ----------
+  const parts = [];
+  function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.kind === 'confetti') { p.vy += 120 * dt; p.vx *= 1 - dt * 1.5; } else if (p.kind === 'spark') { p.vx *= 1 - dt * 2.5; p.vy *= 1 - dt * 2.5; }
+    }
+  }
+  function drawParts() {
+    for (const p of parts) {
+      const a = p.life / p.max;
+      if (p.kind === 'confetti') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a * 2); ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r); ctx.restore(); ctx.globalAlpha = 1; }
+      else { ctx.fillStyle = p.col ? p.col.replace('A', a.toFixed(2)) : `rgba(255,230,120,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    }
+  }
+  function confetti(x, y, n = 70) {
+    const cols = ['#ffd34d', '#ff8a3d', '#94dfe1', '#ed9fba', '#9fe3b4', '#ffffff'];
+    for (let i = 0; i < n; i++) { const a = rnd(-Math.PI, 0), v = rnd(80, 280); puff(x + rnd(-30, 30), y, Math.cos(a) * v, Math.sin(a) * v, 'confetti', rnd(3, 6), rnd(1.5, 2.6), cols[i % cols.length]); }
+  }
+  function sparkle(x, y, n = 18, col) { for (let i = 0; i < n; i++) { const a = rnd(6.28), v = rnd(40, 150); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'spark', rnd(1.4, 3), rnd(0.35, 0.8), col); } }
+
   // ---------- ① 陽光風扇 ----------
   const FAN_X0 = -110, FAN_LINE = 250;
   const fanObj = { shell: { x: 0, v: 0 }, rock: { x: 0, v: 0 } };
   const fanAcc = (kind) => M.accel(kind) * M.FAN_SCALE;   // 畫面單位／秒²
   const fanDone = () => fanObj.shell.x >= FAN_LINE - FAN_X0 - 40;
   let fanWasDone = false;
-  function resetFan() { Object.assign(fanObj.shell, { x: 0, v: 0 }); Object.assign(fanObj.rock, { x: 0, v: 0 }); cs.fan = 0; cs.hold = false; fanWasDone = false; cs.note = ''; renderPanel(); }
+  function resetFan() { Object.assign(fanObj.shell, { x: 0, v: 0 }); Object.assign(fanObj.rock, { x: 0, v: 0 }); hg.fan = 0; hg.hold = false; fanWasDone = false; hg.note = ''; renderPanel(); }
   function holdSun(on) {
-    if (cs.stage !== 'fan') return;
-    if (on && !cs.hold) { ac(); setRoar(0.16, 420, 0.4); }
-    if (!on && cs.hold) stopRoar();
-    cs.hold = on; if (on) cs.note = ''; else if (!fanDone()) cs.note = 'coast';
+    if (hg.stage !== 'fan') return;
+    if (on && !hg.hold) { ac(); setRoar(0.16, 420, 0.4); }
+    if (!on && hg.hold) stopRoar();
+    hg.hold = on; if (on) hg.note = ''; else if (!fanDone()) hg.note = 'coast';
     updateCase(true);
   }
   let autoBlow = 0;
   function blowFor(sec) { holdSun(true); autoBlow = sec; }
   function stepFan(dt) {
     if (autoBlow > 0) { autoBlow -= dt; if (autoBlow <= 0) holdSun(false); }
-    if (cs.hold && !fanDone()) { cs.fan += dt; for (const k of ['shell', 'rock']) fanObj[k].v += fanAcc(k) * dt; }
+    if (hg.hold && !fanDone()) { hg.fan += dt; for (const k of ['shell', 'rock']) fanObj[k].v += fanAcc(k) * dt; }
     for (const k of ['shell', 'rock']) { const o = fanObj[k]; o.x += o.v * dt; if (fanDone()) o.v *= Math.exp(-dt * 3); }
-    if (fanDone() && !fanWasDone) { fanWasDone = true; cs.hold = false; autoBlow = 0; stopRoar(); ding(); floatText(T('空殼被推走了！', 'The shell was pushed away!'), 60, -120); renderPanel(); }
+    if (fanDone() && !fanWasDone) { fanWasDone = true; hg.hold = false; autoBlow = 0; stopRoar(); ding(); floatText(T('空殼被推走了！', 'The shell was pushed away!'), 60, -120); renderPanel(); }
     updateCase();
   }
   function drawRock(x, y, s = 1, glow = false) {
@@ -242,9 +292,9 @@
   const rays = Array.from({ length: 46 }, (_, i) => ({ x: rnd(-220, 330), y: rnd(-180, 180), v: rnd(220, 340), l: rnd(14, 30), i }));
   function drawFan() {
     sky(); twinkle(STARS, 0.7);
-    const on = cs.hold && !fanDone();
+    const on = hg.hold && !fanDone();
     // 陽光：一道一道往右吹
-    if (on || cs.fan === 0) for (const p of rays) {
+    if (on || hg.fan === 0) for (const p of rays) {
       if (on) { p.x += p.v * (1 / 60); if (p.x > 340) { p.x = -200; p.y = rnd(-180, 180); } }
       ctx.strokeStyle = `rgba(255,214,110,${on ? 0.55 : 0.14})`; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.l, p.y); ctx.stroke();
@@ -268,106 +318,344 @@
     label(T('像一顆石頭', 'Like a stone'), rxp, 112 + 10 / cam.s, { size: 11.5, color: '#bcd0e2', weight: 600 });
     // 被推開多遠
     for (const [k, y] of [['shell', -78], ['rock', 92]]) { const d = fanObj[k].x; if (d > 4) { ctx.strokeStyle = 'rgba(255,214,110,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(FAN_X0, y + 30); ctx.lineTo(FAN_X0 + d, y + 30); ctx.stroke(); } }
-    if (!cs.hold && cs.fan === 0) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '44px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', -236, 34 + t * 14); ctx.globalAlpha = 1; label(T('按住太陽', 'Hold the Sun'), -250, -66, { size: 14, color: '#ffe9a0' }); }
+    if (!hg.hold && hg.fan === 0) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '44px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', -236, 34 + t * 14); ctx.globalAlpha = 1; label(T('按住太陽', 'Hold the Sun'), -250, -66, { size: 14, color: '#ffe9a0' }); }
+  }
+  function fanTalk() {
+    if (fanDone()) return T('空殼又大又輕，被陽光推得好遠；石頭又小又重，<b>幾乎推不動</b>。等一下在望遠鏡裡：被陽光推開的是<b>火箭殼</b>，推不動的是<b>石頭</b>！', 'The big, light shell was pushed a long way; the small, heavy rock <b>hardly moved</b>. In the telescope: if sunlight pushes it off course it is a <b>rocket shell</b>; if not, a <b>rock</b>!');
+    if (hg.hold) return T('陽光一直吹……就像電風扇吹<b>空寶特瓶</b>和<b>石頭</b>，誰被吹得比較遠？', 'The sunlight keeps blowing… like a fan blowing an <b>empty bottle</b> and a <b>stone</b>. Which goes farther?');
+    if (hg.note === 'coast') return T('放開了，可是太空裡沒有空氣擋，被推過的東西會<b>一直滑</b>。再按住太陽吹久一點！', 'You let go, but there is no air in space to stop things, so anything pushed <b>keeps sliding</b>. Hold the Sun a bit longer!');
+    return T('辦案前先學一招！陽光照到東西，會非常輕地<b>推</b>它一下。<b>按住太陽</b>（或下面的按鈕），看看空心的火箭殼和實心的小石頭，誰被推得比較遠？', 'Learn a trick first! When sunlight shines on something, it gives it a very gentle <b>push</b>. <b>Hold the Sun</b> (or the button below): which is pushed farther, the empty rocket shell or the solid rock?');
+  }
+  function fanHtml() {
+    let body = fanDone() ? `<button class="cta" id="start" type="button">🔭 ${T('學會了，開始觀測！', 'Got it, start observing!')}</button><button class="ghost" id="refan" type="button">⟲ ${T('再吹一次', 'Blow again')}</button>`
+      : `<button class="cta hold" id="sun" type="button" aria-pressed="${hg.hold}">☀️ ${T('按住：讓陽光吹', 'Hold: let the sunlight blow')}</button>`;
+    body += `<div class="meters"><div class="meter"><span>🚀 ${T('空殼被推開', 'Shell pushed')}</span><b id="m-shell"></b><span class="bar"><i id="m-shellbar"></i></span></div><div class="meter"><span>🪨 ${T('石頭被推開', 'Rock pushed')}</span><b id="m-rock"></b><span class="bar"><i id="m-rockbar"></i></span></div></div>`;
+    return body;
+  }
+  function bindFan() {
+    const sun = $('#sun');
+    if (sun) {
+      sun.onpointerdown = (e) => { e.preventDefault(); hg.pressed = true; holdSun(true); sun.setPointerCapture?.(e.pointerId); };
+      sun.onpointerup = sun.onpointercancel = sun.onlostpointercapture = () => { if (hg.pressed) { hg.pressed = false; holdSun(false); } };
+      sun.onclick = (e) => { if (e.detail === 0) blowFor(1.2); };   // 鍵盤：按一下吹 1.2 秒
+      sun.oncontextmenu = (e) => e.preventDefault();
+    }
+    $('#start')?.addEventListener('click', () => { fanSeen = true; save('kidsci-minimoon-fan', true); beginNights(); });
+    $('#refan')?.addEventListener('click', resetFan);
+  }
+  let caseKey = '';
+  function updateCase(force) {
+    if (tab !== 'case' || hg.stage !== 'fan' || !$('#m-shell')) return;
+    const s = Math.round(fanObj.shell.x), r = Math.round(fanObj.rock.x * 10) / 10, key = `${s}|${r}|${hg.hold}|${hg.note}`;
+    if (key === caseKey && !force) return; caseKey = key;
+    const full = FAN_LINE - FAN_X0;
+    $('#m-shell').innerHTML = `${Math.round(Math.min(100, (fanObj.shell.x / full) * 100))} <small>${T('步', 'steps')}</small>`;
+    $('#m-rock').innerHTML = `${Math.round(Math.min(100, (fanObj.rock.x / full) * 100))} <small>${T('步', 'steps')}</small>`;
+    $('#m-shellbar').style.width = `${Math.min(100, (fanObj.shell.x / full) * 100)}%`;
+    $('#m-rockbar').style.width = `${Math.min(100, (fanObj.rock.x / full) * 100)}%`;
+    const sun = $('#sun'); if (sun) { sun.setAttribute('aria-pressed', hg.hold); sun.classList.toggle('on', hg.hold); }
+    const talk = fanTalk(); if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
   }
 
-  // ---------- ② 追蹤神祕光點 ----------
-  const cur = () => M.CASES[cs.k];
-  let caseStars = [];
-  function makeStars() {
-    const r = M.rng(4242 + cs.k * 31); caseStars = [];
-    while (caseStars.length < 70) { const s = { x: r() * 620 - 310, y: r() * 410 - 205, r: 0.8 + r() * 1.6, w: r() * 6.28 }; if (obsAll.every(([x, y]) => Math.hypot(x - s.x, y - s.y) > 26)) caseStars.push(s); }
+
+  // ---------- ② 光點獵人 ----------
+  const lvNow = () => M.hunt(hg.lv);
+  const cur = () => M.caseOf(hg.lv);
+  const verdictLv = () => lvNow().verdict;
+  const dotAt = (frame = hg.frame) => M.blinkPos(hg.lv, hg.n, frame);
+  function makeClouds() {
+    hg.clouds = Array.from({ length: lvNow().clouds }, (_, i) => ({ x: rnd(-260, 200) - i * 220, y: rnd(-120, 140), rx: rnd(80, 115), ry: rnd(42, 60), v: rnd(16, 26) * (i % 2 ? -1 : 1) }));
   }
-  function loadCase(k) {
-    Object.assign(cs, { stage: 'night', k, n: 0, obs: [], hop: 0, wait: 0, note: '', hint: 0, fresh: false, burst: 0 });
-    obsAll = M.observe(M.CASES[k], M.NIGHTS); makeStars();
+  function resetHunt() {
+    Object.assign(hg, { stage: 'ready', n: 0, obs: [], t: 0, strikes: 0, result: null, endT: 0, note: '', noteT: 0, blinkT: 0, frame: 0, sats: [], satT: 0, burst: 0, demo: false, demoT: 0, rating: 0, wait: 0, guess: null, tapFx: [] });
+    hg.cursor = [0, 0]; parts.length = 0; stopRoar(); makeClouds();
+  }
+  function selectLevel(i) {
+    if (i > unlockedLevel() || !M.HUNT[i] || ['night', 'dusk', 'judge'].includes(hg.stage) && !hg.demo && hg.n > 0 && i === hg.lv) return;
+    ac(); hg.lv = i; hg.tries = 1; hg.fails = 0; hg.showRec = null; resetHunt(); pop(560, 0.1); renderPanel();
+  }
+  function startHunt(demo = false) {
+    if (['night', 'dusk', 'judge'].includes(hg.stage)) return;
+    ac(); resetHunt(); hg.demo = !!demo; hg.showRec = null; hg.fresh = null;
+    if (verdictLv() && !fanSeen && !demo) { hg.stage = 'fan'; resetFan(); renderPanel(); return; }
+    beginNights();
+  }
+  function beginNights() {
+    stopRoar(); hg.stage = 'night'; hg.n = 0; hg.obs = []; hg.strikes = 0; newNight(true);
+    tone('sine', 300, 700, 0.35, 0.1);
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function newNight(first) {
+    Object.assign(hg, { stage: 'night', t: 0, blinkT: 0, frame: 0, sats: [], satT: rnd(1.4, 2.6), demoT: 0, wait: 0 });
+    if (!first) hg.note = '';
+    makeClouds();
+    floatText(lvNow().id === 'qq8' ? T(`🔭 接力第 ${hg.n + 1} 棒`, `🔭 Relay leg ${hg.n + 1}`) : T(`🌙 第 ${hg.n + 1} 晚`, `🌙 Night ${hg.n + 1}`), 0, 150);
     renderPanel();
   }
-  function startCases() { stopRoar(); loadCase(cs.k); floatText(T('🌙 第 1 晚', '🌙 Night 1'), 0, 150); }
-  const dotPos = () => { const p = obsAll[cs.n], q = cs.n ? obsAll[cs.n - 1] : [p[0] - 40, p[1] + 10], h = reduce ? 1 : 1 - (1 - cs.hop) ** 3; return [mix(q[0], p[0], h), mix(q[1], p[1], h)]; };
-  const dotLive = () => cs.stage === 'night' && cs.n < M.NIGHTS && cs.wait <= 0;
-  function found() {
-    if (!dotLive()) return;
-    cs.obs.push(obsAll[cs.n]); cs.n++; cs.note = ''; cs.hint = 0; cs.burst = 1;
-    pop(640 + cs.n * 70, 0.12);
-    if (cs.n < M.NIGHTS) cs.wait = reduce ? 0.4 : 1.1;
-    if (M.enough(cs.n) && !M.enough(cs.n - 1)) setTimeout(() => tone('sine', 520, 880, 0.35, 0.08), 200);
-    renderPanel();
+  function retry() { if (['night', 'dusk', 'judge'].includes(hg.stage) && !hg.demo) return; hg.tries++; resetHunt(); beginNights(); }
+  function demo() { resetHunt(); hg.demo = true; beginNights(); }
+  function satHit(x, y) {
+    for (const s of hg.sats) {
+      const x1 = s.x, y1 = s.y, x0 = s.x - s.vx * 0.35, y0 = s.y - s.vy * 0.35;
+      const l2 = (x1 - x0) ** 2 + (y1 - y0) ** 2, u = clamp(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / (l2 || 1), 0, 1);
+      if (Math.hypot(x - (x0 + u * (x1 - x0)), y - (y0 + u * (y1 - y0))) < Math.max(18, 20 / cam.s)) return true;
+    }
+    return false;
   }
-  function markAt(x, y) {
-    if (!dotLive()) return;
+  function tapAt(x, y) {
+    if (hg.stage !== 'night') return;
     ac();
-    const [dx, dy] = dotPos(), tol = Math.max(22, 24 / cam.s);
-    if (Math.hypot(x - dx, y - dy) < tol) { found(); return; }
-    const star = caseStars.some((s) => Math.hypot(s.x - x, s.y - y) < Math.max(12, 16 / cam.s));
-    cs.note = star ? 'star' : 'miss'; tone('square', 240, 170, 0.15, 0.08); renderPanel();
+    const r = M.classify(hg.lv, hg.n, x, y, Math.max(24, 26 / cam.s), Math.max(13, 15 / cam.s));
+    if (r === 'dot') { found(); return; }
+    if (satHit(x, y)) { strike('sat', x, y); return; }
+    if (r === 'star') { strike('star', x, y); return; }
+    hg.note = 'miss'; hg.noteT = 2; hg.tapFx.push({ x, y, t: 0.5, bad: false }); tone('sine', 300, 240, 0.1, 0.05); updateHunt(true);
   }
-  function hintDot() { if (!dotLive()) return; ac(); cs.hint = 3; tone('sine', 700, 900, 0.2, 0.08); }
-  function verdict(kind) {
-    if (cs.stage !== 'night' || cs.n < 2) return; ac();
-    const res = M.judge(cur(), cs.n, kind);
-    if (res === 'right') {
-      cs.stage = 'solved'; cs.fresh = !solved.includes(cur().id); cs.verdict = kind;
-      if (cs.fresh) { solved.push(cur().id); save('kidsci-minimoon-cases', solved); }
-      ding(); boom(0.25); floatText(T('破案！', 'Case solved!'), 0, 140);
-    } else { cs.note = res; tone('square', 220, 140, 0.25, 0.14); if (!reduce) shake = 0.22; try { navigator.vibrate?.(60); } catch { /* 沒有震動也沒關係 */ } }
+  function found() {
+    if (hg.stage !== 'night') return;
+    const [x, y] = M.observe(cur(), hg.n + 1)[hg.n];
+    hg.obs.push([x, y]); hg.n++; hg.note = ''; hg.noteT = 0; hg.burst = 1;
+    pop(640 + hg.n * 70, 0.14); setTimeout(() => pop(980 + hg.n * 60, 0.08), 90);
+    sparkle(x, y, 22);
+    const lv = lvNow();
+    if (!lv.verdict && hg.n >= lv.nights) { win(); return; }
+    if (lv.verdict && M.enough(hg.n) && !M.enough(hg.n - 1)) setTimeout(() => tone('sine', 520, 880, 0.35, 0.08), 260);
+    if (hg.n >= lv.nights) { hg.stage = 'judge'; hg.wait = 0; floatText(T('⚖️ 該判決了！', '⚖️ Time to decide!'), 0, 150); }
+    else { hg.stage = 'dusk'; hg.wait = reduce ? 0.5 : 1.3; floatText(T('📍 記下來了！', '📍 Marked!'), x, y - 30); }
     renderPanel();
   }
-  const nextCaseIndex = () => { const k = firstOpen(M.CASES); return k < 0 ? (cs.k + 1) % M.CASES.length : k; };
-  function stepCase(dt) {
-    cs.hop = Math.min(1, cs.hop + dt / 0.8); cs.hint = Math.max(0, cs.hint - dt); cs.burst = Math.max(0, cs.burst - dt * 1.5);
-    if (cs.wait > 0) { cs.wait -= dt; if (cs.wait <= 0) { cs.hop = 0; floatText(T(`🌙 第 ${cs.n + 1} 晚`, `🌙 Night ${cs.n + 1}`), 0, 150); renderPanel(); } }
+  function strike(kind, x, y) {
+    hg.strikes++; hg.note = kind; hg.noteT = 3.2;
+    if (x !== undefined) hg.tapFx.push({ x, y, t: 0.9, bad: true });
+    tone('square', 240, 160, 0.18, 0.11); tone('square', 200, 130, 0.2, 0.09, 0.16);
+    if (!reduce) shake = 0.25; try { navigator.vibrate?.(80); } catch { /* 沒有震動也沒關係 */ }
+    floatText(T(`🚨 假警報 ${hg.strikes}/${M.MAX_STRIKES}`, `🚨 False alarm ${hg.strikes}/${M.MAX_STRIKES}`), x ?? 0, (y ?? 0) - 30, 'bad');
+    if (hg.strikes >= M.MAX_STRIKES) { fail('alarm'); return; }
+    renderPanel();
+  }
+  function verdict(kind) {
+    if (!['night', 'dusk', 'judge'].includes(hg.stage) || !verdictLv() || hg.n < 2) return;
+    ac(); hg.guess = kind;
+    const res = M.judge(cur(), hg.n, kind);
+    if (res === 'early') { strike('early'); return; }
+    if (res === 'wrong') { fail(kind === 'rock' ? 'wrongRock' : 'wrongShell'); return; }
+    win();
+  }
+  function win() {
+    hg.stage = 'won'; hg.endT = 0; hg.rating = M.rating(hg.strikes); hg.fresh = null; stopRoar();
+    confetti(0, -40, 90); ding(); setTimeout(() => ding(), 240); setTimeout(() => boom(0.3), 120);
+    if (!hg.demo) {
+      if (!(best[hg.lv] >= hg.rating)) { best[hg.lv] = hg.rating; save('kidsci-minimoon-hunt', best); }
+      unlock(lvNow().id);
+    }
+    renderPanel();
+  }
+  function fail(r) {
+    hg.stage = 'fail'; hg.result = r; hg.endT = 0; hg.fails++; hg.fresh = null; stopRoar();
+    if (!hg.demo) { hints[hg.lv] = true; unlock('rosetta'); }
+    if (r === 'dawn') { tone('sine', 660, 330, 0.9, 0.12); tone('triangle', 520, 260, 1.1, 0.08, 0.2); }
+    else if (r === 'alarm') { for (let k = 0; k < 4; k++) { tone('square', 880, 880, 0.16, 0.07, k * 0.34); tone('square', 660, 660, 0.16, 0.07, k * 0.34 + 0.17); } if (!reduce) shake = 0.5; }
+    else { boom(0.45); if (!reduce) shake = 0.4; }
+    renderPanel();
+  }
+  function stepHunt(dt) {
+    stepParts(dt);
+    hg.burst = Math.max(0, hg.burst - dt * 1.4); hg.noteT = Math.max(0, hg.noteT - dt);
+    for (let i = hg.tapFx.length - 1; i >= 0; i--) { hg.tapFx[i].t -= dt; if (hg.tapFx[i].t <= 0) hg.tapFx.splice(i, 1); }
+    const lv = lvNow();
+    for (const c of hg.clouds) { c.x += c.v * dt; if (c.x > 420) c.x = -420; if (c.x < -420) c.x = 420; }
+    if (hg.stage === 'night') {
+      hg.t += dt; hg.blinkT += dt;
+      if (hg.blinkT >= lv.blink) { hg.blinkT -= lv.blink; hg.frame = 1 - hg.frame; tone('sine', hg.frame ? 1500 : 1300, hg.frame ? 1500 : 1300, 0.03, 0.012); }
+      // 人造衛星：咻一下劃過整片天空
+      if (lv.sats) {
+        hg.satT -= dt;
+        if (hg.satT <= 0) {
+          hg.satT = rnd(2.2, 4.2) / lv.sats;
+          const a = rnd(6.28), sp = rnd(300, 420), cx = rnd(-160, 160), cy = rnd(-110, 110);
+          hg.sats.push({ x: cx - Math.cos(a) * 420, y: cy - Math.sin(a) * 420, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 840 / sp });
+        }
+      }
+      for (let i = hg.sats.length - 1; i >= 0; i--) { const s = hg.sats[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; if (s.life <= 0) hg.sats.splice(i, 1); }
+      if (hg.demo) {
+        hg.demoT += dt;
+        const [tx, ty] = dotAt(1);
+        if (hg.demoT > 1.2) { hg.cursor = [mix(hg.cursor[0], tx, Math.min(1, dt * 4)), mix(hg.cursor[1], ty, Math.min(1, dt * 4))]; }
+        if (hg.demoT > 2.6) found();
+      }
+      if (hg.stage === 'night' && hg.t >= lv.night) fail('dawn');
+      if (hg.t > lv.night * 0.75 && hg.t - dt <= lv.night * 0.75) { tone('sine', 520, 520, 0.12, 0.07); tone('sine', 520, 520, 0.12, 0.07, 0.2); }
+    } else if (hg.stage === 'dusk') {
+      hg.wait -= dt;
+      if (hg.wait <= 0) {
+        if (hg.demo && verdictLv() && M.enough(hg.n)) verdict(cur().truth);
+        else newNight();
+      }
+    } else if (hg.stage === 'judge') {
+      if (hg.demo) { hg.wait += dt; if (hg.wait > 1) verdict(cur().truth); }
+    } else if (hg.stage === 'won' || hg.stage === 'fail') hg.endT += dt;
+    updateHunt();
+  }
+
+  // 天空的顏色：越接近天亮越亮
+  function lerpHex(a, b, t) { const p = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], t))).join(',')})`; }
+  function dawnK() {
+    if (hg.stage === 'fail' && hg.result === 'dawn') return Math.min(1, 0.7 + hg.endT * 0.5);
+    if (hg.stage !== 'night') return 0;
+    const f = hg.t / lvNow().night; return clamp((f - 0.6) / 0.4, 0, 1) * 0.7;
+  }
+  function drawCloud(c) {
+    ctx.fillStyle = 'rgba(52,62,86,.93)';
+    for (const [dx, dy, k] of [[0, 0, 1], [-0.55, 0.25, 0.7], [0.55, 0.2, 0.75], [0.15, -0.35, 0.65]]) { ctx.beginPath(); ctx.ellipse(c.x + dx * c.rx, c.y + dy * c.ry, c.rx * k, c.ry * k, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(120,134,168,.35)'; ctx.beginPath(); ctx.ellipse(c.x - c.rx * 0.1, c.y - c.ry * 0.35, c.rx * 0.6, c.ry * 0.35, 0, 0, 7); ctx.fill();
   }
   function pathLine(c, kind, upto, color, dash) {
     ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.setLineDash(dash); ctx.lineCap = 'round';
     ctx.beginPath(); for (let d = 0; d <= upto + 1e-6; d += 0.1) { const [x, y] = M.trackPoint(c, kind, d); d ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.setLineDash([]);
   }
-  const sunRays = Array.from({ length: 34 }, () => ({ s: rnd(-420, 420), o: rnd(-320, 320), v: rnd(70, 120), l: rnd(10, 20) }));
-  function drawNight() {
-    const c = cur(), a = (c.sun * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a);
-    sky('#0a1534', '#04081a'); twinkle(caseStars);
-    // 陽光吹的方向：淡淡的光線
-    ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-    for (const p of sunRays) { p.s += p.v * (reduce ? 0 : 1 / 60); if (p.s > 420) p.s = -420; const x = ux * p.s - uy * p.o, y = uy * p.s + ux * p.o; if (Math.abs(x) > 320 || Math.abs(y) > 215) continue; ctx.strokeStyle = 'rgba(255,210,110,.16)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ux * p.l, y + uy * p.l); ctx.stroke(); }
-    const k = Math.min(275 / Math.max(1e-6, Math.abs(ux)), 175 / Math.max(1e-6, Math.abs(uy))), spx = -ux * k, spy = -uy * k;
-    ctx.font = '30px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('☀️', spx, spy);
-    ctx.strokeStyle = 'rgba(255,214,110,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(spx + ux * 22, spy + uy * 22); ctx.lineTo(spx + ux * 58, spy + uy * 58); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,214,110,.9)'; ctx.beginPath(); ctx.moveTo(spx + ux * 66, spy + uy * 66); ctx.lineTo(spx + ux * 52 - uy * 7, spy + uy * 52 + ux * 7); ctx.lineTo(spx + ux * 52 + uy * 7, spy + uy * 52 - ux * 7); ctx.fill();
-    label(T('陽光從這邊吹', 'Sunlight blows this way'), spx + ux * 30 + (uy > 0 ? 0 : 0), spy + uy * 30 + (uy > 0 ? 26 : -26) * Math.sign(uy || 1) * -1, { size: 12, color: '#ffe3a0' });
-    // 兩條預測路線
-    const last = M.NIGHTS - 1;
-    pathLine(c, 'rock', last, 'rgba(160,220,255,.75)', [2, 7]);
-    pathLine(c, 'shell', last, 'rgba(255,150,80,.8)', [10, 8]);
-    const [rx, ry] = M.trackPoint(c, 'rock', last), [hx, hy] = M.trackPoint(c, 'shell', last), up = ry < hy;
-    label(T('🪨 石頭的路', '🪨 Rock path'), rx, ry + (up ? -18 : 18), { size: 13, color: '#bfe6ff' });
-    label(T('🚀 空殼的路', '🚀 Shell path'), hx, hy + (up ? 18 : -18), { size: 13, color: '#ffc49a' });
-    const [x0, y0] = M.trackPoint(c, 'rock', 0);
-    label(T('出發', 'Start'), x0, y0 + 22, { size: 11.5, color: '#cfe3f1', weight: 600 });
+  function drawStar(x, y, r, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4.5); g.addColorStop(0, `rgba(235,242,255,${0.55 * a})`); g.addColorStop(1, 'rgba(235,242,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 4.5, 0, 7); ctx.fill();
+    ctx.fillStyle = `rgba(245,248,255,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function drawHunt() {
+    const lv = lvNow(), c = cur(), k = dawnK(), field = M.starField(hg.lv);
+    sky(lerpHex('#0a1534', '#7fb4e6', k), lerpHex('#04081a', '#ffb070', k));
+    const starA = 1 - k * 1.25;
+    // 陽光吹的方向（要判決的關卡）
+    if (lv.verdict) {
+      const a = (c.sun * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a);
+      ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      for (const p of sunRays) { p.s += p.v * (reduce ? 0 : 1 / 60); if (p.s > 420) p.s = -420; const x = ux * p.s - uy * p.o, y = uy * p.s + ux * p.o; if (Math.abs(x) > 320 || Math.abs(y) > 215) continue; ctx.strokeStyle = 'rgba(255,196,70,.2)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ux * p.l, y + uy * p.l); ctx.stroke(); }
+      const kk = Math.min(275 / Math.max(1e-6, Math.abs(ux)), 160 / Math.max(1e-6, Math.abs(uy))), spx = -ux * kk, spy = -uy * kk;
+      ctx.font = '28px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('☀️', spx, spy);
+      ctx.strokeStyle = 'rgba(255,214,110,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(spx + ux * 22, spy + uy * 22); ctx.lineTo(spx + ux * 54, spy + uy * 54); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,214,110,.9)'; ctx.beginPath(); ctx.moveTo(spx + ux * 62, spy + uy * 62); ctx.lineTo(spx + ux * 48 - uy * 7, spy + uy * 48 + ux * 7); ctx.lineTo(spx + ux * 48 + uy * 7, spy + uy * 48 - ux * 7); ctx.fill();
+      label(T('陽光吹這邊', 'Sunlight blows'), spx + ux * 30 - uy * 34, spy + uy * 30 + ux * 34, { size: 11.5, color: '#ffe3a0' });
+      // 兩條預測路線
+      pathLine(c, 'rock', M.NIGHTS - 1, 'rgba(160,220,255,.6)', [2, 7]);
+      pathLine(c, 'shell', M.NIGHTS - 1, 'rgba(255,150,80,.65)', [10, 8]);
+    }
+    // 星星（兩張照片裡都在同一個地方）
+    if (starA > 0) for (const s of field) drawStar(s.x, s.y, s.r, starA * (0.82 + 0.18 * Math.sin(time * 1.3 + s.w)));
     // 記下來的位置
-    cs.obs.forEach(([x, y], i) => {
+    if (hg.obs.length > 1) { ctx.strokeStyle = 'rgba(255,215,90,.45)'; ctx.lineWidth = 2; ctx.setLineDash([4, 5]); ctx.beginPath(); hg.obs.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.setLineDash([]); }
+    hg.obs.forEach(([x, y], i) => {
       ctx.fillStyle = '#ffd75a'; ctx.strokeStyle = '#6b4300'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#4a2c00'; ctx.font = '800 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 0.5);
     });
-    if (cs.burst > 0 && cs.obs.length) { const [x, y] = cs.obs[cs.obs.length - 1]; ctx.strokeStyle = `rgba(255,215,90,${cs.burst})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 10 + (1 - cs.burst) * 30, 0, 7); ctx.stroke(); }
-    // 今晚的神祕光點：一閃一閃、從昨天的位置滑過來
-    if (dotLive()) {
-      const [x, y] = dotPos(), tw = 0.65 + 0.35 * Math.sin(time * 5);
-      if (cs.hop < 1) { const q = cs.n ? obsAll[cs.n - 1] : [x - 40, y + 10]; const g = ctx.createLinearGradient(q[0], q[1], x, y); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.5)'); ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(x, y); ctx.stroke(); }
-      const gl = ctx.createRadialGradient(x, y, 0, x, y, 12); gl.addColorStop(0, `rgba(255,255,255,${tw})`); gl.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
-      if (cs.hint > 0) { ctx.strokeStyle = `rgba(127,224,255,${Math.min(1, cs.hint)})`; ctx.lineWidth = 3; const rr = 18 + 8 * Math.abs(Math.sin(time * 4)); ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.stroke(); }
-      if (cs.n === 0 && !cs.note) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI) * 0.9; ctx.font = '36px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', x + 14, y + 30 + t * 10); ctx.globalAlpha = 1; }
+    if (hg.burst > 0 && hg.obs.length) { const [x, y] = hg.obs[hg.obs.length - 1]; ctx.strokeStyle = `rgba(255,215,90,${hg.burst})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 10 + (1 - hg.burst) * 34, 0, 7); ctx.stroke(); }
+    // 今晚的小行星：跟星星長得一樣，只是在兩張照片之間會跳
+    if (hg.stage === 'night' || (hg.stage === 'fail' && hg.result === 'dawn')) {
+      const [x, y] = dotAt(), b = M.brightness(hg.lv, hg.n) * (hg.stage === 'fail' ? Math.max(0, 1 - hg.endT) : 1) * (1 - k * 0.9);
+      drawStar(x, y, (hg.lv === 0 ? 2.2 : 1.9), Math.max(0, b));
+      const showHint = hg.demo || ((hints[hg.lv] || hg.lv === 0) && hg.t > lv.night * 0.4);
+      if (showHint && hg.stage === 'night') { const p = 0.5 + 0.5 * Math.sin(time * 5), [x0, y0] = dotAt(0), [x1, y1] = dotAt(1); ctx.strokeStyle = `rgba(127,224,255,${0.35 + 0.4 * p})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, 26 + 6 * p, 0, 7); ctx.stroke(); }
     }
+    // 人造衛星
+    for (const s of hg.sats) {
+      const g = ctx.createLinearGradient(s.x - s.vx * 0.35, s.y - s.vy * 0.35, s.x, s.y); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.9)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.x - s.vx * 0.35, s.y - s.vy * 0.35); ctx.lineTo(s.x, s.y); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(s.x, s.y, 2.6, 0, 7); ctx.fill();
+    }
+    // 雲
+    for (const cl of hg.clouds) drawCloud(cl);
+    if (lv.verdict) {
+        const [rx, ry] = M.trackPoint(c, 'rock', M.NIGHTS - 1), [hx, hy] = M.trackPoint(c, 'shell', M.NIGHTS - 1), up = ry < hy;
+        label(T('🪨 石頭的路（只有重力）', '🪨 Rock path (gravity only)'), rx - 40, ry + (up ? -18 : 18), { size: 12, color: '#bfe6ff' });
+        label(T('🚀 空殼的路（被陽光推）', '🚀 Shell path (pushed by light)'), hx - 40, hy + (up ? 18 : -18), { size: 12, color: '#ffc49a' });
+    }
+    // 點錯的地方
+    for (const f of hg.tapFx) {
+      const a = Math.min(1, f.t * 2);
+      if (f.bad) { ctx.strokeStyle = `rgba(255,90,70,${a})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(f.x - 11, f.y - 11); ctx.lineTo(f.x + 11, f.y + 11); ctx.moveTo(f.x + 11, f.y - 11); ctx.lineTo(f.x - 11, f.y + 11); ctx.stroke(); }
+      else { ctx.strokeStyle = `rgba(200,220,255,${a * 0.6})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, 10 + (1 - f.t * 2) * 10, 0, 7); ctx.stroke(); }
+    }
+    drawParts();
     // 望遠鏡的鏡框：四周暗一點
     screen();
     const v = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.35, cw / 2, ch / 2, Math.max(cw, ch) * 0.75);
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, cw, ch);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, cw, ch);
     world();
-    label(cs.stage === 'solved' ? T(`破案：${CASE[c.id].name}`, `Solved: ${CASE[c.id].name}`) : T(`🔭 ${CASE[c.id].name}・第 ${Math.min(cs.n + 1, M.NIGHTS)} 晚`, `🔭 ${CASE[c.id].name} · night ${Math.min(cs.n + 1, M.NIGHTS)}`), 0, -198, { size: 15 });
+    // 鍵盤或隊長的準星
+    if ((hg.kb || hg.demo) && hg.stage === 'night') {
+      const [x, y] = hg.cursor, r = 16 / cam.s;
+      ctx.strokeStyle = hg.demo ? '#7fe0ff' : '#ffd75a'; ctx.lineWidth = 2.5 / cam.s; ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+      ctx.moveTo(x - r * 1.6, y); ctx.lineTo(x - r * 0.5, y); ctx.moveTo(x + r * 0.5, y); ctx.lineTo(x + r * 1.6, y); ctx.moveTo(x, y - r * 1.6); ctx.lineTo(x, y - r * 0.5); ctx.moveTo(x, y + r * 0.5); ctx.lineTo(x, y + r * 1.6); ctx.stroke();
+      if (hg.demo) label('🧑‍🚀', x + 26 / cam.s, y + 26 / cam.s, { size: 22 });
+    }
+    hud();
+    overlay();
   }
-  function drawCase() { if (cs.stage === 'fan') drawFan(); else drawNight(); }
+  /** 上面的儀表：哪一關第幾晚、離天亮還有多久、假警報、第幾張照片 */
+  function hud() {
+    screen();
+    const lv = lvNow(), playing = ['night', 'dusk', 'judge'].includes(hg.stage);
+    const w = Math.min(cw - 76, 300), x0 = 10, y0 = 8;
+    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, 52, 12); ctx.fill();
+    ctx.font = "800 14px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff3d6';
+    const nightNo = Math.min(hg.n + 1, lv.nights);
+    ctx.fillText(`${LV[lv.id].ico} ${T(`第 ${hg.lv + 1} 關`, `Lv ${hg.lv + 1}`)}・${playing ? (lv.id === 'qq8' ? T(`接力第 ${nightNo} 棒`, `relay leg ${nightNo}`) : T(`第 ${nightNo} 晚`, `night ${nightNo}`)) : L(LV[lv.id].short)}`, x0 + 10, y0 + 15);
+    // 假警報
+    for (let i = 0; i < M.MAX_STRIKES; i++) {
+      const cx = x0 + w - 14 - (M.MAX_STRIKES - 1 - i) * 20, on = i < hg.strikes;
+      ctx.fillStyle = on ? '#ff6b5a' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(cx, y0 + 15, 7.5, 0, 7); ctx.fill();
+      if (on) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 3.5, y0 + 11.5); ctx.lineTo(cx + 3.5, y0 + 18.5); ctx.moveTo(cx + 3.5, y0 + 11.5); ctx.lineTo(cx - 3.5, y0 + 18.5); ctx.stroke(); }
+    }
+    // 離天亮還有多久
+    const f = hg.stage === 'night' ? clamp(hg.t / lv.night, 0, 1) : hg.stage === 'fail' && hg.result === 'dawn' ? 1 : 0;
+    const bx = x0 + 28, bw = w - 56, by = y0 + 37;
+    ctx.font = '15px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🌙', x0 + 15, by + 1); ctx.fillText('☀️', x0 + w - 14, by + 1);
+    ctx.fillStyle = '#0b1626'; ctx.beginPath(); ctx.roundRect(bx, by - 5, bw, 10, 5); ctx.fill();
+    const g = ctx.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, '#5a7bd8'); g.addColorStop(0.6, '#9a8fe0'); g.addColorStop(1, '#ffb070');
+    ctx.fillStyle = f > 0.75 && hg.stage === 'night' && Math.sin(time * 12) > 0 ? '#ff6b5a' : g; ctx.beginPath(); ctx.roundRect(bx, by - 5, Math.max(10, bw * f), 10, 5); ctx.fill();
+    // 第幾張照片
+    if (hg.stage === 'night') {
+      const px = cw - 34, py = 74;
+      ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(px - 26, py - 16, 52, 32, 10); ctx.fill();
+      ctx.font = "800 14px system-ui, -apple-system, sans-serif"; ctx.fillStyle = hg.frame ? '#ffd75a' : '#9fe6ff'; ctx.fillText(`📷${hg.frame + 1}`, px, py + 1);
+    }
+    world();
+  }
+  /** 開始、成功、失敗的大字 */
+  function overlay() {
+    const lv = lvNow();
+    if (hg.stage === 'ready') {
+      const k = 0.5 + 0.5 * Math.sin(time * 4);
+      label(T('👆 點一下，開始觀測', '👆 Tap to start observing'), 0, 0, { size: 20, color: `rgba(255,243,214,${0.6 + 0.4 * k})` });
+      label(T('找出在兩張照片之間「跳」的光點', 'Find the dot that “jumps” between two photos'), 0, 30, { size: 13.5, color: '#cfe3f1' });
+    } else if (hg.stage === 'won') {
+      const s = Math.min(1, hg.endT * 3), sc = reduce ? 1 : 1 + 0.6 * (1 - s);
+      screen(); ctx.save(); ctx.translate(cw / 2, ch * 0.42); ctx.rotate(-0.12); ctx.scale(sc, sc); ctx.globalAlpha = s;
+      ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-110, -34, 220, 68, 12); ctx.stroke();
+      ctx.font = "900 34px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillStyle = '#ff5a4a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lv.verdict ? T('破案！', 'SOLVED!') : T('找到了！', 'FOUND!'), 0, 2); ctx.restore(); ctx.globalAlpha = 1; world();
+      if (hg.endT > 0.4) label('★'.repeat(hg.rating) + '☆'.repeat(3 - hg.rating), 0, wy(ch * 0.42 + 62), { size: 30, color: '#ffd34d', weight: 900 });
+    } else if (hg.stage === 'fail') {
+      const a = Math.min(1, hg.endT * 2.5);
+      if (hg.result === 'dawn') label(T('☀️ 天亮了……光點溜走了', '☀️ Dawn… the dot got away'), 0, -20, { size: 22, color: `rgba(90,40,0,${a})`, outline: `rgba(255,240,210,${a * 0.9})` });
+      else if (hg.result === 'alarm') {
+        screen(); ctx.fillStyle = `rgba(255,60,50,${0.18 * (0.5 + 0.5 * Math.sin(time * 14)) * Math.max(0, 1 - hg.endT / 3)})`; ctx.fillRect(0, 0, cw, ch); world();
+        label(T('🚨 假警報！', '🚨 False alarm!'), 0, -20, { size: 26, color: '#ff8a7a' });
+        label(T('小行星中心：「不相信你了啦！」', 'Minor Planet Center: “We don\'t believe you!”'), 0, 14, { size: 14, color: '#ffe2cc' });
+      } else {
+        // 報紙號外
+        const s = reduce ? 1 : Math.min(1, hg.endT * 1.6), rot = (1 - s) * 6 - 0.08;
+        screen(); ctx.save(); ctx.translate(cw / 2, ch * 0.45); ctx.rotate(rot); ctx.scale(s, s);
+        const W = Math.min(300, cw - 40);
+        ctx.fillStyle = '#f4efe2'; ctx.fillRect(-W / 2, -70, W, 140); ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 2; ctx.strokeRect(-W / 2 + 8, -62, W - 16, 124);
+        ctx.fillStyle = '#2a2a2a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = "900 15px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillText(T('號外！太空日報', 'EXTRA! Space Daily'), 0, -44);
+        ctx.font = "900 20px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillText(hg.result === 'wrongShell' ? T('「是火箭殼！」', '“It\'s a rocket!”') : T('「是小石頭！」', '“It\'s a rock!”'), 0, -12);
+        ctx.fillStyle = '#9aa0a8'; for (let i = 0; i < 3; i++) ctx.fillRect(-W / 2 + 22, 14 + i * 12, W - 44 - i * 30, 5);
+        if (hg.endT > 0.6) { ctx.rotate(-0.25); ctx.strokeStyle = '#e0332a'; ctx.lineWidth = 4; ctx.strokeRect(-70, -10, 140, 44); ctx.fillStyle = '#e0332a'; ctx.font = "900 22px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillText(T('搞錯了', 'WRONG'), 0, 13); }
+        ctx.restore(); world();
+      }
+    }
+  }
+  const sunRays = Array.from({ length: 34 }, () => ({ s: rnd(-420, 420), o: rnd(-320, 320), v: rnd(70, 120), l: rnd(10, 20) }));
+  function drawCase() { if (hg.stage === 'fan') drawFan(); else drawHunt(); }
 
   // ---------- ③ 暫時的鄰居 ----------
   const EC = [70, -15], KM = 1e4;            // 地球在畫面上的位置；1 個畫面單位 = 1 萬公里
@@ -386,7 +674,7 @@
     const day = Math.round(nb.day);
     if (m.ok(day)) {
       stamps.includes(m.id) || stamps.push(m.id); save('kidsci-minimoon-stamps', stamps);
-      nb.fresh = m.id; nb.mi++; nb.flash = 1; ding(); floatText(`${MIS[m.id].ico} ${T('找到了！', 'Found it!')}`, EC[0], -150);
+      nb.fresh = m.id; nb.mi++; nb.flash = 1; ding(); confetti(EC[0], EC[1] - 40, 50); floatText(`${MIS[m.id].ico} ${T('找到了！', 'Found it!')}`, EC[0], -150);
       if (nb.mi >= M.MISSIONS.length) setTimeout(() => boom(0.3), 300);
     } else { nb.note = m.id; tone('square', 230, 150, 0.22, 0.12); if (!reduce) shake = 0.18; }
     renderPanel();
@@ -396,7 +684,7 @@
     const was = M.captured(lastDay), now = M.captured(nb.day);
     if (now && !was && nb.day > lastDay) tone('sine', 330, 660, 0.4, 0.08);
     if (!now && was && nb.day > lastDay) burst('bandpass', 600, 1800, 0.5, 0.12);
-    lastDay = nb.day; nb.flash = Math.max(0, nb.flash - dt);
+    lastDay = nb.day; nb.flash = Math.max(0, nb.flash - dt); stepParts(dt);
     updateNb();
   }
   function drawEarth(x, y, r) {
@@ -471,89 +759,80 @@
     for (const [d, ico] of flags) { ctx.font = '15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ico, dayX(d), TL.y - 13); }
     const kx = dayX(day); ctx.fillStyle = '#ffd75a'; ctx.strokeStyle = '#6b4300'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(kx, TL.y, 10, 0, 7); ctx.fill(); ctx.stroke();
     label(fmtDate(day), kx, TL.y - 32, { size: 13, color: '#fff3d6' });
+    drawParts();
     if (day === 0 && !nb.playing) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '32px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👈', kx + 34 - t * 14, TL.y - 2); ctx.globalAlpha = 1; }
   }
 
   // ---------- 版面 ----------
-  function caseTalk() {
-    const c = cur(), info = CASE[c.id];
-    if (cs.stage === 'fan') {
-      if (fanDone()) return T('空殼又大又輕，被陽光推得好遠；石頭又小又重，<b>幾乎推不動</b>。科學家就是用這一招，分辨天上的小光點是石頭還是火箭殼！', 'The big, light shell was pushed a long way; the small, heavy rock <b>hardly moved</b>. That is the trick scientists use to tell whether a dot in the sky is a rock or a rocket shell!');
-      if (cs.hold) return T('陽光一直吹……就像電風扇吹<b>空寶特瓶</b>和<b>石頭</b>，誰被吹得比較遠？', 'The sunlight keeps blowing… like a fan blowing an <b>empty bottle</b> and a <b>stone</b>. Which goes farther?');
-      if (cs.note === 'coast') return T('放開了，可是太空裡沒有空氣擋，被推過的東西會<b>一直滑</b>。再按住太陽吹久一點！', 'You let go, but there is no air in space to stop things, so anything pushed <b>keeps sliding</b>. Hold the Sun a bit longer!');
-      return T('先做個實驗！陽光照到東西，會非常輕地<b>推</b>它一下。<b>按住太陽</b>（或下面的按鈕），看看空心的火箭殼和實心的小石頭，誰被推得比較遠？', 'First, an experiment! When sunlight shines on something, it gives it a very gentle <b>push</b>. <b>Hold the Sun</b> (or the button below): which is pushed farther, the empty rocket shell or the solid little rock?');
+  function huntTalk() {
+    const lv = lvNow(), c = cur();
+    if (hg.stage === 'fan') return fanTalk();
+    if (hg.stage === 'ready') return L(READY[lv.id]) + (hints[hg.lv] ? T(' 失敗過一次，畫面上會出現<b>藍色提示圈</b>。', ' Since you failed once, a <b>blue hint ring</b> will help.') : '');
+    if (hg.stage === 'won') return hg.demo ? T('看到了嗎？盯著畫面，<b>會跳的那一點</b>就是它；順著黃點的方向找。<b>換你試試看！</b>', 'See? Watch the screen: the dot that <b>jumps</b> is it, and it lies along the yellow marks. <b>Your turn!</b>') : `${L(WON[lv.id])}${hg.fresh === lv.id ? T(' 你拿到一張<b>紀錄卡</b>！', ' You got a <b>record card</b>!') : ''}`;
+    if (hg.stage === 'fail') return `${L(FAIL[hg.result])} ${L(FIX[hg.result])}${hg.fresh === 'rosetta' ? T(' 連科學家也會認錯喔，你拿到一張<b>紀錄卡</b>！', ' Even scientists get it wrong sometimes. You got a <b>record card</b>!') : ''}`;
+    if (hg.demo) return T('看隊長示範：盯著<b>兩張照片換來換去</b>，找出<b>會跳的那一點</b>，點它！證據夠了再判決。', 'Watch the Captain: as the <b>two photos flip</b>, find the dot that <b>jumps</b> and tap it. Decide only when there is enough evidence.');
+    if (hg.noteT > 0) {
+      if (hg.note === 'star') return T(`那是<b>星星</b>！它在兩張照片裡<b>都待在同一個地方</b>。（假警報 ${hg.strikes}/${M.MAX_STRIKES}）`, `That is a <b>star</b>! It stays <b>in the same place</b> in both photos. (False alarm ${hg.strikes}/${M.MAX_STRIKES})`);
+      if (hg.note === 'sat') return T(`那是<b>人造衛星</b>，咻一下就劃過整片天空。小行星每張照片只移<b>一點點</b>。（假警報 ${hg.strikes}/${M.MAX_STRIKES}）`, `That is a <b>satellite</b>: it zooms across the whole sky. An asteroid moves <b>just a little</b> between photos. (False alarm ${hg.strikes}/${M.MAX_STRIKES})`);
+      if (hg.note === 'early') return T(`小行星中心退件：<b>證據不夠</b>！兩條路線還疊在一起，<b>再多看幾晚</b>。（假警報 ${hg.strikes}/${M.MAX_STRIKES}）`, `The Minor Planet Center says: <b>not enough evidence</b>! The two paths still overlap, so <b>watch more nights</b>. (False alarm ${hg.strikes}/${M.MAX_STRIKES})`);
+      if (hg.note === 'miss') return T('那裡什麼都沒有。找找看<b>會跳來跳去</b>的那一點。', 'Nothing there. Look for the dot that <b>jumps back and forth</b>.');
     }
-    if (cs.stage === 'solved') return solved.length >= M.CASES.length ? T('四個案件都破了！陽光推得動的是空殼，推不動的是石頭。接下來去看看真的迷你月亮怎麼<b>被地球抓住、又說再見</b>。', 'All four cases solved! What sunlight can push is a shell, and what it cannot is a rock. Next, see how the real mini-moon <b>gets caught by Earth and then says goodbye</b>.') : T(`破案！它是<b>${L(VERDICT[c.truth][1])}</b>。還有別的案件等你喔。`, `Case solved! It is <b>${L(VERDICT[c.truth][1]).toLowerCase()}</b>. More cases are waiting.`);
-    if (cs.note === 'star') return T('那是<b>星星</b>，它每晚都待在同一個地方。要找的是<b>會動</b>、一閃一閃的那一個。', 'That is a <b>star</b>: it stays in the same place every night. Look for the one that <b>moves</b> and twinkles.');
-    if (cs.note === 'miss') return T('那裡什麼都沒有喔。找找看<b>一閃一閃、會滑過來</b>的小光點。', 'Nothing there. Look for the little dot that <b>twinkles and slides along</b>.');
-    if (cs.note === 'early') return T('<b>證據不夠！</b>前幾晚兩條路線幾乎疊在一起，根本看不出來。<b>再多觀測幾晚</b>，等兩條路分開。科學家不會太早把話說死！', '<b>Not enough evidence!</b> For the first few nights the two paths almost overlap, so you cannot tell yet. <b>Watch a few more nights</b> until they separate. Scientists never decide too soon!');
-    if (cs.note === 'wrong') return T('<b>再看清楚！</b>黃色的觀測點比較靠近哪一條路線？藍色是石頭的路，橘色是空殼的路。', '<b>Look again!</b> Which path are the yellow marks closer to? Blue is the rock path, orange is the shell path.');
-    if (cs.n === 0) return `${L(info.intro)} ${T('在星星中間找出那個<b>會動的小光點</b>，點它一下！', 'Find the <b>moving dot</b> among the stars and tap it!')}`;
-    if (cs.wait > 0) return T('記下來了！等下一晚，看它跑到哪裡……', 'Marked! Wait for the next night to see where it goes…');
-    if (cs.n >= M.NIGHTS) return T('七晚都看完了，<b>該判決了</b>！黃色的點跟著哪一條路走？', 'All seven nights watched. <b>Time to decide!</b> Which path do the yellow marks follow?');
-    if (!M.enough(cs.n)) return T(`第 ${cs.n} 晚記下來了。兩條路線現在還<b>靠得很近</b>，再多看幾晚！`, `Night ${cs.n} is marked. The two paths are still <b>very close together</b>, so keep watching!`);
-    return T('兩條路線<b>分開了</b>！黃色的點比較靠近<b>石頭的路</b>還是<b>空殼的路</b>？想好了就判決，也可以再多看幾晚。', 'The two paths <b>have separated</b>! Are the yellow marks closer to the <b>rock path</b> or the <b>shell path</b>? Decide when you are sure, or watch more nights.');
+    if (hg.stage === 'dusk') return T('記下來了！太陽下山，等下一晚……', 'Marked! The Sun sets; wait for the next night…');
+    if (hg.stage === 'judge') return T('它跑出望遠鏡的視野了！黃點跟著<b>藍色</b>還是<b>橘色</b>的路？<b>現在判決</b>！', 'It has left the telescope view! Do the yellow marks follow the <b>blue</b> or the <b>orange</b> path? <b>Decide now</b>!');
+    if (hg.t > lv.night * 0.75) return T('<b>快天亮了！</b>趕快找！', '<b>Dawn is coming!</b> Hurry!');
+    if (hg.n === 0) return T('看！兩張照片一直換來換去。哪一點在<b>跳</b>？點它！', 'Look! The two photos keep flipping. Which dot <b>jumps</b>? Tap it!');
+    if (!lv.verdict) return T('順著昨天<b>黃點的方向</b>找，它就在附近！', 'Search along the line of the <b>yellow marks</b>: it is nearby!');
+    if (!M.enough(hg.n)) return T(`記了 ${hg.n} 晚。兩條路線還<b>靠得很近</b>，看不出來，再找一晚！`, `${hg.n} nights marked. The two paths are still <b>close together</b>, so find it once more!`);
+    return T(`兩條路線<b>分開了</b>！黃點跟著<b>藍色（石頭）</b>還是<b>橘色（空殼）</b>？想好就判決，也可以再找一晚。`, `The paths <b>have separated</b>! Do the yellow marks follow <b>blue (rock)</b> or <b>orange (shell)</b>? Decide, or find it one more night.`);
   }
-  function nbTalk() {
-    const m = M.MISSIONS[nb.mi], day = Math.round(nb.day), dist = M.distKm(day), ratio = dist / M.MOON_KM;
-    if (!m) return T(`四個任務都完成了！2026 QQ8 繞太陽一圈大約 <b>${M.PERIOD_DAYS} 天</b>，跟地球的一年差不多，像在同一條跑道跑步的鄰居。${M.PREV_PASS} 年經過時沒被抓住；下一次靠近是 <b>${M.NEXT_PASS} 年</b>。`, `All four missions done! 2026 QQ8 takes about <b>${M.PERIOD_DAYS} days</b> to go round the Sun, almost the same as Earth's year, like a neighbour running on the same track. It was not caught when it passed in ${M.PREV_PASS}; next time it comes near is <b>${M.NEXT_PASS}</b>.`);
-    if (nb.fresh && nb.flash > 0) return L(MIS[nb.fresh].got);
-    if (nb.note === 'catch') return day < M.CAPTURE ? T('還沒被抓住喔，它還在遠遠的地方跑。<b>往後</b>一點。', 'Not caught yet: it is still far away. Go a bit <b>later</b>.') : T('它早就在繞圈了。<b>往回</b>找發光虛線<b>剛出現</b>的時候。', 'It has been looping for a while. Go <b>back</b> to when the glowing dashed line <b>first appears</b>.');
-    if (nb.note === 'near') return dist < 0.95e6 ? T(`這次也很近（${fmt(dist / 1e4)} 萬公里），可是還有<b>更近</b>的一次喔！`, `That is close too (${fmt(dist / 1e3)} thousand km), but there is an even <b>closer</b> time!`) : T('看「離地球」的數字，還可以<b>更近</b>。', 'Watch the distance: it can get <b>closer</b>.');
-    if (nb.note === 'far') return !M.captured(day) ? T('這時候地球<b>沒有拉著它</b>（沒有發光的虛線）。', 'Right now Earth is <b>not holding it</b> (no glowing dashed line).') : T(`現在只有月亮距離的 ${ratio.toFixed(1)} 倍，<b>還不夠遠</b>。`, `Right now it is only ${ratio.toFixed(1)} times the Moon's distance, <b>not far enough</b>.`);
-    if (nb.note === 'bye') return day <= M.ESCAPE ? T('它<b>還被地球拉著</b>呢！往後找虛線消失的時候。', 'It is <b>still held by Earth</b>! Go later and find when the dashed line disappears.') : T('它早就跑遠了，<b>往回</b>找虛線<b>剛消失</b>的時候。', 'It left long ago. Go <b>back</b> to when the dashed line <b>just disappears</b>.');
-    if (nb.fresh && nb.mi < M.MISSIONS.length) return `${L(MIS[nb.fresh].got)}<br>${L(MIS[m.id].ask)}`;
-    return L(MIS[m.id].ask);
+  const fmtRecDate = (d) => (d.includes('–') ? d : d.split('-').map((v, i) => (i ? +v : v)).join('/'));
+  function dexHtml() {
+    return `<div class="dex"><h3>${T('天文偵探紀錄卡', 'Sky detective record cards')}<span>${records.length} / ${M.RECORDS.length}</span></h3>
+      <div class="row recs">${M.RECORDS.map((r) => { const R = REC[r.id], got = records.includes(r.id); return `<button type="button" data-rec="${r.id}" class="${got ? 'got' : 'locked'}${hg.fresh === r.id ? ' fresh' : ''}${hg.showRec === r.id ? ' on' : ''}" aria-pressed="${hg.showRec === r.id}"><span class="big">${got ? R.ico : '❔'}</span><b>${fmtRecDate(r.date)}</b><span>${got ? L(R.name) : L(R.how)}</span></button>`; }).join('')}</div>
+      ${hg.showRec ? `<p class="fact">${REC[hg.showRec].ico} ${records.includes(hg.showRec) ? L(REC[hg.showRec].text) : T(`還沒拿到。${L(REC[hg.showRec].how)}就會得到這張卡。`, `Not yet. ${L(REC[hg.showRec].how)} to get this card.`)}</p>` : ''}</div>`;
   }
-  function ladder() {
-    const rows = [[T('👁️ 眼睛看得到最暗的星星', '👁️ Faintest star your eyes can see'), M.NAKED_EYE, ''], [T('🌑 迷你月亮最亮時', '🌑 Mini-moon at its brightest'), M.MAG_FOUND, T(`比左邊暗大約 ${fmt(M.brighter(M.NAKED_EYE, M.MAG_FOUND) / 1e4)} 萬倍`, `about ${fmt(Math.round(M.brighter(M.NAKED_EYE, M.MAG_FOUND) / 1e4) * 1e4)} times fainter`)], [T('🌘 10、11 月的迷你月亮', '🌘 Mini-moon in Oct–Nov'), M.MAG_LATE, T(`又暗了 ${fmt(M.brighter(M.MAG_FOUND, M.MAG_LATE))} 倍`, `another ${fmt(M.brighter(M.MAG_FOUND, M.MAG_LATE))} times fainter`)]];
-    return `<div class="ladder"><h4>${T('星等：數字越大越暗', 'Magnitude: bigger numbers are fainter')}</h4>${rows.map(([t, m, note]) => `<p><span>${t}</span><b>${T(`大約 ${m} 等`, `about ${m}`)}</b><i class="bar"><em style="width:${(m / 26) * 100}%;opacity:${1.1 - m / 26}"></em></i>${note ? `<small>${note}</small>` : ''}</p>`).join('')}<p class="foot">${T('每差 5 等，亮度差 100 倍。家裡的望遠鏡看不到它，要用大望遠鏡才拍得到。', 'Every 5 magnitudes is 100 times in brightness. A home telescope cannot see it; it takes a big telescope.')}</p></div>`;
+  function levelsHtml() {
+    const top = unlockedLevel(), busy = ['night', 'dusk', 'judge', 'fan'].includes(hg.stage) && !hg.demo;
+    return `<div class="levels five" role="group" aria-label="${T('關卡', 'Levels')}">${M.HUNT.map((l, i) => `<button type="button" data-lv="${i}" class="${best[i] ? 'got' : ''}" aria-pressed="${hg.lv === i}" ${i > top || busy ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LV[l.id].ico}</span><span>${i + 1}. ${L(LV[l.id].short)}</span>${best[i] ? `<i>${'★'.repeat(best[i])}</i>` : ''}</button>`).join('')}</div>`;
   }
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
     const focus = document.activeElement?.id;
     if (tab === 'case') {
-      const c = cur(), info = CASE[c.id], all = solved.length >= M.CASES.length;
+      const lv = lvNow(), st = hg.stage, c = cur(), playing = ['night', 'dusk', 'judge'].includes(st);
       let body = '';
-      if (cs.stage === 'fan') {
-        body = fanDone() ? `<button class="cta" id="start" type="button">🔭 ${T('開始辦案：追蹤神祕光點', 'Start the case: track the mystery dot')}</button><button class="ghost" id="refan" type="button">⟲ ${T('再吹一次', 'Blow again')}</button>`
-          : `<button class="cta hold" id="sun" type="button" aria-pressed="${cs.hold}">☀️ ${T('按住：讓陽光吹', 'Hold: let the sunlight blow')}</button>`;
-        body += `<div class="meters"><div class="meter"><span>🚀 ${T('空殼被推開', 'Shell pushed')}</span><b id="m-shell"></b><span class="bar"><i id="m-shellbar"></i></span></div><div class="meter"><span>🪨 ${T('石頭被推開', 'Rock pushed')}</span><b id="m-rock"></b><span class="bar"><i id="m-rockbar"></i></span></div></div>`;
-      } else {
-        body = `<p class="case">📁 ${T(`案件 ${cs.k + 1}`, `Case ${cs.k + 1}`)}：${info.name}｜${L(info.when)}</p>`;
-        if (cs.stage === 'night') {
-          body += `<div class="meters"><div class="meter"><span>🌙 ${T('觀測了幾晚', 'Nights watched')}</span><b id="m-night"></b><span class="bar"><i id="m-nightbar"></i></span></div><div class="meter"><span>🔎 ${T('證據夠不夠', 'Evidence')}</span><b id="m-ev"></b><span class="bar"><i id="m-evbar"></i></span></div></div>
-            <div class="verdict" role="group" aria-label="${T('判決', 'Verdict')}">${['rock', 'shell'].map((k) => `<button type="button" class="cta v-${k}" id="v-${k}" ${cs.n < 2 ? 'disabled' : ''}>${VERDICT[k][0]} ${L(VERDICT[k][1])}</button>`).join('')}</div>
-            <div class="pair"><button class="ghost" id="hint" type="button" ${dotLive() ? '' : 'disabled'}>🔍 ${T('找不到光點？', "Can't find the dot?")}</button><button class="ghost" id="mark" type="button" ${dotLive() ? '' : 'disabled'}>📍 ${T('標出光點', 'Mark the dot')}</button></div>`;
-        } else {
-          body += `<div class="result"><div class="head"><span class="big">${VERDICT[c.truth][0]}</span><h3>${info.name}：${L(VERDICT[c.truth][1])}${cs.fresh ? `<span class="new">${T('破案！', 'Solved!')}</span>` : ''}<small>${L(info.when)}</small></h3></div><p class="real">📍 ${L(info.fact)}</p></div>
-            ${all ? `<button class="cta next" id="go-nb" type="button">${T('下一步：看迷你月亮被抓住、說再見 →', 'Next: watch the mini-moon get caught and say goodbye →')}</button><button class="ghost" id="next-case" type="button">⟲ ${T('再辦一次案件', 'Do a case again')}</button>` : `<button class="cta" id="next-case" type="button">📁 ${T('下一個案件', 'Next case')}</button>`}`;
-        }
+      if (st === 'fan') body = fanHtml();
+      else if (st === 'ready') body = `<button class="cta" id="go" type="button">🔭 ${T('開始觀測！', 'Start observing!')}</button><div class="pair">${lv.verdict ? `<button class="ghost" id="fanagain" type="button">☀️ ${T('陽光風扇', 'Sunlight fan')}</button>` : ''}<button class="ghost" id="demo" type="button" ${lv.verdict ? '' : 'style="grid-column:1/-1"'}>👀 ${T('看隊長示範一次', 'Watch the Captain')}</button></div>`;
+      else if (playing) {
+        body = `${lv.verdict ? `<div class="verdict" role="group" aria-label="${T('判決', 'Verdict')}">${['rock', 'shell'].map((k) => `<button type="button" class="cta v-${k}" id="v-${k}" ${hg.n < 2 || hg.demo ? 'disabled' : ''}>${VERDICT[k][0]} ${k === 'rock' ? T('判決：石頭', 'Verdict: rock') : T('判決：火箭殼', 'Verdict: rocket')}</button>`).join('')}</div>` : ''}
+          <div class="meters"><div class="meter"><span>🌙 ${T('找到幾晚', 'Nights found')}</span><b id="m-night"></b><span class="bar"><i id="m-nightbar"></i></span></div>${lv.verdict ? `<div class="meter"><span>🔎 ${T('證據夠不夠', 'Evidence')}</span><b id="m-ev"></b><span class="bar"><i id="m-evbar"></i></span></div>` : `<div class="meter"><span>🚨 ${T('假警報', 'False alarms')}</span><b id="m-strike"></b></div>`}</div>
+          <p class="keys">${T('鍵盤：方向鍵移動準星、Enter 點下去', 'Keyboard: arrow keys move the cross-hair, Enter taps')}</p>`;
+      } else if (st === 'won') {
+        const last = hg.lv >= M.HUNT.length - 1;
+        body = `<div class="result"><div class="head"><span class="big">${lv.verdict ? VERDICT[c.truth][0] : LV[lv.id].ico}</span><h3>${lv.verdict ? `${L(LV[lv.id].obj)}：${L(VERDICT[c.truth][1])}` : T('找到神祕光點了！', 'Mystery dot found!')}<small class="stars">${hg.demo ? T('隊長示範', 'Captain demo') : '★'.repeat(hg.rating) + '☆'.repeat(3 - hg.rating)}${!hg.demo && hg.strikes ? T(`（假警報 ${hg.strikes} 次）`, ` (${hg.strikes} false alarm${hg.strikes > 1 ? 's' : ''})`) : ''}</small></h3></div></div>
+          ${hg.demo ? `<button class="cta" id="retry" type="button">🙋 ${T('換我試試看', 'My turn')}</button>`
+    : !last ? `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LV[M.HUNT[hg.lv + 1].id].name)} →`, `Next: ${L(LV[M.HUNT[hg.lv + 1].id].name)} →`)}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次（拿更多星星）', 'Play again (more stars)')}</button>`
+      : `<button class="cta next" id="go-nb" type="button">${T('下一步：看它被地球抓住、說再見 →', 'Next: watch it get caught and say goodbye →')}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>`}`;
+      } else if (st === 'fail') {
+        body = `<button class="cta" id="retry" type="button">🔭 ${T('再觀測一次', 'Observe again')}</button>${hg.fails >= 2 && !hg.demo ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}`;
       }
       panel.innerHTML = `
-        <div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${caseTalk()}</p></div>
+        <div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${huntTalk()}</p></div>
         ${body}
-        <div class="dex"><h3>${T('破案檔案', 'Case files')}<span>${solved.length} / ${M.CASES.length}</span></h3>
-          <div class="row four">${M.CASES.map((cc, i) => { const got = solved.includes(cc.id); return `<button type="button" data-case="${i}" class="${got ? 'got' : 'locked'}${cs.fresh && cs.stage === 'solved' && i === cs.k ? ' fresh' : ''}${cs.stage !== 'fan' && i === cs.k ? ' on' : ''}" ${cs.stage === 'fan' ? 'disabled' : ''}><span class="big">${got ? VERDICT[cc.truth][0] : '📁'}</span><span>${CASE[cc.id].name}</span></button>`; }).join('')}</div>
-          <p class="dex-hint">${T('望遠鏡畫面和路線是為了遊戲畫的；四個案件和它們的結局是真的。', 'The telescope views and paths are drawn for the game; the four cases and how they ended are real.')}</p></div>`;
-      const sun = $('#sun');
-      if (sun) {
-        sun.onpointerdown = (e) => { e.preventDefault(); cs.pressed = true; holdSun(true); sun.setPointerCapture?.(e.pointerId); };
-        sun.onpointerup = sun.onpointercancel = sun.onlostpointercapture = () => { if (cs.pressed) { cs.pressed = false; holdSun(false); } };
-        sun.onclick = (e) => { if (e.detail === 0) blowFor(1.2); };   // 鍵盤：按一下吹 1.2 秒
-        sun.oncontextmenu = (e) => e.preventDefault();
-      }
-      $('#start')?.addEventListener('click', startCases);
-      $('#refan')?.addEventListener('click', resetFan);
+        ${levelsHtml()}
+        ${dexHtml()}`;
+      bindFan();
+      $('#go')?.addEventListener('click', () => startHunt());
+      $('#demo')?.addEventListener('click', demo);
+      $('#fanagain')?.addEventListener('click', () => { ac(); hg.stage = 'fan'; resetFan(); });
+      $('#retry')?.addEventListener('click', retry);
+      $('#nextlv')?.addEventListener('click', () => selectLevel(hg.lv + 1));
+      $('#go-nb')?.addEventListener('click', () => setTab('nb'));
       $('#v-rock')?.addEventListener('click', () => verdict('rock'));
       $('#v-shell')?.addEventListener('click', () => verdict('shell'));
-      $('#hint')?.addEventListener('click', hintDot);
-      $('#mark')?.addEventListener('click', () => { ac(); found(); });
-      $('#next-case')?.addEventListener('click', () => { loadCase(nextCaseIndex()); floatText(T('🌙 第 1 晚', '🌙 Night 1'), 0, 150); });
-      $('#go-nb')?.addEventListener('click', () => setTab('nb'));
-      panel.querySelectorAll('[data-case]').forEach((b) => { b.onclick = () => { if (cs.stage !== 'fan') { ac(); loadCase(+b.dataset.case); pop(520, 0.08); } }; });
-      caseKey = ''; updateCase(true);
-      canvas?.setAttribute('aria-label', cs.stage === 'fan' ? T('陽光風扇：左邊是太陽，右邊是空心火箭殼和實心小石頭。按住太陽，陽光會把它們往右推。', 'Sunlight fan: the Sun on the left, an empty rocket shell and a solid rock on the right. Hold the Sun and sunlight pushes them to the right.') : T(`望遠鏡畫面：星星中間有一個會動的小光點，還有兩條預測路線（石頭的路和空殼的路）。已經記下 ${cs.n} 晚的位置。`, `Telescope view: a moving dot among the stars, with two predicted paths (rock and shell). ${cs.n} nights marked so far.`));
+      panel.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => selectLevel(+b.dataset.lv); });
+      panel.querySelectorAll('[data-rec]').forEach((b) => { b.onclick = () => { hg.showRec = hg.showRec === b.dataset.rec ? null : b.dataset.rec; pop(700, 0.06); renderPanel(); }; });
+      huntKey = ''; updateHunt(true); updateCase(true);
     } else {
       const all = nb.mi >= M.MISSIONS.length;
       panel.innerHTML = `
@@ -574,27 +853,35 @@
     }
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
   }
-  let caseKey = '';
-  function updateCase(force) {
-    if (tab !== 'case' || cs.stage !== 'fan' || !$('#m-shell')) {
-      if (tab === 'case' && cs.stage === 'night' && $('#m-night')) {
-        const key = `${cs.n}|${cs.note}`; if (key === caseKey && !force) return; caseKey = key;
-        $('#m-night').innerHTML = `${cs.n} <small>/ ${M.NIGHTS}</small>`; $('#m-nightbar').style.width = `${(cs.n / M.NIGHTS) * 100}%`;
-        const ev = cs.n ? clamp(M.separation(cs.n - 1) / (3 * M.NOISE), 0, 1) : 0, ok = M.enough(cs.n);
-        $('#m-ev').textContent = ok ? T('夠了！', 'Enough!') : cs.n < 2 ? T('還看不出來', 'Too soon') : T('還不夠', 'Not yet');
-        $('#m-evbar').style.width = `${ev * 100}%`; $('#m-evbar').style.background = ok ? 'linear-gradient(90deg,#7dffb0,#c6ffd9)' : '';
-      }
-      return;
+  let huntKey = '';
+  function updateHunt(force) {
+    if (tab !== 'case' || !$('#talk') || hg.stage === 'fan') return;
+    const lv = lvNow(), talk = huntTalk(), key = `${talk}|${hg.n}|${hg.strikes}|${hg.stage}`;
+    if (key === huntKey && !force) return; huntKey = key;
+    if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
+    if ($('#m-night')) { $('#m-night').innerHTML = `${hg.n} <small>/ ${lv.verdict ? M.NIGHTS : lv.nights}</small>`; $('#m-nightbar').style.width = `${(hg.n / (lv.verdict ? M.NIGHTS : lv.nights)) * 100}%`; }
+    if ($('#m-ev')) {
+      const ev = hg.n ? clamp(M.separation(hg.n - 1) / (3 * M.NOISE), 0, 1) : 0, ok = M.enough(hg.n);
+      $('#m-ev').textContent = ok ? T('夠了！', 'Enough!') : hg.n < 2 ? T('還看不出來', 'Too soon') : T('還不夠', 'Not yet');
+      $('#m-evbar').style.width = `${ev * 100}%`; $('#m-evbar').style.background = ok ? 'linear-gradient(90deg,#7dffb0,#c6ffd9)' : '';
     }
-    const s = Math.round(fanObj.shell.x), r = Math.round(fanObj.rock.x * 10) / 10, key = `${s}|${r}|${cs.hold}`;
-    if (key === caseKey && !force) return; caseKey = key;
-    const full = FAN_LINE - FAN_X0;
-    $('#m-shell').innerHTML = `${Math.round(Math.min(100, (fanObj.shell.x / full) * 100))} <small>${T('步', 'steps')}</small>`;
-    $('#m-rock').innerHTML = `${Math.round(Math.min(100, (fanObj.rock.x / full) * 100))} <small>${T('步', 'steps')}</small>`;
-    $('#m-shellbar').style.width = `${Math.min(100, (fanObj.shell.x / full) * 100)}%`;
-    $('#m-rockbar').style.width = `${Math.min(100, (fanObj.rock.x / full) * 100)}%`;
-    const sun = $('#sun'); if (sun) { sun.setAttribute('aria-pressed', cs.hold); sun.classList.toggle('on', cs.hold); }
-    const talk = caseTalk(); if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
+    if ($('#m-strike')) $('#m-strike').textContent = `${hg.strikes} / ${M.MAX_STRIKES}`;
+    canvas?.setAttribute('aria-label', T(`望遠鏡畫面：星星中間有一個會在兩張照片之間跳動的小光點。第 ${hg.lv + 1} 關，已經找到 ${hg.n} 晚，假警報 ${hg.strikes} 次。`, `Telescope view: among the stars, one small dot jumps between two photos. Level ${hg.lv + 1}, ${hg.n} nights found, ${hg.strikes} false alarms.`));
+  }
+  function nbTalk() {
+    const m = M.MISSIONS[nb.mi], day = Math.round(nb.day), dist = M.distKm(day), ratio = dist / M.MOON_KM;
+    if (!m) return T(`四個任務都完成了！2026 QQ8 繞太陽一圈大約 <b>${M.PERIOD_DAYS} 天</b>，跟地球的一年差不多，像在同一條跑道跑步的鄰居。${M.PREV_PASS} 年經過時沒被抓住；下一次靠近是 <b>${M.NEXT_PASS} 年</b>。`, `All four missions done! 2026 QQ8 takes about <b>${M.PERIOD_DAYS} days</b> to go round the Sun, almost the same as Earth's year, like a neighbour running on the same track. It was not caught when it passed in ${M.PREV_PASS}; next time it comes near is <b>${M.NEXT_PASS}</b>.`);
+    if (nb.fresh && nb.flash > 0) return L(MIS[nb.fresh].got);
+    if (nb.note === 'catch') return day < M.CAPTURE ? T('還沒被抓住喔，它還在遠遠的地方跑。<b>往後</b>一點。', 'Not caught yet: it is still far away. Go a bit <b>later</b>.') : T('它早就在繞圈了。<b>往回</b>找發光虛線<b>剛出現</b>的時候。', 'It has been looping for a while. Go <b>back</b> to when the glowing dashed line <b>first appears</b>.');
+    if (nb.note === 'near') return dist < 0.95e6 ? T(`這次也很近（${fmt(dist / 1e4)} 萬公里），可是還有<b>更近</b>的一次喔！`, `That is close too (${fmt(dist / 1e3)} thousand km), but there is an even <b>closer</b> time!`) : T('看「離地球」的數字，還可以<b>更近</b>。', 'Watch the distance: it can get <b>closer</b>.');
+    if (nb.note === 'far') return !M.captured(day) ? T('這時候地球<b>沒有拉著它</b>（沒有發光的虛線）。', 'Right now Earth is <b>not holding it</b> (no glowing dashed line).') : T(`現在只有月亮距離的 ${ratio.toFixed(1)} 倍，<b>還不夠遠</b>。`, `Right now it is only ${ratio.toFixed(1)} times the Moon's distance, <b>not far enough</b>.`);
+    if (nb.note === 'bye') return day <= M.ESCAPE ? T('它<b>還被地球拉著</b>呢！往後找虛線消失的時候。', 'It is <b>still held by Earth</b>! Go later and find when the dashed line disappears.') : T('它早就跑遠了，<b>往回</b>找虛線<b>剛消失</b>的時候。', 'It left long ago. Go <b>back</b> to when the dashed line <b>just disappears</b>.');
+    if (nb.fresh && nb.mi < M.MISSIONS.length) return `${L(MIS[nb.fresh].got)}<br>${L(MIS[m.id].ask)}`;
+    return L(MIS[m.id].ask);
+  }
+  function ladder() {
+    const rows = [[T('👁️ 眼睛看得到最暗的星星', '👁️ Faintest star your eyes can see'), M.NAKED_EYE, ''], [T('🌑 迷你月亮最亮時', '🌑 Mini-moon at its brightest'), M.MAG_FOUND, T(`比左邊暗大約 ${fmt(M.brighter(M.NAKED_EYE, M.MAG_FOUND) / 1e4)} 萬倍`, `about ${fmt(Math.round(M.brighter(M.NAKED_EYE, M.MAG_FOUND) / 1e4) * 1e4)} times fainter`)], [T('🌘 10、11 月的迷你月亮', '🌘 Mini-moon in Oct–Nov'), M.MAG_LATE, T(`又暗了 ${fmt(M.brighter(M.MAG_FOUND, M.MAG_LATE))} 倍`, `another ${fmt(M.brighter(M.MAG_FOUND, M.MAG_LATE))} times fainter`)]];
+    return `<div class="ladder"><h4>${T('星等：數字越大越暗', 'Magnitude: bigger numbers are fainter')}</h4>${rows.map(([t, m, note]) => `<p><span>${t}</span><b>${T(`大約 ${m} 等`, `about ${m}`)}</b><i class="bar"><em style="width:${(m / 26) * 100}%;opacity:${1.1 - m / 26}"></em></i>${note ? `<small>${note}</small>` : ''}</p>`).join('')}<p class="foot">${T('每差 5 等，亮度差 100 倍。家裡的望遠鏡看不到它，要用大望遠鏡才拍得到。', 'Every 5 magnitudes is 100 times in brightness. A home telescope cannot see it; it takes a big telescope.')}</p></div>`;
   }
   let nbKey = '';
   function updateNb() {
@@ -610,10 +897,11 @@
     const p = $('#play'); if (p) { p.innerHTML = nb.playing ? `⏸ ${T('暫停', 'Pause')}` : `▶ ${T('播放', 'Play')}`; p.setAttribute('aria-pressed', nb.playing); }
     const talk = nbTalk(); if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
   }
-  const noteText = () => (tab === 'case' ? (cs.stage === 'fan' ? T('示意圖：推力放大很多倍才看得到', 'Illustration: the push is hugely enlarged') : T('示意圖：路線是遊戲設定', 'Illustration: paths are game settings')) : '');
+  const noteText = () => (tab === 'case' ? (hg.stage === 'fan' ? T('示意圖：推力放大很多倍才看得到', 'Illustration: the push is hugely enlarged') : T('示意圖：星星和路線是遊戲設定', 'Illustration: stars and paths are game settings')) : '');
   function setTab(next) {
     if (tab === next) return;
-    tab = next; stopRoar(); cs.hold = false; nb.playing = false; $('#float').replaceChildren();
+    if (['night', 'dusk', 'judge', 'fan'].includes(hg.stage)) resetHunt();
+    tab = next; stopRoar(); hg.hold = false; nb.playing = false; $('#float').replaceChildren(); parts.length = 0;
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     canvas.style.touchAction = tab === 'case' ? 'manipulation' : 'pan-y';
     renderPanel();
@@ -634,10 +922,10 @@
         <section class="hero">
           <p class="eyebrow">🎧 ${C.podcast.ep} · ${T('地球偷偷多了一顆月亮', 'Earth secretly gained a moon')}</p>
           <h1>${T('迷你月亮偵探：<em>石頭</em>還是<em>火箭殼</em>？', 'Mini-moon detective: <em>rock</em> or <em>rocket</em>?')}</h1>
-          <p class="sub">${T('用陽光的推力破案，再看它被地球抓住、繞圈圈、十二月說再見。', 'Crack the case with the push of sunlight, then watch it get caught by Earth, loop around and say goodbye in December.')}</p>
+          <p class="sub">${T('天亮前在滿天星星裡點出會跳的小光點，追蹤好幾晚，再用陽光的推力破案：石頭還是火箭殼？最後看它被地球抓住、繞圈圈、十二月說再見。', 'Before dawn, tap the jumping dot among the stars, track it night after night and crack the case with the push of sunlight: rock or rocket? Then watch it get caught by Earth, loop around and say goodbye in December.')}</p>
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
-          <button type="button" role="tab" data-tab="case" aria-selected="${tab === 'case'}"><span class="n">1</span><span class="t">🔭 ${T('石頭還是火箭殼？', 'Rock or rocket?')}<small>${T('陽光風扇和四個案件', 'A sunlight fan and four cases')}</small></span></button>
+          <button type="button" role="tab" data-tab="case" aria-selected="${tab === 'case'}"><span class="n">1</span><span class="t">🔭 ${T('光點獵人', 'Dot hunter')}<small>${T('天亮前找出會跳的光點', 'Find the jumping dot before dawn')}</small></span></button>
           <button type="button" role="tab" data-tab="nb" aria-selected="${tab === 'nb'}"><span class="n">2</span><span class="t">🌑 ${T('暫時的鄰居', 'Temporary neighbour')}<small>${T('被抓住、繞圈、說再見', 'Caught, looping, goodbye')}</small></span></button>
         </div>
         <div class="lab">
@@ -681,8 +969,10 @@
     canvas.onpointerdown = (e) => {
       const [x, y] = toWorld(e);
       if (tab === 'case') {
-        if (cs.stage === 'fan') { if (!fanDone()) { cs.pressed = true; holdSun(true); canvas.setPointerCapture(e.pointerId); } }
-        else markAt(x, y);
+        hg.kb = false;
+        if (hg.stage === 'fan') { if (!fanDone()) { hg.pressed = true; holdSun(true); canvas.setPointerCapture(e.pointerId); } }
+        else if (hg.stage === 'ready') startHunt();
+        else if (hg.stage === 'night' && !hg.demo) tapAt(x, y);
       } else {
         ac(); nb.playing = false;
         if (y > TL.y - 30) { setDay(xDay(x)); drag = { tl: true }; } else drag = { x0: x, d0: nb.day };
@@ -693,9 +983,22 @@
       if (!drag || tab !== 'nb') return; const [x] = toWorld(e);
       setDay(drag.tl ? xDay(x) : drag.d0 + ((x - drag.x0) / (TL.x1 - TL.x0)) * M.DAYS);
     };
-    canvas.onpointerup = canvas.onpointercancel = () => { drag = null; if (cs.pressed) { cs.pressed = false; holdSun(false); } };
+    canvas.onpointerup = canvas.onpointercancel = () => { drag = null; if (hg.pressed) { hg.pressed = false; holdSun(false); } };
     canvas.onkeydown = (e) => {
-      if (tab === 'case') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (cs.stage === 'fan') blowFor(1.2); else { ac(); found(); } } return; }
+      if (tab === 'case') {
+        const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+        if (arrows[e.key] && hg.stage === 'night' && !hg.demo) {
+          e.preventDefault(); hg.kb = true; const s = e.shiftKey ? 40 : 12, [dx, dy] = arrows[e.key];
+          hg.cursor = [clamp(hg.cursor[0] + dx * s, -310, 310), clamp(hg.cursor[1] + dy * s, -205, 205)]; return;
+        }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (hg.stage === 'fan') blowFor(1.2);
+          else if (hg.stage === 'ready') { startHunt(); hg.kb = true; }
+          else if (hg.stage === 'night' && !hg.demo) { hg.kb = true; tapAt(hg.cursor[0], hg.cursor[1]); }
+        }
+        return;
+      }
       const step = e.shiftKey ? 7 : 1;
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepDays(-step); } else if (e.key === 'ArrowRight') { e.preventDefault(); stepDays(step); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); }
     };
@@ -709,14 +1012,27 @@
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
       for (const key of ['x0', 'x1', 'y0', 'y1']) view[key] += (target[key] - view[key]) * k;
       fit(); shake = Math.max(0, shake - dt);
+      world();
       const nt = noteText(); if ($('#note') && $('#note').textContent !== nt) $('#note').textContent = nt;
-      if (tab === 'case') { if (cs.stage === 'fan') stepFan(dt); else stepCase(dt); drawCase(); } else { stepNb(dt); drawNb(); }
+      if (tab === 'case') { if (hg.stage === 'fan') stepFan(dt); else stepHunt(dt); drawCase(); } else { stepNb(dt); drawNb(); }
       screen();
     }
     requestAnimationFrame(frame);
   }
-  makeStars();
+  if (cleared().length) { hg.lv = unlockedLevel(); }
+  makeClouds();
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__minimoon = { cs, nb, M, fanObj, holdSun, blowFor, resetFan, startCases, loadCase, found, markAt, dotPos, hintDot, verdict, setTab, setDay, play, press, stepDays, get solved() { return solved; }, get stamps() { return stamps; }, get cam() { return cam; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) {
+    window.__minimoon = {
+      hg, nb, M, fanObj, hints, holdSun, blowFor, resetFan, startHunt, beginNights, tapAt, found, verdict, selectLevel, retry, demo, setTab, setDay, play, press, stepDays,
+      dot: (f) => dotAt(f), skipFan() { fanSeen = true; save('kidsci-minimoon-fan', true); if (hg.stage === 'fan') beginNights(); },
+      /** 測試用：直接點中今晚的小行星 */
+      hit() { const [x, y] = dotAt(1); tapAt(x, y); },
+      /** 測試用：點一顆星星（假警報） */
+      star() { const s = M.starField(hg.lv)[0]; tapAt(s.x, s.y); },
+      get best() { return best; }, get records() { return records; }, get stamps() { return stamps; }, get cam() { return cam; },
+    };
+  }
+
 })();

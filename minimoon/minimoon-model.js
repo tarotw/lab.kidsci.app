@@ -24,14 +24,15 @@
   const FAN_SCALE = 1.75e9;
   const fanDrift = (kind, t) => 0.5 * accel(kind) * FAN_SCALE * t * t;
 
-  // ---------- ② 追蹤神祕光點：兩條預測路線 ----------
+  // ---------- ② 光點獵人：兩條預測路線 ----------
   const NIGHTS = 7, MIN_NIGHTS = 4, NOISE = 5, PUSH = 2;
   // 每個案件：哪一年、真相、在望遠鏡畫面上的起點 p、每晚移動 v、彎曲 g、陽光吹的方向 sun（角度，度）
   const CASES = [
-    { id: 'qq8', year: 2026, truth: 'rock', p: [-232, 40], v: [72, -22], g: [0, 2.4], sun: -100, seed: 7 },
-    { id: 'so', year: 2020, truth: 'shell', p: [-236, -60], v: [70, 10], g: [-0.6, 3.6], sun: 95, seed: 21 },
-    { id: 'rh120', year: 2006, truth: 'rock', p: [-224, -120], v: [64, 30], g: [1, 1.2], sun: 80, seed: 5 },
+    { id: 'lulin', year: 2006, truth: 'rock', p: [-205, 70], v: [104, -40], g: [0, 2], sun: -90, seed: 11 },
+    { id: 'rh120', year: 2006, truth: 'rock', p: [-224, -100], v: [64, 30], g: [1, 0.6], sun: 60, seed: 5 },
     { id: 'j002', year: 2002, truth: 'shell', p: [-230, 110], v: [74, -36], g: [-1, 2.2], sun: -70, seed: 33 },
+    { id: 'so', year: 2020, truth: 'shell', p: [-236, -90], v: [70, 10], g: [-0.6, 2.4], sun: 95, seed: 21 },
+    { id: 'qq8', year: 2026, truth: 'rock', p: [-232, 40], v: [72, -22], g: [0, 2.4], sun: -100, seed: 7 },
   ];
   const kase = (id) => { const c = CASES.find((x) => x.id === id); if (!c) throw new RangeError('case'); return c; };
   /** 第 d 晚（從 0 開始）照 kind（石頭 rock／空殼 shell）的路線應該在哪裡。空殼多被陽光推 PUSH×d² 遠。 */
@@ -43,10 +44,14 @@
   /** 兩條路線在第 d 晚差多遠。 */
   const separation = (d) => PUSH * d * d;
   /** 前 n 晚觀測到的位置：照真相的路線走，再加上一點量測誤差（每個案件固定，不會每次不一樣）。 */
+  const obsCache = {};
   function observe(c, n) {
-    const r = rng(c.seed * 977 + 13), out = [];
-    for (let d = 0; d < n; d++) { const [x, y] = trackPoint(c, c.truth, d); out.push([x + gauss(r) * NOISE, y + gauss(r) * NOISE]); }
-    return out;
+    if (!obsCache[c.id]) {
+      const r = rng(c.seed * 977 + 13), out = [];
+      for (let d = 0; d < NIGHTS; d++) { const [x, y] = trackPoint(c, c.truth, d); out.push([x + gauss(r) * NOISE, y + gauss(r) * NOISE]); }
+      obsCache[c.id] = out;
+    }
+    return obsCache[c.id].slice(0, n).map((p) => p.slice());
   }
   /** 觀測點比較靠近哪一條路線（平均差距的平方比較小的那條）。 */
   function closer(c, obs) {
@@ -57,6 +62,52 @@
   const enough = (n) => n >= MIN_NIGHTS && separation(n - 1) >= 3 * NOISE;
   /** 判決：證據不夠 early、猜錯 wrong、破案 right。 */
   function judge(c, n, guess) { if (!enough(n)) return 'early'; return guess === c.truth ? 'right' : 'wrong'; }
+
+  // ---------- 光點獵人的關卡（遊戲的設定） ----------
+  // 每一晚望遠鏡拍兩張同一片天空的照片，畫面一直換來換去（「閃爍比對」）：星星不會動，小行星會跳一點點。
+  // stars 星星數、jump 兩張照片之間小行星移動多少、night 一晚有幾秒（天亮就輸）、blink 每張照片停幾秒、
+  // clouds 雲、sats 會劃過去的人造衛星、fade 每晚變暗多少、verdict 要不要判決石頭還是火箭殼。
+  const MAX_STRIKES = 3;
+  const HUNT = [
+    { id: 'lulin', nights: 3, verdict: false, stars: 26, jump: 30, night: 26, blink: 0.75, clouds: 0, sats: 0, fade: 0 },
+    { id: 'rh120', nights: NIGHTS, verdict: true, stars: 42, jump: 26, night: 24, blink: 0.65, clouds: 1, sats: 0, fade: 0 },
+    { id: 'j002', nights: NIGHTS, verdict: true, stars: 52, jump: 22, night: 22, blink: 0.6, clouds: 1, sats: 1, fade: 0 },
+    { id: 'so', nights: NIGHTS, verdict: true, stars: 60, jump: 20, night: 20, blink: 0.55, clouds: 2, sats: 1, fade: 0.07 },
+    { id: 'qq8', nights: NIGHTS, verdict: true, stars: 68, jump: 17, night: 19, blink: 0.5, clouds: 2, sats: 2, fade: 0.08 },
+  ];
+  const hunt = (i) => { const l = HUNT[i]; if (!l) throw new RangeError('level'); return l; };
+  const caseOf = (i) => kase(hunt(i).id);
+  /** 第 d 晚小行星往哪個方向走（單位向量）。 */
+  function heading(c, d) { const dx = c.v[0] + 2 * c.g[0] * d, dy = c.v[1] + 2 * c.g[1] * d, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; }
+  /** 第 i 關、第 d 晚、第 frame 張照片（0 或 1）裡，小行星在哪裡：兩張照片之間沿著路線移動 jump。 */
+  function blinkPos(i, d, frame) {
+    const lv = hunt(i), c = caseOf(i), o = observe(c, d + 1)[d], [ux, uy] = heading(c, d), k = (frame ? 0.5 : -0.5) * lv.jump;
+    return [o[0] + ux * k, o[1] + uy * k];
+  }
+  /** 這一關的星星（每一關固定）：不會擋到小行星會出現的地方。 */
+  const fieldCache = {};
+  function starField(i) {
+    if (fieldCache[i]) return fieldCache[i];
+    const lv = hunt(i), r = rng(5000 + i * 97), spots = [], out = [];
+    for (let d = 0; d < lv.nights; d++) for (const f of [0, 1]) spots.push(blinkPos(i, d, f));
+    let guard = 0;
+    while (out.length < lv.stars && guard++ < 20000) {
+      const s = { x: r() * 600 - 300, y: r() * 380 - 175, r: 0.9 + r() * 1.5, w: r() * 6.28 };
+      if (spots.every(([x, y]) => Math.hypot(x - s.x, y - s.y) > 36) && out.every((o) => Math.hypot(o.x - s.x, o.y - s.y) > 14)) out.push(s);
+    }
+    fieldCache[i] = out;
+    return out;
+  }
+  /** 點在 (x, y)：點到小行星（兩張照片的位置都算）dot、點到星星 star、什麼都沒有 none。 */
+  function classify(i, d, x, y, tolDot = 24, tolStar = 14) {
+    for (const f of [0, 1]) { const [px, py] = blinkPos(i, d, f); if (Math.hypot(x - px, y - py) < tolDot) return 'dot'; }
+    if (starField(i).some((s) => Math.hypot(s.x - x, s.y - y) < tolStar)) return 'star';
+    return 'none';
+  }
+  /** 第 d 晚小行星有多亮（1 最亮）：離地球越來越遠就越來越暗。 */
+  const brightness = (i, d) => Math.max(0.35, 1 - hunt(i).fade * d);
+  /** 星星評分：沒有假警報 3 顆星，每次假警報少 1 顆，最少 1 顆。 */
+  const rating = (strikes) => Math.max(1, 3 - strikes);
 
   // ---------- ③ 暫時的鄰居：2026 QQ8 在地球旁邊的路線（示意） ----------
   // 第 0 天＝2026 年 1 月 1 日。依節目內容：4 月被抓住、8 月 18 日最靠近（大約 54 萬公里，地月距離的 1.4 倍）、
@@ -106,10 +157,21 @@
   ];
   const mission = (id) => MISSIONS.find((m) => m.id === id);
 
+  // ---------- 紀錄卡（日期都查證過；鹿林巡天是一段時間） ----------
+  const RECORDS = [
+    { id: 'lulin', date: '2006–2009' },  // 中央大學鹿林巡天：發現 800 多顆小行星
+    { id: 'rh120', date: '2006-09-14' }, // 卡塔利娜巡天發現 2006 RH120，第一個確認的迷你月亮
+    { id: 'j002', date: '2002-09-03' },  // 業餘天文學家 Bill Yeung 發現 J002E3（阿波羅 12 號第三節）
+    { id: 'so', date: '2020-09-17' },    // 泛星計畫發現 2020 SO（1966 年的半人馬座火箭）
+    { id: 'qq8', date: '2026-08-20' },   // 匈牙利的薩內茨基發現 Sar2901＝2026 QQ8（世界時是 19 日深夜）
+    { id: 'rosetta', date: '2007-11-09' }, // 小行星中心收回 2007 VN84：其實是羅塞塔號太空船
+  ];
+
   const api = {
     rng, MOON_KM, MOON_DIAM_KM, SRP, SIZE_M, PERIOD_DAYS, YEAR_DAYS, PREV_PASS, NEXT_PASS, NAKED_EYE, MAG_FOUND, MAG_LATE, brighter,
     ROCK_AM, SHELL_AM, accel, FAN_SCALE, fanDrift,
     NIGHTS, MIN_NIGHTS, NOISE, PUSH, CASES, kase, trackPoint, separation, observe, closer, enough, judge,
+    MAX_STRIKES, HUNT, hunt, caseOf, heading, blinkPos, starField, classify, brightness, rating, RECORDS,
     DAYS, LOOP, CLOSEST, CAPTURE, ESCAPE, FOUND, CONFIRM, R_APO, dateKey, pos, distKm, captured, MISSIONS, mission,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MinimoonModel = api;
