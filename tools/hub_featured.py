@@ -12,6 +12,7 @@ FEATURED = [
     ("starlight", "EP.116・119・120"),
     ("sawfish", "C.38"),
     ("seasnake", "EP.258"),
+    ("kingcrab", "C.35・36"),
     ("beaver", "EP.259"),
     ("barnacle", "SP.65"),
     ("gasrise", "EP.126・127"),

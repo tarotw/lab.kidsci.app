@@ -224,6 +224,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B18",
+    "title": [
+      "帝王蟹偵探：假螃蟹與消失的雪蟹",
+      "King crab detectives: the fake crab and the missing snow crabs"
+    ],
+    "question": [
+      "帝王蟹只看得到 8 隻腳，肚子還歪一邊——牠真的是螃蟹嗎？當偵探找線索、幫牠脫殼長大，再到白令海查出上百億隻雪蟹去哪裡了！",
+      "A king crab shows only 8 legs and its belly is lopsided. Is it really a crab? Hunt for clues, help it molt and grow, then go to the Bering Sea to find out where billions of snow crabs went!"
+    ],
+    "href": "../kingcrab/",
+    "topic": "animal",
+    "icon": "🦀"
+  },
+  {
     "id": "B15",
     "title": [
       "深海釣魚高手鮟鱇魚",
