@@ -320,6 +320,59 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 @media (max-width: 380px) { .choices button .big { font-size: 30px; } .note p { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .knob { animation: none; } }
 
+/* ---------- 腳印追蹤（遊戲版） ---------- */
+.stage canvas { cursor: pointer; }
+.stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.cta.hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.cta.burn { min-height: 72px; font-size: 21px; }
+.cta.burn.down, .cta.burn.on { transform: translateY(4px); box-shadow: 0 2px 0 #9a3415, 0 0 26px #ffb45c; filter: brightness(1.15); }
+.cta.hold:disabled { opacity: .55; cursor: default; }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 76px; padding: 6px 3px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 24px; line-height: 1.1; }
+.levels button .stars { font-size: 12px; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.starlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 14px; color: var(--muted); }
+.starlist li.on { color: #fff3d6; }
+.starlist li.on::first-letter { color: var(--gold); }
+.result.bad { border-color: #ff7a6266; background: linear-gradient(140deg, #3a1a1a, #1b2436); animation: slidein .35s ease-out, nope .4s .1s; }
+.dex .row.recs { grid-template-columns: repeat(4, 1fr); }
+.dex .recs button { font-size: 11.5px; min-height: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dex .recs button b { font-size: 12px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 26px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.got { color: var(--text); border-color: #f4c26f88; background: #1d2436; }
+.dex .recs button.fresh { animation: starpop .6s ease-out; }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.fpath { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.fpath li { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; background: #0d1828; border: 1px dashed #ffffff22; font-size: 12px; line-height: 1.2; text-align: center; color: var(--muted); }
+.fpath li span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #24384d; font-weight: 800; font-size: 14px; color: var(--text); }
+.fpath li.done { border-style: solid; border-color: #f4c26f88; background: #2a2416; color: #fff3d6; }
+.fpath li.done span { background: var(--gold); color: #2a1a06; animation: starpop .5s ease-out; }
+.fpath li.now { border-style: solid; border-color: var(--cyan); color: #fff; }
+.fpath li.now span { background: var(--cyan); color: #082a30; animation: knobpulse 1.6s ease-out infinite; }
+.fpath li.broke { border-style: solid; border-color: #ff7a62; background: #3a1a16; color: #ffd9cf; }
+.fpath li.broke span { background: #ff7a62; color: #2a0a06; }
+@media (max-width: 860px) {
+  .cta.burn { min-height: 66px; }
+  .keys { display: none; }
+}
+@media (max-width: 380px) {
+  .levels button { font-size: 11.5px; }
+  .fpath li { font-size: 10.5px; }
+  .dex .recs button { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .fpath li.now span { animation: none; } }
+
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
 @media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }
