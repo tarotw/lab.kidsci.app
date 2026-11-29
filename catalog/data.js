@@ -252,6 +252,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B20",
+    "title": [
+      "好奇號時光機：恐龍時代大冒險",
+      "The Curiosity time machine: a trip through the age of dinosaurs"
+    ],
+    "question": [
+      "轉動時光轉盤，把每一集遇到的明星送回牠的年代：暴龍離劍龍比較近，還是離我們比較近？再到實驗室試試空氣骨頭、棘龍之謎和魚龍生寶寶！",
+      "Turn the time dial to send each episode's star back to its own time: is T. rex closer to Stegosaurus or to us? Then try air-filled bones, the Spinosaurus mystery and an ichthyosaur birth in the lab!"
+    ],
+    "href": "../dinotime/",
+    "topic": "animal",
+    "icon": "🦖"
+  },
+  {
     "id": "B19",
     "title": [
       "泰坦巨蟒：比公車還長的化石溫度計",
