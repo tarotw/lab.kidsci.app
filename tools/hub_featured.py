@@ -10,6 +10,7 @@ FEATURED = [
     ("chopsticks", "C.37"),
     ("minimoon", "C.39"),
     ("starlight", "EP.116・119・120"),
+    ("apollo", "EP.117・118"),
     ("sawfish", "C.38"),
     ("seasnake", "EP.258"),
     ("kingcrab", "C.35・36"),
