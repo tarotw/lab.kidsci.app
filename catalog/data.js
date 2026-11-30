@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I09",
+    "title": [
+      "磁鐵的隱形手",
+      "The magnet's invisible hand"
+    ],
+    "question": [
+      "磁鐵不用碰到東西，就能吸、也能推！拖著磁鐵、翻面換 N 極和 S 極，把鐵珠和磁鐵球送回家、讓磁浮列車衝上時速 500 公里，再自己做一個會找北方的指南針。",
+      "A magnet can pull and push without touching anything! Drag a magnet and flip between N and S to bring a steel ball and a magnet ball home, race a maglev train past 500 km/h, then make your own compass that finds north."
+    ],
+    "href": "../compass/",
+    "topic": "physics",
+    "icon": "🧭"
+  },
+  {
     "id": "I11",
     "title": [
       "靜電英雄：氣球和閃電",
