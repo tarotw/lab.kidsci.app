@@ -41,12 +41,12 @@ window.CONFIG={
     ]
   ],
   "podcast": {
-    "ep": "SP.65",
+    "ep": "C.65",
     "title": [
       "倒立吃飯的海邊小火山：藤壺的驚奇一生",
       "The little seaside volcano that eats upside down: the amazing life of a barnacle"
     ],
-    "url": "https://play.kidsci.app/?isle=ocean",
+    "url": "https://play.kidsci.app/ep/c65/",
     "island": "https://play.kidsci.app/"
   },
   "formula": [
