@@ -252,44 +252,65 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 
 
 /* ---------- 星光偵探多出來的部分 ---------- */
+@media (min-width: 861px) { #scene { height: clamp(420px, calc(100vh - 300px), 660px); } }
 .stage canvas { cursor: crosshair; }
 .stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
-.glasses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.glasses button {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 78px; padding: 6px 2px 8px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel-2);
-  font-size: 14px; font-weight: 700; line-height: 1.2; transition: transform .12s, border-color .12s;
+/* 畫面下方的四副眼鏡 */
+.lensbar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lensbar[hidden] { display: none; }
+.lensbar button {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 4px 6px;
+  border-radius: 14px; border: 2px solid #ffffff26; background: #0b1626d9; backdrop-filter: blur(4px);
+  font-size: 15px; font-weight: 800; line-height: 1.15; transition: transform .12s, border-color .12s; touch-action: manipulation;
 }
-.glasses button .ico { font-size: 24px; line-height: 1.1; }
-.glasses button[aria-pressed=true] { border-color: var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 28%, #16263a), #16263a); transform: translateY(-2px); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, #000); }
-.glasses button i { font-style: normal; font-size: 11.5px; font-weight: 800; padding: 0 6px; border-radius: 99px; line-height: 1.6; }
-.glasses button i.ok { background: #2f6b46; color: #d8ffe6; }
-.glasses button i.no { background: #6b2f2f; color: #ffe0dc; }
-.glasses button i.key { position: absolute; top: 4px; right: 6px; padding: 0; color: #6b7f94; font-size: 11px; }
-.scope { margin: -4px 2px 0; font-size: 13.5px; color: var(--muted); }
-.meter .bands { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.meter .bands em { font-style: normal; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: #dfe8f2; font-variant-numeric: tabular-nums; }
-.meter .bands em.full { background: color-mix(in srgb, var(--c) 30%, #16263a); border-color: var(--c); }
+.lensbar button .ico { font-size: 22px; line-height: 1; }
+.lensbar button[aria-pressed=true] { border-color: var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #0b1626), #0b1626e6); transform: translateY(-3px); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, #000), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
+.lensbar button i { position: absolute; top: 2px; right: 6px; font-style: normal; font-size: 11px; color: #8aa0b6; }
+.lensbar button i.no { font-size: 12px; }
+.lensbar button:disabled { opacity: .75; cursor: default; }
+.lensbar .rel {
+  grid-column: 1 / -1; min-height: 60px; font-size: 21px; border: 0; color: #06281a;
+  background: linear-gradient(180deg, #9dffbf, #39d47a); box-shadow: 0 5px 0 #1d7a45, 0 0 24px #5be28a88;
+}
+.lensbar .rel:active { transform: translateY(3px); box-shadow: 0 2px 0 #1d7a45; }
+.stage-note { left: auto; right: 12px; bottom: auto; top: 62px; text-align: right; }
+.cta.grab { background: linear-gradient(180deg, #9dffbf, #39d47a); color: #06281a; box-shadow: 0 6px 0 #1d7a45, 0 12px 22px #0007; font-size: 21px; }
+.cta.grab:active { box-shadow: 0 2px 0 #1d7a45; }
+.cta.grab:disabled { opacity: .5; }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
+.meter b#m-hearts { font-size: 20px; letter-spacing: 2px; }
+.cheat { padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; animation: slidein .3s ease-out; }
+.cheat h3 { margin: 0 0 4px; font-size: 15px; }
+.cheat ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.cheat li { font-size: 14px; line-height: 1.45; color: #cfe3f1; padding-left: 10px; border-left: 3px solid var(--c); }
+.cheat li b { color: var(--c); }
+.result h3 .stars { display: inline-block; margin-left: 8px; color: var(--gold); letter-spacing: 2px; font-size: 22px; }
+.result .head .big { font-size: 42px; line-height: 1; flex: none; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 70px; padding: 6px 2px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 22px; line-height: 1.1; }
+.levels button i { font-style: normal; color: var(--gold); font-size: 11.5px; letter-spacing: 1px; min-height: 14px; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.dex .row.recs { grid-template-columns: repeat(5, 1fr); }
+.dex .recs button { font-size: 11px; min-height: 92px; line-height: 1.25; }
+.dex .recs button b { font-size: 11px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 24px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
 .meter.ruler { display: flex; align-items: center; justify-content: space-between; }
 .meter.ruler b { font-size: 26px; color: var(--gold); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.layers button {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; padding: 8px 4px; border-radius: 14px;
-  border: 2px dashed var(--c); background: #0d1828; line-height: 1.25; text-align: center;
-}
-.layers button .ico { font-size: 26px; }
-.layers button b { font-size: 13.5px; }
-.layers button small { font-size: 12px; color: var(--muted); }
-.layers button:not(:disabled) { animation: spotpulse 1.8s ease-out infinite; }
-.layers button:disabled { border-style: solid; background: color-mix(in srgb, var(--c) 22%, #16263a); cursor: default; opacity: .8; }
 .result.capsule .tall { margin-top: 6px; font-size: 17px; }
-.dex .row.two { grid-template-columns: repeat(2, 1fr); }
 .dex .row.six { grid-template-columns: repeat(3, 1fr); }
-.dex .row > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; min-height: 64px; border-radius: 12px; border: 1px solid var(--line); background: #0d1828; font-size: 12.5px; color: var(--muted); }
-.dex .row > div.got { border-color: #f4c26f88; color: var(--text); background: #1d2436; }
 .dex .row > div .big, .dex button .big { font-size: 26px; line-height: 1.15; }
-.dex .row > div.locked .big { filter: grayscale(1) brightness(.7); }
 .dex button small { font-size: 11px; color: var(--gold); font-variant-numeric: tabular-nums; }
 .dex button.locked small { color: var(--muted); }
 .dex button.fresh { animation: starpop .6s ease-out; }
@@ -298,16 +319,19 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 .eps a { color: var(--text); text-decoration: none; font-size: 14.5px; }
 .eps a:hover { color: var(--cyan); }
 .eps b { color: var(--gold); margin-right: 4px; }
-@keyframes spotpulse { 0% { box-shadow: 0 0 0 0 #ffffff55; } 100% { box-shadow: 0 0 0 12px #ffffff00; } }
 @media (max-width: 860px) {
-  .glasses button { min-height: 70px; font-size: 13px; }
-  .glasses button .ico { font-size: 21px; }
+  #scene { height: clamp(300px, 52vh, 460px); }
+  .lensbar { left: 6px; right: 6px; bottom: 6px; gap: 4px; }
+  .lensbar button { flex-direction: column; gap: 0; min-height: 54px; font-size: 12px; padding: 3px 2px; }
+  .lensbar button .ico { font-size: 19px; }
+  .keys { display: none; }
+  .stage-note { display: none; }
 }
 @media (max-width: 380px) {
-  .glasses button { font-size: 12px; }
-  .layers button b { font-size: 12.5px; }
+  .lensbar button { font-size: 11px; }
+  .dex .recs button { font-size: 10px; }
+  .levels button { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .layers button:not(:disabled) { animation: none; } }
 
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }

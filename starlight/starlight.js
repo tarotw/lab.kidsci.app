@@ -1,5 +1,5 @@
 'use strict';
-// 星光偵探——戴上四副「宇宙眼鏡」找出看不見的光，再打開星星的時光膠囊。規則和數字來自 starlight-model.js。
+// 星光偵探——宇宙眼鏡挑戰：換對眼鏡、對準、拍下來（還要把望遠鏡發射上太空），再打開星星的時光膠囊。規則和數字來自 starlight-model.js。
 (() => {
   const C = window.CONFIG, M = window.StarlightModel;
   const $ = (s, el = document) => el.querySelector(s);
@@ -22,24 +22,70 @@
     xray: { ico: '🔵', name: ['X 射線', 'X-rays'], scope: ['錢卓拉 X 射線天文台', 'Chandra X-ray Observatory'], color: '#5ab8ff', key: '3' },
     radio: { ico: '📻', name: ['無線電波', 'Radio waves'], scope: ['電波望遠鏡', 'Radio telescope'], color: '#c38cff', key: '4' },
   };
-  const GROUND_SAY = {
-    visible: ['<b>可見光</b>穿得過大氣層，所以地面上也有很多望遠鏡。可是<b>雲飄過來就看不到</b>了，白天太陽也太亮。', '<b>Visible light</b> gets through the air, so there are lots of telescopes on the ground. But <b>a passing cloud blocks the view</b>, and in the daytime the Sun is far too bright.'],
-    infrared: ['<b>紅外線</b>大部分被空氣裡的<b>水氣</b>吸掉了，只剩一點點，糊糊的看不清楚。', 'Most <b>infrared</b> is soaked up by the <b>water vapour</b> in the air. Only a little gets through, all faint and fuzzy.'],
-    xray: ['什麼都看不到！<b>X 射線完全被大氣層擋住了</b>。大氣層像一條厚棉被，也保護了地上的我們。', 'Nothing at all! <b>X-rays are completely blocked by the atmosphere</b>. The air is like a thick blanket that also protects us on the ground.'],
-    radio: ['<b>無線電波</b>穿得過大氣層，連雲也擋不住，所以<b>電波望遠鏡可以蓋在地面上</b>。', '<b>Radio waves</b> pass right through the air, even through clouds, so <b>radio telescopes can be built on the ground</b>.'],
+  const KIND_TEXT = {
+    cluster: { ico: '✨', name: ['星團', 'Star cluster'], what: ['一大群年輕又熱的星星，發出眼睛看得到的光。', 'A crowd of young, hot stars shining with light our eyes can see.'] },
+    nebula: { ico: '🌸', name: ['發光的星雲', 'Glowing nebula'], what: ['被星星照亮的氣體，發出粉紅色的光，眼睛看得到。', 'Gas lit up by nearby stars, glowing pink in light our eyes can see.'] },
+    coldgas: { ico: '🧊', name: ['看不見的冷氣體', 'Invisible cold gas'], what: ['冷冷的氫氣不會發亮，可是會送出無線電波，電波望遠鏡收得到！', 'Cold hydrogen gas does not glow, but it sends out radio waves that radio telescopes can pick up!'] },
+    pulsar: { ico: '💫', name: ['脈衝星', 'Pulsar'], what: ['轉得飛快的星星殘骸，像燈塔一樣一閃一閃送出無線電波。第一顆是 1967 年用電波望遠鏡發現的。', 'The fast-spinning leftover of a star, flashing radio waves like a lighthouse. The first one was found with a radio telescope in 1967.'] },
+    baby: { ico: '🌫️', name: ['塵埃裡的星星寶寶', 'Baby star in dust'], what: ['塵埃擋住了可見光，紅外線卻穿得過來，看到正在長大的星星！', 'Dust blocks visible light, but infrared gets through and shows a star growing up!'] },
+    farg: { ico: '🌀', name: ['遙遠的星系', 'Faraway galaxy'], what: ['好遠好遠的星系，光走了好久，被變大的宇宙拉長成紅外線。', 'A very distant galaxy. Its light travelled so long that the growing universe stretched it into infrared.'] },
+    blackhole: { ico: '🕳️', name: ['黑洞', 'Black hole'], what: ['黑洞自己看不見，可是被它吸過去的氣體轉得好快、熱到幾百萬度，發出 X 射線！', 'The black hole itself is invisible, but gas swirling into it gets millions of degrees hot and gives off X-rays!'] },
+    hotgas: { ico: '♨️', name: ['超熱的氣體', 'Super-hot gas'], what: ['幾千萬度的熱氣體，熱到發出 X 射線。', 'Gas tens of millions of degrees hot, hot enough to shine in X-rays.'] },
+    shock: { ico: '💥', name: ['衝擊波', 'Shock wave'], what: ['爆炸的衝擊波撞上比較濃的氣體，發出眼睛看得到的光。哈伯拍的就是這些亮亮的地方。', 'Where the blast wave slams into thicker gas, it glows with light our eyes can see. Hubble photographed these bright spots.'] },
+    dust: { ico: '🔥', name: ['被烤熱的灰塵', 'Heated dust'], what: ['小小的灰塵被衝擊波烤熱，發出紅外線。史匹哲看得到！', 'Tiny dust grains heated by the shock wave give off infrared. Spitzer could see them!'] },
+    xgas: { ico: '☄️', name: ['幾百萬度的熱氣', 'Million-degree gas'], what: ['衝擊波後面的氣體有好幾百萬度，熱到發出 X 射線。錢卓拉專門看這種超熱的東西。', 'The gas behind the shock wave is millions of degrees, hot enough to give off X-rays. Chandra is built for super-hot things like this.'] },
+    fast: { ico: '⚡', name: ['超快的小粒子', 'Super-fast particles'], what: ['衝擊波把小粒子推得飛快，它們在磁場裡繞圈圈，發出無線電波。', 'The shock wave flings tiny particles to huge speeds. They spiral in magnetic fields and give off radio waves.'] },
+    galaxy: { ico: '🌌', name: ['遙遠的星系', 'Faraway galaxy'], what: ['這個星系的光走了好幾十億年才到這裡。', 'Its light travelled for billions of years to get here.'] },
   };
-  const TARGET = {
-    r1: { name: ['跑得超快的小粒子', 'Super-fast particles'], what: ['衝擊波把小粒子推得快得不得了，它們在磁場裡繞圈圈，發出無線電波。', 'The shock wave flings tiny particles to enormous speeds. They spiral around in magnetic fields and give off radio waves.'] },
-    v1: { name: ['撞上濃氣體的衝擊波', 'Shock wave hitting thick gas'], what: ['爆炸的衝擊波撞上比較濃的氣體，發出我們眼睛看得到的光。哈伯拍到的就是這些亮亮的地方。', 'Where the blast wave slams into thicker gas, it glows with light our eyes can see. These bright spots are what Hubble photographed.'] },
-    v2: { name: ['發光的氣體細絲', 'Glowing threads of gas'], what: ['細細的發光氣體，像煙火留下的煙。可見光只看得到這一點點。', 'Thin threads of glowing gas, like smoke left by fireworks. In visible light this is about all you can see.'] },
-    i1: { name: ['被烤熱的宇宙灰塵', 'Heated space dust'], what: ['小小的灰塵被衝擊波掃過、烤熱，發出紅外線。眼睛看不到，史匹哲看得到。', 'Tiny dust grains swept up and heated by the shock wave give off infrared. Our eyes miss it, but Spitzer could see it.'] },
-    i2: { name: ['溫溫的塵埃雲', 'A warm dust cloud'], what: ['熱熱的塵埃在紅外線裡發亮，像用熱像儀看暖暖的東西。', 'Warm dust shines in infrared, like a warm object seen with a heat camera.'] },
-    x1: { name: ['超高溫的衝擊波', 'A super-hot shock wave'], what: ['衝擊波後面的氣體有好幾百萬度，熱到發出 X 射線！', 'The gas just behind the shock wave is millions of degrees, hot enough to give off X-rays!'] },
-    x2: { name: ['爆炸丟出來的熱氣團', 'A hot clump from the blast'], what: ['星星爆炸時丟出來的東西，被加熱到發出 X 射線。錢卓拉專門看這種超熱的東西。', 'Material thrown out by the exploding star, heated until it gives off X-rays. Chandra is built to see super-hot things like this.'] },
-    b1: { name: ['星星寶寶', 'A baby star'], what: ['藏在塵埃裡、正在長大的星星。可見光被塵埃擋住，紅外線穿得過來。', 'A star growing up inside the dust. Dust blocks visible light, but infrared gets through.'] },
-    b2: { name: ['星星寶寶', 'A baby star'], what: ['又一顆！它周圍的塵埃被它暖暖的光照亮了。', 'Another one! Its warm glow lights up the dust around it.'] },
-    b3: { name: ['星星寶寶', 'A baby star'], what: ['第三顆！韋伯太空望遠鏡就是用紅外線看塵埃裡的星星和最遙遠的星系。', 'The third! The Webb Space Telescope uses infrared to see stars inside dust and the most distant galaxies.'] },
+  // 每一副眼鏡適合看什麼（戴錯的時候提醒、小抄）
+  const BAND_FOR = {
+    visible: ['星團、發光的星雲、衝擊波 → <b>可見光 👁️</b>', 'Star clusters, glowing nebulae, shock waves → <b>visible light 👁️</b>'],
+    infrared: ['塵埃裡的東西、遙遠的星系、溫溫的灰塵 → <b>紅外線 🔴</b>', 'Things inside dust, faraway galaxies, warm dust → <b>infrared 🔴</b>'],
+    xray: ['幾百萬度的熱東西（黑洞旁邊、超新星）→ <b>X 射線 🔵</b>', 'Things millions of degrees hot (around black holes, in supernovae) → <b>X-rays 🔵</b>'],
+    radio: ['冷冷的氣體、脈衝星、超快的小粒子 → <b>無線電波 📻</b>', 'Cold gas, pulsars, super-fast particles → <b>radio waves 📻</b>'],
   };
+  const LEVEL_TEXT = {
+    ground: { ico: '🏔️', name: ['地面天文台', 'Ground observatory'], short: ['地面', 'Ground'] },
+    launch: { ico: '🚀', name: ['發射上太空', 'Launch into space'], short: ['發射', 'Launch'] },
+    kepler: { ico: '💥', name: ['克卜勒超新星', "Kepler's supernova"], short: ['超新星', 'Supernova'] },
+    webb: { ico: '🔭', name: ['韋伯的深空照片', "Webb's deep field"], short: ['韋伯', 'Webb'] },
+  };
+  const READY = {
+    ground: ['目標會一個一個冒出來，只停一下下！<b>換對眼鏡</b>，把<b>瞄準框</b>拖過去停一下就拍到。地面上：✨星團、🌸星雲用<b>可見光</b>；🧊冷氣體、💫脈衝星用<b>無線電波</b>。', 'Targets pop up one by one and only stay a moment! <b>Put on the right glasses</b>, drag the <b>viewfinder</b> over and hold still to take a picture. On the ground: ✨ star clusters and 🌸 nebulae need <b>visible light</b>; 🧊 cold gas and 💫 pulsars need <b>radio</b>.'],
+    launch: ['地面上 <b>X 射線被大氣層擋住</b>、紅外線也被水氣吃掉，只好把望遠鏡<b>送上太空</b>！火箭飛進<b>綠色的軌道</b>時，按<b>🛰️ 放出望遠鏡</b>。到了太空：🌫️塵埃、🌀遙遠星系用<b>紅外線</b>，🕳️黑洞、♨️超熱氣體用<b>X 射線</b>。', 'On the ground, <b>the air blocks X-rays</b> and water vapour soaks up infrared, so the telescope must go <b>into space</b>! When the rocket enters the <b>green orbit</b>, press <b>🛰️ Release</b>. In space: 🌫️ dust and 🌀 faraway galaxies need <b>infrared</b>; 🕳️ black holes and ♨️ super-hot gas need <b>X-rays</b>.'],
+    kepler: ['1604 年爆炸的<b>克卜勒超新星</b>，四種光各藏著不同的祕密！這次<b>一次冒兩個、跑得更快</b>：💥衝擊波→可見光、🔥烤熱的灰塵→紅外線、☄️幾百萬度的熱氣→X 射線、⚡超快的小粒子→無線電波。', "<b>Kepler's supernova</b> exploded in 1604, and each kind of light hides a different secret! This time <b>two pop up at once, and faster</b>: 💥 shock waves → visible, 🔥 heated dust → infrared, ☄️ million-degree gas → X-rays, ⚡ super-fast particles → radio."],
+    webb: ['最後一關是<b>真的事件</b>：2022 年 7 月 11 日，<b>韋伯太空望遠鏡</b>公布第一張深空照片。好遠的星系一閃一閃，<b>又小又快</b>，一次最多三個！它們的光被拉長成紅外線，拍下 8 個！', 'The last level is a <b>real event</b>: on 11 July 2022 the <b>Webb Space Telescope</b> revealed its first deep field. Faraway galaxies flicker up, <b>tiny and quick</b>, up to three at once! Their light has been stretched into infrared. Photograph 8 of them!'],
+  };
+  const FAIL = {
+    escape: ['<b>溜走了！</b>目標只出現一下下，來不及拍就不見了。', '<b>It got away!</b> Targets only show up for a moment, and this one vanished before you got the picture.'],
+    wrong: ['<b>拍到一張黑黑的照片！</b>戴錯眼鏡了，那個東西在這種光裡是看不見的。', '<b>A totally black photo!</b> Wrong glasses: that thing cannot be seen in this kind of light.'],
+    air: ['<b>什麼都拍不到！</b>在地面上，X 射線和大部分紅外線<b>被大氣層擋住</b>了。', '<b>Nothing in the picture!</b> On the ground, X-rays and most infrared are <b>blocked by the air</b>.'],
+    cloud: ['<b>拍到一朵雲！</b>雲擋住了可見光。', '<b>You photographed a cloud!</b> Clouds block visible light.'],
+    launchAir: ['<b>太早放了！</b>望遠鏡還在大氣層裡，X 射線照不到它，空氣還會把它拖下來。', '<b>Released too early!</b> The telescope is still inside the air: X-rays cannot reach it, and the air drags it back down.'],
+    launchLate: ['<b>飛過頭了！</b>火箭衝過了綠色的軌道，望遠鏡沒放到該去的地方。', '<b>Too late!</b> The rocket shot past the green orbit and the telescope never got where it should go.'],
+  };
+  const FIX = {
+    escape: ['改進：先看是什麼目標，<b>馬上換對眼鏡</b>，再把瞄準框拖過去。', 'Fix: see what the target is, <b>switch glasses straight away</b>, then drag the viewfinder over.'],
+    wrong: ['改進：看清楚目標的名字再選眼鏡。現在名字旁邊會出現<b>該戴哪一副</b>。', 'Fix: read the target’s name before choosing glasses. Now each name shows <b>which pair to wear</b>.'],
+    air: ['改進：在地面上只用<b>可見光 👁️</b>和<b>無線電波 📻</b>。', 'Fix: on the ground, use only <b>visible light 👁️</b> and <b>radio 📻</b>.'],
+    cloud: ['改進：<b>等雲飄走</b>再拍，或先去拍別的目標。（無線電波穿得過雲喔！）', 'Fix: <b>wait for the cloud to pass</b>, or shoot another target first. (Radio waves go right through clouds!)'],
+    launchAir: ['改進：等火箭飛過藍色的大氣層、<b>進入綠色的軌道</b>再按。', 'Fix: wait until the rocket is past the blue air and <b>inside the green orbit</b>, then press.'],
+    launchLate: ['改進：火箭一進<b>綠色的軌道</b>就按「🛰️ 放出望遠鏡」。', 'Fix: press “🛰️ Release” as soon as the rocket enters the <b>green orbit</b>.'],
+  };
+  const WIN = {
+    ground: ['<b>過關！</b>可見光和無線電波都穿得過大氣層，所以地面上可以蓋這兩種望遠鏡。可是 X 射線和紅外線呢？下一關：<b>發射上太空</b>！', '<b>Level clear!</b> Visible light and radio waves both get through the air, so these telescopes can be built on the ground. But what about X-rays and infrared? Next: <b>launch into space</b>!'],
+    launch: ['<b>太空望遠鏡好厲害！</b>沒有空氣擋，四副眼鏡都看得清楚。哈伯在 1990 年上太空，錢卓拉看 X 射線、史匹哲看紅外線。', '<b>Space telescopes are amazing!</b> With no air in the way, all four pairs of glasses work. Hubble went up in 1990; Chandra sees X-rays and Spitzer saw infrared.'],
+    kepler: ['<b>超新星合照完成！</b>科學家把哈伯、史匹哲、錢卓拉拍的照片疊在一起，每一種光一個顏色，才看到完整的故事。', '<b>Supernova team photo done!</b> Scientists stacked the pictures from Hubble, Spitzer and Chandra, one colour for each kind of light, to see the whole story.'],
+    webb: ['<b>你拍下韋伯的深空照片了！</b>2022 年 7 月 11 日公布的這張照片，一粒沙那麼小的天空裡就有好幾千個星系。', '<b>You captured Webb’s deep field!</b> In this picture, revealed on 11 July 2022, a patch of sky as small as a grain of sand held at arm’s length holds thousands of galaxies.'],
+  };
+  const REC = {
+    sn1604: { ico: '🌟', name: ['天上冒出新星', 'A new star appears'], text: ['義大利的人先看到一顆突然出現的亮星，10 月 17 日克卜勒也開始觀察。那時候還沒有望遠鏡，大家用眼睛看了將近一年。它其實是一顆星星爆炸了！', 'People in Italy first spotted a bright star that suddenly appeared, and Kepler began watching it on 17 October. There were no telescopes yet, so everyone watched it by eye for almost a year. It was really a star exploding!'], how: ['過第 1 關', 'Clear level 1'] },
+    hubble: { ico: '🛰️', name: ['哈伯上太空', 'Hubble goes up'], text: ['太空梭把哈伯太空望遠鏡送到大氣層外面，從此不會被雲和晃動的空氣擋住。', 'A space shuttle carried the Hubble Space Telescope above the air, away from clouds and wobbling air.'], how: ['過第 2 關', 'Clear level 2'] },
+    glasses: { ico: '👓', name: ['哈伯戴上眼鏡', 'Hubble gets glasses'], text: ['哈伯剛上太空時照片糊糊的：大鏡子磨錯了，差不多一根頭髮寬度的 1/50！太空人飛上去替它裝上修正的鏡片，就像戴眼鏡。失敗了，就找原因、修好。', 'Hubble’s first pictures were blurry: its big mirror was ground wrong by about 1/50 of the width of a hair! Astronauts flew up and fitted correcting optics, like a pair of glasses. When something fails, find out why and fix it.'], how: ['失敗一次', 'Fail once'] },
+    chandra: { ico: '🔵', name: ['錢卓拉上太空', 'Chandra goes up'], text: ['大氣層會擋住 X 射線，所以專門看 X 射線的錢卓拉一定要飛到太空。它看到黑洞旁邊、超新星裡幾百萬度的熱氣。', 'The air blocks X-rays, so Chandra, built to see X-rays, had to fly into space. It sees million-degree gas around black holes and inside supernovae.'], how: ['過第 3 關', 'Clear level 3'] },
+    webb: { ico: '🔭', name: ['韋伯的第一張深空照片', "Webb's first deep field"], text: ['伸直手臂捏著一粒沙，那麼小的一片天空裡，藏著好幾千個星系。韋伯用紅外線看見它們。', 'A patch of sky as small as a grain of sand held at arm’s length holds thousands of galaxies. Webb saw them with infrared.'], how: ['過第 4 關', 'Clear level 4'] },
+  };
+
   const OBJ = {
     moon: { ico: '🌙', name: ['月亮', 'The Moon'], dist: ['大約 38 萬公里', 'About 384,000 km'], then: ['你剛剛眨了一下眼睛。月光只走 1 秒多，幾乎就是「現在」。', 'You just blinked. Moonlight takes only a little over a second, so it is almost “now”.'] },
     sun: { ico: '☀️', name: ['太陽（剛下山）', 'The Sun (just set)'], dist: ['大約 1.5 億公里', 'About 150 million km'], then: ['大約 8 分鐘前。就算太陽突然熄掉，我們也要過 8 分多鐘才會發現！（千萬不要直接看太陽）', 'About 8 minutes ago. If the Sun suddenly went out, we would not know for over 8 minutes! (Never look straight at the Sun.)'] },
@@ -69,14 +115,20 @@
     return T(`${r.n} 億年`, `${r.n / 10} billion years`) + (long ? '' : '');
   }
 
+
   // ---------- 狀態 ----------
-  let album = load('kidsci-starlight-album', []).filter((k) => k === 'kepler' || k === 'nursery');
+  let records = load('kidsci-starlight-records', []).filter((k) => REC[k]);
+  let best = load('kidsci-starlight-stars', {}); if (typeof best !== 'object' || !best || Array.isArray(best)) best = {};
   let capsules = load('kidsci-starlight-capsules', []).filter((k) => OBJ[k]);
-  const LENS0 = { x: -60, y: 20 };
-  const gl = { stage: 'ground', band: 'visible', lens: { ...LENS0 }, tried: [], found: [], babies: [], dwell: 0, dwellId: null, launchT: 0, stack: [], stackT: [], note: '', noteId: null, noteT: 0, idle: 0, fresh: null, clouds: [] };
+  const cleared = () => M.LEVELS.map((_, i) => i).filter((i) => best[i] > 0);
+  const unlockedLevel = () => { const c = cleared(); return Math.min(M.LEVELS.length - 1, c.length ? Math.max(...c) + 1 : 0); };
+  const gm = { lv: 0, s: M.start(0), stage: 'ready', band: 'visible', aim: { x: 0, y: 40 }, keys: { x: 0, y: 0 }, release: false, demo: false, tries: 1, fails: 0, hint: {}, fresh: null, showRec: null, endT: 0, acc: 0, fx: [], swapT: 0, ev: null, evT: 0, comp: 0, tel: null, starsNow: 0 };
   const tm = { step: 'pointers', lip: [], ruler: 0, dragging: false, polaris: false, spin: null, spun: false, w: [], open: null, photon: null, tl: null, note: '', noteT: 0, missP: null, done: false, hint: null, angle: 0, idle: 0 };
-  function resetClouds() { gl.clouds = [{ x: -420, y: -40, w: 150, h: 60, v: 26 }, { x: 160, y: 90, w: 120, h: 48, v: 20 }]; }
-  resetClouds();
+  function unlock(id) {
+    if (records.includes(id)) return false;
+    records.push(id); gm.fresh = id; save('kidsci-starlight-records', records);
+    return true;
+  }
 
   // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
   const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
@@ -146,7 +198,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
-  const VIEW = { glass: { x0: -300, x1: 300, y0: -222, y1: 222 }, time: { x0: -320, x1: 320, y0: -234, y1: 234 } };
+  const VIEW = { glass: { x0: -300, x1: 300, y0: -232, y1: 268 }, time: { x0: -320, x1: 320, y0: -234, y1: 234 } };
   const view = { ...VIEW.glass };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
@@ -179,7 +231,7 @@
     el.textContent = text; el.style.left = `${clamp(sx(x), 70, cw - 70)}px`; el.style.top = `${Math.max(64, sy(y))}px`;
     box.append(el); setTimeout(() => el.remove(), 1600);
   }
-  function emoji(ch1, x, y, size) { ctx.font = `${size}px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch1, x, y); }
+  function emoji(ch1, x, y, size) { ctx.fillStyle = '#fff'; ctx.font = `${size}px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch1, x, y); }
   function glow(c, x, y, r, rgb, a = 1) {
     const g = c.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.45, `rgba(${rgb},${a * 0.45})`); g.addColorStop(1, `rgba(${rgb},0)`);
@@ -199,16 +251,21 @@
   }
   function bg(x, top, bottom) { const g = x.createLinearGradient(0, LY0, 0, LY0 + LH); g.addColorStop(0, top); g.addColorStop(1, bottom); x.fillStyle = g; x.fillRect(LX0, LY0, LW, LH); }
   function starsOn(x, rgbFn, k = 1) { for (const s of STARS) { const c = rgbFn(s); if (!c) continue; x.fillStyle = `rgba(${c},${Math.min(1, 0.35 + s.s * 0.3) * k})`; x.beginPath(); x.arc(s.x, s.y, s.s * 0.8, 0, 7); x.fill(); } }
-  const ring = (r, inner, outer, north = 0) => { let a = r() * Math.PI * 2; if (north && r() < north) a = -Math.PI * (0.05 + r() * 0.9); const d = M.SHELL * (inner + r() * (outer - inner)); return [Math.cos(a) * d, Math.sin(a) * d, a]; };
+  const ring = (r, inner, outer, north = 0) => { let a = r() * Math.PI * 2; if (north && r() < north) a = -Math.PI * (0.05 + r() * 0.9); const d = SHELL * (inner + r() * (outer - inner)); return [Math.cos(a) * d, Math.sin(a) * d, a]; };
   const tgt = (list, id) => list.find((t) => t.id === id);
-  const KT = M.KEPLER_TARGETS, NT = M.NURSERY_TARGETS;
+  // 克卜勒超新星殘骸裡，每一種光最亮的地方（畫面上的示意位置，只用來畫合照）
+  const KT = [
+    { id: 'r1', x: -112, y: 64 }, { id: 'v1', x: -38, y: -122 }, { id: 'v2', x: 66, y: -104 }, { id: 'i1', x: -118, y: -46 },
+    { id: 'i2', x: 112, y: 28 }, { id: 'x1', x: 24, y: 128 }, { id: 'x2', x: 18, y: -8 },
+  ];
+  const SHELL = M.SHELL;
   const LAYERS = {};
   function buildLayers() {
     LAYERS.kepler = {
       visible: makeLayer((x, r) => {
         bg(x, '#04060f', '#070a18'); starsOn(x, () => '255,250,235');
         x.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 30; i++) { const [, , a] = ring(r, 0.9, 1, 0.8); const d = M.SHELL * (0.86 + r() * 0.16); x.strokeStyle = `rgba(255,215,120,${0.18 + r() * 0.3})`; x.lineWidth = 1 + r() * 2.2; x.beginPath(); x.arc(0, 0, d, a, a + 0.08 + r() * 0.3); x.stroke(); }
+        for (let i = 0; i < 30; i++) { const [, , a] = ring(r, 0.9, 1, 0.8); const d = SHELL * (0.86 + r() * 0.16); x.strokeStyle = `rgba(255,215,120,${0.18 + r() * 0.3})`; x.lineWidth = 1 + r() * 2.2; x.beginPath(); x.arc(0, 0, d, a, a + 0.08 + r() * 0.3); x.stroke(); }
         for (let i = 0; i < 16; i++) { const [px, py] = ring(r, 0.85, 1.02, 0.85); glow(x, px, py, 8 + r() * 10, '255,210,120', 0.18); }
         for (const id of ['v1', 'v2']) { const t = tgt(KT, id); glow(x, t.x, t.y, 30, '255,220,130', 0.85); glow(x, t.x, t.y, 9, '255,255,235', 1); for (let k = 0; k < 4; k++) { x.strokeStyle = 'rgba(255,230,160,.7)'; x.lineWidth = 1.4; x.beginPath(); x.arc(0, 0, Math.hypot(t.x, t.y) + (k - 1.5) * 5, Math.atan2(t.y, t.x) - 0.2, Math.atan2(t.y, t.x) + 0.2); x.stroke(); } }
       }),
@@ -223,248 +280,468 @@
         bg(x, '#02040c', '#030716');
         for (let i = 0; i < 7; i++) glow(x, LX0 + r() * LW, LY0 + r() * LH, 4, '140,200,255', 0.8);
         x.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 60; i++) { const a = r() * 6.28, d = r() * M.SHELL * 0.82; glow(x, Math.cos(a) * d, Math.sin(a) * d, 14 + r() * 22, r() < 0.5 ? '70,220,160' : '60,140,255', 0.13 + r() * 0.15); }
+        for (let i = 0; i < 60; i++) { const a = r() * 6.28, d = r() * SHELL * 0.82; glow(x, Math.cos(a) * d, Math.sin(a) * d, 14 + r() * 22, r() < 0.5 ? '70,220,160' : '60,140,255', 0.13 + r() * 0.15); }
         for (let i = 0; i < 110; i++) { const [px, py] = ring(r, 0.9, 1.04); glow(x, px, py, 8 + r() * 12, '90,170,255', 0.3 + r() * 0.2); }
-        x.strokeStyle = 'rgba(170,225,255,.55)'; x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, M.SHELL * 1.02, 0, 7); x.stroke();
+        x.strokeStyle = 'rgba(170,225,255,.55)'; x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, SHELL * 1.02, 0, 7); x.stroke();
         const t1 = tgt(KT, 'x1'), a1 = Math.atan2(t1.y, t1.x); glow(x, t1.x, t1.y, 36, '150,215,255', 0.95); x.strokeStyle = 'rgba(235,248,255,.95)'; x.lineWidth = 5; x.beginPath(); x.arc(0, 0, Math.hypot(t1.x, t1.y), a1 - 0.22, a1 + 0.22); x.stroke();
         const t2 = tgt(KT, 'x2'); glow(x, t2.x, t2.y, 36, '110,255,180', 0.9); glow(x, t2.x, t2.y, 12, '230,255,240', 1);
       }),
       radio: makeLayer((x, r) => {
         bg(x, '#07030d', '#0b0416');
         x.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 160; i++) { const a = (i / 160) * Math.PI * 2; glow(x, Math.cos(a) * M.SHELL * 0.97, Math.sin(a) * M.SHELL * 0.97, 26, '170,100,255', 0.09 + 0.05 * Math.sin(a * 3)); }
+        for (let i = 0; i < 160; i++) { const a = (i / 160) * Math.PI * 2; glow(x, Math.cos(a) * SHELL * 0.97, Math.sin(a) * SHELL * 0.97, 26, '170,100,255', 0.09 + 0.05 * Math.sin(a * 3)); }
         for (const [px, py] of [[-230, -150], [220, 160], [250, -170]]) { glow(x, px - 9, py, 8, '200,140,255', 0.7); glow(x, px + 9, py, 8, '200,140,255', 0.7); glow(x, px, py, 2.5, '255,255,255', 1); }
         const t = tgt(KT, 'r1'); glow(x, t.x, t.y, 38, '255,110,230', 0.95); glow(x, t.x, t.y, 12, '255,220,250', 1);
         void r;
       }),
     };
-    // 塵埃雲：一根像柱子的塵埃，裡面藏著星星寶寶
-    const pillar = (x, fill, edge) => {
-      x.beginPath(); x.moveTo(-95, 250);
-      for (let y = 250; y >= -140; y -= 10) x.lineTo(-62 - 18 * Math.sin(y * 0.02) - (y < -60 ? (y + 60) * 0.3 : 0), y);
-      x.quadraticCurveTo(-60, -190, -12, -188); x.quadraticCurveTo(48, -186, 46, -128);
-      for (let y = -128; y <= 250; y += 10) x.lineTo(46 + 16 * Math.sin(y * 0.025 + 1) + (y > 120 ? (y - 120) * 0.25 : 0), y);
-      x.closePath(); x.fillStyle = fill; x.fill(); if (edge) { x.strokeStyle = edge; x.lineWidth = 4; x.stroke(); }
-    };
-    LAYERS.nursery = {
-      visible: makeLayer((x, r) => {
-        bg(x, '#06101c', '#0b1424'); x.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 70; i++) glow(x, LX0 + r() * LW, LY0 + r() * LH, 40 + r() * 70, r() < 0.55 ? '50,170,190' : '230,140,80', 0.14 + r() * 0.14);
-        starsOn(x, () => '235,245,255', 0.7);
-        x.globalCompositeOperation = 'source-over'; pillar(x, '#2b1c16', 'rgba(255,190,130,.55)');
-        for (let i = 0; i < 30; i++) { x.fillStyle = `rgba(70,45,35,${0.3 + r() * 0.4})`; x.beginPath(); x.ellipse(-30 + (r() - 0.5) * 80, -150 + r() * 380, 8 + r() * 14, 5 + r() * 9, r() * 3, 0, 7); x.fill(); }
-      }),
-      infrared: makeLayer((x, r) => {
-        bg(x, '#0e0608', '#140708'); x.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 60; i++) glow(x, LX0 + r() * LW, LY0 + r() * LH, 40 + r() * 60, '170,70,40', 0.06 + r() * 0.06);
-        for (const s of STARS) { glow(x, s.x, s.y, 2 + s.s * 1.6, '255,220,200', 0.85); }
-        for (let i = 0; i < 90; i++) glow(x, LX0 + r() * LW, LY0 + r() * LH, 1.5 + r() * 2, '255,235,220', 0.8);
-        x.globalCompositeOperation = 'source-over'; pillar(x, 'rgba(120,55,40,.28)', 'rgba(255,150,100,.35)');
-        x.globalCompositeOperation = 'lighter';
-        for (const t of NT) { glow(x, t.x, t.y, 34, '255,120,80', 0.75); glow(x, t.x, t.y, 9, '255,250,235', 1); spikes(x, t.x, t.y, 30, '255,230,210', 0.8); }
-      }),
-      xray: makeLayer((x, r) => { bg(x, '#02040c', '#030716'); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) glow(x, LX0 + r() * LW, LY0 + r() * LH, 4, '140,200,255', 0.6); }),
-      radio: makeLayer((x, r) => { bg(x, '#07030d', '#0b0416'); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) glow(x, -10 + (r() - 0.5) * 120, -150 + r() * 380, 30 + r() * 30, '150,90,230', 0.05); }),
-    };
   }
   function drawLayer(c, at = { x: 0, y: 0, s: 1 }) { ctx.drawImage(c, at.x + LX0 * at.s, at.y + LY0 * at.s, LW * at.s, LH * at.s); }
 
-  // ---------- 宇宙眼鏡 ----------
-  const LR = 74;
-  const inSpace = () => gl.stage !== 'ground' && gl.stage !== 'launch';
-  const targets = () => (gl.stage === 'nursery' || gl.stage === 'done' ? NT : KT);
-  const foundList = () => (gl.stage === 'nursery' || gl.stage === 'done' ? gl.babies : gl.found);
-  const lensOn = () => ['ground', 'kepler', 'nursery'].includes(gl.stage);
-  const layerSet = () => (gl.stage === 'nursery' || gl.stage === 'done' ? LAYERS.nursery : LAYERS.kepler);
-  function cloudAt(x, y) {
-    if (inSpace()) return 0;
-    let c = 0; for (const k of gl.clouds) { const d = Math.hypot((x - k.x) / k.w, (y - k.y) / k.h); c = Math.max(c, clamp(1.25 - d, 0, 1)); }
-    return c;
-  }
-  function gsay(text) { gl.note = text; gl.noteT = 4; }
-  function setBand(id) {
-    if (!BAND[id] || !lensOn()) return;
-    ac(); gl.band = id; gl.dwell = 0; gl.idle = 0;
-    pop({ visible: 660, infrared: 440, xray: 990, radio: 330 }[id], 0.1);
-    if (gl.stage === 'ground') {
-      if (!gl.tried.includes(id)) gl.tried.push(id);
-      gsay('ground'); if (!M.clear(id, false)) { tone('square', 180, 120, 0.25, 0.08); if (!reduce) shake = 0.12; }
-    } else gl.note = '';
-    renderPanel();
-  }
-  function moveLens(x, y) {
-    if (!lensOn()) return;
-    gl.lens.x = clamp(x, -280, 280); gl.lens.y = clamp(y, -205, 205); gl.idle = 0;
-    if (gl.stage === 'ground' && !gl.tried.includes(gl.band)) { gl.tried.push(gl.band); renderPanel(); }
-  }
-  function launch() {
-    if (gl.stage !== 'ground' || gl.tried.length < 4) return;
-    ac(); gl.stage = 'launch'; gl.launchT = 0; gl.note = ''; boom(0.55); setRoar(0.5, 180);
-    if (!reduce) shake = 0.6; renderPanel();
-  }
-  function find(t) {
-    const list = foundList(); if (list.includes(t.id)) return;
-    list.push(t.id); gl.dwell = 0; gl.fresh = t.id; gl.noteId = t.id; gsay('found');
-    ding(); tone('sine', 1200, 1800, 0.25, 0.05, 0.15); floatText(T('找到了！', 'Found it!'), t.x, t.y - 40);
-    if (gl.stage === 'kepler' && gl.found.length >= KT.length) { gl.stage = 'stack'; gl.stack = []; gl.stackT = []; gl.note = ''; setTimeout(() => ding(), 300); }
-    if (gl.stage === 'nursery' && gl.babies.length >= NT.length) { gl.stage = 'done'; gl.revealT = 0; gl.note = ''; addAlbum('nursery'); boom(0.3); }
-    renderPanel();
-  }
-  function addAlbum(id) { if (!album.includes(id)) { album.push(id); save('kidsci-starlight-album', album); } }
-  function stackLayer(id) {
-    if (gl.stage !== 'stack' || gl.stack.includes(id) || !M.COMPOSITE.includes(id)) return;
-    ac(); gl.stack.push(id); gl.stackT.push(0); burst('bandpass', 400, 2400, 0.5, 0.25, 0, 2); pop(500 + gl.stack.length * 160, 0.1);
-    if (gl.stack.length === M.COMPOSITE.length) { addAlbum('kepler'); setTimeout(() => { ding(); setTimeout(ding, 220); }, 700); floatText(T('完整的合照！', 'The full picture!'), 0, -150); }
-    renderPanel();
-  }
-  function goNursery() {
-    if (gl.stage !== 'stack' || gl.stack.length < M.COMPOSITE.length) return;
-    ac(); gl.stage = 'nursery'; gl.band = 'visible'; gl.lens = { x: 110, y: -60 }; gl.babies = []; gl.note = ''; gl.idle = 0; pop(600, 0.1); renderPanel();
-  }
-  function replayGlass() {
-    Object.assign(gl, { stage: 'ground', band: 'visible', lens: { ...LENS0 }, tried: [], found: [], babies: [], dwell: 0, dwellId: null, launchT: 0, stack: [], stackT: [], note: '', noteId: null, noteT: 0, idle: 0, fresh: null });
-    resetClouds(); renderPanel();
-  }
-  function stepGlass(dt) {
-    gl.noteT = Math.max(0, gl.noteT - dt); gl.idle += dt;
-    for (const k of gl.clouds) { k.x += k.v * dt; if (k.x > 460) k.x = -460; }
-    if (gl.stage === 'launch') {
-      gl.launchT += dt / (reduce ? 0.6 : 3);
-      setRoar(gl.launchT < 0.75 ? 0.5 : Math.max(0, 0.5 * (1 - (gl.launchT - 0.75) * 4)), 180);
-      if (gl.launchT >= 1) { gl.stage = 'kepler'; gl.band = 'visible'; stopRoar(); ding(); floatText(T('到太空了！', 'In space!'), 0, -120); renderPanel(); }
-      return;
+  // ---------- 粒子：火焰、煙、彩帶、火花 ----------
+  const parts = [];
+  function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.kind === 'smoke') { p.vx *= 1 - dt * 0.8; p.vy *= 1 - dt * 0.8; p.r += dt * 14; }
+      else if (p.kind === 'fire') { p.vx *= 1 - dt * 2; p.vy *= 1 - dt * 2; p.r += dt * 8; }
+      else if (p.kind === 'confetti') { p.vy += 120 * dt; p.vx *= 1 - dt * 1.5; }
+      else if (p.kind === 'spark') { p.vx *= 1 - dt * 2.5; p.vy *= 1 - dt * 2.5; }
     }
-    if (gl.stage === 'done') gl.revealT = Math.min(1, (gl.revealT || 0) + dt / (reduce ? 0.2 : 1.5));
-    if (gl.stage === 'stack') gl.stackT = gl.stackT.map((t) => Math.min(1, t + dt / (reduce ? 0.2 : 0.9)));
-    if (!lensOn()) return;
-    const { x, y } = gl.lens, list = targets(), done = foundList(), cloud = cloudAt(x, y);
-    const ok = M.clear(gl.band, inSpace(), cloud);
-    const t = ok ? M.under(list, x, y, gl.band, done) : null;
-    if (t) { if (gl.dwellId !== t.id) { gl.dwellId = t.id; gl.dwell = 0; } gl.dwell += dt; if (gl.dwell >= M.DWELL) find(t); } else { gl.dwell = 0; gl.dwellId = null; }
-    // 戴錯眼鏡、或被雲擋住：隊長提醒一下
-    const wrong = !t && M.wrongBand(list, x, y, gl.band, done), blocked = !t && !ok && M.under(list, x, y, gl.band, done);
-    const key = blocked ? (cloud > M.CLOUD_BLOCK && gl.band === 'visible' ? 'cloud' : 'blocked') : wrong ? 'wrong' : '';
-    if (key && gl.note !== key && !((gl.note === 'found' || gl.note === 'ground') && gl.noteT > 0)) { gsay(key); updateTalk(); } else if (key && gl.note === key) gl.noteT = Math.max(gl.noteT, 1);
   }
-  function drawSkyBase() {
-    screen(); ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, cw, ch); world();
-    const ls = layerSet();
-    ctx.globalAlpha = gl.stage === 'nursery' ? 0.45 : 0.2; drawLayer(ls.visible);
-    if (gl.stage === 'done') { ctx.globalAlpha = 0.45; drawLayer(ls.visible); ctx.globalAlpha = 0.9 * clamp(gl.revealT || 0, 0, 1); drawLayer(ls.infrared); }
-    ctx.globalAlpha = 1;
-    for (const s of STARS) { if (s.s < 1.4) continue; ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.3 * Math.sin(time * 2 + s.tw)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.s * 0.7, 0, 7); ctx.fill(); }
+  function drawParts() {
+    for (const p of parts) {
+      const a = p.life / p.max;
+      if (p.kind === 'smoke') { ctx.fillStyle = `rgba(${p.col || '210,214,226'},${0.45 * a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+      else if (p.kind === 'fire') { ctx.fillStyle = a > 0.6 ? `rgba(255,244,190,${a})` : a > 0.3 ? `rgba(255,170,60,${a})` : `rgba(220,70,40,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+      else if (p.kind === 'confetti') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a * 2); ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r); ctx.restore(); ctx.globalAlpha = 1; }
+      else if (p.kind === 'spark') { ctx.fillStyle = `rgba(${p.col || '255,243,176'},${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    }
   }
-  function drawGround(off) {
-    // 地面：山、天文台的圓頂和電波望遠鏡
-    ctx.save(); ctx.translate(0, off);
-    const g = ctx.createLinearGradient(0, 120, 0, 230); g.addColorStop(0, 'rgba(70,110,190,0)'); g.addColorStop(1, 'rgba(70,110,190,.45)'); ctx.fillStyle = g; ctx.fillRect(-400, 120, 800, 120);
-    ctx.fillStyle = '#10182a'; ctx.beginPath(); ctx.moveTo(-400, 260); for (let x = -400; x <= 400; x += 20) ctx.lineTo(x, 196 - 16 * Math.sin(x * 0.012) - 9 * Math.sin(x * 0.037 + 1)); ctx.lineTo(400, 260); ctx.fill();
-    ctx.fillStyle = '#c9d2e0'; ctx.beginPath(); ctx.arc(-232, 196, 22, Math.PI, 0); ctx.fill(); ctx.fillRect(-254, 196, 44, 16);
-    ctx.fillStyle = '#26324a'; ctx.fillRect(-236, 174, 8, 22);
-    ctx.strokeStyle = '#c9d2e0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(236, 214); ctx.lineTo(236, 190); ctx.stroke();
-    ctx.fillStyle = '#dfe6ef'; ctx.beginPath(); ctx.ellipse(236, 184, 22, 9, -0.5, 0, Math.PI); ctx.fill();
+  function confetti(x, y) {
+    const cols = ['#ffd75a', '#ff6a4d', '#5ab8ff', '#c38cff', '#9fe3b4', '#ffffff'];
+    for (let i = 0; i < 80; i++) { const a = rnd(-Math.PI, 0), v = rnd(80, 300); puff(x + rnd(-40, 40), y, Math.cos(a) * v, Math.sin(a) * v, 'confetti', rnd(3, 6), rnd(1.5, 2.8), cols[i % cols.length]); }
+  }
+  function sparkle(x, y, rgb, n = 18) { for (let i = 0; i < n; i++) { const a = rnd(6.28), v = rnd(60, 200); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'spark', rnd(1.5, 3.2), rnd(0.35, 0.8), rgb); } }
+
+  // ---------- 宇宙眼鏡挑戰：畫目標 ----------
+  const RGB = { visible: '255,215,90', infrared: '255,106,77', xray: '90,184,255', radio: '195,140,255' };
+  /** 戴對眼鏡時看到的樣子（a：亮度 0–1） */
+  function targetArt(kind, x, y, r, a = 1, seed = 0) {
+    const t = time + seed;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
+    if (kind === 'cluster') {
+      glow(ctx, x, y, r * 1.3, '150,190,255', 0.35);
+      for (let i = 0; i < 9; i++) { const ang = i * 2.4 + seed, d = (i % 3 + 0.4) * r * 0.27; glow(ctx, x + Math.cos(ang) * d, y + Math.sin(ang) * d, 7 + (i % 2) * 4, '220,235,255', 0.9); }
+      glow(ctx, x, y, 12, '255,255,255', 1); spikes(ctx, x, y, r * 0.9 * (0.9 + 0.1 * Math.sin(t * 4)), '230,240,255', 0.85, 4);
+    } else if (kind === 'nebula') {
+      glow(ctx, x - 8, y - 4, r * 1.1, '255,90,150', 0.55); glow(ctx, x + 10, y + 6, r * 0.9, '90,220,210', 0.4); glow(ctx, x + 2, y - 10, r * 0.6, '255,170,210', 0.6);
+      glow(ctx, x + 4, y + 2, 6, '255,255,255', 1);
+    } else if (kind === 'coldgas') {
+      for (let i = 0; i < 7; i++) { const ang = i * 0.9 + t * 0.3, d = r * (0.25 + 0.12 * i); glow(ctx, x + Math.cos(ang) * d, y + Math.sin(ang) * d * 0.7, r * 0.55, '170,110,255', 0.35); }
+      ctx.strokeStyle = 'rgba(220,190,255,.55)'; ctx.lineWidth = 2; ctx.beginPath(); for (let k = 0; k < 40; k++) { const ang = k * 0.3 + t * 0.5, d = k * 0.9; k ? ctx.lineTo(x + Math.cos(ang) * d, y + Math.sin(ang) * d * 0.7) : ctx.moveTo(x, y); } ctx.stroke();
+    } else if (kind === 'pulsar') {
+      const ang = t * 5;
+      for (const s of [0, Math.PI]) { ctx.fillStyle = 'rgba(210,160,255,.45)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r * 1.5, ang + s - 0.22, ang + s + 0.22); ctx.closePath(); ctx.fill(); }
+      const k = (t * 1.6) % 1; ctx.strokeStyle = `rgba(220,190,255,${1 - k})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 6 + k * r, 0, 7); ctx.stroke();
+      glow(ctx, x, y, 14, '235,215,255', 1); glow(ctx, x, y, 4, '255,255,255', 1);
+    } else if (kind === 'baby') {
+      glow(ctx, x, y, r * 1.4, '255,110,70', 0.55); glow(ctx, x, y, r * 0.6, '255,190,140', 0.8);
+      glow(ctx, x, y, 8, '255,252,240', 1); spikes(ctx, x, y, r * 1.05, '255,235,215', 0.9, 6);
+    } else if (kind === 'farg' || kind === 'galaxy') {
+      const s = kind === 'galaxy' ? 0.8 : 1;
+      ctx.translate(x, y); ctx.rotate(seed * 2.1); ctx.scale(1, 0.55);
+      glow(ctx, 0, 0, r * 1.1 * s, '255,120,60', 0.6); glow(ctx, 0, 0, r * 0.45 * s, '255,210,150', 0.95);
+      ctx.strokeStyle = 'rgba(255,170,110,.7)'; ctx.lineWidth = 3; for (const o of [0, Math.PI]) { ctx.beginPath(); for (let k = 0; k < 18; k++) { const ang = o + k * 0.25, d = 3 + k * 1.15 * s; k ? ctx.lineTo(Math.cos(ang) * d, Math.sin(ang) * d) : ctx.moveTo(Math.cos(ang) * d, Math.sin(ang) * d); } ctx.stroke(); }
+    } else if (kind === 'blackhole') {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35);
+      for (const d of [-1, 1]) { const g = ctx.createLinearGradient(0, 0, 0, d * r * 1.9); g.addColorStop(0, 'rgba(150,215,255,.95)'); g.addColorStop(1, 'rgba(90,160,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(4, 0); ctx.lineTo(9, d * r * 1.9); ctx.lineTo(-9, d * r * 1.9); ctx.fill(); }
+      ctx.scale(1, 0.38); glow(ctx, 0, 0, r * 1.2, '90,184,255', 0.8); ctx.strokeStyle = 'rgba(230,248,255,.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, r * 0.62, t * 3, t * 3 + 4.6); ctx.stroke();
+      ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, r * 0.24, 0, 7); ctx.fill();
+    } else if (kind === 'hotgas' || kind === 'xgas') {
+      const pulse = 1 + 0.08 * Math.sin(t * 5);
+      glow(ctx, x, y, r * 1.3 * pulse, kind === 'xgas' ? '90,170,255' : '70,220,170', 0.7); glow(ctx, x + 6, y - 4, r * 0.6, '200,240,255', 0.9);
+      if (kind === 'xgas') { ctx.strokeStyle = 'rgba(235,248,255,.9)'; ctx.lineWidth = 4; const ang = Math.atan2(y, x); ctx.beginPath(); ctx.arc(0, 0, Math.max(2, Math.hypot(x, y)), ang - 0.25, ang + 0.25); ctx.stroke(); }
+    } else if (kind === 'shock') {
+      glow(ctx, x, y, r * 1.1, '255,215,120', 0.7); glow(ctx, x, y, 8, '255,255,235', 1);
+      const ang = Math.atan2(y, x); for (let k = 0; k < 3; k++) { ctx.strokeStyle = 'rgba(255,230,160,.8)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, Math.max(2, Math.hypot(x, y) + (k - 1) * 6), ang - 0.22, ang + 0.22); ctx.stroke(); }
+    } else if (kind === 'dust') {
+      for (let i = 0; i < 5; i++) glow(ctx, x + Math.cos(i * 1.3) * r * 0.4, y + Math.sin(i * 1.3) * r * 0.4, r * 0.7, '255,110,60', 0.4);
+      glow(ctx, x, y, r * 0.5, '255,200,160', 0.9);
+    } else if (kind === 'fast') {
+      glow(ctx, x, y, r * 1.2, '255,110,230', 0.75); glow(ctx, x, y, 9, '255,225,250', 1);
+      for (let i = 0; i < 4; i++) { const ang = t * 6 + i * 1.57; glow(ctx, x + Math.cos(ang) * r * 0.7, y + Math.sin(ang) * r * 0.7, 4, '255,240,255', 1); }
+    }
     ctx.restore();
   }
-  function drawEarthBelow(a) {
-    if (a <= 0) return;
-    ctx.globalAlpha = a;
-    const g = ctx.createRadialGradient(0, 980, 760, 0, 980, 830); g.addColorStop(0, '#2b6fd0'); g.addColorStop(0.9, '#7fd0ff'); g.addColorStop(1, 'rgba(127,208,255,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 980, 830, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.5)'; for (const [x, w] of [[-160, 60], [40, 90], [210, 50]]) { ctx.beginPath(); ctx.ellipse(x, 214, w, 5, 0, 0, 7); ctx.fill(); }
-    // 太空望遠鏡
-    ctx.save(); ctx.translate(-238, 170 + Math.sin(time) * 3); ctx.rotate(-0.25);
-    ctx.fillStyle = '#4a6da8'; ctx.fillRect(-44, -9, 22, 18); ctx.fillRect(22, -9, 22, 18);
-    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; for (const x0 of [-44, 22]) for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x0 + k * 5.5, -9); ctx.lineTo(x0 + k * 5.5, 9); ctx.stroke(); }
+  /** 戴錯眼鏡時：大部分什麼都看不到，只有一個淡淡的「？」；星星寶寶在可見光裡看起來是一團黑黑的塵埃。 */
+  function targetHidden(t, bandId) {
+    const k = KIND_TEXT[t.kind];
+    if (t.kind === 'baby' && bandId === 'visible') {
+      ctx.fillStyle = '#2b1c16'; ctx.beginPath(); for (let i = 0; i <= 12; i++) { const ang = (i / 12) * 6.28, d = 34 + 7 * Math.sin(i * 2.3); i ? ctx.lineTo(t.x + Math.cos(ang) * d, t.y + Math.sin(ang) * d * 0.85) : ctx.moveTo(t.x + d, t.y); } ctx.fill();
+      ctx.strokeStyle = 'rgba(255,190,130,.45)'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    ctx.globalAlpha = 0.35 + 0.25 * Math.sin(time * 4 + t.id);
+    ctx.fillStyle = '#e8f0ff'; ctx.font = "800 22px system-ui, -apple-system, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', t.x, t.y);
+    ctx.globalAlpha = 1; void k;
+  }
+
+  // ---------- 宇宙眼鏡挑戰：背景 ----------
+  const SKY = { visible: ['#040917', '#0d1a3c'], infrared: ['#120405', '#2a0c0a'], xray: ['#010309', '#041029'], radio: ['#090313', '#1b0b30'] };
+  const lvNow = () => M.level(gm.lv);
+  const launchPhase = () => gm.s.where === 'launch' && gm.s.phase === 'launch';
+  const spaceNow = () => M.inSpace(gm.s);
+  function skyBg(bandId) {
+    screen();
+    const [a, b] = SKY[bandId], g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, a); g.addColorStop(1, b);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch); world();
+    for (const s of STARS) {
+      let col = '255,255,255', k = 0.35 + 0.3 * Math.sin(time * 2 + s.tw);
+      if (bandId === 'infrared') { col = s.red > 0.4 ? '255,170,130' : '255,210,190'; k *= 1.1; }
+      else if (bandId === 'xray') { if (s.red < 0.85) continue; col = '150,210,255'; }
+      else if (bandId === 'radio') { if (s.red > 0.2) continue; col = '210,170,255'; }
+      ctx.fillStyle = `rgba(${col},${Math.min(1, k)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.s * 0.75, 0, 7); ctx.fill();
+    }
+  }
+  function drawGroundScape() {
+    const g = ctx.createLinearGradient(0, 100, 0, 240); g.addColorStop(0, 'rgba(70,110,190,0)'); g.addColorStop(1, 'rgba(70,110,190,.5)'); ctx.fillStyle = g; ctx.fillRect(-500, 100, 1000, 140);
+    ctx.fillStyle = '#0d1526'; ctx.beginPath(); ctx.moveTo(-500, 400); for (let x = -500; x <= 500; x += 20) ctx.lineTo(x, 176 - 16 * Math.sin(x * 0.012) - 9 * Math.sin(x * 0.037 + 1)); ctx.lineTo(500, 400); ctx.fill();
+    ctx.fillStyle = '#c9d2e0'; ctx.beginPath(); ctx.arc(-232, 178, 22, Math.PI, 0); ctx.fill(); ctx.fillRect(-254, 178, 44, 16);
+    ctx.fillStyle = '#26324a'; ctx.fillRect(-236, 156, 8, 22);
+    ctx.strokeStyle = '#c9d2e0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(236, 196); ctx.lineTo(236, 172); ctx.stroke();
+    ctx.fillStyle = '#dfe6ef'; ctx.beginPath(); ctx.ellipse(236, 166, 22, 9, -0.5, 0, Math.PI); ctx.fill();
+  }
+  function drawCloudsAt(list, bandId) {
+    for (const k of list) for (const [dx, dy, s] of [[0, 0, 1], [-0.5, 0.15, 0.7], [0.5, 0.1, 0.75], [0.15, -0.35, 0.6]]) {
+      if (bandId === 'visible') { ctx.fillStyle = 'rgba(125,136,164,.9)'; ctx.beginPath(); ctx.ellipse(k.x + dx * k.w, k.y + dy * k.h, k.w * 0.55 * s, k.h * 0.6 * s, 0, 0, 7); ctx.fill(); }
+      else { ctx.strokeStyle = 'rgba(200,210,240,.18)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.ellipse(k.x + dx * k.w, k.y + dy * k.h, k.w * 0.55 * s, k.h * 0.6 * s, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    }
+  }
+  const DEEP = (() => { const r = rng(55); return Array.from({ length: 70 }, () => ({ x: -290 + r() * 580, y: -210 + r() * 380, s: 2 + r() * 6, a: r() * 3, red: r() })); })();
+  function drawDeepField(bandId) {
+    const ir = bandId === 'infrared' ? 1 : bandId === 'visible' ? 0.18 : 0;
+    if (!ir) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const [x, y, s] of [[0, 0, 26], [-26, 14, 14], [22, -18, 12], [8, 30, 10], [-14, -26, 9]]) glow(ctx, x, y, s * 1.8, '255,235,190', 0.8 * ir);
+    if (ir > 0.5) { // 重力透鏡拉出來的弧
+      for (const [r0, a0, len] of [[86, -0.6, 0.7], [104, 2.2, 0.6], [72, 3.6, 0.5], [118, 0.9, 0.45]]) { ctx.strokeStyle = 'rgba(255,170,110,.65)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r0, a0, a0 + len); ctx.stroke(); }
+      for (const g of DEEP) { ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.a); ctx.scale(1, 0.5); glow(ctx, 0, 0, g.s * 1.6, g.red > 0.5 ? '255,140,90' : '255,220,180', 0.5); ctx.restore(); }
+      for (const [x, y] of [[-180, -120], [170, 60], [-90, 130]]) { glow(ctx, x, y, 7, '255,255,240', 1); spikes(ctx, x, y, 22, '255,250,230', 0.8, 8); }
+    }
+    ctx.restore();
+  }
+  function backdrop(bandId) {
+    const lv = lvNow(), space = spaceNow();
+    skyBg(bandId);
+    if (lv.id === 'kepler') { ctx.globalAlpha = 0.55; drawLayer(LAYERS.kepler[bandId]); ctx.globalAlpha = 1; }
+    if (lv.id === 'webb') drawDeepField(bandId);
+    if (!space) {
+      if (lv.where === 'ground') drawCloudsAt(M.cloudsAt(lv, Math.max(0, gm.s.t)), bandId);
+      drawGroundScape();
+    }
+  }
+  /** 地面上戴 X 射線或紅外線：整片畫面被擋住 */
+  function blockedOverlay(bandId) {
+    if (spaceNow() || M.clear(bandId, false)) return;
+    screen();
+    if (bandId === 'xray') {
+      ctx.fillStyle = 'rgba(40,50,70,.82)'; ctx.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 260; i++) { ctx.fillStyle = `rgba(200,215,240,${rnd(0.05, 0.22)})`; ctx.fillRect(rnd(cw), rnd(ch), 3, 3); }
+    } else { ctx.fillStyle = 'rgba(90,30,24,.68)'; ctx.fillRect(0, 0, cw, ch); for (let i = 0; i < 30; i++) { ctx.fillStyle = `rgba(255,150,120,${rnd(0.03, 0.08)})`; ctx.beginPath(); ctx.arc(rnd(cw), rnd(ch), rnd(20, 60), 0, 7); ctx.fill(); } }
+    world();
+    emoji(bandId === 'xray' ? '🚫' : '💧', 0, -40, 54);
+    label(bandId === 'xray' ? T('X 射線被大氣層擋住了！', 'The air blocks X-rays!') : T('大部分紅外線被水氣吸掉了', 'Water vapour soaks up most infrared'), 0, 12, { size: 17, color: '#fff3d6' });
+    label(T('地面上只看得到 👁️ 可見光和 📻 無線電波', 'From the ground: only 👁️ visible and 📻 radio'), 0, 40, { size: 13.5, color: '#cfe3f1' });
+  }
+
+  // ---------- 宇宙眼鏡挑戰：發射 ----------
+  const LY = (h) => 140 - h * 1.56;
+  function drawRocket(x, y, burn, withScope = true) {
+    ctx.save(); ctx.translate(x, y);
+    if (burn) { const len = 46 + rnd(24), g = ctx.createLinearGradient(0, 36, 0, 36 + len); g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(0.3, 'rgba(255,210,110,.95)'); g.addColorStop(1, 'rgba(230,70,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-10, 36); ctx.quadraticCurveTo(-12, 36 + len * 0.5, 0, 36 + len); ctx.quadraticCurveTo(12, 36 + len * 0.5, 10, 36); ctx.fill(); }
+    ctx.fillStyle = '#eef2f8'; ctx.fillRect(-12, -6, 24, 42);
+    ctx.fillStyle = '#e24b3b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(d * 12, 18); ctx.lineTo(d * 23, 38); ctx.lineTo(d * 12, 36); ctx.fill(); }
+    ctx.fillStyle = '#c9d0dc'; ctx.fillRect(-12, 8, 24, 3);
+    if (withScope) { ctx.fillStyle = '#dfe5ee'; ctx.beginPath(); ctx.moveTo(-12, -6); ctx.lineTo(-12, -28); ctx.quadraticCurveTo(-10, -46, 0, -52); ctx.quadraticCurveTo(10, -46, 12, -28); ctx.lineTo(12, -6); ctx.fill(); ctx.fillStyle = '#5ab8ff'; ctx.beginPath(); ctx.arc(0, -26, 5, 0, 7); ctx.fill(); }
+    else { ctx.fillStyle = '#8a93a3'; ctx.fillRect(-12, -9, 24, 4); }
+    ctx.restore();
+  }
+  function drawScope(x, y, unfold = 1, tilt = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+    const w = 22 * unfold;
+    ctx.fillStyle = '#4a6da8'; ctx.fillRect(-20 - w, -9, w, 18); ctx.fillRect(20, -9, w, 18);
+    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; for (const x0 of [-20 - w, 20]) for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x0 + (k * w) / 4, -9); ctx.lineTo(x0 + (k * w) / 4, 9); ctx.stroke(); }
     ctx.fillStyle = '#d6dce6'; ctx.beginPath(); ctx.roundRect(-20, -12, 40, 24, 6); ctx.fill(); ctx.fillStyle = '#26324a'; ctx.beginPath(); ctx.ellipse(-20, 0, 4, 11, 0, 0, 7); ctx.fill();
-    ctx.restore(); ctx.globalAlpha = 1;
-  }
-  function drawClouds(a = 1) {
-    for (const k of gl.clouds) for (const [dx, dy, s] of [[0, 0, 1], [-0.5, 0.15, 0.7], [0.5, 0.1, 0.75], [0.15, -0.35, 0.6]]) {
-      ctx.fillStyle = `rgba(120,132,160,${0.82 * a})`; ctx.beginPath(); ctx.ellipse(k.x + dx * k.w, k.y + dy * k.h, k.w * 0.55 * s, k.h * 0.6 * s, 0, 0, 7); ctx.fill();
-    }
-  }
-  function drawLens() {
-    const { x, y } = gl.lens, b = BAND[gl.band], space = inSpace(), cloud = cloudAt(x, y), list = targets(), done = foundList();
-    ctx.save(); ctx.beginPath(); ctx.arc(x, y, LR, 0, 7); ctx.clip();
-    ctx.fillStyle = '#000'; ctx.fillRect(x - LR, y - LR, LR * 2, LR * 2);
-    const light = space ? 1 : M.groundLight(gl.band, cloud);
-    if (light > 0.01) { ctx.globalAlpha = light; const j = space ? 0 : Math.sin(time * 23) * 0.6; drawLayer(layerSet()[gl.band], { x: j, y: -j, s: 1 }); ctx.globalAlpha = 1; }
-    if (!space && !M.clear(gl.band, false)) {
-      ctx.fillStyle = 'rgba(60,80,120,.62)'; ctx.fillRect(x - LR, y - LR, LR * 2, LR * 2);
-      for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(200,215,240,${rnd(0.05, 0.18)})`; ctx.fillRect(x - LR + rnd(LR * 2), y - LR + rnd(LR * 2), 3, 3); }
-    }
     ctx.restore();
-    if (!space && !M.clear(gl.band, false)) { emoji('🚫', x, y - 6, 30); label(gl.band === 'xray' ? T('被大氣層擋住', 'Blocked by air') : T('水氣吸掉大部分', 'Soaked up by water vapour'), x, y + 26, { size: 12.5 }); }
-    // 找到一半的進度圈
-    if (gl.dwell > 0) { ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, LR - 9, -Math.PI / 2, -Math.PI / 2 + (gl.dwell / M.DWELL) * Math.PI * 2); ctx.stroke(); }
-    // 鏡框和把手
-    ctx.strokeStyle = '#5a4222'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + LR * 0.74, y + LR * 0.74); ctx.lineTo(x + LR * 1.28, y + LR * 1.28); ctx.stroke();
-    ctx.strokeStyle = '#8a6a3c'; ctx.lineWidth = 8; ctx.stroke();
-    ctx.strokeStyle = b.color; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x, y, LR, 0, 7); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, LR - 4, -2.6, -1.4); ctx.stroke();
-    label(`${b.ico} ${L(b.name)}`, x, y - LR - 15, { size: 13.5, color: b.color });
-    void list; void done;
   }
-  function drawMarks() {
-    const list = targets(), done = foundList();
-    for (const t of list) {
-      if (!done.includes(t.id)) continue;
-      const c = BAND[t.band].color, p = gl.fresh === t.id ? 1 + 0.15 * Math.sin(time * 8) : 1;
-      ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(t.x, t.y, 13 * p, 0, 7); ctx.stroke();
-      ctx.fillStyle = c; ctx.font = '800 15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✓', t.x, t.y + 1);
-    }
-    // 太久沒找到：在一個還沒找到的地方閃一下
-    if (gl.idle > 9 && lensOn()) {
-      const t = list.find((q) => !done.includes(q.id) && q.band === gl.band && (inSpace() || M.clear(q.band, false))) || list.find((q) => !done.includes(q.id) && (inSpace() || M.clear(q.band, false)));
-      if (t) { const k = (time * 0.8) % 1; ctx.strokeStyle = `rgba(255,243,176,${1 - k})`; ctx.lineWidth = 3; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.arc(t.x, t.y, 16 + k * 30, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  function drawLaunch() {
+    const s = gm.s, LA = M.LAUNCH, h = M.altitude(s.lt);
+    screen(); const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#02040c'); g.addColorStop(0.45, '#0c1636'); g.addColorStop(1, '#3f78c8'); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch); world();
+    for (const st of STARS) { if (st.y > LY(LA.air)) continue; ctx.fillStyle = `rgba(255,255,255,${0.3 + 0.3 * Math.sin(time * 2 + st.tw)})`; ctx.beginPath(); ctx.arc(st.x, st.y, st.s * 0.7, 0, 7); ctx.fill(); }
+    // 大氣層：像一條厚棉被
+    const ga = ctx.createLinearGradient(0, LY(0), 0, LY(LA.lo)); ga.addColorStop(0, 'rgba(120,180,255,.42)'); ga.addColorStop(0.85, 'rgba(120,180,255,.18)'); ga.addColorStop(1, 'rgba(120,180,255,0)');
+    ctx.fillStyle = ga; ctx.fillRect(-500, LY(LA.lo), 1000, LY(0) - LY(LA.lo) + 100);
+    ctx.setLineDash([6, 7]); ctx.strokeStyle = 'rgba(170,210,255,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-500, LY(LA.air)); ctx.lineTo(500, LY(LA.air)); ctx.stroke(); ctx.setLineDash([]);
+    if (gm.stage !== 'fail' && !(gm.stage === 'play' && s.lt > 0)) label(T('🌍 大氣層（擋住 X 射線）', '🌍 The air (blocks X-rays)'), 150, LY(LA.air) + 18, { size: 13, color: '#cfe3f1' });
+    // 綠色的軌道
+    const inZone = h >= LA.lo && h <= LA.hi && s.lt > 0;
+    ctx.fillStyle = inZone ? 'rgba(90,230,140,.28)' : 'rgba(90,230,140,.12)'; ctx.fillRect(-500, LY(LA.hi), 1000, LY(LA.lo) - LY(LA.hi));
+    ctx.setLineDash([9, 6]); ctx.strokeStyle = inZone ? '#6dff9c' : 'rgba(140,240,170,.8)'; ctx.lineWidth = inZone ? 3.5 : 2.2; for (const v of [LA.lo, LA.hi]) { ctx.beginPath(); ctx.moveTo(-500, LY(v)); ctx.lineTo(500, LY(v)); ctx.stroke(); } ctx.setLineDash([]);
+    if (gm.stage !== 'fail') label(T('🛰️ 軌道：在這裡放出望遠鏡', '🛰️ Orbit: release the telescope here'), 150, (LY(LA.lo) + LY(LA.hi)) / 2, { size: 13.5, color: inZone ? '#b9ffd0' : '#9fe3b4' });
+    // 地面和發射台
+    ctx.fillStyle = '#0d1526'; ctx.fillRect(-500, 190, 1000, 200);
+    ctx.fillStyle = '#2b3242'; ctx.fillRect(-40, 184, 80, 8); ctx.fillStyle = '#3a4152'; ctx.fillRect(30, 90, 10, 96);
+    for (let y = 94; y < 182; y += 14) { ctx.strokeStyle = '#596173'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(40, y + 14); ctx.stroke(); }
+    const tel = gm.tel, ry = LY(h);   // 火箭的中間在高度 h
+    const flying = (s.lt > 0 && gm.stage === 'play') || (tel && tel.mode !== 'ok');
+    drawRocket(0, ry + 8, flying, !tel || tel.mode === 'late');
+    if (tel && tel.mode !== 'late') drawScope(tel.x, tel.y, tel.unfold, tel.tilt);
+    drawParts();
+    if (s.lt <= 0 && gm.stage === 'play') { const n = Math.ceil(-s.lt / (LA.count / 3)); label(String(Math.max(1, n)), 0, -80, { size: 64, color: '#fff3d6' }); }
+    if (gm.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始倒數」', 'Press “🚀 Countdown”'), 0, -80, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (gm.stage === 'play' && s.lt > 0 && !tel && (inZone || h < LA.lo)) label(inZone ? T('就是現在！點一下！', 'Now! Tap!') : T('還在大氣層裡……', 'Still inside the air…'), 110, ry - 40, { size: 16, color: inZone ? '#7dffa6' : '#ffd9a8' });
+    // 高度表
+    screen();
+    const bx = 14, by = 60, bh = clamp(ch * 0.42, 110, 230), f = clamp(h / LA.top, 0, 1);
+    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(bx - 6, by - 26, 50, bh + 46, 12); ctx.fill();
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(bx + 6, by, 20, bh);
+    ctx.fillStyle = 'rgba(120,180,255,.4)'; ctx.fillRect(bx + 6, by + bh - (LA.air / LA.top) * bh, 20, (LA.air / LA.top) * bh);
+    ctx.fillStyle = 'rgba(90,230,140,.55)'; ctx.fillRect(bx + 6, by + bh - (LA.hi / LA.top) * bh, 20, ((LA.hi - LA.lo) / LA.top) * bh);
+    ctx.fillStyle = '#fff3b0'; ctx.fillRect(bx + 2, by + bh - f * bh - 2, 28, 4);
+    ctx.font = "800 12px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#c6d3e0'; ctx.fillText(T('高度', 'Height'), bx + 16, by - 12);
+    world();
+    label(levelTitle('launch'), 0, wy(20), { size: 15 });
+    if (gm.stage === 'fail') { const k = clamp(gm.endT * 3, 0, 1); label(gm.s.reason === 'launchAir' ? T('💥 太早放了！', '💥 Too early!') : T('👋 飛過頭了！', '👋 Too late!'), 0, -150, { size: 30 * (0.6 + 0.4 * k), color: '#ffd0c8' }); label(T('看隊長說的原因，再試一次！', 'Read why, then try again!'), 0, -116, { size: 14, color: '#cfe3f1' }); }
+    if (gm.demo) label(T('👀 隊長示範中', '👀 Captain’s demo'), 0, wy(40), { size: 12.5, color: '#ffd9a8' });
+  }
+
+  // ---------- 宇宙眼鏡挑戰：瞄準框、狀態列、照片 ----------
+  const RET = 40;
+  /** 關卡標題：畫面窄的時候只寫「第 N 關」，才不會壓到左上角的愛心 */
+  function levelTitle(id) {
+    const t = LEVEL_TEXT[id];
+    return cw < 560 ? `${t.ico} ${T(`第 ${gm.lv + 1} 關`, `Level ${gm.lv + 1}`)}` : `${t.ico} ${T(`第 ${gm.lv + 1} 關：`, `Level ${gm.lv + 1}: `)}${L(t.name)}`;
+  }
+  function drawTargets() {
+    const s = gm.s, lv = lvNow(), space = spaceNow(), hint = gm.hint[gm.lv] || gm.demo;
+    if (gm.stage === 'win' || gm.stage === 'fail') return;
+    for (const t of s.targets) {
+      if (t.state !== 'live') continue;
+      const need = M.kind(t.kind).band, r = M.kind(t.kind).r, left = clamp(1 - (s.t - t.t0) / t.life, 0, 1);
+      const pop = clamp((s.t - t.t0) / 0.25, 0, 1), sc = reduce ? 1 : ease(pop);
+      const cloud = space ? 0 : M.cloudCover(lv, s.t, t.x, t.y);
+      const v = M.see(t.kind, gm.band, space, cloud);
+      if (v === 'ok') targetArt(t.kind, t.x, t.y, r * sc, 1, t.id * 1.7);
+      else if (v === 'cloud') { targetArt(t.kind, t.x, t.y, r * sc, 0.15, t.id * 1.7); }
+      else if (!(v === 'air')) targetHidden(t, gm.band);
+      // 倒數的圈圈
+      const ringC = hint ? BAND[need].color : '#e8f0ff';
+      ctx.strokeStyle = ringC; ctx.globalAlpha = 0.55; ctx.lineWidth = 2; ctx.setLineDash([5, 6]); ctx.lineDashOffset = -time * 14;
+      ctx.beginPath(); ctx.arc(t.x, t.y, (r + 12) * sc, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; ctx.globalAlpha = 1;
+      ctx.strokeStyle = left > 0.5 ? '#7dffa6' : left > 0.25 ? '#ffd75a' : '#ff6b5a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(t.x, t.y, (r + 12) * sc, -Math.PI / 2, -Math.PI / 2 + left * Math.PI * 2); ctx.stroke();
+      if (left < 0.25 && !reduce) { const k = (time * 3) % 1; ctx.strokeStyle = `rgba(255,107,90,${1 - k})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(t.x, t.y, (r + 12) * sc + k * 14, 0, 7); ctx.stroke(); }
+      const kt = KIND_TEXT[t.kind];
+      label(`${kt.ico} ${L(kt.name)}${hint ? ` → ${BAND[need].ico}` : ''}`, t.x, t.y - r - 26, { size: 13, color: hint ? BAND[need].color : '#ffffff' });
     }
   }
-  function drawStack() {
-    screen(); ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, cw, ch); world();
-    for (const s of STARS) { ctx.fillStyle = `rgba(255,255,255,${0.25 + 0.2 * Math.sin(time * 2 + s.tw)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.s * 0.6, 0, 7); ctx.fill(); }
-    const R = 170, full = gl.stack.length === M.COMPOSITE.length, from = { visible: [-250, -150], infrared: [250, -150], xray: [0, 210] };
-    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    if (!gl.stack.length) { label(T('把三張照片疊在這裡', 'Stack the three pictures here'), 0, 0, { size: 16 }); label(T('👉 按右邊的按鈕', '👉 Use the buttons'), 0, 26, { size: 13, color: '#cfe3f1' }); }
-    const grow = full ? 1 + 0.025 * Math.sin(time * 1.6) : 1;
-    gl.stack.forEach((id, i) => {
-      const k = ease(gl.stackT[i] || 0), [fx, fy] = from[id], s = mix(0.35, 1, k) * grow, cx = mix(fx, 0, k), cy = mix(fy, 0, k);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.beginPath(); ctx.arc(cx, cy, R * s, 0, 7); ctx.clip();
+  function drawReticle() {
+    const s = gm.s, x = gm.demo ? s.x : gm.aim.x, y = gm.demo ? s.y : gm.aim.y, b = BAND[gm.band];
+    const t = s.aim !== null && s.aim !== undefined ? s.targets.find((q) => q.id === s.aim && q.state === 'live') : null;
+    ctx.strokeStyle = b.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, RET, 0, 7); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + dx * (RET - 12), y + dy * (RET - 12)); ctx.lineTo(x + dx * (RET + 10), y + dy * (RET + 10)); } ctx.stroke();
+    ctx.lineWidth = 3.5; const c = RET + 16; for (const [sx2, sy2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.beginPath(); ctx.moveTo(x + sx2 * c, y + sy2 * (c - 10)); ctx.lineTo(x + sx2 * c, y + sy2 * c); ctx.lineTo(x + sx2 * (c - 10), y + sy2 * c); ctx.stroke(); }
+    if (t && t.dwell > 0) { ctx.strokeStyle = '#7dffa6'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, RET - 6, -Math.PI / 2, -Math.PI / 2 + (t.dwell / M.EXPOSE) * Math.PI * 2); ctx.stroke(); label(T('🔒 對準了！', '🔒 Locked on!'), x, y + RET + 22, { size: 13, color: '#7dffa6' }); }
+    else if (!(t && t.bad > 0)) label(`${b.ico} ${L(b.name)}`, x, y + RET + 22, { size: 12.5, color: b.color });
+    if (t && t.bad > 0) { ctx.strokeStyle = '#ff6b5a'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, RET - 6, -Math.PI / 2, -Math.PI / 2 + (t.bad / M.BAD) * Math.PI * 2); ctx.stroke(); emoji('❓', x, y, 26); label(T('看不到！換眼鏡！', 'Cannot see it! Swap!'), x, y + RET + 22, { size: 13.5, color: '#ffb4a8' }); }
+  }
+  function drawPhoto(f) {
+    // 拍立得：好照片飛到左上角，黑照片抖一抖掉下去
+    const k = f.t, W = 64, H = 74;
+    let x = f.x, y = f.y, s = 1, rot = f.ok ? -0.08 : 0.1, a = 1;
+    if (k < 0.22) s = ease(k / 0.22);
+    else if (f.ok && k > 0.7) { const q = ease(clamp((k - 0.7) / 0.5, 0, 1)), tx = wx(70), ty = wy(40); x = mix(f.x, tx, q); y = mix(f.y, ty, q); s = mix(1, 0.25, q); a = 1 - q * 0.5; }
+    else if (!f.ok && k > 0.9) { const q = (k - 0.9) / 0.6; y = f.y + q * q * 300; rot += q * 1.5; a = clamp(1 - q, 0, 1); }
+    if (!f.ok && k > 0.22 && k < 0.9 && !reduce) x += Math.sin(k * 60) * 3;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(-W / 2 + 4, -H / 2 + 5, W, H);
+    ctx.fillStyle = '#fbf7ee'; ctx.fillRect(-W / 2, -H / 2, W, H);
+    ctx.fillStyle = f.ok ? SKY[f.band][0] : '#06070a'; ctx.fillRect(-W / 2 + 5, -H / 2 + 5, W - 10, W - 10);
+    if (f.ok) { ctx.save(); ctx.beginPath(); ctx.rect(-W / 2 + 5, -H / 2 + 5, W - 10, W - 10); ctx.clip(); targetArt(f.kind, 0, -H / 2 + 5 + (W - 10) / 2, 20, 1, f.seed); ctx.restore(); }
+    else { ctx.fillStyle = '#5b6170'; ctx.font = "800 26px system-ui, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, -H / 2 + 5 + (W - 10) / 2); }
+    ctx.fillStyle = f.ok ? '#2f7d4a' : '#b2401c'; ctx.font = "800 9px system-ui, sans-serif"; ctx.textAlign = 'center'; ctx.fillText(f.ok ? '✓' : '✗', 0, H / 2 - 6);
+    ctx.restore();
+  }
+  const wx = (px) => (px - cam.ox) / cam.s, wy = (py) => (py - cam.oy) / cam.s;
+  function hud(title = true) {
+    const s = gm.s, lv = lvNow();
+    screen();
+    const hearts = Array.from({ length: s.hearts0 }, (_, i) => (i < s.hearts ? '❤️' : '🖤')).join('');
+    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(8, 8, 132, 58, 12); ctx.fill();
+    ctx.font = "18px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(hearts, 16, 24);
+    ctx.font = "800 17px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillStyle = s.photos >= lv.goal ? '#7dffa6' : '#fff3d6'; ctx.fillText(`📷 ${s.photos} / ${lv.goal}`, 16, 50);
+    world();
+    if (!title) return;
+    label(levelTitle(lv.id), 0, wy(20), { size: 15 });
+    if (gm.demo) label(T('👀 隊長示範中', '👀 Captain’s demo'), 0, wy(40), { size: 12.5, color: '#ffd9a8' });
+    else label(T(`第 ${gm.tries} 次挑戰`, `Try ${gm.tries}`), 0, wy(40), { size: 12.5, color: '#ffd9a8' });
+  }
+  function drawComposite() {
+    // 過第 3 關：三台望遠鏡的照片飛過來疊成合照
+    const R = 170, from = { visible: [-250, -150], infrared: [250, -150], xray: [0, 210] };
+    M.COMPOSITE.forEach((id, i) => {
+      const k = ease(clamp(gm.comp * 1.6 - i * 0.3, 0, 1)), [fx, fy] = from[id], s = mix(0.35, 1, k), cx = mix(fx, 0, k), cy = mix(fy, 0, k);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.4 + 0.6 * k; ctx.beginPath(); ctx.arc(cx, cy, R * s, 0, 7); ctx.clip();
       drawLayer(LAYERS.kepler[id], { x: cx, y: cy, s }); ctx.restore();
     });
-    if (full) {
-      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2.5;
-      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + 0.4, r0 = M.SHELL * grow + 8, r1 = r0 + 22 + 6 * Math.sin(time * 3); ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke(); ctx.beginPath(); ctx.arc(Math.cos(a) * r1, Math.sin(a) * r1, 3, 0, 7); ctx.fill(); }
-      label(T('每秒 2,000 公里，還在變大！', '2,000 km every second, still growing!'), 0, -200, { size: 15, color: '#fff3b0' });
-    }
-    const legend = M.COMPOSITE.map((id) => `${gl.stack.includes(id) ? '■' : '□'} ${L(BAND[id].scope).replace('太空望遠鏡', '').replace(' Space Telescope', '').replace(' X 射線天文台', '').replace(' X-ray Observatory', '')}・${L(BAND[id].name)}`);
-    M.COMPOSITE.forEach((id, i) => label(legend[i], -180 + i * 180, 205, { size: 12.5, color: BAND[id].color }));
+    M.COMPOSITE.forEach((id, i) => label(`${BAND[id].ico} ${L(BAND[id].scope).replace('太空望遠鏡', '').replace(' Space Telescope', '').replace(' X 射線天文台', '').replace(' X-ray Observatory', '')}`, -180 + i * 180, 196, { size: 12.5, color: BAND[id].color }));
+    if (gm.comp >= 1) label(T('哈伯＋史匹哲＋錢卓拉＝完整的合照！', 'Hubble + Spitzer + Chandra = the whole picture!'), 0, -205, { size: 15, color: '#fff3b0' });
   }
   function drawGlass() {
-    if (gl.stage === 'stack') return drawStack();
-    const space = inSpace(), lt = gl.stage === 'launch' ? ease(gl.launchT) : space ? 1 : 0;
-    drawSkyBase();
-    const ts = gl.stage === 'nursery' || gl.stage === 'done' ? 1 : 0;
-    // 目標的虛線圈
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.arc(0, ts ? 20 : 0, ts ? 190 : M.SHELL + 26, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    label(ts ? T('🎯 塵埃雲：星星的育嬰室', '🎯 A dust cloud: a star nursery') : T('🎯 克卜勒超新星殘骸（1604 年爆炸）', "🎯 Kepler's supernova remnant (exploded in 1604)"), 0, -205, { size: 13.5, color: '#e8f0ff' });
-    if (lt < 1) { ctx.fillStyle = `rgba(60,95,160,${0.22 * (1 - lt)})`; ctx.fillRect(-400, -300, 800, 600); }
-    drawMarks();
-    if (lensOn()) drawLens();
-    if (lt < 1) { drawClouds(1 - lt); drawGround(lt * 300); }
-    drawEarthBelow(gl.stage === 'launch' ? clamp((gl.launchT - 0.55) * 2.5, 0, 1) : space ? 1 : 0);
-    if (gl.stage === 'launch') {
-      const k = ease(gl.launchT), rx = -232 + k * 120, ry = 170 - k * 460;
-      for (let i = 0; i < 14; i++) { const f = i / 14; ctx.fillStyle = `rgba(220,225,235,${0.35 * (1 - f)})`; ctx.beginPath(); ctx.arc(rx - f * 30 * k - 1, ry + 30 + f * 120, 8 + f * 18, 0, 7); ctx.fill(); }
-      ctx.save(); ctx.translate(rx, ry); ctx.rotate(0.25);
-      glow(ctx, 0, 34, 22, '255,170,60', 0.9);
-      ctx.fillStyle = '#eef2f8'; ctx.beginPath(); ctx.moveTo(0, -36); ctx.quadraticCurveTo(13, -18, 11, 22); ctx.lineTo(-11, 22); ctx.quadraticCurveTo(-13, -18, 0, -36); ctx.fill();
-      ctx.fillStyle = '#e24b3b'; ctx.beginPath(); ctx.moveTo(-11, 10); ctx.lineTo(-20, 28); ctx.lineTo(-10, 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(11, 10); ctx.lineTo(20, 28); ctx.lineTo(10, 22); ctx.fill();
-      ctx.fillStyle = '#5ab8ff'; ctx.beginPath(); ctx.arc(0, -10, 5, 0, 7); ctx.fill();
-      ctx.restore();
+    const s = gm.s, lv = lvNow();
+    if (launchPhase() || (gm.stage === 'fail' && /^launch/.test(s.reason || ''))) { drawLaunch(); return; }
+    if (gm.stage === 'win' && lv.id === 'kepler' && !gm.demo) {
+      screen(); ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, cw, ch); world();
+      for (const st of STARS) { ctx.fillStyle = `rgba(255,255,255,${0.25 + 0.2 * Math.sin(time * 2 + st.tw)})`; ctx.beginPath(); ctx.arc(st.x, st.y, st.s * 0.6, 0, 7); ctx.fill(); }
+      drawComposite(); drawParts(); hud(false); return;
     }
-    label(space ? T('🛰️ 望遠鏡在太空', '🛰️ Telescope in space') : T('🏔️ 望遠鏡在地面', '🏔️ Telescope on the ground'), -232, space ? 128 : 150, { size: 12.5, color: '#cfe3f1' });
-    if (lensOn() && gl.idle > 2.5 && !gl.found.length && gl.stage === 'ground' && gl.tried.length < 2) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); emoji('👆', gl.lens.x + 30 + t * 30, gl.lens.y + 40, 40); ctx.globalAlpha = 1; }
+    const showBand = gm.stage === 'win' && lv.id === 'webb' ? 'infrared' : gm.band;
+    backdrop(showBand);
+    if (s.t < 0 && gm.stage === 'play') {   // 剛到太空：望遠鏡打開太陽能板
+      const k = clamp(1 + s.t / 1.8, 0, 1);
+      drawScope(0, 20, ease(k), 0);
+      label(T('🛰️ 到太空了！四副眼鏡都看得清楚', '🛰️ In space! All four pairs of glasses work'), 0, -70, { size: 17, color: '#fff3d6' });
+    }
+    drawTargets();
+    if (gm.stage === 'win' || gm.stage === 'fail') {
+      for (const t of s.targets) if (t.state === 'got') { targetArt(t.kind, t.x, t.y, M.kind(t.kind).r, 0.9, t.id * 1.7); label('✓', t.x + 22, t.y + 20, { size: 15, color: '#7dffa6' }); }
+    }
+    if (gm.stage === 'play' && s.t >= 0) drawReticle();
+    blockedOverlay(gm.band);
+    for (const f of gm.fx) drawPhoto(f);
+    drawParts();
+    if (gm.swapT > 0) { screen(); ctx.fillStyle = `rgba(${RGB[gm.band]},${0.28 * gm.swapT})`; ctx.fillRect(0, 0, cw, ch); world(); }
+    if (gm.flash > 0) { screen(); ctx.fillStyle = `rgba(255,255,255,${0.55 * gm.flash})`; ctx.fillRect(0, 0, cw, ch); world(); }
+    hud();
+    if (gm.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🔭 開始觀測」', 'Press “🔭 Start”'), 0, -60, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); label(T('先換換看四副眼鏡！', 'Try on the four pairs of glasses first!'), 0, -34, { size: 13.5, color: '#cfe3f1' }); }
+    if (gm.stage === 'fail') { const k = clamp(gm.endT * 3, 0, 1); label(T('💔 機會用完了！', '💔 Out of chances!'), 0, -40, { size: 30 * (0.6 + 0.4 * k), color: '#ffd0c8' }); label(T('看隊長說的原因，再試一次！', 'Read why, then try again!'), 0, -6, { size: 14, color: '#cfe3f1' }); }
+    if (gm.stage === 'win' && !gm.demo) { label(starStr(gm.starsNow), 0, -40, { size: 38, color: '#ffd75a' }); }
+    if (gm.stage === 'win' && lv.id === 'webb') label(T('2022 年 7 月 11 日・韋伯的第一張深空照片', '11 July 2022 · Webb’s first deep field'), 0, 150, { size: 15, color: '#fff3b0' });
   }
+
+  // ---------- 宇宙眼鏡挑戰：動作 ----------
+  function resetLevel() {
+    Object.assign(gm, { s: M.start(gm.lv), stage: 'ready', demo: false, auto: false, endT: 0, acc: 0, fx: [], ev: null, evT: 0, comp: 0, tel: null, release: false, flash: 0, starsNow: 0 });
+    gm.aim = { x: 0, y: 40 }; gm.keys = { x: 0, y: 0 }; parts.length = 0; stopRoar();
+  }
+  function selectLevel(i) {
+    if (i > unlockedLevel() || gm.stage === 'play' || !M.LEVELS[i]) return;
+    ac(); gm.lv = i; gm.tries = 1; gm.showRec = null; resetLevel(); pop(560, 0.1); renderPanel();
+  }
+  function startLevel(demo = false) {
+    if (gm.stage === 'play') return;
+    ac(); if (gm.stage !== 'ready') resetLevel();
+    gm.demo = !!demo; gm.stage = 'play'; gm.showRec = null; gm.fresh = null;
+    gm.s = { ...gm.s, x: gm.aim.x, y: gm.aim.y, band: gm.band };
+    tone('sine', 300, 700, 0.35, 0.1); renderPanel();
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function retry() { if (gm.stage === 'play') return; gm.tries++; resetLevel(); startLevel(); }
+  function demo() { if (gm.stage === 'play') return; resetLevel(); startLevel(true); }
+  function setBand(id) {
+    if (!BAND[id] || gm.band === id || gm.demo && gm.stage === 'play') return;
+    ac(); gm.band = id; gm.swapT = reduce ? 0 : 1;
+    burst('bandpass', 600, 2600, 0.18, 0.12, 0, 2); pop({ visible: 660, infrared: 440, xray: 990, radio: 330 }[id], 0.08);
+    if (!spaceNow() && !M.clear(id, false) && !launchPhase()) { tone('square', 180, 120, 0.25, 0.07); if (!reduce) shake = 0.12; }
+    renderBar(); updateTalk();
+  }
+  function releaseScope() { if (gm.stage === 'play' && launchPhase() && !gm.demo) { ac(); gm.release = true; } }
+  function moveAim(x, y) { gm.aim.x = clamp(x, -290, 290); gm.aim.y = clamp(y, -220, 200); }
+  function finish(result) {
+    const lv = lvNow(); gm.stage = result; gm.endT = 0; stopRoar(); gm.fresh = null;
+    if (result === 'win') {
+      gm.starsNow = M.stars(gm.s);
+      confetti(0, -40); ding(); setTimeout(() => ding(), 260); setTimeout(() => pop(1560, 0.08), 520);
+      floatText(T('過關！', 'Level clear!'), 0, -120);
+      if (!gm.demo) {
+        if ((best[gm.lv] || 0) < gm.starsNow) { best[gm.lv] = gm.starsNow; save('kidsci-starlight-stars', best); }
+        unlock({ ground: 'sn1604', launch: 'hubble', kepler: 'chandra', webb: 'webb' }[lv.id]);
+      }
+      if (lv.id === 'kepler' && !gm.demo) { gm.comp = 0; burst('bandpass', 400, 2400, 0.8, 0.25, 0.2, 2); }
+    } else {
+      gm.fails++; if (!gm.demo) { gm.hint[gm.lv] = true; unlock('glasses'); }
+      boom(0.35); if (!reduce) shake = 0.4;
+    }
+    renderPanel();
+  }
+  function onEvent(e) {
+    const s = gm.s;
+    const t = e.id !== undefined ? s.targets.find((q) => q.id === e.id) : null;
+    if (e.type === 'spawn') { tone('sine', 880, 1320, 0.12, 0.05); }
+    else if (e.type === 'snap') {
+      gm.flash = reduce ? 0.4 : 1; gm.ev = e; gm.evT = 3;
+      burst('highpass', 4000, 2000, 0.07, 0.25); tone('square', 1400, 900, 0.05, 0.06, 0.06); ding();
+      gm.fx.push({ t: 0, x: t.x, y: t.y, kind: t.kind, band: gm.band, ok: true, seed: t.id * 1.7 });
+      sparkle(t.x, t.y, RGB[M.kind(t.kind).band]);
+      floatText('📸', t.x, t.y - 30);
+    } else if (e.type === 'wrong') {
+      gm.ev = e; gm.evT = 3.2; if (!reduce) shake = 0.3;
+      tone('sawtooth', 220, 90, 0.4, 0.09); burst('lowpass', 500, 80, 0.3, 0.2);
+      gm.fx.push({ t: 0, x: t.x + 30, y: t.y - 10, kind: t.kind, band: gm.band, ok: false, seed: 0 });
+      floatText('💔', -230, -190);
+      try { if (!reduce && navigator.vibrate) navigator.vibrate(90); } catch { /* 沒關係 */ }
+    } else if (e.type === 'escape') {
+      gm.ev = e; gm.evT = 2.6; tone('sine', 700, 200, 0.5, 0.08);
+      for (let i = 0; i < 14; i++) puff(t.x, t.y, rnd(-80, 80), rnd(-120, -30), 'spark', rnd(1.5, 3), rnd(0.4, 0.9), '200,210,240');
+      floatText(T('👋 溜走了', '👋 Gone'), t.x, t.y - 20);
+    } else if (e.type === 'release') {
+      const y = LY(e.h) - 30;
+      if (e.ok) { parts.length = 0; gm.tel = { x: 0, y, unfold: 0, tilt: 0, mode: 'ok' }; ding(); tone('sine', 600, 1200, 0.4, 0.08); floatText(T('放出去了！', 'Released!'), 0, y - 30); stopRoar(); }
+      else if (s.reason === 'launchAir') { gm.tel = { x: 0, y, unfold: 0, tilt: 0, mode: 'air', vy: -30 }; tone('sine', 900, 120, 1.4, 0.1); }
+      else { gm.tel = { x: 0, y, unfold: 0, tilt: 0, mode: 'late' }; tone('sine', 500, 1400, 0.8, 0.08); floatText(T('掰掰～', 'Bye-bye~'), 0, -150); }
+    } else if (e.type === 'win') finish('win');
+    else if (e.type === 'fail') finish('fail');
+  }
+  const DT = 1 / 120;
+  function stepGlass(dt) {
+    stepParts(dt);
+    gm.swapT = Math.max(0, gm.swapT - dt * 3); gm.flash = Math.max(0, gm.flash - dt * 4); gm.evT = Math.max(0, gm.evT - dt);
+    for (const f of gm.fx) f.t += dt; gm.fx = gm.fx.filter((f) => f.t < 1.6);
+    if (gm.keys.x || gm.keys.y) moveAim(gm.aim.x + gm.keys.x * 330 * dt, gm.aim.y + gm.keys.y * 330 * dt);
+    if (gm.stage === 'play') {
+      gm.acc += dt;
+      while (gm.acc >= DT && gm.stage === 'play') {
+        gm.acc -= DT;
+        const inp = gm.demo || gm.auto ? M.autopilot(gm.s, DT) : { x: gm.aim.x, y: gm.aim.y, band: gm.band, release: gm.release };
+        gm.release = false;
+        gm.s = M.step(gm.s, inp, DT);
+        if ((gm.demo || gm.auto) && gm.s.band !== gm.band) { gm.band = gm.s.band; gm.swapT = reduce ? 0 : 1; burst('bandpass', 600, 2600, 0.18, 0.1, 0, 2); renderBar(); }
+        for (const e of gm.s.events) onEvent(e);
+      }
+      if (gm.demo || gm.auto) { gm.aim.x = gm.s.x; gm.aim.y = gm.s.y; }
+      if (launchPhase() && gm.s.lt > 0 && !gm.tel) {
+        setRoar(0.5, 200);
+        const h = M.altitude(gm.s.lt), y = LY(h);
+        if (Math.random() < dt * 40) puff(rnd(-8, 8), y + 70, rnd(-30, 30), rnd(60, 120), 'smoke', rnd(6, 12), rnd(0.8, 1.6));
+        if (Math.random() < dt * 50) puff(rnd(-5, 5), y + 60, rnd(-20, 20), rnd(80, 140), 'fire', rnd(3, 6), rnd(0.2, 0.4));
+      }
+    } else if (gm.stage === 'win' || gm.stage === 'fail') {
+      gm.endT += dt;
+      if (gm.comp < 1 && gm.stage === 'win') gm.comp = Math.min(1, gm.comp + dt / (reduce ? 0.3 : 2.4));
+    }
+    // 發射之後的望遠鏡
+    const tel = gm.tel;
+    if (tel) {
+      if (tel.mode === 'ok') tel.unfold = Math.min(1, tel.unfold + dt * 1.5);
+      else if (tel.mode === 'air' && !tel.splash) { tel.vy += 160 * dt; tel.y += tel.vy * dt; tel.tilt += dt * 3; if (tel.y < 180 && Math.random() < dt * 40) puff(tel.x + rnd(-6, 6), tel.y - 10, rnd(-20, 20), rnd(-60, -20), 'fire', rnd(3, 6), rnd(0.2, 0.5)); if (tel.y > 182 && !tel.splash) { tel.splash = true; boom(0.4); for (let i = 0; i < 30; i++) puff(tel.x, 186, rnd(-120, 120), rnd(-160, -40), 'smoke', rnd(6, 12), rnd(0.8, 1.6), '120,110,120'); } }
+      if (tel.mode !== 'ok' && gm.stage === 'fail') gm.s = { ...gm.s, lt: gm.s.lt + dt };
+    }
+  }
+
 
   // ---------- 星星時光機 ----------
   const P = M.POLARIS, KID = { x: 6, y: 146 };
@@ -662,26 +939,39 @@
     }
   }
 
+
   // ---------- 版面 ----------
   function glassTalk() {
-    const n = gl.note && gl.noteT > 0 ? gl.note : '';
-    if (gl.stage === 'launch') return T('<b>3、2、1，發射！</b>火箭把望遠鏡送到大氣層外面。', '<b>3, 2, 1, lift-off!</b> The rocket carries the telescope beyond the atmosphere.');
-    if (n === 'found' && gl.noteId) { const t = TARGET[gl.noteId]; return T(`找到了：<b>${t.name[0]}</b>！${t.what[0]}`, `Found: <b>${t.name[1]}</b>! ${t.what[1]}`); }
-    if (gl.stage === 'stack') return gl.stack.length === M.COMPOSITE.length
-      ? T(`這就是三台望遠鏡的<b>合照</b>！只用一種光，故事都不完整。克卜勒超新星 ${M.KEPLER.year} 年爆炸，到現在還以<b>每秒大約 2,000 公里</b>的速度一直變大。`, `This is the three telescopes’ <b>team photo</b>! With only one kind of light, the story is never complete. Kepler’s supernova exploded in ${M.KEPLER.year} and is still growing at <b>about 2,000 km every second</b>.`)
-      : T('七個祕密都找到了！科學家會把不同望遠鏡拍的照片<b>疊在一起</b>，每一種光塗上一個顏色。把三張照片疊起來吧！', 'All seven secrets found! Scientists <b>stack</b> pictures from different telescopes, giving each kind of light its own colour. Stack the three pictures!');
-    if (n === 'cloud') return T('<b>雲飄過來了！</b>可見光被雲擋住，等雲飄走，或是……把望遠鏡搬到雲上面去？', '<b>A cloud drifted over!</b> Clouds block visible light. Wait for it to pass, or… move the telescope above the clouds?');
-    if (n === 'blocked') return T('這裡好像有東西，可是在地面上<b>穿不過大氣層</b>，看不到。', 'Something seems to be here, but from the ground it <b>cannot get through the air</b>.');
-    if (n === 'wrong') return T('放大鏡底下好像<b>藏著東西</b>，可是這副眼鏡看不到。<b>換一副眼鏡</b>試試！', 'Something is <b>hiding</b> under the lens, but these glasses cannot see it. <b>Try another pair</b>!');
-    if (gl.stage === 'ground') {
-      if (n === 'ground') return L(GROUND_SAY[gl.band]);
-      if (gl.tried.length >= 4) return T('X 射線和紅外線在地面上幾乎看不到。只好<b>把望遠鏡送上太空</b>！按下發射吧。', 'From the ground you can hardly see X-rays or infrared. The only way is to <b>send the telescope into space</b>! Press launch.');
-      return T('天文學家有四副<b>宇宙眼鏡</b>，每一副看得到一種光。我們先在<b>地面上</b>試試看：<b>拖著放大鏡</b>，四副眼鏡都戴戴看！', 'Astronomers have four pairs of <b>cosmic glasses</b>, each seeing a different kind of light. Let’s try them <b>on the ground</b> first: <b>drag the magnifier</b> and try on all four pairs!');
+    const lv = lvNow(), s = gm.s, st = gm.stage, hint = gm.hint[gm.lv];
+    if (st === 'ready') return L(READY[lv.id]) + (hint ? T(' 現在目標的名字旁邊會告訴你<b>該戴哪一副</b>。', ' Each target’s name now shows <b>which pair to wear</b>.') : '');
+    if (st === 'win') {
+      if (gm.demo) return T('看到了嗎？<b>先看目標是什麼、換對眼鏡，再對準停一下</b>。換你試試看！', 'See? <b>Check what the target is, swap to the right glasses, then aim and hold.</b> Your turn!');
+      return L(WIN[lv.id]) + (gm.fresh ? T(' 你拿到一張<b>紀錄卡</b>！', ' You got a <b>record card</b>!') : '');
     }
-    if (gl.stage === 'nursery') return T('這團塵埃雲裡藏著<b>正在誕生的星星</b>。用可見光看，只有黑黑的塵埃……換<b>紅外線</b>試試！韋伯太空望遠鏡就是用紅外線看穿塵埃的。', 'Stars are <b>being born</b> inside this dust cloud. In visible light you only see dark dust… try <b>infrared</b>! The Webb Space Telescope uses infrared to see through dust.');
-    if (gl.stage === 'done') return T('三顆星星寶寶都找到了！<b>光也有我們看不見的顏色</b>，換一副眼鏡，宇宙就說出不一樣的故事。下一步：打開<b>星星的時光膠囊</b>！', 'All three baby stars found! <b>Light comes in colours we cannot see</b>, and every pair of glasses tells a different story. Next: open the <b>stars’ time capsules</b>!');
-    return T('到太空了！這裡沒有空氣、沒有雲，四副眼鏡都看得清楚。<b>拖著放大鏡、換眼鏡</b>，找出克卜勒超新星藏的 7 個祕密。', 'We’re in space! No air and no clouds, so all four pairs of glasses work. <b>Drag the magnifier and swap glasses</b> to find the 7 secrets hidden in Kepler’s supernova.');
+    if (st === 'fail') return `${L(FAIL[s.reason] || FAIL.escape)} ${L(FIX[s.reason] || FIX.escape)}${gm.fresh === 'glasses' ? T(' 哈伯剛上太空時也出了錯，你拿到一張<b>紀錄卡</b>！', ' Hubble had trouble at first too. You got a <b>record card</b>!') : ''}`;
+    if (launchPhase()) {
+      const h = M.altitude(s.lt);
+      if (s.lt <= 0) return T('倒數中……火箭飛進<b>綠色的軌道</b>時，按<b>🛰️ 放出望遠鏡</b>（或點畫面）！', 'Counting down… When the rocket is in the <b>green orbit</b>, press <b>🛰️ Release</b> (or tap the picture)!');
+      if (h < M.LAUNCH.lo) return T('穿過大氣層……<b>還不行</b>！', 'Going up through the air… <b>not yet</b>!');
+      if (h <= M.LAUNCH.hi) return T('<b>就是現在！放出望遠鏡！</b>', '<b>Now! Release the telescope!</b>');
+      return T('<b>快！</b>', '<b>Quick!</b>');
+    }
+    if (s.t < 0) return T('到太空了！這裡沒有空氣、沒有雲，<b>四副眼鏡都看得清楚</b>。', 'We’re in space! No air and no clouds, so <b>all four pairs of glasses work</b>.');
+    if (gm.evT > 0 && gm.ev) {
+      const e = gm.ev, t = s.targets.find((q) => q.id === e.id), kt = t && KIND_TEXT[t.kind];
+      if (e.type === 'snap' && kt) return T(`📸 拍到<b>${kt.name[0]}</b>！${kt.what[0]}`, `📸 Got the <b>${kt.name[1].toLowerCase()}</b>! ${kt.what[1]}`);
+      if (e.type === 'wrong' && kt) return `${L(FAIL[e.why])} ${L(BAND_FOR[M.kind(t.kind).band])}`;
+      if (e.type === 'escape' && kt) return T(`<b>${kt.name[0]}溜走了！</b>${L(BAND_FOR[M.kind(t.kind).band]).replace(/^/, '下次記得：')}`, `<b>The ${kt.name[1].toLowerCase()} got away!</b> Next time: ${L(BAND_FOR[M.kind(t.kind).band])}`);
+    }
+    const t = s.aim !== null && s.aim !== undefined ? s.targets.find((q) => q.id === s.aim) : null;
+    if (t && t.bad > 0) { const v = M.see(t.kind, gm.band, spaceNow(), spaceNow() ? 0 : M.cloudCover(lv, s.t, t.x, t.y)); return v === 'air' ? L(FAIL.air) : v === 'cloud' ? T('<b>雲擋住了！</b>快移開，等雲飄走再拍。', '<b>A cloud is in the way!</b> Move off and wait for it to pass.') : T('這副眼鏡<b>看不到</b>它！<b>快換一副</b>，不然會拍到黑黑的照片！', 'These glasses <b>cannot see it</b>! <b>Swap quickly</b> or you will get a black photo!'); }
+    if (t && t.dwell > 0) return T('<b>對準了，別動！</b>', '<b>Locked on, hold still!</b>');
+    if (gm.demo) return T('看隊長示範：<b>先看目標是什麼、換對眼鏡，再把瞄準框移過去停一下</b>。', 'Watch the Captain: <b>check what the target is, swap glasses, then move the viewfinder over and hold.</b>');
+    if (!spaceNow() && !M.clear(gm.band, false)) return L(FAIL.air);
+    if (!s.targets.some((q) => q.state === 'live')) return T('盯著天空……<b>下一個目標</b>快出現了！', 'Keep watching… the <b>next target</b> is coming!');
+    return T('看看目標是什麼，<b>換對眼鏡</b>，把<b>瞄準框</b>拖過去停一下！', 'See what the target is, <b>swap to the right glasses</b>, then drag the <b>viewfinder</b> over and hold!');
   }
+
   function timeTalk() {
     const n = tm.note && (tm.noteT > 0 || ['found', 'spin', 'spun', 'wdone', 'cap'].includes(tm.note)) ? tm.note : '';
     if (tm.done && n !== 'cap') return T('任務完成！看星星就是<b>看過去</b>：月光是 1 秒前的，仙女座的光是 250 萬年前出發的。你已經是<b>星光偵探</b>了！', 'Mission complete! Looking at stars means <b>looking into the past</b>: moonlight is a second old, Andromeda’s light set off 2.5 million years ago. You are a real <b>starlight detective</b>!');
@@ -709,42 +999,56 @@
   function updateTalk() { const p = $('#talk'); if (p) { const h = talkHTML(); if (p.innerHTML !== h) p.innerHTML = h; } }
   function updateRuler() { const b = $('#m-ruler'); if (b) b.textContent = T(`${(Math.round(tm.ruler * 10) / 10).toFixed(1)} 段`, `${(Math.round(tm.ruler * 10) / 10).toFixed(1)} lengths`); }
   const CAPS = ['moon', 'sun', 'proxima', 'polaris', 'andromeda', 'jades'];
+  /** 畫面下方的四副眼鏡（發射的時候換成「放出望遠鏡」） */
+  function renderBar() {
+    const bar = $('#lensbar'); if (!bar) return;
+    if (tab !== 'glass') { bar.hidden = true; return; }
+    bar.hidden = false;
+    const rel = gm.stage === 'play' && launchPhase();
+    const key = `${rel}|${gm.band}|${gm.demo}|${gm.stage}|${lang}|${spaceNow()}`;
+    if (bar.dataset.key === key) return; bar.dataset.key = key;
+    const focus = document.activeElement && bar.contains(document.activeElement) ? document.activeElement.id : null;
+    if (rel) bar.innerHTML = `<button type="button" class="rel" id="rel" ${gm.demo ? 'disabled' : ''}>🛰️ ${T('放出望遠鏡！', 'Release the telescope!')}</button>`;
+    else bar.innerHTML = M.BANDS.map((b) => { const B = BAND[b.id], blocked = !spaceNow() && !M.clear(b.id, false); return `<button type="button" id="g-${b.id}" data-band="${b.id}" aria-pressed="${gm.band === b.id}" style="--c:${B.color}" ${gm.demo && gm.stage === 'play' ? 'disabled' : ''}><span class="ico">${B.ico}</span><span class="nm">${L(B.name)}</span>${blocked ? '<i class="no">🚫</i>' : `<i class="key">${B.key}</i>`}</button>`; }).join('');
+    bar.querySelectorAll('[data-band]').forEach((b) => { b.onclick = () => setBand(b.dataset.band); });
+    $('#rel')?.addEventListener('click', releaseScope);
+    if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
+  }
+  function dexHtml() {
+    return `<div class="dex"><h3>${T('真實事件紀錄卡', 'Real-event record cards')}<span>${records.length} / ${M.RECORDS.length}</span></h3>
+      <div class="row recs">${M.RECORDS.map((r) => { const R = REC[r.id], got = records.includes(r.id), d = r.date.split('-'); return `<button type="button" data-rec="${r.id}" class="${got ? 'got' : 'locked'}${gm.fresh === r.id ? ' fresh' : ''}${gm.showRec === r.id ? ' on' : ''}" aria-pressed="${gm.showRec === r.id}"><span class="big">${got ? R.ico : '❔'}</span><b>${d[0]}/${+d[1]}/${+d[2]}</b><span>${got ? L(R.name) : L(R.how)}</span></button>`; }).join('')}</div>
+      ${gm.showRec ? `<p class="fact">${REC[gm.showRec].ico} ${records.includes(gm.showRec) ? L(REC[gm.showRec].text) : T(`還沒拿到。${L(REC[gm.showRec].how)}就會得到這張卡。`, `Not yet. ${L(REC[gm.showRec].how)} to get this card.`)}</p>` : ''}</div>`;
+  }
+  const starStr = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
     const focus = document.activeElement?.id;
     const talk = `<div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${talkHTML()}</p></div>`;
     if (tab === 'glass') {
-      const nurs = gl.stage === 'nursery' || gl.stage === 'done', list = nurs ? NT : KT, done = nurs ? gl.babies : gl.found;
-      const glasses = lensOn() ? `<div class="glasses" role="group" aria-label="${T('四副宇宙眼鏡', 'Four pairs of cosmic glasses')}">${M.BANDS.map((b) => {
-        const B = BAND[b.id], tried = gl.stage === 'ground' && gl.tried.includes(b.id), pass = M.clear(b.id, false);
-        return `<button type="button" id="g-${b.id}" data-band="${b.id}" aria-pressed="${gl.band === b.id}" style="--c:${B.color}"><span class="ico">${B.ico}</span><span>${L(B.name)}</span>${tried ? `<i class="${pass ? 'ok' : 'no'}">${pass ? T('看得到', 'Gets through') : T('被擋住', 'Blocked')}</i>` : `<i class="key">${B.key}</i>`}</button>`;
-      }).join('')}</div><p class="scope">🔭 ${nurs && gl.band === 'infrared' ? T('韋伯太空望遠鏡（紅外線）', 'Webb Space Telescope (infrared)') : gl.stage === 'ground' ? T(`地面上的望遠鏡・${L(BAND[gl.band].name)}`, `Telescope on the ground · ${L(BAND[gl.band].name)}`) : L(BAND[gl.band].scope)}</p>` : '';
-      const counts = `<div class="meter"><span>${nurs ? T('找到的星星寶寶', 'Baby stars found') : T('找到的祕密', 'Secrets found')}</span><b>${done.length} <small>/ ${list.length}</small></b><span class="bands">${M.BANDS.filter((b) => list.some((t) => t.band === b.id)).map((b) => { const all = list.filter((t) => t.band === b.id), got = all.filter((t) => done.includes(t.id)).length; return `<em style="--c:${BAND[b.id].color}" class="${got === all.length ? 'full' : ''}">${BAND[b.id].ico} ${got}/${all.length}</em>`; }).join('')}</span></div>`;
+      const lv = lvNow(), st = gm.stage, top = unlockedLevel(), s = gm.s, last = gm.lv >= M.LEVELS.length - 1;
       let box = '';
-      if (gl.stage === 'ground') box = `${glasses}<button class="cta" id="launch" type="button" ${gl.tried.length < 4 ? 'disabled' : ''}>🚀 ${gl.tried.length < 4 ? T(`先把四副眼鏡都試一下（${gl.tried.length}/4）`, `Try all four pairs first (${gl.tried.length}/4)`) : T('把望遠鏡送上太空！', 'Send the telescope into space!')}</button>${counts}`;
-      if (gl.stage === 'launch') box = `<button class="cta" type="button" disabled>🚀 ${T('發射中……', 'Launching…')}</button>`;
-      if (gl.stage === 'kepler' || gl.stage === 'nursery') box = `${glasses}${counts}`;
-      if (gl.stage === 'stack') {
-        const full = gl.stack.length === M.COMPOSITE.length;
-        box = `<div class="layers" role="group" aria-label="${T('三張照片', 'Three pictures')}">${M.COMPOSITE.map((id) => `<button type="button" id="l-${id}" data-layer="${id}" style="--c:${BAND[id].color}" ${gl.stack.includes(id) ? 'disabled aria-pressed="true"' : 'aria-pressed="false"'}><span class="ico">${BAND[id].ico}</span><b>${L(BAND[id].scope)}</b><small>${L(BAND[id].name)}</small></button>`).join('')}</div>
-          ${full ? `<div class="result"><div class="head"><span class="big">💥</span><h3>${T('克卜勒超新星的合照', "Kepler's supernova team photo")}<small>${T('哈伯＋史匹哲＋錢卓拉', 'Hubble + Spitzer + Chandra')}</small></h3></div><p class="real">📍 ${T(`1604 年，克卜勒在天上看到一顆突然出現的「新星」，其實是一顆星星爆炸了。真的照片是 2000 到 2004 年三台望遠鏡分別拍的，再疊在一起。`, 'In 1604 Kepler saw a “new star” suddenly appear. It was really a star exploding. The real picture was taken by the three telescopes between 2000 and 2004 and then stacked together.')}</p></div>
-            <button class="cta next" id="nursery" type="button">${T('下一個目標：塵埃雲裡的星星寶寶 →', 'Next target: baby stars in a dust cloud →')}</button>` : ''}`;
-      }
-      if (gl.stage === 'done') box = `<div class="result"><div class="head"><span class="big">🌟</span><h3>${T('找到三顆星星寶寶！', 'Three baby stars found!')}<small>${T('紅外線看穿了塵埃', 'Infrared saw through the dust')}</small></h3></div><p class="real">📍 ${T('2021 年發射的韋伯太空望遠鏡，用紅外線看塵埃裡的星星，也看宇宙剛誕生不久時的第一批星系。', 'Launched in 2021, the Webb Space Telescope uses infrared to see stars inside dust, and the very first galaxies from soon after the universe began.')}</p></div>
-        <button class="cta next" id="next" type="button">${T('下一步：打開星星的時光膠囊 →', 'Next: open the stars’ time capsules →')}</button><button class="ghost" id="replay" type="button">⟲ ${T('從地面再玩一次', 'Play again from the ground')}</button>`;
-      const ms = [gl.tried.length >= 4, inSpace(), gl.found.length >= KT.length, (gl.stage === 'stack' && gl.stack.length === M.COMPOSITE.length) || ['nursery', 'done'].includes(gl.stage), gl.stage === 'done'];
-      panel.innerHTML = `${talk}${box}
-        <ul class="missions" aria-label="${T('任務', 'Missions')}">
-          ${[T('在地面上試戴四副眼鏡', 'Try all four pairs on the ground'), T('把望遠鏡送上太空', 'Send the telescope into space'), T(`找出超新星的 ${KT.length} 個祕密`, `Find the supernova’s ${KT.length} secrets`), T('把三張照片疊成合照', 'Stack three pictures into one'), T('用紅外線找到 3 顆星星寶寶', 'Find 3 baby stars with infrared')].map((t, i) => `<li class="${ms[i] ? 'done' : ''}">${t}</li>`).join('')}
-        </ul>
-        <div class="dex"><h3>${T('我的宇宙相簿', 'My space album')}<span>${album.length} / 2</span></h3>
-          <div class="row two">${[['kepler', '💥', T('超新星合照', 'Supernova photo')], ['nursery', '🌟', T('星星寶寶', 'Baby stars')]].map(([id, ico, nm]) => `<div class="${album.includes(id) ? 'got' : 'locked'}"><span class="big">${album.includes(id) ? ico : '❔'}</span><span>${nm}</span></div>`).join('')}</div></div>`;
-      panel.querySelectorAll('[data-band]').forEach((b) => { b.onclick = () => setBand(b.dataset.band); });
-      panel.querySelectorAll('[data-layer]').forEach((b) => { b.onclick = () => stackLayer(b.dataset.layer); });
-      $('#launch')?.addEventListener('click', launch);
-      $('#nursery')?.addEventListener('click', goNursery);
+      if (st === 'ready') box = `<button class="cta" id="go" type="button">${lv.where === 'launch' ? `🚀 ${T('開始倒數！', 'Start the countdown!')}` : `🔭 ${T('開始觀測！', 'Start observing!')}`}</button><button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>`;
+      if (st === 'play') box = `<div class="meters"><div class="meter"><span>${T('機會', 'Chances')}</span><b id="m-hearts">${Array.from({ length: s.hearts0 }, (_, i) => (i < s.hearts ? '❤️' : '🖤')).join('')}</b></div><div class="meter"><span>${T('拍到的照片', 'Photos taken')}</span><b id="m-photos">📷 ${s.photos} <small>/ ${lv.goal}</small></b></div></div>
+        ${launchPhase() ? `<button class="cta grab" id="rel2" type="button" ${gm.demo ? 'disabled' : ''}>🛰️ ${T('放出望遠鏡！', 'Release the telescope!')}</button>` : ''}
+        <p class="keys">${T('鍵盤：方向鍵移動瞄準框、1 2 3 4 換眼鏡、空白鍵放出望遠鏡', 'Keyboard: arrow keys move the viewfinder, 1 2 3 4 swap glasses, Space releases the telescope')}</p>`;
+      if (st === 'win') box = `<div class="result"><div class="head"><span class="big">${gm.demo ? '👀' : LEVEL_TEXT[lv.id].ico}</span><h3>${gm.demo ? T('隊長示範完畢', 'Demo finished') : T(`第 ${gm.lv + 1} 關過關！`, `Level ${gm.lv + 1} clear!`)}${gm.demo ? '' : `<span class="stars" aria-label="${T(`${gm.starsNow} 顆星`, `${gm.starsNow} stars`)}">${starStr(gm.starsNow)}</span>`}<small>${T(`拍到 ${s.photos} 張照片，用掉 ${s.hearts0 - s.hearts} 次機會`, `${s.photos} photos, ${s.hearts0 - s.hearts} chances used`)}</small></h3></div></div>
+        ${gm.demo ? `<button class="cta" id="retry" type="button">🙋 ${T('換我試試看', 'My turn')}</button>`
+    : !last ? `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LEVEL_TEXT[M.LEVELS[gm.lv + 1].id].name)} →`, `Next level: ${L(LEVEL_TEXT[M.LEVELS[gm.lv + 1].id].name)} →`)}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次拿更多星星', 'Play again for more stars')}</button>`
+      : `<button class="cta next" id="next" type="button">${T('下一步：星光時光機 →', 'Next: the starlight time machine →')}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>`}`;
+      if (st === 'fail') box = `<button class="cta" id="retry" type="button">🔁 ${T('再試一次', 'Try again')}</button><button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>`;
+      const cheat = (gm.hint[gm.lv] || st === 'fail') && st !== 'win' ? `<div class="cheat"><h3>🕶️ ${T('眼鏡小抄', 'Glasses cheat sheet')}</h3><ul>${M.BANDS.map((b) => `<li style="--c:${BAND[b.id].color}">${L(BAND_FOR[b.id])}${!spaceNow() && !M.clear(b.id, false) && lv.where !== 'launch' ? T('（地面上看不到）', ' (not from the ground)') : ''}</li>`).join('')}</ul></div>` : '';
+      panel.innerHTML = `${talk}${box}${cheat}
+        <div class="levels four" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" class="${best[i] ? 'got' : ''}" aria-pressed="${gm.lv === i}" ${i > top || st === 'play' ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].short)}</span><i>${best[i] ? starStr(best[i]) : ''}</i></button>`).join('')}</div>
+        ${dexHtml()}`;
+      $('#go')?.addEventListener('click', () => startLevel());
+      $('#demo')?.addEventListener('click', demo);
+      $('#retry')?.addEventListener('click', retry);
+      $('#nextlv')?.addEventListener('click', () => selectLevel(gm.lv + 1));
       $('#next')?.addEventListener('click', () => setTab('time'));
-      $('#replay')?.addEventListener('click', replayGlass);
+      $('#rel2')?.addEventListener('click', releaseScope);
+      panel.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => selectLevel(+b.dataset.lv); });
+      panel.querySelectorAll('[data-rec]').forEach((b) => { b.onclick = () => { gm.showRec = gm.showRec === b.dataset.rec ? null : b.dataset.rec; pop(700, 0.06); renderPanel(); }; });
+      panelKey = `${gm.stage}|${s.photos}|${s.hearts}|${launchPhase()}`;
     } else {
       const o = tm.open && OBJ[tm.open];
       let box = '';
@@ -774,19 +1078,23 @@
       updateRuler();
       if (tm.step !== 'pointers') tm.hint = null;
     }
+    renderBar();
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
     canvas?.setAttribute('aria-label', tab === 'glass'
-      ? T(`宇宙眼鏡：${inSpace() ? '望遠鏡在太空' : '望遠鏡在地面'}，現在戴的是${L(BAND[gl.band].name)}眼鏡。用方向鍵移動放大鏡，數字鍵 1 到 4 換眼鏡。`, `Cosmic glasses: the telescope is ${inSpace() ? 'in space' : 'on the ground'}, wearing the ${L(BAND[gl.band].name)} glasses. Arrow keys move the magnifier, number keys 1 to 4 swap glasses.`)
+      ? T(`宇宙眼鏡挑戰：第 ${gm.lv + 1} 關，${spaceNow() ? '望遠鏡在太空' : '望遠鏡在地面'}，戴著${L(BAND[gm.band].name)}眼鏡，拍到 ${gm.s.photos} 張照片。用方向鍵移動瞄準框，數字鍵 1 到 4 換眼鏡。`, `Cosmic glasses challenge: level ${gm.lv + 1}, telescope ${spaceNow() ? 'in space' : 'on the ground'}, wearing ${L(BAND[gm.band].name)} glasses, ${gm.s.photos} photos taken. Arrow keys move the viewfinder, number keys 1 to 4 swap glasses.`)
       : T('北邊的夜空：北斗七星、北極星、仙后座、月亮和仙女座星系，下面是時間軸。量尺用方向鍵調整，Enter 確定。', 'The northern night sky: the Big Dipper, Polaris, Cassiopeia, the Moon and the Andromeda Galaxy, with a timeline below. Adjust the ruler with the arrow keys and press Enter.'));
   }
+  let panelKey = '';
   function setTab(next) {
     if (tab === next) return;
-    tab = next; stopRoar(); $('#float').replaceChildren(); drag = null;
+    if (gm.stage === 'play') resetLevel();
+    tab = next; stopRoar(); $('#float').replaceChildren(); drag = null; parts.length = 0;
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     canvas.style.touchAction = tab === 'glass' ? 'none' : 'manipulation';
     renderPanel();
     if (matchMedia('(max-width: 860px)').matches) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
+
 
   let drag = null;
   const toWorld = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - cam.ox) / cam.s, (e.clientY - r.top - cam.oy) / cam.s]; };
@@ -807,16 +1115,17 @@
         <section class="hero">
           <p class="eyebrow">🎧 EP.116・EP.119・EP.120 · ${T('星星天文台島', 'Star Observatory Island')}</p>
           <h1>${T('星光<em>偵探</em>：看見看不見的宇宙', 'Starlight <em>detective</em>: seeing the unseen universe')}</h1>
-          <p class="sub">${T('光有我們看不見的顏色，而且每一道星光都是從過去寄來的信。', 'Light comes in colours we cannot see, and every beam of starlight is a letter from the past.')}</p>
+          <p class="sub">${T('光有我們看不見的顏色！戴對「宇宙眼鏡」，才拍得到藏起來的宇宙；而且每一道星光，都是從過去寄來的信。', 'Light comes in colours we cannot see! Only the right “cosmic glasses” can photograph the hidden universe, and every beam of starlight is a letter from the past.')}</p>
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
-          <button type="button" role="tab" data-tab="glass" aria-selected="${tab === 'glass'}"><span class="n">1</span><span class="t">🕶️ ${T('宇宙眼鏡', 'Cosmic glasses')}<small>${T('四種光，找出藏起來的東西', 'Four kinds of light, hidden secrets')}</small></span></button>
+          <button type="button" role="tab" data-tab="glass" aria-selected="${tab === 'glass'}"><span class="n">1</span><span class="t">🕶️ ${T('宇宙眼鏡挑戰', 'Cosmic glasses challenge')}<small>${T('換對眼鏡，在它溜走前拍下來', 'Right glasses, snap it before it’s gone')}</small></span></button>
           <button type="button" role="tab" data-tab="time" aria-selected="${tab === 'time'}"><span class="n">2</span><span class="t">⏳ ${T('星光時光機', 'Starlight time machine')}<small>${T('看星星就是看過去', 'Stargazing is looking into the past')}</small></span></button>
         </div>
         <div class="lab">
           <section class="stage" aria-label="${T('望遠鏡的畫面', 'Telescope view')}">
             <canvas id="scene" role="img" tabindex="0"></canvas>
             <div id="float" aria-hidden="true"></div>
+            <div class="lensbar" id="lensbar" role="group" aria-label="${T('四副宇宙眼鏡', 'Four pairs of cosmic glasses')}"></div>
             <div class="stage-tools"><button type="button" class="round" id="sound" aria-pressed="${audio.on}" aria-label="${T('聲音開關', 'Sound on or off')}">${audio.on ? '🔊' : '🔇'}</button></div>
             <p class="stage-note">${T('示意圖：顏色、位置和大小是畫出來的', 'Illustration: colours, positions and sizes are drawn for fun')}</p>
           </section>
@@ -853,9 +1162,12 @@
     canvas.onpointerdown = (e) => {
       const [x, y] = toWorld(e);
       if (tab === 'glass') {
-        if (!lensOn()) return; ac();
-        const off = e.pointerType === 'touch' ? 46 / cam.s : 0;
-        drag = { off }; moveLens(x, y - off); canvas.setPointerCapture(e.pointerId); return;
+        ac();
+        if (gm.stage === 'ready' && !launchPhase()) { moveAim(x, y); startLevel(); }
+        else if (gm.stage === 'ready') { startLevel(); return; }
+        if (gm.stage !== 'play' || gm.demo) return;
+        if (launchPhase()) { releaseScope(); return; }
+        drag = { glass: true }; moveAim(x, y); try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } return;
       }
       if (tm.step === 'ruler' && !tm.spin) {
         const r = rulerFrom(x, y), m = M.star('merak'), d = M.star('dubhe'), ux = (d.x - m.x) / M.POINTER_GAP, uy = (d.y - m.y) / M.POINTER_GAP;
@@ -866,17 +1178,12 @@
     };
     canvas.onpointermove = (e) => {
       if (!drag) return; const [x, y] = toWorld(e);
-      if (tab === 'glass') moveLens(x, y - drag.off); else if (drag.ruler) setRuler(rulerFrom(x, y));
+      if (drag.glass) moveAim(x, y); else if (drag.ruler) setRuler(rulerFrom(x, y));
     };
     canvas.onpointerup = canvas.onpointercancel = () => { if (drag?.ruler) release(); drag = null; };
     canvas.onkeydown = (e) => {
       const k = e.key;
-      if (tab === 'glass') {
-        const dx = k === 'ArrowLeft' ? -12 : k === 'ArrowRight' ? 12 : 0, dy = k === 'ArrowUp' ? -12 : k === 'ArrowDown' ? 12 : 0;
-        if (dx || dy) { ac(); moveLens(gl.lens.x + dx, gl.lens.y + dy); e.preventDefault(); return; }
-        const b = Object.keys(BAND).find((id) => BAND[id].key === k); if (b) { setBand(b); e.preventDefault(); }
-        return;
-      }
+      if (tab === 'glass') return;   // 宇宙眼鏡挑戰的鍵盤在下面的 window 監聽
       if (tm.step === 'ruler') {
         if (k === 'ArrowRight' || k === 'ArrowUp') { ac(); setRuler(tm.ruler + 0.25); e.preventDefault(); }
         else if (k === 'ArrowLeft' || k === 'ArrowDown') { ac(); setRuler(tm.ruler - 0.25); e.preventDefault(); }
@@ -887,7 +1194,27 @@
     resize(); renderPanel();
   }
 
-  let panelKey = '';
+  let timeKey = '';
+  // 宇宙眼鏡挑戰的鍵盤：方向鍵移動瞄準框、1–4 換眼鏡、空白鍵或 Enter 開始／放出望遠鏡
+  const ARROW = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  window.addEventListener('keydown', (e) => {
+    if (tab !== 'glass' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, inUi = t.closest && t.closest('a, summary, [role=tab], .switch, .panel, input');
+    const b = Object.keys(BAND).find((id) => BAND[id].key === e.key);
+    if (b && !(t.closest && t.closest('input'))) { setBand(b); e.preventDefault(); return; }
+    if (inUi) return;
+    if (ARROW[e.key] && gm.stage === 'play' && !gm.demo) { ac(); gm.keys.x = ARROW[e.key][0] || gm.keys.x; gm.keys.y = ARROW[e.key][1] || gm.keys.y; if (ARROW[e.key][0]) gm.keys.x = ARROW[e.key][0]; if (ARROW[e.key][1]) gm.keys.y = ARROW[e.key][1]; e.preventDefault(); return; }
+    if (e.key === ' ' || e.key === 'Enter') {
+      if (gm.stage === 'play' && launchPhase()) { releaseScope(); e.preventDefault(); }
+      else if (gm.stage === 'ready' && (t === document.body || t === canvas)) { startLevel(); e.preventDefault(); }
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') gm.keys.x = 0;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') gm.keys.y = 0;
+  });
+  window.addEventListener('blur', () => { gm.keys = { x: 0, y: 0 }; });
+
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
@@ -896,14 +1223,20 @@
       fit(); shake = Math.max(0, shake - dt);
       if (tab === 'glass') { stepGlass(dt); drawGlass(); } else { stepTime(dt); drawTime(); }
       screen();
-      // 隊長的話到時間就換回一般的提示
-      const key = `${tab}|${gl.noteT > 0}|${tm.noteT > 0}`;
-      if (key !== panelKey) { panelKey = key; updateTalk(); }
+      if (tab === 'glass') {
+        // 愛心、照片數、發射階段變了就重畫面板；隊長的話每一格都對一下
+        const key = `${gm.stage}|${gm.s.photos}|${gm.s.hearts}|${launchPhase()}`;
+        if (key !== panelKey) renderPanel(); else updateTalk();
+        renderBar();
+      } else {
+        const key = `t|${tm.noteT > 0}`;
+        if (key !== timeKey) { timeKey = key; updateTalk(); }
+      }
     }
     requestAnimationFrame(frame);
   }
   buildLayers();
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__starlight = { gl, tm, setTab, setBand, moveLens, launch, stackLayer, goNursery, replayGlass, tap: (id) => tap(things().find((t) => t.id === id)), setRuler, release, spinNight, tapW, openCapsule, replayTime, get album() { return album; }, get capsules() { return capsules; }, get cam() { return cam; }, get lang() { return lang; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__starlight = { gm, tm, M, setTab, setBand, moveAim, startLevel, retry, demo, selectLevel, releaseScope, tap: (id) => tap(things().find((t) => t.id === id)), setRuler, release, spinNight, tapW, openCapsule, replayTime, play(i) { if (i !== undefined) { gm.lv = i; } resetLevel(); startLevel(); gm.auto = true; }, get records() { return records; }, get best() { return best; }, get capsules() { return capsules; }, get cam() { return cam; }, get lang() { return lang; } };
 })();
