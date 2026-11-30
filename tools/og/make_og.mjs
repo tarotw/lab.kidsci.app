@@ -35,7 +35,7 @@ const PREP = {
   sawfish: async (p) => { await p.evaluate(() => window.__sawfish.setTab('hunt')); await p.waitForTimeout(600); await p.evaluate(() => window.__sawfish.aim(0, 85)); await p.waitForTimeout(1200); },
   seasnake: async (p) => { await p.evaluate(() => { const S = window.__seasnake; S.setMap('rain'); const m = S.M.map('rain'); const [mx, my] = S.M.mouthAt(m, m.mouths[0]); for (let k = 1; k <= 4; k++) { S.teleport(-330 + (mx + 330) * k / 5, 250 + (my + 30 - 250) * k / 5); S.rd.flickT = 0; S.flick(); } S.moveTo(mx, my + 4); }); await p.waitForTimeout(6000); },
   cometchase: async (p) => { await p.evaluate(() => { const c = window.__cometchase; c.moveTo(0.35); c.orb.touched = true; }); await p.waitForTimeout(1500); },
-  penplanet: async (p) => { await p.evaluate(() => { const P = window.__penplanet; P.watch(); P.finish(); P.place(9.4, 30); P.compute(); }); await p.waitForTimeout(5300); },
+  penplanet: async (p) => { await p.evaluate(() => { window.__penplanet.play(1); window.__penplanet.skip(9); }); await p.waitForTimeout(2500); },
   ringrace: async (p) => { await p.evaluate(() => { const r = window.__ringrace; r.setTab('ring'); r.pickRacer('in'); }); await p.waitForTimeout(4500); },
   sunmaze: async (p) => { await p.evaluate(() => window.__sunmaze.fuse()); await p.waitForTimeout(2600); for (let i = 0; i < 6; i++) { await p.evaluate(() => window.__sunmaze.hopOut()); await p.waitForTimeout(700); } await p.waitForTimeout(500); },
   hotplanet: async (p) => { await p.evaluate(() => window.__hotplanet.play(3)); await p.waitForFunction(() => window.__hotplanet.vn.stage === 'alive', null, { timeout: 30000 }); await p.waitForTimeout(1800); },

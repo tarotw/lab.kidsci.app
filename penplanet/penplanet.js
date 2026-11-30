@@ -1,5 +1,6 @@
 'use strict';
-// 用筆尖找行星——用計算找出拉著天王星的看不見的行星，再找冥王星和卡戎一起轉的平衡點。規則和數字來自 penplanet-model.js。
+// 用筆尖找行星——你來當看不見的行星，用引力把天王星拉到觀測的紅圈裡（重力拔河），再在天亮前用望遠鏡找到海王星；
+// 第二個玩法把兩顆星吊起來，在翻倒以前找到平衡點（親一下就抓住）。規則和數字來自 penplanet-model.js。
 (() => {
   const C = window.CONFIG, M = window.PenplanetModel;
   const $ = (s, el = document) => el.querySelector(s);
@@ -10,43 +11,92 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
   const mix = (a, b, t) => a + (b - a) * t;
-  const fmt = (n) => Math.round(n).toLocaleString(lang ? 'en-US' : 'zh-TW');
   const D = M.DEG, TAU = Math.PI * 2;
   const load = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
   const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* 存不了也沒關係 */ } };
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const starStr = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-  // ---------- 文字：五張歷史卡片 ----------
+  // ---------- 文字 ----------
   const CARDS = [
-    { id: 'galileo', ico: '👀', year: '1612', name: ['伽利略看過', 'Galileo saw it'],
-      text: ['1612 年底到 1613 年初，伽利略在望遠鏡裡看過海王星，還把它畫了下來，可是他以為那只是一顆星星。', 'Around the turn of 1612–1613, Galileo saw Neptune in his telescope and even drew it, but he thought it was just a star.'] },
-    { id: 'herschel', ico: '🎻', year: '1781', name: ['音樂家發現天王星', 'A musician finds Uranus'],
+    { id: 'herschel', ico: '🎻', year: '1781', how: ['開始玩', 'Start playing'], name: ['音樂家發現天王星', 'A musician finds Uranus'],
       text: ['赫歇爾本來是在英國巴斯彈管風琴、教音樂的音樂家。他用自己做的望遠鏡，發現一顆會動的「星星」，就是天王星。', 'William Herschel was an organist and music teacher in Bath, England. With a telescope he built himself, he spotted a “star” that moved: Uranus.'] },
-    { id: 'tables', ico: '📜', year: '1821', name: ['天王星不聽話', 'Uranus misbehaves'],
+    { id: 'galileo', ico: '👀', year: '1612', how: ['失敗一次', 'Fail once'], name: ['伽利略也錯過了', 'Galileo missed it too'],
+      text: ['1612 年底到 1613 年初，伽利略在望遠鏡裡看過海王星，還把它畫了下來，可是他以為那只是一顆星星。偉大的科學家也會錯過，沒關係！', 'Around the turn of 1612–1613, Galileo saw Neptune in his telescope and even drew it, but he thought it was just a star. Even great scientists miss things. That’s OK!'] },
+    { id: 'tables', ico: '📜', year: '1821', how: ['過第 2 關', 'Clear level 2'], name: ['天王星不聽話', 'Uranus misbehaves'],
       text: ['天文學家照太陽的引力替天王星排了「時刻表」，可是怎麼樣都對不上：1821 年以前它跑太快，之後又跑太慢。', 'Astronomers used the Sun’s pull to make a timetable for Uranus, but it never matched: it ran too fast before 1821 and too slow after.'] },
-    { id: 'leverrier', ico: '✍️', year: '1846', name: ['用筆算出來', 'Found with a pen'],
+    { id: 'leverrier', ico: '✍️', year: '1846', how: ['過第 3 關', 'Clear level 3'], name: ['用筆算出來', 'Found with a pen'],
       text: ['法國的勒維耶（英國的亞當斯也算過）只用紙和筆，算出外面一定有一顆看不見的行星在拉天王星，還算出它在天空的哪裡。', 'In France, Le Verrier (and Adams in England) used only paper and pen to work out that an unseen planet must be tugging Uranus, and where in the sky it should be.'] },
-    { id: 'galle', ico: '🔭', year: '1846', name: ['加勒看到了', 'Galle sees it'],
+    { id: 'galle', ico: '🔭', year: '1846', how: ['過第 4 關', 'Clear level 4'], name: ['加勒看到了', 'Galle sees it'],
       text: ['1846 年 9 月 23 日晚上，柏林天文台的加勒和學生達雷斯特對照星圖，找到一顆星圖上沒有的「星星」，離勒維耶算的地方大約只差 1 度。', 'On the night of 23 September 1846, Galle and his student d’Arrest at the Berlin Observatory compared the sky with a star chart and found a “star” that was not on it, only about 1 degree from where Le Verrier said.'] },
   ];
   const card = (id) => CARDS.find((c) => c.id === id);
+  const LEVEL_TEXT = {
+    pull: { ico: '🧲', name: ['往前拉', 'Pull it ahead'] },
+    pass: { ico: '🏁', name: ['超車', 'Overtake'] },
+    far: { ico: '📏', name: ['多遠呢？', 'How far?'] },
+    galle: { ico: '🔭', name: ['1846 找到它', '1846: find it'] },
+  };
+  const READY = {
+    pull: ['天王星跑得比<b>時刻表</b>快，一定有東西在<b>前面</b>拉它！你就是那顆<b>看不見的行星</b>：用手指<b>拖著「？」</b>繞圈，讓天王星一直待在<b>綠色的觀測區</b>裡，直到 1821 年。', 'Uranus is running ahead of its <b>timetable</b>, so something must be pulling it from <b>in front</b>! You are that <b>unseen planet</b>: <b>drag the “?”</b> around to keep Uranus inside the <b>green observed zone</b> until 1821.'],
+    pass: ['這次會經過 <b>1821 年</b>：天王星會<b>追上你、超過你</b>。超過以後，你的引力會把它往哪邊拉？放手的話，行星會自己繞太陽喔！', 'This time you go past <b>1821</b>: Uranus will <b>catch up with you and overtake</b>. Once it has passed, which way will your pull drag it? If you let go, your planet orbits the Sun by itself!'],
+    far: ['現在連<b>距離</b>都不知道！往外拖是<b>變遠</b>、往太陽拖是<b>變近</b>。太遠拉不動天王星，太近又拉太大力；而且越遠的行星繞得越慢。', 'Now you don’t even know the <b>distance</b>! Drag outwards to go <b>farther</b>, towards the Sun to come <b>closer</b>. Too far and you can’t move Uranus, too close and you tug too hard; and farther planets orbit more slowly.'],
+    galle: ['真正的考驗：1781 到 1846 年，中間有<b>雲遮住、沒有紀錄</b>的年份，只能憑感覺繼續拉。算好以後，還要在<b>天亮以前</b>用望遠鏡找到它！', 'The real test: 1781 to 1846, with <b>cloudy years and no records</b> where you must keep pulling by feel. Then you must find the planet with a telescope <b>before dawn</b>!'],
+  };
+  const FAIL = {
+    ahead: ['<b>拉太大力，天王星衝過頭了！</b>它跑到觀測紅點的前面去了。', '<b>Too strong a tug: Uranus shot ahead!</b> It ran past the observed red dot.'],
+    behind: ['<b>天王星落後了！</b>拉力不夠，或是把它往後拉了，跟不上紅點。', '<b>Uranus fell behind!</b> Your pull was too weak, or pulled it backwards, so it lagged behind the red dot.'],
+    dawn: ['<b>天亮了！</b>太陽出來，星星全都看不見了。', '<b>Dawn!</b> The Sun came up and all the stars faded away.'],
+  };
+  const FIX = {
+    ahead: ['改進：行星在天王星<b>前面</b>會往前拉，<b>離得越近越大力</b>。把行星<b>拖遠一點</b>，或<b>往後</b>挪，拉力就變小。', 'Fix: a planet <b>ahead</b> of Uranus pulls it forward, and <b>the closer it is, the harder it pulls</b>. Drag your planet <b>farther away</b> or <b>back</b> to pull less.'],
+    behind: ['改進：想讓天王星變快，行星要在它<b>前面</b>、而且<b>不能太遠</b>。跟著<b>橘色箭頭</b>拖！', 'Fix: to speed Uranus up, your planet must be <b>ahead</b> of it and <b>not too far away</b>. Follow the <b>orange arrow</b>!'],
+    dawn: ['改進：每顆點看起來都像星星。打開<b>星圖</b>對照，或<b>比較兩個晚上</b>，找出<b>會動</b>的那一顆。', 'Fix: every dot looks like a star. Open the <b>star chart</b> or <b>compare two nights</b> to find the one that <b>moves</b>.'],
+  };
+  const CLEAR = {
+    pull: ['<b>拉住了！</b>行星在天王星<b>前面</b>，就把它往前拉，讓它跑得比時刻表快——就像 1821 年以前的天王星。', '<b>Got it!</b> A planet <b>ahead</b> of Uranus pulls it forward so it runs ahead of the timetable, just like Uranus before 1821.'],
+    pass: ['<b>超車成功！</b>1821 年天王星追上你的行星，超過以後就被<b>往後拉、變慢</b>——跟真的紀錄一模一樣！', '<b>Overtake complete!</b> In 1821 Uranus caught up with your planet, and once past it was <b>pulled back and slowed down</b>, exactly like the real records!'],
+    far: ['<b>距離也找到了！</b>太遠拉不動、太近拉太大力。勒維耶就是這樣用紙和筆，一點一點算出看不見的行星。', '<b>You found the distance too!</b> Too far can’t pull, too close pulls too hard. That is how Le Verrier worked out the unseen planet with paper and pen.'],
+  };
   const PAIR = {
     earth: { ico: '🌍', name: ['地球和月亮', 'Earth and Moon'], big: ['地球', 'Earth'], small: ['月亮', 'Moon'],
       ratio: ['地球比月亮重大約 81 倍', 'Earth is about 81 times heavier than the Moon'],
       scale: ['距離縮短了：真的要排大約 30 個地球那麼遠', 'Distance shortened: really about 30 Earths apart'],
-      where: [`平衡點在<b>地球裡面</b>，離地球中心大約 ${fmtKm(4700, 0)} 公里（地球半徑大約 6,371 公里）。所以看起來像月亮繞著地球轉，地球只是輕輕晃。`, `The balance point is <b>inside Earth</b>, about ${fmtKm(4700, 1)} km from its centre (Earth’s radius is about 6,371 km). So it looks as if the Moon circles Earth while Earth only wobbles a little.`] },
+      ready: ['地球比月亮重大約 <b>81 倍</b>。重的那顆離平衡點比較近！<b>先把白色吊環拖到</b>你覺得會平衡的地方，再按<b>「放手」</b>。', 'Earth is about <b>81 times</b> heavier than the Moon, and the heavier one sits closer to the balance point! <b>Drag the white ring</b> to where you think it balances, then press <b>“Let go”</b>.'],
+      where: ['平衡點在<b>地球裡面</b>，離地球中心大約 4,700 公里（地球半徑大約 6,371 公里）。所以看起來像月亮繞著地球轉，地球只是輕輕晃。', 'The balance point is <b>inside Earth</b>, about 4,700 km from its centre (Earth’s radius is about 6,371 km). So it looks as if the Moon circles Earth while Earth only wobbles a little.'] },
     pluto: { ico: '💗', name: ['冥王星和卡戎', 'Pluto and Charon'], big: ['冥王星', 'Pluto'], small: ['卡戎', 'Charon'],
       ratio: ['冥王星只比卡戎重大約 8 倍', 'Pluto is only about 8 times heavier than Charon'],
       scale: ['大小和距離大致照比例', 'Sizes and distance roughly to scale'],
+      ready: ['冥王星比月亮還小，它的衛星<b>卡戎</b>卻有它一半那麼大，冥王星只比卡戎重大約 <b>8 倍</b>。平衡點會在哪裡？先放好吊環再放手！', 'Pluto is smaller than our Moon, yet its moon <b>Charon</b> is about half its size, and Pluto is only about <b>8 times</b> heavier. Where is the balance point? Place the ring, then let go!'],
       where: ['平衡點在<b>兩顆星中間的太空裡</b>，在冥王星表面外面大約 900 多公里。所以冥王星和卡戎是手牽手、一起繞著中間轉圈，而且永遠臉對著臉！', 'The balance point is <b>out in space between them</b>, roughly 900-odd km above Pluto’s surface. So Pluto and Charon circle around the middle together, hand in hand, always face to face!'] },
+    jupiter: { ico: '☀️', name: ['太陽和木星', 'Sun and Jupiter'], big: ['太陽', 'Sun'], small: ['木星', 'Jupiter'],
+      ratio: ['太陽比木星重大約 1,000 倍', 'The Sun is about 1,000 times heavier than Jupiter'],
+      scale: ['距離縮短了很多很多：真的要排大約 1,100 個太陽', 'Distance hugely shortened: really about 1,100 Suns apart'],
+      ready: ['太陽比木星重大約 <b>1,000 倍</b>！可是木星離太陽很遠很遠，平衡點會在太陽的哪裡？這次要放得<b>超準</b>，綠色範圍很小喔！', 'The Sun is about <b>1,000 times</b> heavier than Jupiter! But Jupiter is very, very far away. Where will the balance point be? You must be <b>super precise</b> this time: the green zone is tiny!'],
+      where: ['平衡點在<b>太陽表面外面一點點</b>，離太陽中心大約 1.07 個太陽半徑。連太陽都會被木星拉著，繞著這一點輕輕晃！天文學家就是靠這種「晃」，找到別的恆星旁邊的行星。', 'The balance point is <b>just outside the Sun’s surface</b>, about 1.07 Sun radii from its centre. Even the Sun gets tugged round this point by Jupiter! Astronomers use this kind of wobble to find planets around other stars.'] },
   };
-  function fmtKm(n, en) { return n.toLocaleString(en ? 'en-US' : 'zh-TW'); }
+  const BEAM_FAIL = {
+    big: ['<b>翻倒了！</b>${big}那邊比較重，一下子就掉下去了。', '<b>It tipped over!</b> The ${big} side is heavier and dropped straight down.'],
+    small: ['<b>翻倒了！</b>吊環太靠近${big}，換${small}那邊掉下去。', '<b>It tipped over!</b> The ring was too close to ${big}, so the ${small} side dropped.'],
+    slow: ['<b>時間到！</b>棒子一直歪歪的，沒有停在水平。', '<b>Time’s up!</b> The bar kept tilting and never settled level.'],
+  };
+  const BEAM_FIX = {
+    big: ['改進：重的那顆離平衡點<b>比較近</b>。放手以前，先把吊環移到<b>靠近${big}</b>的地方。', 'Fix: the heavier one sits <b>closer</b> to the balance point. Before letting go, move the ring <b>near ${big}</b>.'],
+    small: ['改進：吊環往<b>${small}</b>那邊挪回來一點。', 'Fix: move the ring back a little towards <b>${small}</b>.'],
+    slow: ['改進：看棒子往哪邊掉，就把吊環往<b>掉下去的那一邊</b>挪一點點。', 'Fix: watch which side drops, and nudge the ring a little <b>towards the side that drops</b>.'],
+  };
+  const fill = (s, P) => s.replace(/\$\{big\}/g, L(P.big)).replace(/\$\{small\}/g, L(P.small));
+  const PAIR_IDS = Object.keys(PAIR);
 
   // ---------- 狀態 ----------
   let cards = load('kidsci-penplanet-cards', []); if (!Array.isArray(cards)) cards = []; cards = cards.filter((k) => card(k));
-  let pairs = load('kidsci-penplanet-pairs', []); if (!Array.isArray(pairs)) pairs = []; pairs = pairs.filter((k) => PAIR[k]);
-  let freshCard = null, toastT = 0;
-  const pen = { stage: 'intro', year: M.OLD, angle: 140 * D, r: 36, res: null, hint: null, tries: 0, best: 0, k: 0, note: '', scope: null };
-  const kiss = { level: 'earth', stage: 'balance', pin: 0, a: 0, v: 0, spin: 0, ok: false, note: '', trail: [], fresh: false, hold: 0 };
+  const best = obj(load('kidsci-penplanet-track', {}));
+  const beamBest = obj(load('kidsci-penplanet-beam', {}));
+  let freshCard = null, toastT = 0, openCard = null;
+  const tg = { lv: 0, s: M.start(0), stage: 'ready', demo: false, auto: false, drag: null, keys: { a: 0, r: 0 }, held: { a: 0, r: 0 }, tries: 1, fails: {}, result: null, endT: 0, rating: 0, trail: [], lastDot: 0, acc: 0, scope: null, newBest: false, warnT: 0, fx: 0 };
+  const kiss = { level: 'earth', stage: 'ready', pin: 0, b: { a: 0, w: 0 }, t: 0, hold: 0, spin: 0, result: null, rating: 0, fresh: false, fails: 0, endT: 0, demo: false, held: 0, settle: 0 };
+  const unlockedTrack = () => { let i = 0; while (i < M.LEVELS.length - 1 && best[M.LEVELS[i].id]) i++; return i; };
+  const unlockedPair = () => { let i = 0; while (i < PAIR_IDS.length - 1 && beamBest[PAIR_IDS[i]]) i++; return i; };
 
   // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
   const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
@@ -119,18 +169,38 @@
   const view = { x0: -260, x1: 260, y0: -260, y1: 260 };
   let cam = { s: 1, ox: 0, oy: 0 };
   const K = 5.25;            // 一個天文單位在畫面上多長
-  const LV = { earth: { L: 480, bigR: 58, smallR: 16, tol: 10 }, pluto: { L: 560, bigR: 34, smallR: 17.3, tol: 11 } };
-  LV.earth.bary = (M.baryKm('earth') / M.PAIRS.earth.bigR) * LV.earth.bigR;   // 地球縮短了距離，平衡點照「在地球半徑的幾成」畫
-  LV.pluto.bary = LV.pluto.L * M.baryFrac('pluto');                             // 冥王星照比例
+  const EYE = 225;           // 望遠鏡畫面的半徑
+  const LV = {
+    earth: { L: 480, bigR: 58, smallR: 16, tol: 10 },
+    pluto: { L: 560, bigR: 34, smallR: 17.3, tol: 11 },
+    jupiter: { L: 600, bigR: 84, smallR: 22, tol: 6 },
+  };
+  LV.earth.bary = (M.baryKm('earth') / M.PAIRS.earth.bigR) * LV.earth.bigR;        // 地球縮短了距離，平衡點照「在地球半徑的幾成」畫
+  LV.pluto.bary = LV.pluto.L * M.baryFrac('pluto');                                  // 冥王星照比例
+  LV.jupiter.bary = (M.baryKm('jupiter') / M.PAIRS.jupiter.bigR) * LV.jupiter.bigR;  // 太陽：照「在太陽半徑的幾倍」畫
   const bigX = () => -LV[kiss.level].L / 2;
+  const baryX = () => bigX() + LV[kiss.level].bary;
+  const lvNow = () => M.level(tg.lv);
   function viewTarget() {
-    if (tab === 'pen') return pen.stage === 'intro' || pen.stage === 'watch' ? { x0: -158, x1: 158, y0: -158, y1: 158 } : { x0: -262, x1: 262, y0: -262, y1: 262 };
+    if (tab === 'pen') {
+      if (tg.stage === 'scope' || (tg.stage === 'fail' && tg.result === 'dawn')) return { x0: -EYE - 30, x1: EYE + 30, y0: -EYE - 70, y1: EYE + 34 };
+      if (tg.stage === 'found') return { x0: -235, x1: 235, y0: -190, y1: 160 };
+      // 鏡頭跟著太陽、天王星、紅點和你的行星，畫面才夠大
+      const s = tg.s, ua = M.uranusAngle(s.t), pts = [[0, 0], at(ua + s.lead * D, M.URANUS_AU), at(ua + s.obs * D, M.URANUS_AU), at(ua, M.URANUS_AU), at(s.p, s.r)];
+      if ((tg.fails[tg.lv] || 0) >= 2) pts.push(at(M.neptuneAngle(s.t), M.NEPTUNE_AU));
+      let x0 = Math.min(...pts.map((q) => q[0])) - 48, x1 = Math.max(...pts.map((q) => q[0])) + 48, y0 = Math.min(...pts.map((q) => q[1])) - 46, y1 = Math.max(...pts.map((q) => q[1])) + 42;
+      const need = 260;
+      if (x1 - x0 < need) { const c = (x0 + x1) / 2; x0 = c - need / 2; x1 = c + need / 2; }
+      if (y1 - y0 < need) { const c = (y0 + y1) / 2; y0 = c - need / 2; y1 = c + need / 2; }
+      const sc = Math.min(cw / (x1 - x0), ch / (y1 - y0)) || 1;
+      return { x0, x1, y0: y0 - 92 / sc, y1: y1 + 16 / sc };
+    }
     const lv = LV[kiss.level];
     if (kiss.stage === 'spin' || kiss.stage === 'done') {
-      const bx = bigX() + lv.bary, reach = Math.max(lv.L - lv.bary + lv.smallR, lv.bary + lv.bigR) + 26;
+      const bx = baryX(), reach = Math.max(lv.L - lv.bary + lv.smallR, lv.bary + lv.bigR) + 26;
       return { x0: bx - reach, x1: bx + reach, y0: -reach * 1.05, y1: reach * 0.42 + 50 };
     }
-    return { x0: -340, x1: 340, y0: -235, y1: 200 };
+    return { x0: -lv.L / 2 - lv.bigR - 16, x1: lv.L / 2 + lv.smallR + 34, y0: -262, y1: kiss.stage === 'fail' ? 300 : 226 };
   }
   function fit() {
     const w = view.x1 - view.x0, h = view.y1 - view.y0, s = Math.min(cw / w, ch / h);
@@ -144,7 +214,7 @@
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
-  function world() { const j = shake > 0 ? 5 * Math.min(1, shake * 3) : 0; ctx.setTransform(dpr * cam.s, 0, 0, dpr * cam.s, dpr * (cam.ox + rnd(-j, j)), dpr * (cam.oy + rnd(-j, j))); }
+  function world() { const j = shake > 0 ? 6 * Math.min(1, shake * 3) : 0; ctx.setTransform(dpr * cam.s, 0, 0, dpr * cam.s, dpr * (cam.ox + rnd(-j, j)), dpr * (cam.oy + rnd(-j, j))); }
   function screen() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function label(text, x, y, { size = 13, color = '#ffffff', align = 'center', weight = 700, outline = 'rgba(8,20,36,.85)' } = {}) {
     screen();
@@ -156,10 +226,17 @@
     ctx.fillStyle = color; ctx.fillText(text, px, sy(y));
     world();
   }
+  /** 螢幕座標的字（畫面上方的計分板用） */
+  function hud(text, px, py, { size = 13, color = '#fff', align = 'center', weight = 800 } = {}) {
+    ctx.font = `${weight} ${size}px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif`;
+    ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(8,20,36,.85)'; ctx.strokeText(text, px, py);
+    ctx.fillStyle = color; ctx.fillText(text, px, py);
+  }
   function floatText(text, x, y) {
     const box = $('#float'); if (!box) return;
     const el = document.createElement('span');
-    el.textContent = text; el.style.left = `${clamp(sx(x), 70, cw - 70)}px`; el.style.top = `${Math.max(64, sy(y))}px`;
+    el.textContent = text; el.style.left = `${clamp(sx(x), 80, cw - 80)}px`; el.style.top = `${clamp(sy(y), 70, ch - 40)}px`;
     box.append(el); setTimeout(() => el.remove(), 1600);
   }
   // 星空背景（螢幕座標，整張畫布都鋪滿）
@@ -189,228 +266,388 @@
   }
   const at = (a, rAU) => [K * rAU * Math.cos(a), -K * rAU * Math.sin(a)];
 
+  // ---------- 粒子：彩帶、火花、碎片 ----------
+  const parts = [];
+  function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.kind === 'confetti') { p.vy += 120 * dt; p.vx *= 1 - dt * 1.5; } else if (p.kind === 'spark') { p.vx *= 1 - dt * 1.8; p.vy *= 1 - dt * 1.8; }
+    }
+  }
+  function drawParts() {
+    for (const p of parts) {
+      const a = p.life / p.max;
+      if (p.kind === 'confetti') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a * 2); ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r); ctx.restore(); ctx.globalAlpha = 1; }
+      else { ctx.fillStyle = `rgba(${p.col || '255,230,120'},${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.5 + a * 0.5), 0, 7); ctx.fill(); }
+    }
+  }
+  function confetti(x, y, n = 70) {
+    const cols = ['#ffd34d', '#ff8a3d', '#94dfe1', '#ed9fba', '#9fe3b4', '#ffffff', '#b9a4ff'];
+    for (let i = 0; i < n; i++) { const a = rnd(-Math.PI, 0), v = rnd(70, 240); puff(x + rnd(-24, 24), y, Math.cos(a) * v, Math.sin(a) * v, 'confetti', rnd(2.5, 5), rnd(1.4, 2.4), cols[i % cols.length]); }
+  }
+  function sparks(x, y, col = '255,190,120', n = 40) { for (let i = 0; i < n; i++) { const a = rnd(6.28), v = rnd(40, 190); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'spark', rnd(2, 5), rnd(0.5, 1.1), col); } }
+
   function toast(ico, text) {
     const el = $('#toast'); if (!el) return;
     el.innerHTML = `<span>${ico}</span>${text}`; el.hidden = false; toastT = 3.2;
     el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   }
   function unlock(id) {
-    if (cards.includes(id)) return;
+    if (cards.includes(id)) return false;
     cards.push(id); freshCard = id; save('kidsci-penplanet-cards', cards);
     const c = card(id); toast(c.ico, `${T('新卡片', 'New card')}：${L(c.name)}`); ding();
+    return true;
   }
 
-  // ---------- 用筆尖找行星 ----------
-  const SPEED = 24;   // 動畫裡一秒走幾年
-  const kidSpeed = (t) => pen.k * M.pull(pen.angle, pen.r, t);
-  function watch() {
-    if (pen.stage !== 'intro' && pen.stage !== 'guess' && pen.stage !== 'result') return;
-    ac(); pen.stage = 'watch'; pen.year = M.OLD; pen.res = null; unlock('herschel');
-    tone('sine', 300, 520, 0.5, 0.1); renderPanel(); showChart();
-    if (reduce) finishAnim();
+  // ---------- 玩法一：重力拔河 ----------
+  const DT = 1 / 120;
+  function resetTrack() {
+    Object.assign(tg, { s: M.start(tg.lv), stage: 'ready', demo: false, auto: false, drag: null, result: null, endT: 0, rating: 0, trail: [], lastDot: lvNow().t0, acc: 0, scope: null, newBest: false, warnT: 0 });
+    tg.keys = { a: 0, r: 0 }; tg.held = { a: 0, r: 0 };
+    parts.length = 0; stopRoar(); $('#float')?.replaceChildren();
   }
-  function place(angleDeg, r) {
-    if (pen.stage !== 'guess' && pen.stage !== 'result') return;
-    if (pen.stage === 'result' && pen.res && pen.res.match >= M.PASS) return;
-    pen.angle = M.wrap(angleDeg * D); pen.r = M.clampR(r);
-    if (pen.stage === 'result') { pen.stage = 'guess'; renderPanel(); } else updatePen();
+  function selectLevel(i) {
+    if (i > unlockedTrack() || tg.stage === 'fly' || !M.LEVELS[i]) return;
+    ac(); tg.lv = i; tg.tries = 1; resetTrack(); pop(560, 0.1); renderPanel();
   }
-  function nudge(id) {
-    if (pen.stage !== 'guess' && pen.stage !== 'result') return;
-    if (pen.res && pen.res.match >= M.PASS && pen.stage === 'result') return;
-    ac(); pop(id === 'ahead' || id === 'farther' ? 640 : 480, 0.07);
-    const a = pen.angle / D;
-    if (id === 'ahead') place(a + 2, pen.r); else if (id === 'back') place(a - 2, pen.r);
-    else if (id === 'farther') place(a, pen.r + 1); else place(a, pen.r - 1);
+  function startTrack(demo = false) {
+    if (tg.stage === 'fly') return;
+    ac(); if (tg.stage !== 'ready') resetTrack();
+    tg.demo = !!demo; tg.stage = 'fly'; tg.drag = null;
+    tone('sine', 300, 700, 0.35, 0.1);
+    if (!demo) unlock('herschel');
+    renderPanel();
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   }
-  function compute() {
-    if (pen.stage !== 'guess' && pen.stage !== 'result') return;
-    ac(); pen.res = M.compare(pen.angle, pen.r); pen.k = pen.res.earths / (M.NEPTUNE_EARTHS * M.TRUE_PEAK);
-    pen.stage = 'calc'; pen.year = M.OLD; pen.tries++; pen.hint = null;
-    tone('triangle', 260, 520, 0.4, 0.08); setRoar(0.05, 400);
-    renderPanel(); showChart();
-    if (reduce) finishAnim();
+  function retryTrack() {
+    if (tg.stage === 'fly') return;
+    tg.tries++;
+    if (tg.result === 'dawn') { openScope(); return; }
+    resetTrack(); startTrack();
   }
-  function showChart() {
-    if (!matchMedia('(max-width: 860px)').matches) return;
-    requestAnimationFrame(() => $('.chartbox')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+  function demoTrack() { if (tg.stage === 'fly') return; resetTrack(); startTrack(true); }
+  /** 要讓天王星回到紅圈，行星該往哪裡挪：fwd 往前、back 往後、in 近一點、out 遠一點。 */
+  /** 第 1、2 關一直有橘色箭頭；第 3、4 關失敗過一次才出現。 */
+  const showHint = () => tg.lv < 2 || (tg.fails[tg.lv] || 0) >= 1;
+  function hintDir() {
+    const s = tg.s, lv = lvNow();
+    const want = -(s.dev + 2 * M.GAIN * (s.pullNow - s.trueNow));
+    if (Math.abs(want) < lv.fail * 0.25) return null;
+    const base = M.pull(s.p, s.r, s.t), opts = [['fwd', s.p + 4 * D, s.r], ['back', s.p - 4 * D, s.r]];
+    if (lv.radial) opts.push(['in', s.p, Math.max(M.R_MIN, s.r - 2)], ['out', s.p, Math.min(M.R_MAX, s.r + 2)]);
+    let bestId = null, bv = 0.002;
+    for (const [id, p, r] of opts) { const v = (M.pull(p, r, s.t) - base) * Math.sign(want); if (v > bv) { bv = v; bestId = id; } }
+    return bestId;
   }
-  function finishAnim() {
-    if (pen.stage === 'watch') {
-      pen.year = M.SEARCH; pen.stage = 'guess'; stopRoar(); unlock('tables'); pop(700, 0.1); renderPanel();
-    } else if (pen.stage === 'calc') {
-      pen.year = M.SEARCH; pen.stage = 'result'; stopRoar();
-      const ok = pen.res.match >= M.PASS;
-      pen.best = Math.max(pen.best, pen.res.match);
-      if (ok) { unlock('leverrier'); boom(0.3); floatText(T('算對了！', 'It fits!'), 0, -150); }
-      else { pen.hint = M.hint(pen.angle, pen.r); tone('sine', 320, 200, 0.4, 0.14); if (!reduce) shake = 0.18; }
-      renderPanel();
-    } else if (pen.scope && pen.scope.stage === 'confirm') {
-      foundIt();
+  function stepTrack(dt) {
+    stepParts(dt);
+    if (tg.stage === 'fly') {
+      const lv = lvNow();
+      tg.acc += dt;
+      while (tg.acc >= DT && tg.stage === 'fly') {
+        tg.acc -= DT;
+        let s = tg.s, hold = false;
+        if (tg.demo || tg.auto) { const a = M.autopilot(s.t); s = { ...s, p: a.p, r: a.r }; hold = true; }
+        else {
+          const ka = clamp(tg.keys.a + tg.held.a, -1, 1), kr = clamp(tg.keys.r + tg.held.r, -1, 1);
+          if (tg.drag) {
+            const da = M.wrap(tg.drag.a - s.p), mx = 170 * D * DT;
+            s = { ...s, p: s.p + clamp(da, -mx, mx) };
+            if (lv.radial) s.r = clamp(s.r + clamp(tg.drag.r - s.r, -40 * DT, 40 * DT), M.R_MIN, M.R_MAX);
+            hold = true;
+          } else if (ka || kr) {
+            s = { ...s, p: s.p + ka * 45 * D * DT };
+            if (lv.radial) s.r = clamp(s.r + kr * 9 * DT, M.R_MIN, M.R_MAX);
+            hold = true;
+          }
+        }
+        s = M.step(s, DT * lv.speed, lv, hold);
+        if (s.t - tg.lastDot >= 2) { tg.lastDot = s.t; if (!M.inGap(lv, s.t)) tg.trail.push([s.t, s.obs]); }
+        tg.s = s;
+        if (s.end) { finishTrack(s.end); break; }
+      }
+      if (tg.stage === 'fly') {
+        const s = tg.s, danger = Math.abs(s.dev) / lv.fail;
+        setRoar(0.03 + 0.05 * Math.min(1, Math.abs(s.pullNow)), 200 + 300 * Math.min(1, Math.abs(s.pullNow)));
+        tg.warnT -= dt;
+        if (danger > 0.6 && !M.inGap(lv, s.t) && tg.warnT <= 0) { tg.warnT = 0.55 - danger * 0.25; tone('square', 880, 660, 0.08, 0.05); }
+        const gapNow = M.inGap(lv, s.t);
+        if (gapNow !== tg.wasGap) { tg.wasGap = gapNow; if (gapNow) burst('lowpass', 500, 200, 0.9, 0.12); else pop(760, 0.08); }
+      }
+    } else if (tg.stage === 'win' || tg.stage === 'fail') tg.endT += dt;
+    if (tg.scope) stepScope(dt);
+    updatePen();
+  }
+  function finishTrack(end) {
+    const lv = lvNow(); tg.endT = 0; stopRoar(); tg.drag = null; tg.keys = { a: 0, r: 0 }; tg.held = { a: 0, r: 0 };
+    const [ux, uy] = at(M.uranusAngle(tg.s.t) + tg.s.lead * D, M.URANUS_AU);
+    if (end === 'done') {
+      tg.rating = M.rating(tg.s, lv);
+      if (lv.scope) { ding(); floatText(T('算好了！', 'Worked out!'), 0, -120); setTimeout(() => { if (tg.stage === 'fly' || tg.stage === 'aim') openScope(); }, reduce ? 0 : 1300); tg.stage = 'aim'; renderPanel(); return; }
+      tg.stage = 'win'; tg.result = 'done';
+      confetti(ux, uy); ding(); setTimeout(() => ding(), 240); boom(0.25);
+      floatText(starStr(tg.rating), ux, uy - 40);
+      if (!tg.demo) {
+        tg.newBest = !(best[lv.id] >= tg.rating); if (tg.newBest) { best[lv.id] = tg.rating; save('kidsci-penplanet-track', best); }
+        if (lv.id === 'pass') unlock('tables');
+        if (lv.id === 'far') unlock('leverrier');
+      }
+    } else {
+      tg.stage = 'fail'; tg.result = end;
+      if (!tg.demo) tg.fails[tg.lv] = (tg.fails[tg.lv] || 0) + 1;
+      sparks(ux, uy, end === 'ahead' ? '255,190,120' : '150,200,255'); boom(0.45); if (!reduce) shake = 0.45;
+      tone('sawtooth', 500, 90, 0.6, 0.06);
+      if (!tg.demo) unlock('galileo');
     }
-  }
-  function stepPen(dt) {
-    if (pen.stage === 'watch' || pen.stage === 'calc') {
-      pen.year = Math.min(M.SEARCH, pen.year + dt * SPEED);
-      if (pen.stage === 'calc') setRoar(0.04 + 0.08 * Math.min(1, Math.abs(kidSpeed(pen.year))), 300 + 500 * Math.abs(kidSpeed(pen.year)));
-      if (pen.year >= M.SEARCH) finishAnim();
-    }
-    if (pen.scope) {
-      const s = pen.scope;
-      if (s.blink) { s.blinkT += dt; if (s.blinkT > 0.7) { s.blinkT = 0; s.night = 1 - s.night; pop(s.night ? 900 : 700, 0.03); } }
-      if (s.stage === 'confirm') { s.t += dt; s.night = s.t > 0.8 ? 1 : 0; if (s.t > 2.6) finishAnim(); }
-      s.flash = Math.max(0, s.flash - dt);
-    }
-  }
-  // 望遠鏡：對準你算的方向。畫面寬度被放大很多（遊戲的設定）
-  const FIELD = 18, EYE = 225;
-  function openScope() {
-    if (pen.stage !== 'result' || !pen.res || pen.res.match < M.PASS) return;
-    ac(); pen.stage = 'scope';
-    const off = M.wrap(M.NEPTUNE_1846 - pen.angle) / D;          // 海王星在你算的地方的哪一邊
-    const nx = clamp(-off / FIELD * EYE, -EYE * 0.75, EYE * 0.75), ny = 34;
-    const r = M.rng(77), stars = [], nep = [{ x: nx, y: ny }, { x: nx + 22, y: ny + 4 }];
-    let guard = 0;
-    while (stars.length < 46 && guard++ < 4000) {
-      const a = r() * TAU, d = Math.sqrt(r()) * (EYE - 14), p = { x: Math.cos(a) * d, y: Math.sin(a) * d, s: 1.3 + r() * r() * 3.2, c: r() };
-      if (stars.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 24) && nep.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 30)) stars.push(p);
-    }
-    pen.scope = { stage: 'look', stars, nep, night: 0, map: false, blink: false, blinkT: 0, wrong: 0, note: '', t: 0, flash: 0, tap: null, off };
-    tone('sine', 200, 120, 0.6, 0.12); burst('lowpass', 600, 120, 0.8, 0.12);
-    unlock('galileo'); renderPanel();
-  }
-  const nepAt = () => pen.scope.nep[pen.scope.night];
-  function tapSky(x, y) {
-    const s = pen.scope; if (!s || s.stage !== 'look') return;
-    ac();
-    const n = nepAt(), hitR = Math.max(18, 26 / cam.s);
-    if (Math.hypot(x - n.x, y - n.y) < hitR) { s.stage = 'confirm'; s.t = 0; s.blink = false; s.night = 0; s.tap = { x: n.x, y: n.y }; tone('sine', 500, 900, 0.5, 0.12); renderPanel(); if (reduce) finishAnim(); return; }
-    let best = null, bd = hitR;
-    for (const p of s.stars) { const d = Math.hypot(x - p.x, y - p.y); if (d < bd) { bd = d; best = p; } }
-    if (!best) return;
-    s.wrong++; s.tap = { x: best.x, y: best.y }; s.flash = 0.8;
-    s.note = s.map ? 'onmap' : 'star';
-    tone('square', 240, 160, 0.18, 0.08); renderPanel();
-  }
-  function tapNeptune() { const n = nepAt(); tapSky(n.x, n.y); }
-  function tapStar(i = 0) { const p = pen.scope.stars[i]; tapSky(p.x, p.y); }
-  function toggleMap() { const s = pen.scope; if (!s || s.stage !== 'look') return; ac(); s.map = !s.map; s.note = ''; pop(s.map ? 760 : 520, 0.08); renderPanel(); }
-  function toggleBlink() { const s = pen.scope; if (!s || s.stage !== 'look') return; ac(); s.blink = !s.blink; s.blinkT = 0; if (!s.blink) s.night = 0; s.note = ''; pop(620, 0.08); renderPanel(); }
-  function foundIt() {
-    pen.stage = 'found'; pen.scope.stage = 'done';
-    unlock('galle'); boom(0.55); floatText(T('海王星！', 'Neptune!'), 0, -170);
     renderPanel();
   }
-  function againPen() { Object.assign(pen, { stage: 'guess', year: M.SEARCH, res: null, hint: null, scope: null, k: 0 }); renderPanel(); }
+  // 望遠鏡：對準你的行星最後在的方向。畫面寬度被放大很多（遊戲的設定）
+  function openScope() {
+    ac(); tg.stage = 'scope'; tg.result = null; tg.endT = 0;
+    const off = M.wrap(M.neptuneAngle(M.SEARCH) - tg.s.p) / D;
+    const nx = clamp(-off / M.FIELD * EYE, -EYE * 0.72, EYE * 0.72), ny = 30 + rnd(-20, 20);
+    const r = M.rng(77 + tg.tries * 13), stars = [], nep = [{ x: nx, y: ny }, { x: nx + 22, y: ny + 5 }];
+    let guard = 0;
+    while (stars.length < 52 && guard++ < 5000) {
+      const a = r() * TAU, d = Math.sqrt(r()) * (EYE - 14), p = { x: Math.cos(a) * d, y: Math.sin(a) * d, s: 1.3 + r() * r() * 3.2, c: r() };
+      if (stars.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 23) && nep.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 30)) stars.push(p);
+    }
+    tg.scope = { stage: 'look', stars, nep, night: 0, map: false, blink: false, blinkT: 0, left: M.NIGHT, wrong: 0, note: '', t: 0, flash: 0, tap: null, miss: Math.abs(off) };
+    tone('sine', 200, 120, 0.6, 0.12); burst('lowpass', 600, 120, 0.8, 0.12);
+    renderPanel();
+  }
+  function stepScope(dt) {
+    const s = tg.scope;
+    if (tg.stage === 'scope' && s.stage === 'look') {
+      s.left -= dt;
+      if (s.blink) { s.blinkT += dt; if (s.blinkT > 0.7) { s.blinkT = 0; s.night = 1 - s.night; pop(s.night ? 900 : 700, 0.03); } }
+      if (s.left <= 0) { s.left = 0; scopeFail(); return; }
+      if (s.left < 8 && Math.floor(s.left * 2) !== Math.floor((s.left + dt) * 2)) tone('sine', 520, 520, 0.06, 0.04);
+    }
+    if (s.stage === 'confirm') { s.t += dt; s.night = s.t > 0.8 ? 1 : 0; if (s.t > 2.6 || reduce) foundIt(); }
+    s.flash = Math.max(0, s.flash - dt);
+  }
+  function scopeFail() {
+    tg.stage = 'fail'; tg.result = 'dawn'; tg.endT = 0; tg.scope.blink = false;
+    tg.fails[tg.lv] = (tg.fails[tg.lv] || 0) + 1;
+    tone('sine', 400, 900, 0.9, 0.1); burst('highpass', 2000, 4000, 1.2, 0.05);
+    unlock('galileo'); renderPanel();
+  }
+  const nepAt = () => tg.scope.nep[tg.scope.night];
+  function tapSky(x, y) {
+    const s = tg.scope; if (!s || tg.stage !== 'scope' || s.stage !== 'look') return;
+    ac();
+    const n = nepAt(), hitR = Math.max(18, 26 / cam.s);
+    if (Math.hypot(x - n.x, y - n.y) < hitR) { s.stage = 'confirm'; s.t = 0; s.blink = false; s.night = 0; s.tap = { x: n.x, y: n.y }; tone('sine', 500, 900, 0.5, 0.12); renderPanel(); return; }
+    let hit = null, bd = hitR;
+    for (const p of s.stars) { const d = Math.hypot(x - p.x, y - p.y); if (d < bd) { bd = d; hit = p; } }
+    if (!hit) return;
+    s.wrong++; s.tap = { x: hit.x, y: hit.y }; s.flash = 0.9; s.left = Math.max(0.01, s.left - M.WRONG_COST);
+    s.note = s.map ? 'onmap' : 'star';
+    tone('square', 240, 160, 0.18, 0.08); if (!reduce) shake = 0.15; renderPanel();
+  }
+  function tapNeptune() { const n = nepAt(); tapSky(n.x, n.y); }
+  function tapStar(i = 0) { const p = tg.scope.stars[i]; tapSky(p.x, p.y); }
+  function toggleMap() { const s = tg.scope; if (!s || tg.stage !== 'scope' || s.stage !== 'look') return; ac(); s.map = !s.map; s.note = ''; pop(s.map ? 760 : 520, 0.08); renderPanel(); }
+  function toggleBlink() { const s = tg.scope; if (!s || tg.stage !== 'scope' || s.stage !== 'look') return; ac(); s.blink = !s.blink; s.blinkT = 0; if (!s.blink) s.night = 0; s.note = ''; pop(620, 0.08); renderPanel(); }
+  function foundIt() {
+    const s = tg.scope; if (tg.stage !== 'scope') return;
+    tg.stage = 'found'; s.stage = 'done'; tg.result = 'done';
+    tg.rating = Math.max(1, tg.rating - (s.wrong >= 3 ? 1 : 0));
+    if (!tg.demo) { const id = lvNow().id; tg.newBest = !(best[id] >= tg.rating); if (tg.newBest) { best[id] = tg.rating; save('kidsci-penplanet-track', best); } unlock('galle'); }
+    boom(0.55); confetti(0, -120, 90); floatText(T('海王星！', 'Neptune!'), 0, -150);
+    renderPanel();
+  }
 
-  function drawUranus(x, y, r) {
+  function drawUranus(x, y, r, mood = 'ok') {
     ball(x, y, r, '#d9fbff', '#4fb9c9', 'rgba(120,220,235,.25)');
     // 躺著的環：幾乎是直的
     ctx.strokeStyle = 'rgba(210,250,255,.75)'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.ellipse(x, y, r * 0.45, r * 1.75, 0.12, 0, 7); ctx.stroke();
+    // 小臉
+    ctx.fillStyle = ctx.strokeStyle = '#123844'; ctx.lineWidth = Math.max(1, r * 0.12); ctx.lineCap = 'round';
+    if (mood === 'dizzy') {
+      for (const s of [-1, 1]) { const ex = x + s * r * 0.35, ey = y - r * 0.15, k = r * 0.16; ctx.beginPath(); ctx.moveTo(ex - k, ey - k); ctx.lineTo(ex + k, ey + k); ctx.moveTo(ex + k, ey - k); ctx.lineTo(ex - k, ey + k); ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(x, y + r * 0.35, r * 0.2, r * 0.14, 0, 0, 7); ctx.stroke();
+    } else {
+      for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(x + s * r * 0.35, y - r * 0.15, Math.max(1.2, r * 0.12), 0, 7); ctx.fill(); }
+      ctx.beginPath();
+      if (mood === 'worry') { ctx.moveTo(x - r * 0.25, y + r * 0.38); ctx.lineTo(x + r * 0.25, y + r * 0.32); }
+      else ctx.arc(x, y + r * 0.12, r * 0.3, 0.3, Math.PI - 0.3);
+      ctx.stroke();
+      if (mood === 'worry') { ctx.fillStyle = '#8fd8ff'; ctx.beginPath(); ctx.ellipse(x + r * 0.85, y - r * 0.4, r * 0.15, r * 0.24, 0, 0, 7); ctx.fill(); }
+    }
   }
-  function drawPen() {
-    if (pen.stage === 'scope') { drawScope(); return; }
-    if (pen.stage === 'found') { drawNeptune(); return; }
+  function cloud(x, y, s) {
+    ctx.fillStyle = 'rgba(200,210,228,.88)';
+    for (const [dx, dy, k] of [[0, 0, 1], [-0.8, 0.25, 0.75], [0.8, 0.2, 0.8], [-0.35, -0.45, 0.7], [0.4, -0.4, 0.65]]) { ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, s * 0.62 * k, 0, 7); ctx.fill(); }
+  }
+  function drawTrack() {
     space();
-    const yr = pen.year;
+    const lv = lvNow(), s = tg.s, yr = s.t, st = tg.stage;
     // 太陽、木星、土星
     ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
     for (const r of [5.2, 9.5]) { ctx.beginPath(); ctx.arc(0, 0, K * r, 0, 7); ctx.stroke(); }
-    const jA = 0.8 + TAU * (yr - M.SEARCH) / 11.9, sA = 2.4 + TAU * (yr - M.SEARCH) / 29.5;
-    const [jx, jy] = at(jA, 5.2), [sx2, sy2] = at(sA, 9.5);
+    const [jx, jy] = at(0.8 + TAU * (yr - M.SEARCH) / 11.9, 5.2), [sx2, sy2] = at(2.4 + TAU * (yr - M.SEARCH) / 29.5, 9.5);
     ball(jx, jy, 5.5, '#ffe3c2', '#c98b55'); ball(sx2, sy2, 4.8, '#fff1c9', '#cfae6c');
     ctx.strokeStyle = 'rgba(255,240,200,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(sx2, sy2, 9, 2.6, -0.3, 0, 7); ctx.stroke();
     ball(0, 0, 12, '#fffbe0', '#ffb320', 'rgba(255,190,60,.45)');
-    // 可以放神祕行星的地方
-    const placing = pen.stage === 'guess' || pen.stage === 'result' || pen.stage === 'calc';
-    if (placing) {
-      ctx.fillStyle = 'rgba(160,120,255,.07)'; ctx.beginPath(); ctx.arc(0, 0, K * M.R_MAX, 0, TAU); ctx.moveTo(K * M.R_MIN, 0); ctx.arc(0, 0, K * M.R_MIN, 0, TAU, true); ctx.fill();
+    // 神祕行星可以去的地方
+    if (lv.radial) { ctx.fillStyle = 'rgba(160,120,255,.07)'; ctx.beginPath(); ctx.arc(0, 0, K * M.R_MAX, 0, TAU); ctx.moveTo(K * M.R_MIN, 0); ctx.arc(0, 0, K * M.R_MIN, 0, TAU, true); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(190,160,255,.38)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 7]);
+    ctx.beginPath(); ctx.arc(0, 0, K * s.r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    // 天王星的軌道
+    const RU = K * M.URANUS_AU;
+    ctx.strokeStyle = 'rgba(140,230,240,.35)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.arc(0, 0, RU, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    const ua = M.uranusAngle(yr), target = ua + s.obs * D, gap = M.inGap(lv, yr) && st === 'fly';
+    const failing = st === 'fail' && tg.result !== 'dawn';
+    // 觀測紀錄：留下的紅點
+    for (const [t, o] of tg.trail) { const [x, y] = at(M.uranusAngle(t) + o * D, M.URANUS_AU); ctx.fillStyle = 'rgba(255,110,110,.55)'; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
+    // 時刻表（只算太陽）的位置
+    const [gx, gy] = at(ua, M.URANUS_AU);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.6; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(gx, gy, 10, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    // 觀測區（綠色）：天王星要待在這裡面
+    const danger = Math.abs(s.dev) / lv.fail;
+    if (!gap) {
+      const band = lv.fail * D;
+      ctx.lineCap = 'butt'; ctx.lineWidth = 20;
+      ctx.strokeStyle = danger > 0.7 && st === 'fly' ? `rgba(255,120,90,${0.38 + 0.2 * Math.sin(time * 14)})` : 'rgba(110,240,150,.36)';
+      ctx.beginPath(); ctx.arc(0, 0, RU, -(target + band), -(target - band)); ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(150,255,180,.7)';
+      for (const e of [-10, 10]) { ctx.beginPath(); ctx.arc(0, 0, RU + e, -(target + band), -(target - band)); ctx.stroke(); }
+      for (const e of [-1, 1]) { const [x1, y1] = at(target + e * band, M.URANUS_AU - 1.6), [x2, y2] = at(target + e * band, M.URANUS_AU + 1.6); ctx.strokeStyle = 'rgba(255,120,100,.8)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+      const [tx, ty] = at(target, M.URANUS_AU);
+      ctx.strokeStyle = '#ff6b6b'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(tx, ty, 13 + Math.sin(time * 5) * 1.5, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#ff6b6b'; ctx.beginPath(); ctx.arc(tx, ty, 3.2, 0, 7); ctx.fill();
     }
-    // 天王星的軌道和行進方向
-    ctx.strokeStyle = 'rgba(140,230,240,.38)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 6]);
-    ctx.beginPath(); ctx.arc(0, 0, K * M.URANUS_AU, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    arcArrow(34, 200 * D, 280 * D, 'rgba(255,255,255,.45)', 2.4);
-    // 預測表的位置（只算太陽）和真的位置
-    const ua = M.uranusAngle(yr), real = ua + M.lead(yr) * 11 * D, active = pen.stage !== 'intro';
-    const [gx, gy] = at(ua, M.URANUS_AU), [ux, uy] = at(real, M.URANUS_AU);
-    if (active) {
-      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.arc(gx, gy, 12, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    }
-    // 神祕行星和它的拉力
-    if (placing) {
-      const pa = pen.stage === 'calc' ? M.planetAngle(pen.angle, pen.r, yr) : pen.angle;
-      const [px, py] = at(pa, pen.r);
-      ctx.strokeStyle = 'rgba(190,160,255,.35)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 7]);
-      ctx.beginPath(); ctx.arc(0, 0, K * pen.r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      if (pen.stage === 'calc') {
-        const sp = kidSpeed(yr), col = sp >= 0 ? '120,240,150' : '255,110,110';
-        ctx.strokeStyle = `rgba(${col},${0.25 + 0.6 * Math.min(1, Math.abs(sp))})`; ctx.lineWidth = 1.5 + 5 * Math.min(1, Math.abs(sp));
-        ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(px, py); ctx.stroke();
+    // 神祕行星和它的引力繩
+    const [px, py] = at(s.p, s.r);
+    let ulead = s.lead, umood = danger > 0.6 ? 'worry' : 'ok', uspin = 0;
+    if (failing) { const k = Math.min(1.6, tg.endT); ulead += (tg.result === 'ahead' ? 1 : -1) * 28 * k * k; umood = 'dizzy'; uspin = tg.endT * 9; }
+    if (st === 'win') umood = 'ok';
+    const [ux, uy] = at(ua + ulead * D, M.URANUS_AU);
+    if (st === 'fly' || st === 'ready' || failing || st === 'win' || st === 'aim') {
+      const pw = st === 'ready' ? M.pull(s.p, s.r, s.t) : s.pullNow, mag = Math.min(1.5, Math.abs(pw)), col = pw >= 0 ? '120,240,150' : '255,120,120';
+      ctx.strokeStyle = `rgba(${col},${0.25 + 0.5 * Math.min(1, mag)})`; ctx.lineWidth = 1.2 + 4 * mag; ctx.setLineDash([8, 6]); ctx.lineDashOffset = -time * 30;
+      ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      // 天王星被往前（綠）或往後（紅）拉的箭頭
+      if (mag > 0.12 && !failing) {
+        const dirA = ua + s.lead * D + Math.PI / 2, len = 12 + 26 * Math.min(1.3, mag), sg = Math.sign(pw);
+        const ex = ux + Math.cos(dirA) * len * sg, ey = uy - Math.sin(dirA) * len * sg;
+        ctx.strokeStyle = ctx.fillStyle = pw > 0 ? '#79f29a' : '#ff7a7a'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ux + Math.cos(dirA) * 11 * sg, uy - Math.sin(dirA) * 11 * sg); ctx.lineTo(ex, ey); ctx.stroke();
+        arrowHead(ex, ey, Math.atan2(ey - uy, ex - ux), 8);
       }
-      const pr = 11 + Math.sin(time * 3) * (pen.stage === 'guess' ? 1.2 : 0);
-      ball(px, py, pr, '#e7dcff', '#7a55d8', 'rgba(170,130,255,.35)');
-      ctx.fillStyle = '#fff'; ctx.font = '900 15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', px, py + 1);
-      // 提示箭頭
-      if (pen.stage === 'result' && pen.hint) {
-        const h = pen.hint.id, rr = K * pen.r, blinkA = 0.55 + 0.45 * Math.sin(time * 6);
-        ctx.globalAlpha = blinkA;
-        if (h === 'ahead' || h === 'back') { const span = clamp((pen.hint.years || 4) * M.degPerYear(pen.r), 8, 60) * D * (h === 'ahead' ? 1 : -1); arcArrow(rr, pa + (h === 'ahead' ? 0.12 : -0.12), pa + span, '#ffd35a', 4); }
-        else { const dir = h === 'farther' ? 1 : -1, [x1, y1] = at(pa, pen.r + dir * 1.2), [x2, y2] = at(pa, pen.r + dir * 4.2); ctx.strokeStyle = ctx.fillStyle = '#ffd35a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); arrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1), 10); }
-        ctx.globalAlpha = 1;
-      }
-      if (pen.stage === 'guess' && !pen.tries) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.fillText('👆', px + 12, py + 30 + t * 10); ctx.globalAlpha = 1; }
     }
-    drawUranus(ux, uy, 9);
-    // 快慢箭頭
-    if (active) {
-      const sp = pen.stage === 'calc' ? kidSpeed(yr) : M.trueSpeed(yr), dirA = real + Math.PI / 2;
-      if (Math.abs(sp) > 0.12 && pen.stage !== 'intro') {
-        const len = 14 + 36 * Math.min(1.2, Math.abs(sp)), sgn = Math.sign(sp), ex = ux + Math.cos(dirA) * len * sgn, ey = uy - Math.sin(dirA) * len * sgn;
-        ctx.strokeStyle = ctx.fillStyle = sp > 0 ? '#79f29a' : '#ff7a7a'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(ux + Math.cos(dirA) * 12 * sgn, uy - Math.sin(dirA) * 12 * sgn); ctx.lineTo(ex, ey); ctx.stroke();
-        arrowHead(ex, ey, Math.atan2(ey - uy, ex - ux), 9);
-        if (pen.stage === 'watch' || pen.stage === 'calc') label(sp > 0 ? T('天王星被往前拉：變快！', 'Uranus is pulled forward: faster!') : T('天王星被往後拉：變慢！', 'Uranus is pulled back: slower!'), 0, viewTarget().y1 - 26, { size: 15, color: sp > 0 ? '#9ff7b5' : '#ffb0b0' });
-      }
-      label(T('預測', 'Timetable'), gx, gy - 22, { size: 11.5, color: '#e8eef5' });
+    // 勒維耶的鉛筆記號：失敗兩次以後，畫出真的海王星在哪
+    if ((tg.fails[tg.lv] || 0) >= 2 && (st === 'fly' || st === 'ready') && !tg.demo) {
+      const [nx, ny] = at(M.neptuneAngle(yr), M.NEPTUNE_AU);
+      ctx.strokeStyle = 'rgba(255,230,160,.55)'; ctx.lineWidth = 1.6; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(nx, ny, 15, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      label(T('✏️ 勒維耶的記號', '✏️ Le Verrier’s mark'), nx, ny + 26, { size: 11.5, color: '#ffe6a6' });
     }
-    label(T('天王星', 'Uranus'), ux, uy + 24, { size: 13, color: '#bff4fa' });
-    label(T('太陽', 'Sun'), 0, 24, { size: 12, color: '#ffe7a8' });
-    label(T('土星', 'Saturn'), sx2, sy2 + 14, { size: 10.5, color: '#cdbf9a' });
-    if (placing) { const [px, py] = at(pen.stage === 'calc' ? M.planetAngle(pen.angle, pen.r, yr) : pen.angle, pen.r); label(T('神祕行星', 'Mystery planet'), px, py - 22, { size: 12.5, color: '#d9ccff' }); }
-    // 年份
-    label(`${Math.floor(yr)}${T(' 年', '')}`, 0, viewTarget().y0 + 24, { size: 22, color: '#fff3d6', weight: 900 });
-    if (active && yr < M.FOUND && (pen.stage === 'watch' || pen.stage === 'calc')) label(T('（天王星還被當成星星的舊紀錄）', '(old records, when Uranus was taken for a star)'), 0, viewTarget().y0 + 48, { size: 12, color: '#c6d3e0' });
-    if (pen.stage === 'intro') label(T('按「觀測」開始', 'Press “Observe” to start'), 0, 128, { size: 14, color: '#fff3d6' });
+    // 雲：這幾年沒有紀錄
+    if (gap) { const [cx, cy] = at(target, M.URANUS_AU); cloud(cx, cy, 26 + Math.sin(time * 2) * 2); }
+    // 行星
+    const grabbed = !!tg.drag || tg.keys.a || tg.held.a || tg.keys.r || tg.held.r;
+    const pr = 11 + (grabbed ? 3 : 0) + Math.sin(time * 3) * (st === 'ready' ? 1.4 : 0);
+    ball(px, py, pr, '#e7dcff', '#7a55d8', grabbed ? 'rgba(200,170,255,.6)' : 'rgba(170,130,255,.35)');
+    ctx.fillStyle = '#fff'; ctx.font = '900 15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', px, py + 1);
+    // 操作提示：橘色箭頭
+    const h = st === 'fly' && !tg.demo && showHint() ? hintDir() : st === 'ready' && tg.lv === 0 ? 'fwd' : null;
+    if (h) {
+      ctx.globalAlpha = 0.6 + 0.4 * Math.sin(time * 8);
+      if (h === 'fwd' || h === 'back') { const sg = h === 'fwd' ? 1 : -1; arcArrow(K * s.r, s.p + sg * 0.1, s.p + sg * 0.42, '#ffa04d', 5); }
+      else { const sg = h === 'out' ? 1 : -1, [x1, y1] = at(s.p, s.r + sg * 2.4), [x2, y2] = at(s.p, s.r + sg * 6.5); ctx.strokeStyle = ctx.fillStyle = '#ffa04d'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); arrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1), 12); }
+      ctx.globalAlpha = 1;
+    }
+    if (st === 'ready' && !tg.demo) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '36px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', px + 12, py + 30 + t * 10); ctx.globalAlpha = 1; }
+    // 天王星
+    ctx.save(); ctx.translate(ux, uy); ctx.rotate(uspin); drawUranus(0, 0, 10, umood); ctx.restore();
+    if (failing) { ctx.font = '20px system-ui'; ctx.textAlign = 'center'; ctx.fillText('💫', ux + 14, uy - 18); }
+    drawParts();
+    // 名字
+    { const [lx, ly] = at(ua + ulead * D, M.URANUS_AU - 4.2); label(T('天王星', 'Uranus'), lx, ly, { size: 13, color: '#bff4fa' }); }
+    if (gap) { const [cx, cy] = at(target, M.URANUS_AU); label(T('☁️ 雲來了，沒有紀錄', '☁️ Cloudy: no records'), cx, cy - 40, { size: 12.5, color: '#e8eef8' }); }
+    else { const [lx, ly] = at(ua, M.URANUS_AU + 3.8); label(T('時刻表', 'Timetable'), lx, ly, { size: 11, color: '#dfe7ef' }); }
+    label(T('太陽', 'Sun'), 0, 23, { size: 12, color: '#ffe7a8' });
+    { const [lx, ly] = at(s.p, s.r + 4.4); label(T('神祕行星', 'Mystery planet'), lx, ly, { size: 12.5, color: '#d9ccff' }); }
+    if (tg.demo && st === 'fly') label(T('👀 隊長示範中', '👀 Captain’s demo'), 0, -K * 12, { size: 14, color: '#ffe6a6' });
+    if (st === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始」', 'Press “🚀 Start”'), 0, -K * 13, { size: 17, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    trackHud();
+  }
+  /** 畫面上方：年份、進度、天王星偏多少的表 */
+  function trackHud() {
+    screen();
+    const lv = lvNow(), s = tg.s, w = clamp(cw - 130, 180, 330), x0 = (cw - w) / 2, top = 10;
+    ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(x0 - 10, top, w + 20, 66, 12); ctx.fill();
+    const prog = clamp((s.t - lv.t0) / (lv.t1 - lv.t0), 0, 1);
+    hud(`${Math.floor(s.t)}${T(' 年', '')}`, x0 + 2, top + 15, { size: 17, align: 'left', color: '#fff3d6', weight: 900 });
+    hud(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${tg.lv + 1} 關`, `Level ${tg.lv + 1}`)}`, x0 + w - 2, top + 15, { size: 13, align: 'right', color: '#d9ccff' });
+    ctx.fillStyle = '#16233a'; ctx.fillRect(x0 + 74, top + 12, w - 160, 6);
+    ctx.fillStyle = '#ffd35a'; ctx.fillRect(x0 + 74, top + 12, (w - 160) * prog, 6);
+    for (const [a, b] of lv.gaps) { const f0 = (a - lv.t0) / (lv.t1 - lv.t0), f1 = (b - lv.t0) / (lv.t1 - lv.t0); ctx.fillStyle = 'rgba(200,210,228,.55)'; ctx.fillRect(x0 + 74 + (w - 160) * f0, top + 9, (w - 160) * (f1 - f0), 12); }
+    // 偏多少：中間是紅點，兩邊紅色是失敗
+    const my = top + 44, mw = w - 96, mx0 = x0 + 48, dev = clamp(s.dev / lv.fail, -1.15, 1.15);
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(mx0, my - 7, mw, 14);
+    ctx.fillStyle = 'rgba(110,240,150,.32)'; ctx.fillRect(mx0 + mw * 0.2, my - 7, mw * 0.6, 14);
+    ctx.fillStyle = 'rgba(255,100,80,.5)'; ctx.fillRect(mx0, my - 7, mw * 0.06, 14); ctx.fillRect(mx0 + mw * 0.94, my - 7, mw * 0.06, 14);
+    ctx.fillStyle = '#ff6b6b'; ctx.fillRect(mx0 + mw / 2 - 1, my - 9, 2, 18);
+    const gap = M.inGap(lv, s.t) && tg.stage === 'fly';
+    const mxp = mx0 + mw / 2 + dev * mw * 0.44;
+    ctx.fillStyle = gap ? 'rgba(200,210,228,.5)' : Math.abs(dev) > 0.6 ? '#ff8a5a' : '#8ff0ff';
+    ctx.beginPath(); ctx.arc(mxp, my, 7.5, 0, 7); ctx.fill(); ctx.strokeStyle = '#06202a'; ctx.lineWidth = 1.5; ctx.stroke();
+    if (gap) hud('?', mxp, my, { size: 11, color: '#fff' });
+    hud(T('慢', 'Slow'), mx0 - 6, my, { size: 12.5, align: 'right', color: '#ffb0b0' });
+    hud(T('快', 'Fast'), mx0 + mw + 6, my, { size: 12.5, align: 'left', color: '#9ff7b5' });
+    hud(T('天王星和紅點差多少', 'Uranus vs the red dot'), cw / 2, top + 62 + 10, { size: 11.5, color: '#c6d3e0', weight: 700 });
+    world();
   }
   function drawScope() {
-    const s = pen.scope;
-    screen(); ctx.fillStyle = '#020409'; ctx.fillRect(0, 0, cw, ch); world();
+    const s = tg.scope, dawn = clamp(1 - s.left / 14, 0, 1), lost = tg.stage === 'fail';
+    screen();
+    const sky = ctx.createLinearGradient(0, 0, 0, ch);
+    sky.addColorStop(0, `rgb(${mix(2, 110, dawn)},${mix(4, 150, dawn)},${mix(9, 205, dawn)})`); sky.addColorStop(1, `rgb(${mix(2, 255, dawn * dawn)},${mix(4, 190, dawn * dawn)},${mix(9, 140, dawn * dawn)})`);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, cw, ch); world();
     // 鏡筒
     ctx.fillStyle = '#1a2233'; ctx.beginPath(); ctx.arc(0, 0, EYE + 22, 0, 7); ctx.fill();
     ctx.strokeStyle = '#3a4a66'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, EYE + 20, 0, 7); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, EYE, 0, 7); ctx.clip();
-    const g = ctx.createRadialGradient(0, 0, 10, 0, 0, EYE); g.addColorStop(0, '#0d1a36'); g.addColorStop(1, '#050913');
+    const g = ctx.createRadialGradient(0, 0, 10, 0, 0, EYE);
+    g.addColorStop(0, `rgb(${mix(13, 120, dawn)},${mix(26, 150, dawn)},${mix(54, 200, dawn)})`); g.addColorStop(1, `rgb(${mix(5, 90, dawn)},${mix(9, 120, dawn)},${mix(19, 170, dawn)})`);
     ctx.fillStyle = g; ctx.fillRect(-EYE, -EYE, EYE * 2, EYE * 2);
+    const fade = 1 - dawn * 0.85;
     for (const p of s.stars) {
-      const tw = 0.8 + 0.2 * Math.sin(time * 2 + p.c * 9);
+      const tw = (0.8 + 0.2 * Math.sin(time * 2 + p.c * 9)) * fade;
       ctx.fillStyle = p.c > 0.8 ? `rgba(255,220,190,${tw})` : `rgba(235,242,255,${tw})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill();
-      if (s.map) { ctx.strokeStyle = 'rgba(255,211,90,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(p.x, p.y, p.s + 6, 0, 7); ctx.stroke(); }
+      if (s.map && !lost) { ctx.strokeStyle = 'rgba(255,211,90,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(p.x, p.y, p.s + 6, 0, 7); ctx.stroke(); }
     }
     // 海王星：一個小小、有點藍的點，兩個晚上的位置不一樣
-    const n = s.stage === 'confirm' ? { x: mix(s.nep[0].x, s.nep[1].x, clamp((s.t - 0.6) / 1.2, 0, 1)), y: mix(s.nep[0].y, s.nep[1].y, clamp((s.t - 0.6) / 1.2, 0, 1)) } : nepAt();
-    if (s.stage === 'confirm' && s.t > 0.6) { ctx.fillStyle = 'rgba(159,211,255,.35)'; ctx.beginPath(); ctx.arc(s.nep[0].x, s.nep[0].y, 2.8, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(159,211,255,.6)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(s.nep[0].x, s.nep[0].y); ctx.lineTo(n.x, n.y); ctx.stroke(); ctx.setLineDash([]); }
-    ctx.fillStyle = '#a9d8ff'; ctx.beginPath(); ctx.arc(n.x, n.y, 3, 0, 7); ctx.fill();
+    const k = clamp((s.t - 0.6) / 1.2, 0, 1), n = s.stage === 'confirm' || s.stage === 'done' ? { x: mix(s.nep[0].x, s.nep[1].x, k), y: mix(s.nep[0].y, s.nep[1].y, k) } : nepAt();
+    if ((s.stage === 'confirm' || s.stage === 'done') && s.t > 0.6) { ctx.fillStyle = 'rgba(159,211,255,.35)'; ctx.beginPath(); ctx.arc(s.nep[0].x, s.nep[0].y, 2.8, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(159,211,255,.6)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(s.nep[0].x, s.nep[0].y); ctx.lineTo(n.x, n.y); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.fillStyle = `rgba(169,216,255,${fade})`; ctx.beginPath(); ctx.arc(n.x, n.y, 3, 0, 7); ctx.fill();
     if (s.stage === 'confirm') { ctx.strokeStyle = '#79f29a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(n.x, n.y, 16 + Math.sin(time * 8) * 2, 0, 7); ctx.stroke(); }
-    if (s.tap && s.flash > 0) { ctx.strokeStyle = `rgba(255,110,110,${s.flash})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.tap.x, s.tap.y, 15, 0, 7); ctx.stroke(); }
-    // 十字線
+    if (lost) { ctx.strokeStyle = 'rgba(255,211,90,.9)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(n.x, n.y, 16, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    if (s.tap && s.flash > 0) { ctx.strokeStyle = `rgba(255,110,110,${s.flash})`; ctx.lineWidth = 3; const r = 10; ctx.beginPath(); ctx.moveTo(s.tap.x - r, s.tap.y - r); ctx.lineTo(s.tap.x + r, s.tap.y + r); ctx.moveTo(s.tap.x + r, s.tap.y - r); ctx.lineTo(s.tap.x - r, s.tap.y + r); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-EYE, 0); ctx.lineTo(EYE, 0); ctx.moveTo(0, -EYE); ctx.lineTo(0, EYE); ctx.stroke();
     ctx.restore();
-    label(s.stage === 'confirm' && s.t > 0.8 ? T('🌙 第二天晚上：它動了！', '🌙 Next night: it moved!') : s.night ? T('🌙 第二天晚上', '🌙 Next night') : T('🌙 1846 年 9 月 23 日晚上', '🌙 Night of 23 September 1846'), 0, -EYE - 2, { size: 14, color: '#fff3d6' });
-    if (s.map) label(T('黃圈＝星圖上有的星星', 'Yellow ring = on the star chart'), 0, EYE + 4, { size: 12.5, color: '#ffd35a' });
-    else label(T('＋ 你算出來的方向', '+ the direction you worked out'), 0, EYE + 4, { size: 12.5, color: '#c6d3e0' });
+    if (dawn > 0.3) { ctx.globalAlpha = dawn; ball(EYE * 0.95, EYE + 40, 34, '#fff8d0', '#ffb320', 'rgba(255,200,80,.5)'); ctx.globalAlpha = 1; }
+    if (lost) label(T('黃色虛線圈＝海王星剛才在這裡', 'Dashed ring = where Neptune was'), 0, EYE + 6, { size: 12.5, color: '#ffe6a6' });
+    else if (s.map) label(T('黃圈＝星圖上有的星星', 'Yellow ring = on the star chart'), 0, EYE + 6, { size: 12.5, color: '#ffd35a' });
+    else label(T('＋ 你的行星的方向', '+ the direction of your planet'), 0, EYE + 6, { size: 12.5, color: '#c6d3e0' });
+    // 計分板：夜晚還剩多少
+    screen();
+    const w = clamp(cw - 130, 180, 330), x0 = (cw - w) / 2, top = 10, f = s.left / M.NIGHT;
+    ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(x0 - 10, top, w + 20, 50, 12); ctx.fill();
+    hud(s.stage === 'confirm' && s.t > 0.8 ? T('🌙 第二天晚上：它動了！', '🌙 Next night: it moved!') : s.night ? T('🌙 第二天晚上', '🌙 Next night') : T('🌙 1846 年 9 月 23 日晚上', '🌙 Night of 23 Sep 1846'), cw / 2, top + 14, { size: 14, color: '#fff3d6' });
+    ctx.fillStyle = '#16233a'; ctx.fillRect(x0 + 24, top + 32, w - 48, 9);
+    ctx.fillStyle = f > 0.3 ? '#7fb8ff' : '#ffb04d'; ctx.fillRect(x0 + 24, top + 32, (w - 48) * f, 9);
+    hud('🌙', x0 + 10, top + 36, { size: 13 }); hud('☀️', x0 + w - 10, top + 36, { size: 13 });
+    world();
   }
   function drawNeptune() {
     space('#0b1d44');
@@ -433,131 +670,198 @@
     // 轉的方向：海王星往右轉，崔頓倒著往左走
     ctx.fillStyle = ctx.strokeStyle = '#ffd35a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(0, 0, R + 16, 20, 0, 0.2, Math.PI - 0.2); ctx.stroke(); arrowHead(R + 14, 6, -1.2, 9);
+    drawParts();
     label(T('海王星這樣轉 →', 'Neptune spins this way →'), 0, R + 34, { size: 13, color: '#ffd35a' });
     label(T('← 崔頓倒退走', '← Triton goes backwards'), tx, ty - 26, { size: 13, color: '#ffd6d0' });
     label(T('風：每小時超過 2,000 公里！', 'Winds: over 2,000 km an hour!'), 0, -R - 34, { size: 14, color: '#fff' });
+    label(starStr(tg.rating), 0, -R - 62, { size: 24, color: '#ffd35a' });
+  }
+  function drawPen() {
+    if (tg.stage === 'scope' || (tg.stage === 'fail' && tg.result === 'dawn')) drawScope();
+    else if (tg.stage === 'found') drawNeptune();
+    else drawTrack();
   }
 
-  // ---------- 親一下就抓住 ----------
+  // ---------- 玩法二：親一下就抓住 ----------
   function chooseLevel(id) {
-    if (!PAIR[id] || kiss.stage === 'spin') return;
-    ac(); Object.assign(kiss, { level: id, stage: 'balance', pin: 0, a: 0, v: 0, spin: 0, ok: false, note: '', trail: [], fresh: false, hold: 0 });
-    pop(560, 0.08); renderPanel();
+    if (!PAIR[id] || PAIR_IDS.indexOf(id) > unlockedPair() || kiss.stage === 'swing' || kiss.stage === 'spin') return;
+    ac(); if (id !== kiss.level) kiss.fails = 0;
+    Object.assign(kiss, { level: id, stage: 'ready', pin: 0, b: { a: 0, w: 0 }, t: 0, hold: 0, spin: 0, result: null, rating: 0, fresh: false, endT: 0, demo: false, held: 0, settle: 0 });
+    parts.length = 0; $('#float')?.replaceChildren(); pop(560, 0.08); renderPanel();
   }
-  const pinMin = () => -LV[kiss.level].L / 2 + 6, pinMax = () => LV[kiss.level].L / 2 - 6;
-  function setPin(x) { if (kiss.stage !== 'balance') return; kiss.pin = clamp(x, pinMin(), pinMax()); kiss.note = ''; kiss.trail = []; }
-  const off = () => kiss.pin - (bigX() + LV[kiss.level].bary);   // 正＝吊環偏向小的那顆
-  const isBalanced = () => Math.abs(off()) <= LV[kiss.level].tol;
-  function spin() {
-    if (kiss.stage !== 'balance') return;
-    ac(); kiss.ok = isBalanced(); kiss.stage = 'spin'; kiss.spin = 0; kiss.trail = []; kiss.note = '';
-    if (kiss.ok) kiss.pin = bigX() + LV[kiss.level].bary;
-    burst('bandpass', 300, 900, 1.2, 0.12, 0, 2); tone('sine', 220, 440, 0.8, 0.08);
+  const pinMin = () => -LV[kiss.level].L / 2 + 4, pinMax = () => LV[kiss.level].L / 2 - 4;
+  function setPin(x) { if (kiss.demo || (kiss.stage !== 'ready' && kiss.stage !== 'swing')) return; kiss.pin = clamp(x, pinMin(), pinMax()); }
+  const off = () => kiss.pin - baryX();   // 正＝吊環偏向小的那顆
+  const uNow = () => off() / LV[kiss.level].tol;
+  function release(demo = false) {
+    if (kiss.stage !== 'ready') return;
+    ac(); kiss.demo = !!demo;
+    if (demo) { kiss.pin = 0; kiss.settle = 0; renderPanel(); return; }   // 示範：先移吊環，再放手
+    kiss.stage = 'swing'; kiss.t = 0; kiss.hold = 0; kiss.b = { a: 0, w: 0 };
+    tone('triangle', 420, 260, 0.25, 0.1); burst('bandpass', 900, 300, 0.4, 0.08, 0, 2);
+    renderPanel();
+  }
+  function demoBeam() { if (kiss.stage === 'swing' || kiss.stage === 'spin') return; chooseLevel(kiss.level); release(true); }
+  function retryBeam() { if (kiss.stage !== 'fail') return; const keep = kiss.fails; chooseLevel(kiss.level); kiss.fails = keep; renderPanel(); }
+  function beamWin() {
+    const id = kiss.level, sec = Math.max(0, kiss.t - kiss.hold);
+    kiss.stage = 'spin'; kiss.spin = 0; kiss.rating = M.beamStars(sec);
+    if (!kiss.demo) { kiss.fresh = !(beamBest[id] >= kiss.rating); if (kiss.fresh) { beamBest[id] = kiss.rating; save('kidsci-penplanet-beam', beamBest); } }
+    ding(); setTimeout(() => ding(), 220); confetti(baryX(), -20, 60);
+    floatText(id === 'pluto' ? T('親一下就抓住！', 'A kiss that holds on!') : T('平衡了！', 'Balanced!'), baryX(), -90);
     renderPanel();
     if (reduce) finishSpin();
   }
-  function finishSpin() {
-    if (kiss.stage !== 'spin') return;
-    if (kiss.ok) {
-      kiss.stage = 'done';
-      if (!pairs.includes(kiss.level)) { pairs.push(kiss.level); kiss.fresh = true; save('kidsci-penplanet-pairs', pairs); }
-      ding(); floatText(kiss.level === 'pluto' ? T('親一下就抓住！', 'A kiss that holds on!') : T('找到平衡點！', 'Balance found!'), bigX() + LV[kiss.level].bary, -80);
-    } else {
-      kiss.stage = 'balance'; kiss.note = 'wobble'; tone('sine', 320, 180, 0.4, 0.14); if (!reduce) shake = 0.2;
-    }
+  function finishSpin() { if (kiss.stage !== 'spin') return; kiss.stage = 'done'; renderPanel(); }
+  function beamFail(why) {
+    kiss.stage = 'fail'; kiss.result = why; kiss.endT = 0; if (!kiss.demo) kiss.fails++;
+    if (why === 'slow') { tone('sine', 420, 200, 0.5, 0.12); }
+    else { boom(0.4); if (!reduce) shake = 0.4; tone('sawtooth', 300, 70, 0.5, 0.06); }
     renderPanel();
   }
   function stepKiss(dt) {
+    stepParts(dt);
     const lv = LV[kiss.level];
-    if (kiss.stage === 'balance') {
-      const target = isBalanced() ? 0 : clamp(-off() * 0.011, -0.42, 0.42);
-      kiss.v += ((target - kiss.a) * 40 - kiss.v * 7) * dt; kiss.a += kiss.v * dt;
-      if (reduce) { kiss.a = target; kiss.v = 0; }
-      if (isBalanced()) { kiss.hold += dt; } else kiss.hold = 0;
-    } else {
-      kiss.a += (0 - kiss.a) * Math.min(1, dt * 6);
-      if (kiss.stage === 'spin') {
-        kiss.spin += dt * TAU / 4.6;
-        const bx = bigX() + lv.bary, rel = kiss.pin - bx;
-        kiss.trail.push([bx + Math.cos(kiss.spin) * rel, Math.sin(kiss.spin) * rel * 0.42]); if (kiss.trail.length > 400) kiss.trail.shift();
-        if (kiss.spin >= TAU) finishSpin();
-      } else kiss.spin += dt * TAU / 4.6;
+    if (kiss.stage === 'ready' && kiss.demo) {
+      // 隊長示範：把吊環移到平衡點，再放手
+      const d = baryX() - kiss.pin; kiss.pin += clamp(d, -220 * dt, 220 * dt);
+      if (Math.abs(d) < 0.5) { kiss.settle += dt; if (kiss.settle > 0.5) { kiss.stage = 'swing'; kiss.t = 0; kiss.hold = 0; kiss.b = { a: 0, w: 0 }; renderPanel(); } }
+    } else if (kiss.stage === 'swing') {
+      kiss.held = Math.max(-1, Math.min(1, kiss.held));
+      if (kiss.held) kiss.pin = clamp(kiss.pin + kiss.held * 70 * dt, pinMin(), pinMax());
+      const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n;
+      for (let i = 0; i < n; i++) kiss.b = M.beamStep(kiss.b, uNow(), h);
+      if (reduce && !M.tipped(kiss.b)) { const eq = Math.asin(clamp(-M.TIP * uNow() / M.REST, -1, 1)); if (Math.abs(eq) < M.TIP_FAIL) kiss.b = { a: eq, w: 0 }; }
+      kiss.t += dt;
+      if (M.tipped(kiss.b)) { beamFail(kiss.b.a < 0 ? 'big' : 'small'); return; }
+      if (M.steady(kiss.b, uNow())) { kiss.hold += dt; if (kiss.hold >= M.HOLD) { beamWin(); return; } } else kiss.hold = 0;
+      if (kiss.t > M.TIME_LIMIT) { beamFail('slow'); return; }
+      const tilt = Math.abs(kiss.b.a) / M.TIP_FAIL;
+      setRoar(tilt > 0.35 ? 0.02 + 0.05 * tilt : 0, 300 + 400 * tilt);
+      if (tilt > 0.55 && Math.random() < dt * 3) tone('sine', 300 + 200 * tilt, 260, 0.1, 0.04);
+    } else if (kiss.stage === 'fail') {
+      kiss.endT += dt; setRoar(0);
+      if (kiss.result !== 'slow') { const target = Math.sign(kiss.b.a || 1) * 50 * D; kiss.b.w += ((target - kiss.b.a) * 30 - kiss.b.w * 4) * dt; kiss.b.a += kiss.b.w * dt; }
+    } else if (kiss.stage === 'spin' || kiss.stage === 'done') {
+      setRoar(0);
+      kiss.b.a += (0 - kiss.b.a) * Math.min(1, dt * 6);
+      kiss.spin += dt * TAU / 4.6;
+      if (kiss.stage === 'spin' && kiss.spin >= TAU) finishSpin();
     }
+    updateKiss();
   }
-  function face(x, y, r, tx, ty, blush) {
+  function face(x, y, r, tx, ty, blush, mood = 'ok') {
     // 小臉：眼睛看著 (tx, ty) 那個方向
     const a = Math.atan2(ty - y, tx - x), ex = Math.cos(a) * r * 0.32, ey = Math.sin(a) * r * 0.32 * 0.8;
-    ctx.fillStyle = '#1b2530';
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(x + ex + Math.sin(a) * s * r * 0.24, y + ey - Math.cos(a) * s * r * 0.2 - r * 0.08, Math.max(1.3, r * 0.1), 0, 7); ctx.fill(); }
-    ctx.strokeStyle = '#1b2530'; ctx.lineWidth = Math.max(1, r * 0.07); ctx.beginPath(); ctx.arc(x + ex * 1.25, y + ey * 1.25 + r * 0.14, r * 0.16, 0.2, Math.PI - 0.2); ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle = '#1b2530'; ctx.lineWidth = Math.max(1, r * 0.07); ctx.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      const cx = x + ex + Math.sin(a) * s * r * 0.24, cy = y + ey - Math.cos(a) * s * r * 0.2 - r * 0.08, k = Math.max(1.3, r * 0.1);
+      if (mood === 'dizzy') { ctx.beginPath(); ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k); ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(cx, cy, k, 0, 7); ctx.fill(); }
+    }
+    ctx.beginPath();
+    if (mood === 'dizzy') ctx.ellipse(x + ex * 1.25, y + ey * 1.25 + r * 0.2, r * 0.12, r * 0.09, 0, 0, 7);
+    else if (mood === 'worry') { ctx.moveTo(x + ex * 1.25 - r * 0.14, y + ey * 1.25 + r * 0.24); ctx.lineTo(x + ex * 1.25 + r * 0.14, y + ey * 1.25 + r * 0.2); }
+    else ctx.arc(x + ex * 1.25, y + ey * 1.25 + r * 0.14, r * 0.16, 0.2, Math.PI - 0.2);
+    ctx.stroke();
     if (blush) { ctx.fillStyle = 'rgba(255,120,150,.45)'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + ex + Math.sin(a) * s * r * 0.42, y + ey + r * 0.12, r * 0.13, r * 0.08, 0, 0, 7); ctx.fill(); } }
   }
-  function drawBody(id, which, x, y, r, tx, ty) {
+  function drawBody(id, which, x, y, r, tx, ty, mood = 'ok') {
     if (id === 'earth' && which === 'big') {
       ball(x, y, r, '#bfe6ff', '#1e5fb8', 'rgba(90,160,255,.25)');
       ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
       ctx.fillStyle = '#4fae5b';
       for (let i = 0; i < 4; i++) { const cx = x + (((time * 22 + i * 60) % 240) - 120) * (r / 60); ctx.beginPath(); ctx.ellipse(cx, y + (i % 2 ? -0.3 : 0.25) * r, r * 0.28, r * 0.2, 0.4, 0, 7); ctx.fill(); }
       ctx.restore();
-    } else if (id === 'earth') { ball(x, y, r, '#f3f3f3', '#8f9096'); face(x, y, r, tx, ty, false); }
-    else if (which === 'big') {
+      if (mood !== 'ok') face(x, y, r * 0.8, tx, ty, false, mood);
+    } else if (id === 'earth') { ball(x, y, r, '#f3f3f3', '#8f9096'); face(x, y, r, tx, ty, false, mood); }
+    else if (id === 'jupiter' && which === 'big') {
+      ball(x, y, r, '#fffbe0', '#ffa412', 'rgba(255,190,60,.4)');
+      face(x, y, r, tx, ty, true, mood);
+    } else if (id === 'jupiter') {
+      ball(x, y, r, '#ffe9c9', '#c4844c');
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
+      ctx.fillStyle = 'rgba(150,80,40,.45)'; for (const k of [-0.45, 0.05, 0.5]) ctx.fillRect(x - r, y + k * r, r * 2, r * 0.18);
+      ctx.fillStyle = 'rgba(200,70,50,.75)'; ctx.beginPath(); ctx.ellipse(x + r * 0.3, y + r * 0.3, r * 0.2, r * 0.12, 0, 0, 7); ctx.fill();
+      ctx.restore();
+      face(x, y, r, tx, ty, false, mood);
+    } else if (which === 'big') {
       ball(x, y, r, '#f6e2cf', '#a36b4c', 'rgba(255,200,170,.2)');
       // 大愛心在背對卡戎的那一面
       const a = Math.atan2(ty - y, tx - x), hx = x - Math.cos(a) * r * 0.42, hy = y - Math.sin(a) * r * 0.3 + r * 0.1, hs = r * 0.32;
       ctx.fillStyle = 'rgba(255,250,240,.8)'; ctx.beginPath(); ctx.moveTo(hx, hy + hs * 0.9);
       ctx.bezierCurveTo(hx - hs * 1.4, hy - hs * 0.2, hx - hs * 0.6, hy - hs * 1.2, hx, hy - hs * 0.4);
       ctx.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.2, hx + hs * 1.4, hy - hs * 0.2, hx, hy + hs * 0.9); ctx.fill();
-      face(x, y, r, tx, ty, true);
-    } else { ball(x, y, r, '#e4e1de', '#7d7572'); ctx.fillStyle = 'rgba(120,60,50,.5)'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.7, r * 0.5, r * 0.22, 0, 0, 7); ctx.fill(); face(x, y, r, tx, ty, true); }
+      face(x, y, r, tx, ty, true, mood);
+    } else { ball(x, y, r, '#e4e1de', '#7d7572'); ctx.fillStyle = 'rgba(120,60,50,.5)'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.7, r * 0.5, r * 0.22, 0, 0, 7); ctx.fill(); face(x, y, r, tx, ty, true, mood); }
   }
   function drawKiss() {
     space('#1a1236');
-    const id = kiss.level, lv = LV[id], bx = bigX() + lv.bary, P = PAIR[id];
-    if (kiss.stage === 'balance') {
-      const a = kiss.a, c = Math.cos(a), s = Math.sin(a), pin = kiss.pin, rot = (x) => [pin + (x - pin) * c, (x - pin) * s];
-      const [x1, y1] = rot(bigX()), [x2, y2] = rot(-bigX()), bal = isBalanced();
+    const id = kiss.level, lv = LV[id], bx = baryX(), P = PAIR[id], st = kiss.stage;
+    if (st === 'ready' || st === 'swing' || st === 'fail') {
+      const a = kiss.b.a, c = Math.cos(a), s = Math.sin(a), pin = kiss.pin, rot = (x) => [pin + (x - pin) * c, (x - pin) * s];
+      const [x1, y1] = rot(bigX()), [x2, y2] = rot(-bigX()), u = uNow(), ok = Math.abs(u) <= 1;
+      const mood = st === 'fail' && kiss.result !== 'slow' ? 'dizzy' : Math.abs(a) > M.TIP_FAIL * 0.5 ? 'worry' : 'ok';
       // 吊線
-      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(pin, -240); ctx.lineTo(pin, 0); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(pin, -262); ctx.lineTo(pin, 0); ctx.stroke();
+      // 放手以前：兩個支架撐著
+      if (st === 'ready') {
+        for (const [x, y, r] of [[x1, y1, lv.bigR], [x2, y2, lv.smallR]]) { ctx.fillStyle = '#4a5468'; ctx.fillRect(x - 6, y + r, 12, 220 - y - r); ctx.fillStyle = '#6b7890'; ctx.fillRect(x - 16, y + r - 3, 32, 6); }
+        label(T('✋ 支架先撐著', '✋ Held up for now'), (x1 + x2) / 2, 150, { size: 12.5, color: '#c6d3e0' });
+      }
       // 「看不見的引力」棒子
-      ctx.strokeStyle = bal ? 'rgba(140,255,170,.8)' : 'rgba(200,190,255,.55)'; ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
+      ctx.strokeStyle = ok && st === 'swing' ? 'rgba(140,255,170,.8)' : 'rgba(200,190,255,.55)'; ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
-      drawBody(id, 'big', x1, y1, lv.bigR, x2, y2);
-      drawBody(id, 'small', x2, y2, lv.smallR, x1, y1);
-      // 真的平衡點的提示（平衡時才出現）
-      if (bal && kiss.hold > 0.3) { const [qx, qy] = rot(bx); ctx.strokeStyle = 'rgba(140,255,170,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(qx, qy, 16 + Math.sin(time * 5) * 3, 0, 7); ctx.stroke(); }
+      drawBody(id, 'big', x1, y1, lv.bigR, x2, y2, mood);
+      drawBody(id, 'small', x2, y2, lv.smallR, x1, y1, mood);
+      // 抓住的進度
+      if (st === 'swing' && kiss.hold > 0) { ctx.strokeStyle = '#79f29a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pin, 0, 17, -Math.PI / 2, -Math.PI / 2 + TAU * kiss.hold / M.HOLD); ctx.stroke(); }
+      // 示範：平衡點的位置
+      if (kiss.demo || (st === 'fail' && kiss.endT > 0.6)) { const [qx, qy] = rot(bx); ctx.strokeStyle = 'rgba(140,255,170,.75)'; ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(qx, qy, 12 + Math.sin(time * 5) * 2, 0, 7); ctx.stroke(); ctx.setLineDash([]); label(T('平衡點', 'Balance point'), qx, qy + 26, { size: 12, color: '#9ff7b5' }); }
       // 吊環
-      ctx.strokeStyle = bal ? '#79f29a' : '#fff'; ctx.lineWidth = 3.4; ctx.fillStyle = bal ? 'rgba(121,242,154,.3)' : 'rgba(255,255,255,.18)';
+      ctx.strokeStyle = ok && st === 'swing' ? '#79f29a' : '#fff'; ctx.lineWidth = 3.4; ctx.fillStyle = ok && st === 'swing' ? 'rgba(121,242,154,.3)' : 'rgba(255,255,255,.18)';
       ctx.beginPath(); ctx.arc(pin, 0, 9, 0, 7); ctx.fill(); ctx.stroke();
-      if (!kiss.trail.length && !pairs.includes(id) && Math.abs(kiss.pin) < 1) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', pin + 14, 44 + t * 12); ctx.globalAlpha = 1; }
+      if (st === 'ready' && !kiss.demo && !beamBest[id] && Math.abs(kiss.pin) < 1) { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '38px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', pin + 14, 44 + t * 12); ctx.globalAlpha = 1; }
+      if (st === 'swing' && !kiss.demo && Math.abs(a) > 5 * D) { const d = Math.sign(a), ax = pin + d * 50; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(time * 8); ctx.fillStyle = ctx.strokeStyle = '#ffa04d'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pin + d * 16, 36); ctx.lineTo(ax, 36); ctx.stroke(); arrowHead(ax, 36, d > 0 ? 0 : Math.PI, 11); ctx.globalAlpha = 1; }
+      drawParts();
       label(L(P.big), x1, y1 + lv.bigR + 18, { size: 14, color: '#fff3d6' });
       label(L(P.small), x2, y2 + lv.smallR + 18, { size: 14, color: '#fff3d6' });
-      label(bal ? T('平衡了！', 'Balanced!') : off() > 0 ? T(`${L(P.big)}那邊往下掉了`, `${L(P.big)} side drops`) : T(`${L(P.small)}那邊往下掉了`, `${L(P.small)} side drops`), pin, -196, { size: 15, color: bal ? '#9ff7b5' : '#ffd0a0' });
-      label(L(P.scale), 0, 182, { size: 12, color: '#c6d3e0' });
+      if (st !== 'fail') label(L(P.scale), 0, 214, { size: 12, color: '#c6d3e0' });
+      kissHud(a, ok, P);
     } else {
       const rel1 = -lv.bary, rel2 = lv.L - lv.bary, th = kiss.spin, c = Math.cos(th), s = Math.sin(th) * 0.42;
-      // 兩顆星的軌道
       ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]);
       for (const r of [lv.bary, rel2]) { ctx.beginPath(); ctx.ellipse(bx, 0, r, r * 0.42, 0, 0, 7); ctx.stroke(); }
       ctx.setLineDash([]);
       const p1 = [bx + c * rel1, s * rel1], p2 = [bx + c * rel2, s * rel2];
       const draw1 = () => drawBody(id, 'big', p1[0], p1[1], lv.bigR, p2[0], p2[1]), draw2 = () => drawBody(id, 'small', p2[0], p2[1], lv.smallR, p1[0], p1[1]);
-      // 平衡點
-      const mark = () => { ctx.fillStyle = kiss.ok ? '#79f29a' : '#fff'; ctx.beginPath(); ctx.arc(bx, 0, 4.5, 0, 7); ctx.fill(); };
+      const mark = () => { ctx.fillStyle = '#79f29a'; ctx.beginPath(); ctx.arc(bx, 0, 4.5, 0, 7); ctx.fill(); };
       if (Math.sin(th) < 0) { draw2(); mark(); draw1(); } else { draw1(); mark(); draw2(); }
-      if (!kiss.ok && kiss.trail.length) {
-        ctx.strokeStyle = 'rgba(255,110,110,.85)'; ctx.lineWidth = 2.5; ctx.beginPath(); kiss.trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
-        const [lx, ly] = kiss.trail[kiss.trail.length - 1]; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(lx, ly, 8, 0, 7); ctx.stroke();
-        label(T('你的吊環在畫圈圈……', 'Your ring is going round in circles…'), bx, -lv.L * 0.42 - 34, { size: 14, color: '#ffb0b0' });
-      }
-      if (kiss.ok) {
-        if (id === 'pluto') for (let i = 0; i < 3; i++) { const f = (time * 0.5 + i / 3) % 1, mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - f * 60; ctx.globalAlpha = 1 - f; ctx.font = `${14 + f * 8}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('💗', mx + Math.sin(f * 6 + i) * 10, my); ctx.globalAlpha = 1; }
-      }
+      if (id === 'pluto') for (let i = 0; i < 3; i++) { const f = (time * 0.5 + i / 3) % 1, mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - f * 60; ctx.globalAlpha = 1 - f; ctx.font = `${14 + f * 8}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('💗', mx + Math.sin(f * 6 + i) * 10, my); ctx.globalAlpha = 1; }
+      drawParts();
       label(L(P.big), p1[0], p1[1] + lv.bigR + 16, { size: 13, color: '#fff3d6' });
       label(L(P.small), p2[0], p2[1] + lv.smallR + 16, { size: 13, color: '#fff3d6' });
-      if (kiss.ok) drawInset(id, lv, bx, th);
+      drawInset(id, lv, bx, th);
     }
   }
-
+  /** 畫面上方：水平儀、狀態、倒數 */
+  function kissHud(a, ok, P) {
+    const st = kiss.stage; if (st !== 'ready' && st !== 'swing') return;
+    screen();
+    const w = clamp(cw - 130, 180, 320), x0 = (cw - w) / 2, top = 10;
+    ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(x0 - 10, top, w + 20, st === 'swing' ? 58 : 34, 12); ctx.fill();
+    if (st === 'ready') { hud(kiss.demo ? T('👀 隊長示範中', '👀 Captain’s demo') : T('拖白色吊環，再按「放手」', 'Drag the white ring, then “Let go”'), cw / 2, top + 17, { size: 14, color: '#fff3d6' }); world(); return; }
+    const level = ok && Math.abs(a) < M.LEVEL_OK;
+    hud(level ? T('穩住……', 'Hold it…') : a < 0 ? T(`${L(P.big)}那邊往下掉！`, `${L(P.big)} side drops!`) : T(`${L(P.small)}那邊往下掉！`, `${L(P.small)} side drops!`), x0 + 2, top + 15, { size: 14, align: 'left', color: level ? '#9ff7b5' : '#ffd0a0' });
+    hud(`⏱ ${Math.max(0, Math.ceil(M.TIME_LIMIT - kiss.t))}`, x0 + w - 2, top + 15, { size: 14, align: 'right', color: kiss.t > M.TIME_LIMIT - 5 ? '#ffb0b0' : '#dfe7ef' });
+    const my = top + 41, mw = w - 40, mx0 = x0 + 20, lvl = clamp(a / M.TIP_FAIL, -1, 1);
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(mx0, my - 7, mw, 14);
+    ctx.fillStyle = 'rgba(110,240,150,.4)'; ctx.fillRect(mx0 + mw / 2 - mw * 0.05, my - 7, mw * 0.1, 14);
+    ctx.fillStyle = 'rgba(255,100,80,.55)'; ctx.fillRect(mx0, my - 7, mw * 0.06, 14); ctx.fillRect(mx0 + mw * 0.94, my - 7, mw * 0.06, 14);
+    ctx.fillStyle = Math.abs(lvl) > 0.6 ? '#ff8a5a' : '#8ff0ff'; ctx.beginPath(); ctx.arc(mx0 + mw / 2 + lvl * mw * 0.47, my, 7.5, 0, 7); ctx.fill();
+    hud(L(P.big), mx0 - 4, my, { size: 11, align: 'right', color: '#c6d3e0', weight: 700 });
+    world();
+  }
   /** 放大鏡：從正上方放大看大的那顆怎麼繞著平衡點轉。 */
   function drawInset(id, lv, bx, th) {
     screen();
@@ -570,195 +874,185 @@
     ctx.strokeStyle = '#79f29a'; ctx.lineWidth = 3 / z; ctx.beginPath(); ctx.moveTo(bx - 9 / z, 0); ctx.lineTo(bx + 9 / z, 0); ctx.moveTo(bx, -9 / z); ctx.lineTo(bx, 9 / z); ctx.stroke();
     ctx.restore(); screen();
     ctx.strokeStyle = '#79f29a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, Rs, 0, 7); ctx.stroke();
-    ctx.font = "800 12.5px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const t1 = T('🔍 放大看：＋是平衡點', '🔍 Zoom: + is the balance point');
-    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(8,20,36,.9)'; ctx.strokeText(t1, Math.max(cx, ctx.measureText(t1).width / 2 + 8), cy + Rs + 12); ctx.fillStyle = '#9ff7b5'; ctx.fillText(t1, Math.max(cx, ctx.measureText(t1).width / 2 + 8), cy + Rs + 12);
+    ctx.font = "800 12.5px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif";
+    hud(t1, Math.max(cx, ctx.measureText(t1).width / 2 + 8), cy + Rs + 12, { size: 12.5, color: '#9ff7b5' });
     world();
-  }
-  // ---------- 圖表：預測表（快還是慢） ----------
-  function drawChart() {
-    const cv = $('#chart'); if (!cv) return;
-    const r = cv.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height), d = Math.min(2, window.devicePixelRatio || 1);
-    if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
-    const padL = 6, padR = 6, top = 8, bot = 18, X = (t) => padL + ((t - M.OLD) / (M.SEARCH - M.OLD)) * (w - padL - padR), Y = (v) => top + (1 - (clamp(v, -1.3, 1.3) + 1.3) / 2.6) * (h - top - bot);
-    g.fillStyle = 'rgba(255,255,255,.04)'; g.fillRect(X(M.OLD), top, X(M.FOUND) - X(M.OLD), h - top - bot);
-    g.fillStyle = 'rgba(121,242,154,.07)'; g.fillRect(padL, top, w - padL - padR, Y(0) - top);
-    g.fillStyle = 'rgba(255,110,110,.07)'; g.fillRect(padL, Y(0), w - padL - padR, h - bot - Y(0));
-    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, Y(0)); g.lineTo(w - padR, Y(0)); g.stroke();
-    g.font = '600 11px system-ui, sans-serif'; g.textBaseline = 'middle';
-    g.fillStyle = '#9ff7b5'; g.textAlign = 'left'; g.fillText(T('▲ 比預測快', '▲ faster than timetable'), padL + 4, top + 7);
-    g.fillStyle = '#ffb0b0'; g.fillText(T('▼ 比預測慢', '▼ slower than timetable'), padL + 4, h - bot - 7);
-    g.fillStyle = '#a9bacb'; g.textAlign = 'center';
-    for (const t of [1700, 1750, 1781, 1821, 1846]) { g.fillText(String(t), clamp(X(t), 16, w - 16), h - 7); g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), h - bot); g.stroke(); }
-    const shownTo = pen.stage === 'intro' ? M.OLD - 1 : pen.stage === 'watch' ? pen.year : M.SEARCH;
-    M.OBS_YEARS.forEach((t, i) => {
-      if (t > shownTo) return;
-      const old = t < M.FOUND, x = X(t), y = Y(M.OBSERVED[i]);
-      g.beginPath(); g.arc(x, y, 3.2, 0, 7);
-      if (old) { g.strokeStyle = '#ff9f9f'; g.lineWidth = 1.5; g.stroke(); } else { g.fillStyle = '#ff6b6b'; g.fill(); }
-    });
-    if (pen.res && (pen.stage === 'calc' || pen.stage === 'result')) {
-      const to = pen.stage === 'calc' ? pen.year : M.SEARCH;
-      g.strokeStyle = '#ffd35a'; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath();
-      let first = true;
-      for (let t = M.OLD; t <= to; t += 1) { const v = kidSpeed(t); if (first) { g.moveTo(X(t), Y(v)); first = false; } else g.lineTo(X(t), Y(v)); }
-      g.stroke();
-    }
-    if (pen.stage === 'watch' || pen.stage === 'calc') { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(pen.year), top); g.lineTo(X(pen.year), h - bot); g.stroke(); }
   }
 
   // ---------- 版面 ----------
   function penTalk() {
-    const s = pen.scope;
-    switch (pen.stage) {
-      case 'intro': return T('1781 年，音樂家<b>赫歇爾</b>發現了天王星。天文學家用太陽的引力替它排了一張「時刻表」，算它每一年應該走到哪裡。按<b>「觀測」</b>，看看天王星有沒有乖乖照著走！', 'In 1781 the musician <b>William Herschel</b> discovered Uranus. Astronomers used the Sun’s pull to make a “timetable” of where it should be each year. Press <b>“Observe”</b> to see whether Uranus keeps to it!');
-      case 'watch': return pen.year < M.FOUND ? T('這些是更早的<b>舊紀錄</b>：天王星被發現以前，有人看過它、卻把它當成星星記下來。', 'These are <b>old records</b>: before Uranus was discovered, people saw it and wrote it down as a star.') : pen.year < M.CATCH_UP ? T('看！天王星<b>跑得比預測快</b>，好像有東西在前面<b>拉</b>它……', 'Look! Uranus is <b>running ahead of the timetable</b>, as if something in front were <b>pulling</b> it…') : T('過了 1821 年，它又<b>變慢</b>了，好像被往後拉！', 'After 1821 it <b>slows down</b>, as if it were being pulled back!');
-      case 'guess': return pen.tries ? T('換個地方再算一次！把<b>「？」</b>拖到新的位置，或用下面的按鈕慢慢挪。', 'Try another spot! Drag the <b>“?”</b> somewhere new, or nudge it with the buttons below.') : T('天王星<b>先變快、再變慢</b>，像是外面有一顆<b>看不見的行星</b>：天王星追上它以前被往前拉，超過它以後被往後拉。把<b>「？」拖到</b>你覺得它在的地方，再按<b>「用筆算算看」</b>。', 'Uranus <b>sped up, then slowed down</b>. Maybe an <b>unseen planet</b> lies outside it: pulling Uranus forward while Uranus catches up, and back once it has passed. <b>Drag the “?”</b> to where you think it is, then press <b>“Work it out”</b>.');
-      case 'calc': return T('算算看：神祕行星在天王星<b>前面</b>時把它<b>往前拉</b>（綠色），被超過以後<b>往後拉</b>（紅色）。金色的線就是算出來的快慢。', 'Working it out: when the mystery planet is <b>ahead</b> of Uranus it pulls it <b>forward</b> (green); once passed, it pulls it <b>back</b> (red). The gold line is the result.');
-      case 'result': {
-        if (pen.res.match >= M.PASS) return T(`<b>金色的線和紅點對上了！</b>勒維耶在 1846 年也是這樣用紙和筆算的。而且要符合，這顆行星大約要有 <b>${Math.round(pen.res.earths)} 個地球</b>那麼重。快把望遠鏡對準這裡！`, `<b>The gold line matches the red dots!</b> Le Verrier did this with paper and pen in 1846. To fit, this planet must weigh about <b>${Math.round(pen.res.earths)} Earths</b>. Point the telescope here!`);
-        const h = pen.hint?.id;
-        if (h === 'ahead') return T('金色的線<b>太早</b>轉彎了：天王星太早追上你的行星。把「？」順著箭頭<b>往前挪</b>（行星走的方向）。', 'The gold line turns <b>too early</b>: Uranus catches your planet too soon. Move the “?” <b>forward</b> along the arrow (the way the planets go).');
-        if (h === 'back') return T('金色的線<b>太晚</b>轉彎了：天王星太晚追上你的行星。把「？」順著箭頭<b>往後挪</b>。', 'The gold line turns <b>too late</b>: Uranus catches your planet too late. Move the “?” <b>back</b> along the arrow.');
-        if (h === 'farther') return T('轉彎的時間差不多了！可是形狀太尖，試試把它放<b>遠一點</b>（記得轉彎的時間也會跟著變）。', 'The timing is nearly right! But the shape is too sharp. Try putting it <b>farther out</b> (the timing will shift a little too).');
-        return T('轉彎的時間差不多了！可是形狀太平，試試把它放<b>近一點</b>（記得轉彎的時間也會跟著變）。', 'The timing is nearly right! But the shape is too flat. Try putting it <b>closer in</b> (the timing will shift a little too).');
-      }
-      case 'scope':
-        if (s.stage === 'confirm') return T('你點了一顆小點……等一下，看看<b>第二天晚上</b>它在哪裡！', 'You picked a dot… wait, let’s see where it is <b>the next night</b>!');
-        if (s.note === 'onmap') return T('這顆在<b>星圖上有</b>，是一直待在那裡的星星。找星圖上<b>沒有</b>的那一顆！', 'This one is <b>on the star chart</b>, so it’s a star that never moves. Find the one that is <b>not</b> on the chart!');
-        if (s.note === 'star') return T('嗯……光看分不出來，每一顆都像星星。<b>伽利略</b>當年就是這樣把海王星當成星星了！打開<b>星圖</b>對照看看。', 'Hmm… you can’t tell just by looking; they all look like stars. That’s how <b>Galileo</b> mistook Neptune for a star! Open the <b>star chart</b> to compare.');
-        return T('望遠鏡對準你算的方向了。這些小點裡，有一顆<b>不是星星</b>。加勒和達雷斯特是<b>對照星圖</b>找到的；你也可以<b>比較兩個晚上</b>，看哪一顆會動。', 'The telescope is pointing where you worked out. One of these dots is <b>not a star</b>. Galle and d’Arrest found it by <b>checking a star chart</b>; you can also <b>compare two nights</b> to see which one moves.');
-      case 'found': return T(`<b>找到了！</b>它第二天晚上換了位置，所以是行星，不是星星——這就是<b>海王星</b>！你算的方向差 ${M.missDeg(pen.angle).toFixed(1)} 度，勒維耶當年大約差 1 度。`, `<b>Found it!</b> It moved by the next night, so it is a planet, not a star: <b>Neptune</b>! Your direction was ${M.missDeg(pen.angle).toFixed(1)}° off; Le Verrier was about 1° off.`);
+    const lv = lvNow(), s = tg.s, st = tg.stage, sc = tg.scope;
+    if (st === 'ready') return L(READY[lv.id]) + ((tg.fails[tg.lv] || 0) >= 2 ? T(' 黃色的<b>✏️ 勒維耶的記號</b>會告訴你真的行星在哪。', ' The yellow <b>✏️ Le Verrier’s mark</b> shows where the real planet is.') : '');
+    if (st === 'fly') {
+      if (tg.demo) return T('看隊長示範：行星就放在<b>勒維耶算出來的地方</b>，然後<b>放手</b>讓它自己繞太陽。天王星追上它以前被往前拉，超過以後被往後拉。', 'Watch the Captain: the planet sits <b>where Le Verrier worked out</b>, then <b>lets go</b> so it orbits by itself. Uranus is pulled forward until it catches up, then pulled back once it has passed.');
+      if (M.inGap(lv, s.t)) return T('☁️ <b>雲來了</b>，這幾年沒有紀錄！照剛才的感覺繼續拉，雲散了就會對答案。', '☁️ <b>Clouds!</b> No records for these years. Keep pulling the way you were; when the clouds clear we check the answer.');
+      const danger = s.dev / lv.fail, h = showHint() ? hintDir() : 'think';
+      const how = { fwd: T('把行星<b>往前</b>拖（跟著橘色箭頭）。', 'Drag your planet <b>forward</b> (follow the orange arrow).'), back: T('把行星<b>往後</b>拖（跟著橘色箭頭）。', 'Drag your planet <b>back</b> (follow the orange arrow).'), in: T('把行星拖<b>近一點</b>（往太陽）！', 'Drag your planet <b>closer</b> (towards the Sun)!'), out: T('把行星拖<b>遠一點</b>！', 'Drag your planet <b>farther out</b>!'), think: T('想想看：在前面會往前拉、在後面會往後拉，<b>越近越大力</b>。', 'Think: ahead pulls forward, behind pulls back, and <b>closer pulls harder</b>.') }[h] || '';
+      if (danger > 0.35) return T('天王星<b>跑太快</b>了，拉太大力！', 'Uranus is <b>running too fast</b>: you’re tugging too hard! ') + how;
+      if (danger < -0.35) return T('天王星<b>落後</b>了，拉力不夠！', 'Uranus is <b>falling behind</b>: not enough pull! ') + how;
+      if (s.pullNow > 0.15) return T('很好！你在天王星<b>前面</b>，把它<b>往前拉</b>（綠色），它就比時刻表快。', 'Good! You are <b>ahead</b> of Uranus, pulling it <b>forward</b> (green), so it runs ahead of the timetable.');
+      if (s.pullNow < -0.15) return T('天王星超過你了！現在你在它<b>後面</b>，把它<b>往後拉</b>（紅色），它就變慢。', 'Uranus has passed you! Now you are <b>behind</b> it, pulling it <b>back</b> (red), so it slows down.');
+      return T('天王星在綠色觀測區裡。<b>放手</b>的話，行星會自己繞太陽喔。', 'Uranus is in the green zone. If you <b>let go</b>, your planet orbits the Sun by itself.');
     }
+    if (st === 'aim') return T('<b>算好了！</b>你的行星最後停在哪裡，就是要找的方向。把望遠鏡轉過去……', '<b>Worked out!</b> Wherever your planet ended up is where to look. Swinging the telescope round…');
+    if (st === 'win') return tg.demo ? T('看到了嗎？行星放對地方以後，<b>放手讓它自己繞</b>，天王星就乖乖走在紅點上。<b>換你試試看！</b>', 'See? Once the planet is in the right place, <b>let it orbit by itself</b> and Uranus follows the red dots. <b>Your turn!</b>') : L(CLEAR[lv.id]);
+    if (st === 'fail') return `${L(FAIL[tg.result])} ${L(FIX[tg.result])}${freshCard === 'galileo' ? T(' 伽利略也曾經把海王星當成星星——你拿到一張<b>卡片</b>！', ' Galileo once mistook Neptune for a star too. You got a <b>card</b>!') : ''}`;
+    if (st === 'scope') {
+      if (sc.stage === 'confirm') return T('你點了一顆小點……等一下，看看<b>第二天晚上</b>它在哪裡！', 'You picked a dot… wait, let’s see where it is <b>the next night</b>!');
+      if (sc.note === 'onmap') return T('這顆在<b>星圖上有</b>，是一直待在那裡的星星。找星圖上<b>沒有</b>的那一顆！<b>點錯會浪費時間</b>喔。', 'This one is <b>on the star chart</b>, so it’s a star that never moves. Find the one that is <b>not</b> on the chart! <b>Wrong taps waste time</b>.');
+      if (sc.note === 'star') return T('嗯……光看分不出來，每一顆都像星星。<b>伽利略</b>當年就是這樣把海王星當成星星了！打開<b>星圖</b>對照看看。', 'Hmm… you can’t tell just by looking; they all look like stars. That’s how <b>Galileo</b> mistook Neptune for a star! Open the <b>star chart</b> to compare.');
+      return T('望遠鏡對準你的行星的方向了。這些小點裡，有一顆<b>不是星星</b>。<b>天亮以前</b>找到它！加勒和達雷斯特是<b>對照星圖</b>找到的；也可以<b>比較兩個晚上</b>，看哪一顆會動。', 'The telescope points where your planet is. One of these dots is <b>not a star</b>. Find it <b>before dawn</b>! Galle and d’Arrest found it by <b>checking a star chart</b>; you can also <b>compare two nights</b> to see which one moves.');
+    }
+    if (st === 'found') return T(`<b>找到了！</b>它第二天晚上換了位置，所以是行星，不是星星——這就是<b>海王星</b>！你的方向差 ${tg.scope.miss.toFixed(0)} 度，勒維耶當年大約差 1 度。`, `<b>Found it!</b> It moved by the next night, so it is a planet, not a star: <b>Neptune</b>! Your direction was ${tg.scope.miss.toFixed(0)}° off; Le Verrier was about 1° off.`);
     return '';
   }
   function kissTalk() {
-    const P = PAIR[kiss.level], id = kiss.level;
-    if (kiss.stage === 'done') return P.where[lang];
-    if (kiss.stage === 'spin') return kiss.ok ? T('轉起來了！吊環一動也不動，因為兩顆星真的就是繞著這一點轉。', 'Round they go! The ring stays perfectly still, because this really is the point both of them circle.') : T('看吊環……它跟著轉、一直在畫圈圈！', 'Watch the ring… it is swinging round in circles!');
-    if (kiss.note === 'wobble') return T('吊環在<b>畫圈圈</b>，表示它<b>不是</b>真正的平衡點：兩顆星其實是繞著另一個點轉。再把吊環挪一挪，讓它們不會歪！', 'The ring went <b>round in circles</b>, so it is <b>not</b> the real balance point: the two of them really circle another spot. Move the ring until they stay level!');
-    if (isBalanced()) return T('<b>平衡了！</b>不會往哪一邊倒。按<b>「轉起來」</b>，看看它們怎麼繞。', '<b>Balanced!</b> It doesn’t tip either way. Press <b>“Spin them”</b> to see how they circle.');
-    if (id === 'pluto' && !kiss.trail.length && Math.abs(kiss.pin) < 1) return T('冥王星比月亮還小，它的衛星<b>卡戎</b>卻有它一半那麼大。冥王星只比卡戎重大約 8 倍，平衡點會在哪裡？<b>拖動吊環</b>找找看！', 'Pluto is smaller than our Moon, yet its moon <b>Charon</b> is about half its size. Pluto is only about 8 times heavier than Charon. Where will the balance point be? <b>Drag the ring</b> to find it!');
-    if (!kiss.trail.length && Math.abs(kiss.pin) < 1) return T('兩顆星互相拉著轉的時候，是一起繞著中間一個<b>平衡點</b>轉。把它們用線吊起來，<b>拖動白色的吊環</b>，找出不會歪的那一點！', 'When two worlds pull on each other, they circle together around a <b>balance point</b> between them. Hang them from a string and <b>drag the white ring</b> to find the spot where they stay level!');
-    return off() > 0 ? T(`<b>${L(P.big)}</b>比較重，那邊往下掉了！把吊環往<b>${L(P.big)}</b>那邊挪一點。`, `<b>${L(P.big)}</b> is heavier, so that side drops! Move the ring towards <b>${L(P.big)}</b>.`) : T(`<b>${L(P.small)}</b>那邊往下掉了！把吊環往<b>${L(P.small)}</b>那邊挪回來一點。`, `The <b>${L(P.small)}</b> side drops! Move the ring back towards <b>${L(P.small)}</b>.`);
+    const P = PAIR[kiss.level], st = kiss.stage;
+    if (st === 'ready') return kiss.demo ? T('看隊長示範：重的那顆離平衡點<b>比較近</b>，所以吊環要放在<b>很靠近重的那顆</b>的地方，再放手。', 'Watch the Captain: the heavier one is <b>closer</b> to the balance point, so the ring goes <b>very near the heavy one</b>. Then let go.') : L(P.ready);
+    if (st === 'swing') {
+      if (kiss.demo) return T('放手了！吊環剛好在平衡點，棒子<b>一動也不動</b>。', 'Let go! The ring is right on the balance point, so the bar <b>stays perfectly still</b>.');
+      if (Math.abs(uNow()) <= 1 && Math.abs(kiss.b.a) < M.LEVEL_OK) return T('<b>就是這裡！</b>穩住、別動……', '<b>Right there!</b> Hold still…');
+      return kiss.b.a < 0 ? T(`<b>${L(P.big)}</b>那邊往下掉了！把吊環往<b>${L(P.big)}</b>那邊挪（跟著橘色箭頭）。`, `The <b>${L(P.big)}</b> side is dropping! Move the ring towards <b>${L(P.big)}</b> (follow the orange arrow).`) : T(`<b>${L(P.small)}</b>那邊往下掉了！把吊環往<b>${L(P.small)}</b>那邊挪回來一點。`, `The <b>${L(P.small)}</b> side is dropping! Move the ring back towards <b>${L(P.small)}</b>.`);
+    }
+    if (st === 'fail') return `${fill(L(BEAM_FAIL[kiss.result]), P)} ${fill(L(BEAM_FIX[kiss.result]), P)}`;
+    if (st === 'spin') return T('轉起來了！吊環一動也不動，因為兩顆星真的就是繞著這一點轉。', 'Round they go! The ring stays perfectly still, because this really is the point both of them circle.');
+    return L(P.where);
   }
   function dexCards() {
     return `<div class="dex"><h3>${T('筆尖探案卡', 'Pen-and-paper case cards')}<span>${cards.length} / ${CARDS.length}</span></h3>
-      <div class="row five">${CARDS.map((c) => `<button type="button" data-card="${c.id}" class="${cards.includes(c.id) ? 'got' : 'locked'}${freshCard === c.id ? ' fresh' : ''}${openCard === c.id ? ' on' : ''}" ${cards.includes(c.id) ? '' : 'disabled'} aria-label="${cards.includes(c.id) ? L(c.name) : T('還沒收集', 'Not collected yet')}"><span class="big">${cards.includes(c.id) ? c.ico : '❔'}</span><small>${c.year}</small><span>${cards.includes(c.id) ? L(c.name) : '？'}</span></button>`).join('')}</div>
-      ${openCard && cards.includes(openCard) ? `<p class="card" style="margin-top:8px"><b>${card(openCard).ico} ${card(openCard).year}｜${L(card(openCard).name)}</b><br>${L(card(openCard).text)}</p>` : `<p class="dex-hint">${T('收集到的卡片可以點開來看。', 'Tap a collected card to read it.')}</p>`}</div>`;
+      <div class="row five">${CARDS.map((c) => { const got = cards.includes(c.id); return `<button type="button" data-card="${c.id}" class="${got ? 'got' : 'locked'}${freshCard === c.id ? ' fresh' : ''}${openCard === c.id ? ' on' : ''}" aria-pressed="${openCard === c.id}" aria-label="${got ? L(c.name) : `${T('還沒收集', 'Not collected yet')}：${L(c.how)}`}"><span class="big">${got ? c.ico : '❔'}</span><small>${c.year}</small><span>${got ? L(c.name) : L(c.how)}</span></button>`; }).join('')}</div>
+      ${openCard ? `<p class="card" style="margin-top:8px">${cards.includes(openCard) ? `<b>${card(openCard).ico} ${card(openCard).year}｜${L(card(openCard).name)}</b><br>${L(card(openCard).text)}` : T(`還沒拿到。<b>${L(card(openCard).how)}</b>就會得到這張卡。`, `Not yet. <b>${L(card(openCard).how)}</b> to get this card.`)}</p>` : `<p class="dex-hint">${T('點卡片看看裡面寫什麼。', 'Tap a card to read it.')}</p>`}</div>`;
   }
-  let openCard = null;
+  function levelRow() {
+    const top = unlockedTrack(), busy = tg.stage === 'fly' || tg.stage === 'aim' || tg.stage === 'scope';
+    return `<div class="levels four" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" aria-pressed="${tg.lv === i}" ${i > top || busy ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].name)}</span><i class="stars">${best[l.id] ? starStr(best[l.id]) : '☆☆☆'}</i></button>`).join('')}</div>`;
+  }
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
     penKey = ''; kissKey = '';
     const focus = document.activeElement?.id;
     if (tab === 'pen') {
-      const st = pen.stage, res = pen.res, passed = res && res.match >= M.PASS && st === 'result';
-      const chart = st !== 'scope' && st !== 'found';
-      const h = st === 'result' && !passed ? pen.hint?.id : null;
+      const lv = lvNow(), st = tg.stage, sc = tg.scope, fails = tg.fails[tg.lv] || 0;
       panel.innerHTML = `
         <div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${penTalk()}</p></div>
-        ${chart ? `<div class="chartbox"><h3>${T('📈 天王星的快慢紀錄', '📈 Uranus speed record')}<span>${T('跟「時刻表」比', 'compared with the timetable')}</span></h3>
-          <canvas id="chart" role="img" aria-label="${T('圖表：天王星每年比預測快還是慢。紅點是觀測，金線是你算的。', 'Chart: each year, whether Uranus ran faster or slower than the timetable. Red dots are observations, the gold line is your calculation.')}"></canvas>
-          <ul class="legend"><li><i class="old"></i>${T('舊紀錄（當成星星）', 'Old records (taken for a star)')}</li><li><i class="obs"></i>${T('觀測', 'Observed')}</li><li><i class="fit"></i>${T('你算的', 'Your calculation')}</li></ul></div>` : ''}
-        ${st === 'intro' ? `<button class="cta" id="watch" type="button">▶ ${T('觀測天王星（1690–1846）', 'Observe Uranus (1690–1846)')}</button>` : ''}
-        ${st === 'watch' ? `<button class="cta" type="button" disabled>🔭 ${T('觀測中……', 'Observing…')}</button>` : ''}
-        ${st === 'guess' || st === 'result' || st === 'calc' ? `
-          <div class="meters">
-            <div class="meter"><span>${T('相符度', 'Match')}</span><b id="m-match" class="${passed ? 'good' : ''}">${res && st !== 'calc' ? `${Math.round(res.match * 100)}%` : '—'}</b><span class="bar"><i style="width:${res && st !== 'calc' ? res.match * 100 : 0}%"></i><span class="goal" style="left:${M.PASS * 100}%"></span></span></div>
-            <div class="meter"><span>${T('神祕行星', 'Mystery planet')}</span><b id="m-dist"></b><span id="m-year" style="font-size:12.5px;color:var(--muted)"></span></div>
+        ${st === 'ready' ? `<button class="cta" id="go" type="button">🚀 ${T('開始！', 'Start!')}</button>${tg.lv === 0 || fails >= 2 ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}` : ''}
+        ${st === 'fly' ? `<div class="pad${lv.radial ? ' radial' : ''}">
+            <button class="pm hold" id="k-back" type="button" ${tg.demo ? 'disabled' : ''}>↻ ${T('往後', 'Back')}</button>
+            <button class="pm hold" id="k-fwd" type="button" ${tg.demo ? 'disabled' : ''}>${T('往前', 'Forward')} ↺</button>
+            ${lv.radial ? `<button class="pm hold" id="k-in" type="button" ${tg.demo ? 'disabled' : ''}>⬋ ${T('近一點', 'Closer')}</button><button class="pm hold" id="k-out" type="button" ${tg.demo ? 'disabled' : ''}>${T('遠一點', 'Farther')} ⬈</button>` : ''}
           </div>
-          ${passed ? '' : `<div class="nudge" role="group" aria-label="${T('挪動神祕行星', 'Move the mystery planet')}">
-            <button type="button" id="n-back" class="${h === 'back' ? 'hinted' : ''}" ${st === 'calc' ? 'disabled' : ''}>↻ ${T('往後', 'Back')}</button>
-            <button type="button" id="n-ahead" class="${h === 'ahead' ? 'hinted' : ''}" ${st === 'calc' ? 'disabled' : ''}>↺ ${T('往前', 'Forward')}</button>
-            <button type="button" id="n-closer" class="${h === 'closer' ? 'hinted' : ''}" ${st === 'calc' ? 'disabled' : ''}>⬋ ${T('近一點', 'Closer')}</button>
-            <button type="button" id="n-farther" class="${h === 'farther' ? 'hinted' : ''}" ${st === 'calc' ? 'disabled' : ''}>⬈ ${T('遠一點', 'Farther')}</button></div>`}
-          ${passed ? `<button class="cta next" id="scope" type="button">🔭 ${T('把望遠鏡對準這裡 →', 'Point the telescope here →')}</button>`
-    : `<button class="cta" id="calc" type="button" ${st === 'calc' ? 'disabled' : ''}>✍️ ${st === 'calc' ? T('計算中……', 'Working it out…') : T('用筆算算看', 'Work it out')}</button>`}
-          ${st === 'result' && !passed ? `<button class="ghost" id="rewatch" type="button">⟲ ${T('再看一次觀測', 'Watch the observations again')}</button>` : ''}` : ''}
+          <p class="keys">${T(`在畫面上<b>拖著「？」</b>最好玩！也可以按住按鈕，或用鍵盤 ← →${lv.radial ? '、↑ ↓' : ''}。放開，行星就自己繞太陽。`, `<b>Drag the “?”</b> on the picture: it’s the most fun! You can also hold the buttons or use ← →${lv.radial ? ' and ↑ ↓' : ''}. Let go and your planet orbits by itself.`)}</p>
+          <div class="meters"><div class="meter"><span>${T('神祕行星', 'Mystery planet')}</span><b id="m-dist"></b><span id="m-year" class="small"></span></div></div>` : ''}
+        ${st === 'aim' ? `<button class="cta" type="button" disabled>🔭 ${T('轉動望遠鏡……', 'Turning the telescope…')}</button>` : ''}
+        ${st === 'win' ? `<div class="result blue"><div class="head"><span class="big">${LEVEL_TEXT[lv.id].ico}</span><h3>${tg.demo ? T('隊長示範完畢', 'Demo complete') : T(`第 ${tg.lv + 1} 關過關！`, `Level ${tg.lv + 1} cleared!`)}${tg.newBest && !tg.demo ? `<span class="new">${T('新紀錄！', 'New best!')}</span>` : ''}<small class="stars">${starStr(tg.rating)}</small></h3></div>
+            <p>${T('星星看天王星平均離紅點多近：越貼近，星星越多。', 'Stars show how closely Uranus stayed on the red dots on average.')}</p></div>
+          ${tg.demo ? `<button class="cta" id="retry" type="button">🙋 ${T('換我試試看', 'My turn')}</button>` : `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LEVEL_TEXT[M.LEVELS[tg.lv + 1].id].name)} →`, `Next level: ${L(LEVEL_TEXT[M.LEVELS[tg.lv + 1].id].name)} →`)}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次，拿更多星星', 'Play again for more stars')}</button>`}` : ''}
+        ${st === 'fail' ? `<button class="cta" id="retry" type="button">${tg.result === 'dawn' ? `🌙 ${T('再等一個晚上', 'Try another night')}` : `🔧 ${T('改好了，再試一次', 'Fixed it, try again')}`}</button>${fails >= 2 && tg.result !== 'dawn' && !tg.demo ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}` : ''}
         ${st === 'scope' ? `<div class="nudge two">
-            <button type="button" id="map" aria-pressed="${pen.scope.map}" class="${pen.scope.note === 'star' ? 'hinted' : ''}" ${pen.scope.stage !== 'look' ? 'disabled' : ''}>🗺️ ${pen.scope.map ? T('收起星圖', 'Hide star chart') : T('對照星圖', 'Check the star chart')}</button>
-            <button type="button" id="blink" aria-pressed="${pen.scope.blink}" ${pen.scope.stage !== 'look' ? 'disabled' : ''}>🌙 ${pen.scope.blink ? T('停止比較', 'Stop comparing') : T('比較兩個晚上', 'Compare two nights')}</button></div>
-          <p class="card">${T('👆 在望遠鏡畫面裡<b>點那顆不是星星的小點</b>。', '👆 In the telescope view, <b>tap the dot that is not a star</b>.')}</p>` : ''}
-        ${st === 'found' ? `<div class="result blue"><div class="head"><span class="big">🔵</span><h3>${T('你找到海王星了！', 'You found Neptune!')}<small>${T('第一顆先用數學算出來、才看到的行星', 'The first planet worked out with maths before it was seen')}</small></h3></div>
-            <ul><li>${T(`你算的方向差 <b>${M.missDeg(pen.angle).toFixed(1)} 度</b>（勒維耶大約 1 度）`, `Your direction was <b>${M.missDeg(pen.angle).toFixed(1)}°</b> off (Le Verrier: about 1°)`)}</li>
-              <li>${T(`你算出它要有 <b>${Math.round(pen.res.earths)} 個地球</b>重；真的海王星大約 17 個`, `You worked out <b>${Math.round(pen.res.earths)} Earths</b> of mass; the real Neptune is about 17`)}</li>
+            <button type="button" id="map" aria-pressed="${sc.map}" class="${sc.note === 'star' ? 'hinted' : ''}" ${sc.stage !== 'look' ? 'disabled' : ''}>🗺️ ${sc.map ? T('收起星圖', 'Hide star chart') : T('對照星圖', 'Check the star chart')}</button>
+            <button type="button" id="blink" aria-pressed="${sc.blink}" ${sc.stage !== 'look' ? 'disabled' : ''}>🌙 ${sc.blink ? T('停止比較', 'Stop comparing') : T('比較兩個晚上', 'Compare two nights')}</button></div>
+          <p class="card">${T(`👆 在望遠鏡畫面裡<b>點那顆不是星星的小點</b>。點錯一次，夜晚少 ${M.WRONG_COST} 秒。`, `👆 In the telescope view, <b>tap the dot that is not a star</b>. Each wrong tap costs ${M.WRONG_COST} seconds of night.`)}</p>` : ''}
+        ${st === 'found' ? `<div class="result blue"><div class="head"><span class="big">🔵</span><h3>${T('你找到海王星了！', 'You found Neptune!')}${tg.newBest && !tg.demo ? `<span class="new">${T('新紀錄！', 'New best!')}</span>` : ''}<small class="stars">${starStr(tg.rating)}</small><small>${T('第一顆先用數學算出來、才看到的行星', 'The first planet worked out with maths before it was seen')}</small></h3></div>
+            <ul><li>${T(`你的方向差 <b>${sc.miss.toFixed(0)} 度</b>（勒維耶大約 1 度）`, `Your direction was <b>${sc.miss.toFixed(0)}°</b> off (Le Verrier: about 1°)`)}</li>
               <li>${T('繞太陽一圈大約 <b>165 年</b>：1846 年被發現，到 2011 年才繞完第一圈', 'One trip round the Sun takes about <b>165 years</b>: found in 1846, it finished its first lap in 2011')}</li>
               <li>${T('風每小時超過 <b>2,000 公里</b>；最大的衛星<b>崔頓</b>倒著繞圈圈', 'Winds of over <b>2,000 km an hour</b>; its biggest moon, <b>Triton</b>, goes round backwards')}</li></ul></div>
-          <button class="cta next" id="next" type="button">${T('下一步：親一下就抓住 →', 'Next: a kiss that holds on →')}</button>
-          <button class="ghost" id="pen-again" type="button">⟲ ${T('再算一次', 'Work it out again')}</button>` : ''}
+          <button class="cta next" id="next" type="button">${T('下一個玩法：親一下就抓住 →', 'Next game: a kiss that holds on →')}</button>
+          <button class="ghost" id="retry2" type="button">⟲ ${T('再玩一次，拿更多星星', 'Play again for more stars')}</button>` : ''}
+        ${levelRow()}
         ${dexCards()}`;
-      $('#watch')?.addEventListener('click', watch);
-      $('#rewatch')?.addEventListener('click', watch);
-      $('#calc')?.addEventListener('click', compute);
-      $('#scope')?.addEventListener('click', openScope);
+      $('#go')?.addEventListener('click', () => startTrack());
+      $('#demo')?.addEventListener('click', demoTrack);
+      $('#retry')?.addEventListener('click', () => { if (tg.stage === 'win') { tg.tries++; resetTrack(); startTrack(); } else retryTrack(); });
+      $('#retry2')?.addEventListener('click', () => { tg.tries++; resetTrack(); startTrack(); });
+      $('#nextlv')?.addEventListener('click', () => selectLevel(tg.lv + 1));
+      $('#next')?.addEventListener('click', () => setTab('kiss'));
       $('#map')?.addEventListener('click', toggleMap);
       $('#blink')?.addEventListener('click', toggleBlink);
-      $('#next')?.addEventListener('click', () => setTab('kiss'));
-      $('#pen-again')?.addEventListener('click', againPen);
-      for (const id of ['back', 'ahead', 'closer', 'farther']) $(`#n-${id}`)?.addEventListener('click', () => nudge(id));
+      bindHold($('#k-back'), (on) => { tg.held.a = on ? -1 : tg.held.a === -1 ? 0 : tg.held.a; });
+      bindHold($('#k-fwd'), (on) => { tg.held.a = on ? 1 : tg.held.a === 1 ? 0 : tg.held.a; });
+      bindHold($('#k-in'), (on) => { tg.held.r = on ? -1 : tg.held.r === -1 ? 0 : tg.held.r; });
+      bindHold($('#k-out'), (on) => { tg.held.r = on ? 1 : tg.held.r === 1 ? 0 : tg.held.r; });
+      panel.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => selectLevel(+b.dataset.lv); });
       updatePen();
     } else {
-      const P = PAIR[kiss.level], lv = kiss.level, all = pairs.length >= 2;
+      const P = PAIR[kiss.level], lv = kiss.level, st = kiss.stage, top = unlockedPair(), busy = st === 'swing' || st === 'spin';
+      const nextId = PAIR_IDS[PAIR_IDS.indexOf(lv) + 1];
       panel.innerHTML = `
         <div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${kissTalk()}</p></div>
-        <div class="levels" role="group" aria-label="${T('選一對', 'Choose a pair')}">${Object.keys(PAIR).map((k) => `<button type="button" data-level="${k}" aria-pressed="${k === lv}" class="${pairs.includes(k) ? 'got' : ''}" ${kiss.stage === 'spin' ? 'disabled' : ''}><span class="big">${PAIR[k].ico}</span>${L(PAIR[k].name)}</button>`).join('')}</div>
-        <p class="card">⚖️ ${L(P.ratio)}${T('。', '. ')}${T('重的那一顆離平衡點比較近。', 'The heavier one sits closer to the balance point.')}</p>
-        ${kiss.stage === 'balance' ? `<div class="nudge two"><button type="button" id="p-big">◀ ${T(`往${L(P.big)}`, `Towards ${L(P.big)}`)}</button><button type="button" id="p-small">${T(`往${L(P.small)}`, `Towards ${L(P.small)}`)} ▶</button></div>
-          <button class="cta${isBalanced() ? ' alert' : ''}" id="spin" type="button">🌀 ${T('轉起來！', 'Spin them!')}</button>` : ''}
-        ${kiss.stage === 'spin' ? `<button class="cta" type="button" disabled>🌀 ${T('轉呀轉……', 'Spinning…')}</button>` : ''}
-        ${kiss.stage === 'done' ? `<div class="result blue"><div class="head"><span class="big">${P.ico}</span><h3>${lv === 'pluto' ? T('親一下就抓住！', 'A kiss that holds on!') : T('平衡點在地球裡面', 'The balance point is inside Earth')}${kiss.fresh ? `<span class="new">${T('新星星！', 'New star!')}</span>` : ''}<small>${L(P.name)}</small></h3></div>
-            <p>${lv === 'pluto' ? T(`冥王星和卡戎大約每 ${M.CHARON_DAYS} 天一起轉一圈，兩個都<b>一直用同一面對著對方</b>，像親了一下就黏住了。冥王星的大愛心在背對卡戎的那一面。`, `Pluto and Charon go round together about every ${M.CHARON_DAYS} days, and each <b>always keeps the same face towards the other</b>, as if a kiss had stuck them together. Pluto’s big heart is on the side facing away from Charon.`) : T('月亮也一直用同一面對著地球，可是地球自己還在轉，所以只有月亮「黏住」了。', 'The Moon also keeps the same face towards Earth, but Earth keeps spinning, so only the Moon is “stuck”.')}</p></div>
-          ${lv === 'earth' && !pairs.includes('pluto') ? `<button class="cta next" id="go-pluto" type="button">💗 ${T('換冥王星和卡戎 →', 'Now try Pluto and Charon →')}</button>` : ''}
-          ${all ? `<p class="card">🏆 ${T('兩對都找到了！地球和月亮的平衡點在<b>地球裡面</b>；冥王星和卡戎的平衡點在<b>外面的太空</b>，所以天文學家常說它們像一對「雙星」。', 'Both pairs done! Earth and Moon balance at a point <b>inside Earth</b>; Pluto and Charon balance <b>out in space</b>, which is why astronomers often call them a “double” pair.')}</p>` : ''}
-          <button class="ghost" id="kiss-again" type="button">⟲ ${T('再找一次', 'Find it again')}</button>` : ''}
-        <div class="dex"><h3>${T('找到的平衡點', 'Balance points found')}<span>${pairs.length} / 2</span></h3>
-          <div class="row two">${Object.keys(PAIR).map((k) => `<button type="button" data-level="${k}" class="${pairs.includes(k) ? 'got' : 'locked'}${kiss.fresh && k === lv ? ' fresh' : ''}" ${kiss.stage === 'spin' ? 'disabled' : ''}><span class="big">${PAIR[k].ico}</span><span>${L(PAIR[k].name)}</span><small>${pairs.includes(k) ? (k === 'earth' ? T('在地球裡面', 'inside Earth') : T('在太空裡', 'out in space')) : '？'}</small></button>`).join('')}</div></div>`;
-      panel.querySelectorAll('[data-level]').forEach((b) => { b.onclick = () => chooseLevel(b.dataset.level); });
-      $('#p-big')?.addEventListener('click', () => { ac(); setPin(kiss.pin - 4); pop(480, 0.06); updateKiss(); });
-      $('#p-small')?.addEventListener('click', () => { ac(); setPin(kiss.pin + 4); pop(620, 0.06); updateKiss(); });
-      $('#spin')?.addEventListener('click', spin);
-      $('#go-pluto')?.addEventListener('click', () => chooseLevel('pluto'));
+        ${st === 'ready' && !kiss.demo ? `<div class="nudge two"><button type="button" class="hold" id="p-big">◀ ${T(`往${L(P.big)}`, `Towards ${L(P.big)}`)}</button><button type="button" class="hold" id="p-small">${T(`往${L(P.small)}`, `Towards ${L(P.small)}`)} ▶</button></div>
+          <button class="cta" id="release" type="button">🖐️ ${T('放手！', 'Let go!')}</button>${kiss.fails >= 1 ? `<button class="ghost wide" id="kdemo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}` : ''}
+        ${st === 'ready' && kiss.demo ? `<button class="cta" type="button" disabled>👀 ${T('隊長示範中……', 'Captain’s demo…')}</button>` : ''}
+        ${st === 'swing' ? `<div class="nudge two"><button type="button" class="hold" id="p-big" ${kiss.demo ? 'disabled' : ''}>◀ ${T(`往${L(P.big)}`, `Towards ${L(P.big)}`)}</button><button type="button" class="hold" id="p-small" ${kiss.demo ? 'disabled' : ''}>${T(`往${L(P.small)}`, `Towards ${L(P.small)}`)} ▶</button></div>
+          <p class="keys">${T('在畫面上拖吊環，或按住按鈕、用鍵盤 ← →。讓棒子停在水平 1 秒多就成功！', 'Drag the ring on the picture, hold the buttons or use ← →. Keep the bar level for just over a second to win!')}</p>` : ''}
+        ${st === 'fail' ? `<button class="cta" id="kretry" type="button">🔧 ${T('改好了，再試一次', 'Fixed it, try again')}</button><button class="ghost wide" id="kdemo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}
+        ${st === 'spin' ? `<button class="cta" type="button" disabled>🌀 ${T('轉呀轉……', 'Spinning…')}</button>` : ''}
+        ${st === 'done' ? `<div class="result blue"><div class="head"><span class="big">${P.ico}</span><h3>${lv === 'pluto' ? T('親一下就抓住！', 'A kiss that holds on!') : lv === 'earth' ? T('平衡點在地球裡面', 'The balance point is inside Earth') : T('平衡點在太陽外面一點點', 'Just outside the Sun')}${kiss.fresh ? `<span class="new">${T('新紀錄！', 'New best!')}</span>` : ''}<small class="stars">${kiss.demo ? '' : starStr(kiss.rating)}</small><small>${L(P.name)}</small></h3></div>
+            <p>${lv === 'pluto' ? T(`冥王星和卡戎大約每 ${M.CHARON_DAYS} 天一起轉一圈，兩個都<b>一直用同一面對著對方</b>，像親了一下就黏住了。`, `Pluto and Charon go round together about every ${M.CHARON_DAYS} days, and each <b>always keeps the same face towards the other</b>, as if a kiss had stuck them together.`) : lv === 'earth' ? T('月亮也一直用同一面對著地球，可是地球自己還在轉，所以只有月亮「黏住」了。', 'The Moon also keeps the same face towards Earth, but Earth keeps spinning, so only the Moon is “stuck”.') : T('星星看你放手以後多快找到平衡。', 'Stars show how fast you found the balance after letting go.')}</p></div>
+          ${nextId ? (PAIR_IDS.indexOf(nextId) <= top ? `<button class="cta next" id="go-next" type="button">${PAIR[nextId].ico} ${T(`下一對：${L(PAIR[nextId].name)} →`, `Next pair: ${L(PAIR[nextId].name)} →`)}</button>` : '') : PAIR_IDS.every((k) => beamBest[k]) ? `<p class="card">🏆 ${T('三對都找到了！地球和月亮在<b>地球裡面</b>，冥王星和卡戎在<b>外面的太空</b>，太陽和木星在<b>太陽表面外面一點點</b>。', 'All three done! Earth and Moon balance <b>inside Earth</b>, Pluto and Charon <b>out in space</b>, and the Sun and Jupiter <b>just outside the Sun</b>.')}</p>` : ''}
+          <button class="ghost" id="kiss-again" type="button">⟲ ${T('再玩一次，拿更多星星', 'Play again for more stars')}</button>` : ''}
+        <div class="levels three" role="group" aria-label="${T('選一對', 'Choose a pair')}">${PAIR_IDS.map((k, i) => `<button type="button" data-pair="${k}" aria-pressed="${k === lv}" ${i > top || busy ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : PAIR[k].ico}</span><span>${i + 1}. ${L(PAIR[k].name)}</span><i class="stars">${beamBest[k] ? starStr(beamBest[k]) : '☆☆☆'}</i></button>`).join('')}</div>
+        <p class="card">⚖️ ${L(P.ratio)}${T('。重的那一顆離平衡點比較近。', '. The heavier one sits closer to the balance point.')}</p>
+        <div class="dex"><h3>${T('找到的平衡點', 'Balance points found')}<span>${PAIR_IDS.filter((k) => beamBest[k]).length} / ${PAIR_IDS.length}</span></h3>
+          <div class="row three">${PAIR_IDS.map((k) => `<div class="${beamBest[k] ? 'got' : 'locked'}${kiss.fresh && k === lv ? ' fresh' : ''}"><span class="big">${beamBest[k] ? PAIR[k].ico : '❔'}</span><span>${L(PAIR[k].name)}</span><small>${beamBest[k] ? (k === 'earth' ? T('在地球裡面', 'inside Earth') : k === 'pluto' ? T('在太空裡', 'out in space') : T('在太陽外面', 'just outside the Sun')) : '？'}</small></div>`).join('')}</div></div>`;
+      panel.querySelectorAll('[data-pair]').forEach((b) => { b.onclick = () => chooseLevel(b.dataset.pair); });
+      const nudgeRing = (d) => { ac(); if (kiss.stage === 'ready') { setPin(kiss.pin + d * 3); } else kiss.held = d; pop(d < 0 ? 480 : 620, 0.05); };
+      bindHold($('#p-big'), (on) => { if (on) nudgeRing(-1); else kiss.held = 0; });
+      bindHold($('#p-small'), (on) => { if (on) nudgeRing(1); else kiss.held = 0; });
+      $('#release')?.addEventListener('click', () => release());
+      $('#kdemo')?.addEventListener('click', demoBeam);
+      $('#kretry')?.addEventListener('click', retryBeam);
+      $('#go-next')?.addEventListener('click', () => chooseLevel(nextId));
       $('#kiss-again')?.addEventListener('click', () => chooseLevel(kiss.level));
     }
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
-    if (freshCard || kiss.fresh) setTimeout(() => { freshCard = null; kiss.fresh = false; }, 900);
-    panel.querySelectorAll('[data-card]').forEach((b) => { b.onclick = () => { openCard = openCard === b.dataset.card ? null : b.dataset.card; renderPanel(); }; });
+    if (freshCard || kiss.fresh) setTimeout(() => { freshCard = null; }, 900);
+    panel.querySelectorAll('[data-card]').forEach((b) => { b.onclick = () => { openCard = openCard === b.dataset.card ? null : b.dataset.card; pop(700, 0.06); renderPanel(); }; });
     setTouch();
-    const note = $('.stage-note'); if (note) note.hidden = tab === 'pen' && pen.stage === 'scope';
+    const note = $('.stage-note'); if (note) note.hidden = tab === 'pen' && (tg.stage === 'scope' || tg.stage === 'fail');
+  }
+  function bindHold(el, set) {
+    if (!el) return;
+    const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
+    const offH = () => { set(false); el.classList.remove('down'); };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', offH); el.addEventListener('pointercancel', offH); el.addEventListener('lostpointercapture', offH);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); e.stopPropagation(); set(true); el.classList.add('down'); } });
+    el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); offH(); } });
   }
   let penKey = '';
   function updatePen() {
     if (tab !== 'pen') return;
+    const s = tg.s, talk = $('#talk');
+    const key = `${penTalk()}|${s.r.toFixed(1)}|${lang}`;
+    if (key === penKey) return; penKey = key;
+    if (talk && talk.innerHTML !== penTalk()) talk.innerHTML = penTalk();
     const dist = $('#m-dist');
     if (dist) {
-      const key = `${pen.angle.toFixed(3)}|${pen.r}|${lang}`;
-      if (key !== penKey) {
-        penKey = key;
-        dist.innerHTML = `${T(`${pen.r.toFixed(0)} <small>倍</small>`, `${pen.r.toFixed(0)} <small>AU</small>`)}`;
-        $('#m-year').textContent = T(`離太陽是地球的 ${pen.r.toFixed(0)} 倍遠，${Math.round(M.years(pen.r))} 年繞一圈`, `${pen.r.toFixed(0)}× Earth’s distance, ${Math.round(M.years(pen.r))} years per orbit`);
-      }
+      dist.innerHTML = T(`${s.r.toFixed(0)} <small>倍</small>`, `${s.r.toFixed(0)} <small>AU</small>`);
+      $('#m-year').textContent = T(`離太陽是地球的 ${s.r.toFixed(0)} 倍遠，${Math.round(M.years(s.r))} 年繞一圈`, `${s.r.toFixed(0)}× Earth’s distance, ${Math.round(M.years(s.r))} years per orbit`);
     }
-    canvas?.setAttribute('aria-label', pen.stage === 'scope' ? T('望遠鏡畫面：很多星星和一個會動的小點。', 'Telescope view: many stars and one dot that moves.') : pen.stage === 'found' ? T('海王星的特寫：飛快的白雲，還有倒著繞圈的衛星崔頓。', 'Close-up of Neptune: racing white clouds and its moon Triton circling backwards.') : T(`外太陽系俯視圖，${Math.floor(pen.year)} 年：太陽、天王星和一顆神祕行星。`, `Outer Solar System seen from above, year ${Math.floor(pen.year)}: the Sun, Uranus and a mystery planet.`));
+    canvas?.setAttribute('aria-label', tg.stage === 'scope' ? T('望遠鏡畫面：很多星星和一個會動的小點。', 'Telescope view: many stars and one dot that moves.') : tg.stage === 'found' ? T('海王星的特寫：飛快的白雲，還有倒著繞圈的衛星崔頓。', 'Close-up of Neptune: racing white clouds and its moon Triton circling backwards.') : T(`外太陽系俯視圖，${Math.floor(s.t)} 年：太陽、天王星、觀測的紅點和你的神祕行星。`, `Outer Solar System seen from above, year ${Math.floor(s.t)}: the Sun, Uranus, the observed red dot and your mystery planet.`));
   }
   let kissKey = '';
   function updateKiss() {
-    if (tab !== 'kiss' || kiss.stage !== 'balance') return;
-    const key = `${kissTalk()}|${isBalanced()}`;
+    if (tab !== 'kiss') return;
+    const key = `${kissTalk()}`;
     if (key === kissKey) return; kissKey = key;
     const t = $('#talk'); if (t) t.innerHTML = kissTalk();
-    $('#spin')?.classList.toggle('alert', isBalanced());
-    canvas?.setAttribute('aria-label', T(`${L(PAIR[kiss.level].name)}用線吊起來，${isBalanced() ? '平衡了' : '歪向一邊'}。`, `${L(PAIR[kiss.level].name)} hanging from a string, ${isBalanced() ? 'balanced' : 'tipping to one side'}.`));
+    canvas?.setAttribute('aria-label', T(`${L(PAIR[kiss.level].name)}用線吊起來。`, `${L(PAIR[kiss.level].name)} hanging from a string.`));
   }
   function setTouch() {
     if (!canvas) return;
-    const drag = (tab === 'pen' && (pen.stage === 'guess' || pen.stage === 'result')) || (tab === 'kiss' && kiss.stage === 'balance');
+    const drag = (tab === 'pen' && (tg.stage === 'ready' || tg.stage === 'fly')) || (tab === 'kiss' && (kiss.stage === 'ready' || kiss.stage === 'swing'));
     canvas.style.touchAction = drag ? 'none' : 'pan-y pinch-zoom';
   }
   function setTab(next) {
     if (tab === next) return;
-    tab = next; stopRoar(); $('#float').replaceChildren(); kissKey = ''; penKey = '';
+    if (tg.stage === 'fly' || tg.stage === 'aim') resetTrack();
+    if (kiss.stage === 'swing' || (kiss.stage === 'ready' && kiss.demo)) chooseLevel(kiss.level);
+    tab = next; stopRoar(); $('#float').replaceChildren(); parts.length = 0; kissKey = ''; penKey = '';
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     renderPanel();
     if (matchMedia('(max-width: 860px)').matches) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -777,11 +1071,11 @@
         <section class="hero">
           <p class="eyebrow">🎧 ${T('好奇號・太陽系 9–11 · 天王星、海王星、冥王星', 'Curiosity · Solar System 9–11 · Uranus, Neptune, Pluto')}</p>
           <h1>${T('用<em>筆尖</em>找行星', 'Finding a planet with a <em>pen</em>')}</h1>
-          <p class="sub">${T('天王星走得一下快、一下慢，是誰在拉它？用計算找出看不見的行星，再看冥王星和卡戎親一下就抓住。', 'Uranus keeps speeding up and slowing down. Who is tugging it? Work out where an unseen planet is, then watch Pluto and Charon hold on with a kiss.')}</p>
+          <p class="sub">${T('天王星走得一下快、一下慢，是誰在拉它？你來當那顆看不見的行星，用引力把天王星拉到觀測的位置，再在天亮前用望遠鏡找到它！', 'Uranus keeps speeding up and slowing down. Who is tugging it? Be the unseen planet, pull Uranus onto the observed track with your gravity, then find it with a telescope before dawn!')}</p>
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
-          <button type="button" role="tab" data-tab="pen" aria-selected="${tab === 'pen'}"><span class="n">1</span><span class="t">✍️ ${T('用筆尖找行星', 'Find it with a pen')}<small>${T('算出看不見的行星在哪', 'Work out where the unseen planet is')}</small></span></button>
-          <button type="button" role="tab" data-tab="kiss" aria-selected="${tab === 'kiss'}"><span class="n">2</span><span class="t">💗 ${T('親一下就抓住', 'A kiss that holds on')}<small>${T('找出兩顆星的平衡點', 'Find where two worlds balance')}</small></span></button>
+          <button type="button" role="tab" data-tab="pen" aria-selected="${tab === 'pen'}"><span class="n">1</span><span class="t">🧲 ${T('重力拔河', 'Gravity tug-of-war')}<small>${T('拉住天王星、找到海王星', 'Steer Uranus, find Neptune')}</small></span></button>
+          <button type="button" role="tab" data-tab="kiss" aria-selected="${tab === 'kiss'}"><span class="n">2</span><span class="t">💗 ${T('親一下就抓住', 'A kiss that holds on')}<small>${T('翻倒以前找到平衡點', 'Balance them before they tip')}</small></span></button>
         </div>
         <div class="lab">
           <section class="stage" aria-label="${T('太空', 'Space')}">
@@ -822,47 +1116,71 @@
     // 拖、點
     const toWorld = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - cam.ox) / cam.s, (e.clientY - r.top - cam.oy) / cam.s]; };
     let drag = null;
-    const movePlanet = (x, y) => place(Math.atan2(-y, x) / D, Math.round(Math.hypot(x, y) / K * 2) / 2);
+    const aimPlanet = (x, y) => {
+      const a = Math.atan2(-y, x), r = clamp(Math.hypot(x, y) / K, M.R_MIN, M.R_MAX);
+      if (tg.stage === 'ready') { tg.s = { ...tg.s, p: a, r: lvNow().radial ? r : tg.s.r }; return; }
+      tg.drag = { a, r };
+    };
     canvas.onpointerdown = (e) => {
       const [x, y] = toWorld(e);
       if (tab === 'pen') {
-        if (pen.stage === 'intro') { watch(); return; }
-        if (pen.stage === 'scope') { tapSky(x, y); return; }
-        if ((pen.stage === 'guess' || pen.stage === 'result') && Math.hypot(x, y) > K * (M.URANUS_AU + 1.5)) { ac(); drag = 'planet'; movePlanet(x, y); canvas.setPointerCapture(e.pointerId); }
-      } else if (kiss.stage === 'balance') { ac(); drag = 'pin'; setPin(x); updateKiss(); canvas.setPointerCapture(e.pointerId); }
+        if (tg.stage === 'scope') { tapSky(x, y); return; }
+        if ((tg.stage === 'ready' || tg.stage === 'fly') && !tg.demo) { ac(); drag = 'planet'; aimPlanet(x, y); try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } }
+      } else if ((kiss.stage === 'ready' || kiss.stage === 'swing') && !kiss.demo) { ac(); drag = 'pin'; setPin(x); try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } }
     };
     canvas.onpointermove = (e) => {
       if (!drag) return; const [x, y] = toWorld(e);
-      if (drag === 'planet') movePlanet(x, y); else { setPin(x); updateKiss(); }
+      if (drag === 'planet') aimPlanet(x, y); else setPin(x);
     };
-    canvas.onpointerup = canvas.onpointercancel = () => { if (drag) pop(drag === 'pin' ? 560 : 660, 0.07); drag = null; };
-    canvas.onkeydown = (e) => {
-      const k = e.key; let used = true;
-      if (tab === 'pen' && (pen.stage === 'guess' || pen.stage === 'result')) {
-        if (k === 'ArrowLeft') nudge('ahead'); else if (k === 'ArrowRight') nudge('back'); else if (k === 'ArrowUp') nudge('farther'); else if (k === 'ArrowDown') nudge('closer'); else if (k === 'Enter' || k === ' ') compute(); else used = false;
-      } else if (tab === 'pen' && pen.stage === 'intro' && (k === 'Enter' || k === ' ')) watch();
-      else if (tab === 'kiss' && kiss.stage === 'balance') {
-        if (k === 'ArrowLeft') { setPin(kiss.pin - 3); updateKiss(); } else if (k === 'ArrowRight') { setPin(kiss.pin + 3); updateKiss(); } else if (k === 'Enter' || k === ' ') spin(); else used = false;
-      } else used = false;
-      if (used) e.preventDefault();
-    };
+    canvas.onpointerup = canvas.onpointercancel = () => { if (drag) pop(drag === 'pin' ? 560 : 660, 0.05); drag = null; tg.drag = null; };
     new ResizeObserver(resize).observe(canvas);
     resize(); renderPanel();
   }
+  // 鍵盤：← → 行星往後／往前（或吊環左右），↑ ↓ 遠一點／近一點，Enter 開始／放手
+  const KEYS = { ArrowLeft: ['a', -1], a: ['a', -1], A: ['a', -1], ArrowRight: ['a', 1], d: ['a', 1], D: ['a', 1], ArrowUp: ['r', 1], w: ['r', 1], W: ['r', 1], ArrowDown: ['r', -1], s: ['r', -1], S: ['r', -1] };
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, onBody = t === document.body || t === canvas, k = KEYS[e.key];
+    if (t.closest && t.closest('a, summary, input, [role=tab], .switch, [data-lv], [data-card], [data-pair]')) return;
+    if (tab === 'pen') {
+      if (tg.stage === 'fly' && !tg.demo && k) { tg.keys[k[0]] = k[1]; e.preventDefault(); }
+      else if (tg.stage === 'ready' && onBody && (e.key === ' ' || e.key === 'Enter')) { startTrack(); e.preventDefault(); }
+    } else if (k && k[0] === 'a' && (kiss.stage === 'ready' || kiss.stage === 'swing') && !kiss.demo) {
+      if (kiss.stage === 'ready') setPin(kiss.pin + k[1] * 3); else kiss.held = k[1];
+      e.preventDefault();
+    } else if (kiss.stage === 'ready' && onBody && (e.key === ' ' || e.key === 'Enter')) { release(); e.preventDefault(); }
+  });
+  window.addEventListener('keyup', (e) => {
+    const k = KEYS[e.key]; if (!k) return;
+    if (tg.keys[k[0]] === k[1]) tg.keys[k[0]] = 0;
+    if (k[0] === 'a' && kiss.held === k[1]) kiss.held = 0;
+  });
+  window.addEventListener('blur', () => { tg.keys = { a: 0, r: 0 }; tg.held = { a: 0, r: 0 }; tg.drag = null; kiss.held = 0; });
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
-      const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 5);
+      const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * (tab === 'pen' ? 3 : 5));
       for (const key of ['x0', 'x1', 'y0', 'y1']) view[key] += (target[key] - view[key]) * k;
       fit(); shake = Math.max(0, shake - dt);
-      if (tab === 'pen') { stepPen(dt); drawPen(); drawChart(); } else { stepKiss(dt); drawKiss(); updateKiss(); }
+      world();
+      if (tab === 'pen') { stepTrack(dt); drawPen(); } else { stepKiss(dt); drawKiss(); }
       screen();
       if (toastT > 0) { toastT -= dt; if (toastT <= 0) { const el = $('#toast'); if (el) el.hidden = true; } }
     }
     requestAnimationFrame(frame);
   }
+  tg.lv = unlockedTrack(); tg.s = M.start(tg.lv); tg.lastDot = lvNow().t0;
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__penplanet = { pen, kiss, M, watch, place, nudge, compute, finish: finishAnim, openScope, tapNeptune, tapStar, toggleMap, toggleBlink, againPen, setTab, chooseLevel, setPin, spin, finishSpin, LV, get bary() { return bigX() + LV[kiss.level].bary; }, get cards() { return cards; }, get pairs() { return pairs; }, get cam() { return cam; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) {
+    window.__penplanet = {
+      tg, kiss, M, LV, best, beamBest, startTrack, demoTrack, retryTrack, selectLevel, openScope, tapNeptune, tapStar, toggleMap, toggleBlink, setTab, chooseLevel, setPin, release, demoBeam, retryBeam, hintDir,
+      /** 讓電腦照真的海王星走完這一關（測試和拍圖用） */
+      play(i) { if (i !== undefined) { tg.lv = i; } resetTrack(); tg.auto = true; startTrack(); },
+      /** 把時間快轉 sec 秒（測試用） */
+      skip(sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) { if (tab === 'pen') stepTrack(1 / 60); else stepKiss(1 / 60); } },
+      get bary() { return baryX(); }, get cards() { return cards; }, get cam() { return cam; },
+    };
+  }
 })();
