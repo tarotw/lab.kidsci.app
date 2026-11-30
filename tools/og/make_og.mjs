@@ -41,7 +41,7 @@ const PREP = {
   hotplanet: async (p) => { await p.evaluate(() => window.__hotplanet.play(3)); await p.waitForFunction(() => window.__hotplanet.vn.stage === 'alive', null, { timeout: 30000 }); await p.waitForTimeout(1800); },
   marsrover: async (p) => { await p.evaluate(() => localStorage.setItem('kidsci-marsrover-stars', '[3,3,0]')); await p.reload({ waitUntil: 'networkidle' }); await p.waitForFunction(() => window.__marsrover); await p.evaluate(() => { __marsrover.pickLevel(2); __marsrover.program(['L', 'F', 'F', 'F', 'F', 'R', 'F', 'F', 'F', 'L', 'F', 'F', 'R', 'F', 'F', 'F', 'F', 'S']); }); await p.waitForTimeout(1200); },
   moonface: async (p) => { await p.evaluate(() => window.__moonface.play(3)); await p.waitForTimeout(6000); },
-  spotid: async (p) => { await p.evaluate(() => { const g = window.__spotid; g.pick('ws1'); g.hint(); }); await p.waitForTimeout(700); },
+  spotid: async (p) => { await p.evaluate(() => { const g = window.__spotid; g.demo(); g.dv.t = 5.2; g.dv.cool = 99; }); await p.waitForTimeout(1200); },
   filter: async (p) => { await p.evaluate(() => { const g = window.__whaleshark; g.moveTo(-40); g.toggleMouth(); }); await p.waitForTimeout(2600); },
   barnacle: async (p) => { await p.evaluate(() => window.__barnacle.toggleDoor()); await p.waitForTimeout(1500); },
   dinotrack: async (p) => { await p.evaluate(() => { const d = window.__dinotrack; d.selectLevel(0); d.startLevel(); d.autoMeasure(); d.startChase(); d.trk.autoRun = true; }); await p.waitForTimeout(4500); },

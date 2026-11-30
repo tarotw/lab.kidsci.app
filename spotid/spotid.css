@@ -250,49 +250,109 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
   * { animation-duration: .01s !important; transition: none !important; }
 }
 
-/* ---------- 鯨鯊實驗多出來的部分 ---------- */
-.stage canvas { cursor: pointer; }
+
+/* ---------- 鯨鯊偵探多出來的部分 ---------- */
+@media (min-width: 861px) { #scene { height: clamp(380px, calc(100vh - 330px), 620px); } }
+.stage canvas { cursor: crosshair; touch-action: none; }
 .stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
 .cta.alert { animation: alertpulse .7s ease-in-out infinite alternate; }
-@keyframes alertpulse { from { filter: brightness(1); } to { filter: brightness(1.35) saturate(1.3); } }
+@keyframes alertpulse { from { filter: brightness(1); } to { filter: brightness(1.3) saturate(1.3); } }
+.cta.grab { background: linear-gradient(180deg, #ffe58a, #f4c26f); color: #2a1a06; box-shadow: 0 6px 0 #9a6b15, 0 12px 22px #0007; font-size: 22px; min-height: 62px; }
+.cta.grab:active { box-shadow: 0 2px 0 #9a6b15; }
+.cta.grab:disabled { opacity: .55; }
+.cta.grab.alert { background: linear-gradient(180deg, #9dffbf, #39d47a); color: #06281a; box-shadow: 0 6px 0 #1d7a45, 0 0 26px #5be28a; animation: alertpulse .35s ease-in-out infinite alternate; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+.ghost:disabled { opacity: .5; cursor: default; }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.fact { margin: 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; }
-.cands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.cands button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
+.pair .ghost { color: var(--text); font-weight: 700; background: #14304a; border-color: #7fd6e044; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.case { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #cfe3f1; }
+.meters.three { grid-template-columns: repeat(3, 1fr); }
+.meters.three .meter { padding: 8px 10px; }
+.meters.three .meter b { font-size: 20px; }
+.meter b.low { color: #ff8a75; }
+.stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.stars i { font-style: normal; color: #3d4f63; }
+.result h3 .stars { display: inline-block; margin-left: 8px; font-size: 22px; vertical-align: middle; }
+.result .head .big { font-size: 42px; line-height: 1; flex: none; }
+.chip { display: inline-block; margin: 3px 4px 0 0; padding: 1px 8px; border-radius: 99px; background: #1d3a52; color: #dff3ff; font-size: 12.5px; font-weight: 700; }
+.crit { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.crit li { padding: 6px 4px; border-radius: 12px; border: 1px dashed #ffffff22; background: #0d1828; text-align: center; font-size: 13px; color: var(--muted); }
+.crit li.on { border-style: solid; border-color: var(--gold); background: #2a2416; color: #fff3d6; font-weight: 700; animation: starpop .5s ease-out; }
+.polaroid { margin: 0; padding: 6px 6px 4px; background: #f6efe2; border-radius: 6px; box-shadow: 0 6px 14px #0008; transform: rotate(-2.5deg); width: 118px; flex: none; animation: slidein .3s ease-out; }
+.polaroid img, .polaroid .noimg { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 3px; background: #0c3a70; object-fit: cover; }
+.polaroid .noimg { display: grid; place-items: center; font-size: 30px; }
+.polaroid figcaption { margin-top: 4px; font-size: 12.5px; font-weight: 800; color: #1d2433; text-align: center; line-height: 1.25; }
+.polaroid.good figcaption { color: #157a3e; }
+.polaroid.bad figcaption { color: #b4321c; }
+.polaroid.small { width: 96px; }
+.polaroid.tiny { width: 100%; padding: 4px 4px 3px; transform: rotate(0); animation: none; }
+.polaroid.tiny figcaption { font-size: 11px; }
+.lastshot { display: flex; gap: 14px; align-items: center; }
+.lastshot p { margin: 0; color: var(--muted); font-size: 14px; }
+.matchrow { display: flex; gap: 12px; align-items: flex-start; }
+.matchrow > div { flex: 1; min-width: 0; }
+.cands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cands button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; min-width: 0; }
 .cands button canvas { width: 100%; aspect-ratio: 1; border-radius: 9px; display: block; }
 .cands button:hover:not(:disabled) { border-color: var(--cyan); }
 .cands button.on { border-color: var(--gold); background: #2a2416; box-shadow: 0 0 0 3px #f4c26f44; }
-.cands button.tried { opacity: .4; cursor: default; }
 .cands button:disabled { cursor: default; }
-.result .head .big { font-size: 46px; line-height: 1; flex: none; }
-.dex .row.five { grid-template-columns: repeat(5, 1fr); }
-.dex .row > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; min-height: 64px; border-radius: 12px; border: 1px solid var(--line); background: #0d1828; font-size: 12px; color: var(--muted); }
-.dex .row > div.got { border-color: #f4c26f88; color: var(--text); background: #1d2436; }
-.dex .row > div.fresh { animation: starpop .6s ease-out; }
-.dex .row > div .big { font-size: 26px; line-height: 1.15; }
+.names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.names .cta { font-size: 18px; min-height: 56px; padding: 8px; }
+.sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.twins { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; border-radius: 14px; background: #3a1a16; border: 1px solid #ff7a6255; }
+.twins div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; }
+.twins canvas { width: 72px; height: 72px; border-radius: 10px; }
+.twins b { font-size: 28px; color: #ff9a85; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 70px; padding: 6px 4px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 24px; line-height: 1.1; }
+.levels button .stars { font-size: 12px; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.dex .row.recs { grid-template-columns: repeat(5, 1fr); }
+.dex .recs button { font-size: 11px; min-height: 92px; }
+.dex .recs button b { font-size: 10.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button .big { display: block; font-size: 26px; line-height: 1.15; }
+.dex .recs button.locked .big { filter: grayscale(1) brightness(.75); }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid #f4c26f88; background: linear-gradient(120deg, #3a2a10, #1d2436); animation: slidein .35s ease-out; }
+.badge .big { font-size: 40px; line-height: 1; }
+.badge b { font-size: 19px; color: var(--gold); }
+.badge span:last-child { color: var(--muted); font-size: 14px; }
+.missions li em { margin-left: auto; font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; font-size: 13px; }
 .why .more { margin: 14px 2px 0; font-size: 15px; color: var(--muted); }
 .why .more a { color: var(--cyan); }
-@media (max-width: 860px) { .cands { gap: 6px; } .cands button { font-size: 13px; } }
-@media (prefers-reduced-motion: reduce) { .cta.alert { animation: none; } }
-
-/* ---------- 鯨鯊偵探多出來的部分 ---------- */
-.case { margin: 0; padding: 8px 12px; border-radius: 12px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; font-weight: 700; color: #cfe3f1; }
-.cands.six { grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.cands.six button { font-size: 12.5px; padding: 4px 3px 6px; border-radius: 12px; }
-.sizes { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 6px; align-items: center; }
-.sizes > span { font-size: 13px; color: var(--muted); padding-right: 4px; }
-.sizes button, .trips button { min-height: 44px; border-radius: 12px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
-.sizes button[aria-pressed=true], .trips button[aria-pressed=true] { border-color: var(--gold); background: #2a2416; }
-.names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.names .cta { font-size: 18px; min-height: 56px; }
+.steps p b { color: #ffd9a8; }
 .trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trips button { min-height: 44px; border-radius: 12px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
+.trips button[aria-pressed=true] { border-color: var(--gold); background: #2a2416; }
 .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .log button { width: 100%; min-height: 48px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: #0d1828; color: var(--text); font-size: 15px; text-align: left; cursor: pointer; }
 .log button:hover:not(:disabled) { border-color: var(--cyan); }
 .log button b { color: var(--gold); font-size: 17px; font-variant-numeric: tabular-nums; }
 .log button i { font-style: normal; font-size: 12.5px; color: #9fe3b4; }
 .log button.seen { opacity: .7; border-style: dashed; cursor: default; }
-@media (max-width: 860px) { .cands.six { grid-template-columns: repeat(3, 1fr); } .sizes { grid-template-columns: repeat(3, 1fr); } .sizes > span { grid-column: 1 / -1; } }
+@media (max-width: 860px) {
+  .keys { display: none; }
+  .sheet { grid-template-columns: repeat(3, 1fr); }
+  .polaroid { width: 104px; }
+  .polaroid.small { width: 84px; }
+  .cands { gap: 6px; } .cands button { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .levels button { font-size: 12px; }
+  .dex .recs button { font-size: 10px; }
+  .crit li { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .cta.alert, .cta.grab.alert, .crit li.on { animation: none; } }
 
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }

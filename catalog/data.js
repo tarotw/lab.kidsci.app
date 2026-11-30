@@ -1644,8 +1644,8 @@ window.CATALOG=[
       "Whale shark detective: who is it, and where did it go?"
     ],
     "question": [
-      "潛水客從世界各地傳來鯨鯊的照片。把照片轉一轉、對上斑點，認出牠是誰，再把牠出現過的地方連起來，看牠游了多遠！",
-      "Divers send whale shark photos from all over the world. Turn each photo to match the spots and find out who it is, then join up the places it has been to see how far it swam!"
+      "潛下水，在鯨鯊游走前拍下牠左邊鰓後面的「身分證」斑點，轉一轉對上資料庫，認出牠是誰；再把牠出現過的地方連起來，看牠游了多遠！",
+      "Dive in and snap the “ID card” spots behind a whale shark's left gills before it swims away, turn the photo to match the database and find out who it is. Then join up the places it has been to see how far it swam!"
     ],
     "href": "../spotid/",
     "topic": "animal",
