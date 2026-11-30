@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lab.kidsci.app/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
+  <url><loc>https://lab.kidsci.app/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
   <url><loc>https://lab.kidsci.app/airfish/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/angler/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/antfarm/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
@@ -21,7 +21,7 @@
   <url><loc>https://lab.kidsci.app/buoy/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/camday/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/camtrap/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lab.kidsci.app/catalog/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://lab.kidsci.app/catalog/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://lab.kidsci.app/cavibub/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/chamcol/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/chopsticks/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
@@ -137,7 +137,7 @@
   <url><loc>https://lab.kidsci.app/slothday/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/snowpaw/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/solar-system/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lab.kidsci.app/spotid/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/spotid/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/starlight/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/stridel/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/sunmaze/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>

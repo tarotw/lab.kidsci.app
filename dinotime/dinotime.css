@@ -323,6 +323,59 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 @media (max-width: 380px) { .stations button { font-size: 12px; } .dex .row.pass button { font-size: 10.5px; } }
 @media (prefers-reduced-motion: reduce) { .cta.alert, .choice3 button.no { animation: none; } }
 
+/* ---------- 時光機急送（玩法一） ---------- */
+.k-ptero { background: #b5683e; color: #fff; }
+.queue { margin: 0; padding: 8px 12px; border-radius: 12px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14.5px; font-weight: 700; color: #cfe3f1; line-height: 1.5; }
+.tickets { display: grid; gap: 6px; }
+.alarm { margin: 0; padding: 12px 14px; border-radius: 14px; background: #4a1a12; border: 2px solid #ff6b4a; color: #ffe2d6; font-size: 17px; font-weight: 800; text-align: center; animation: alertpulse .4s ease-in-out infinite alternate; }
+.alarm b { color: #fff; }
+.ticket.done { opacity: .75; }
+.ticket h3 small { font-size: 13px; color: #2f7a46; }
+.ticket.mini { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-width: 2px; }
+.ticket.mini::before, .ticket.mini::after { display: none; }
+.ticket.mini .big { font-size: 28px; line-height: 1; }
+.ticket.mini b { font-size: 15.5px; }
+.ticket.mini .when { margin: 0; font-size: 14px; }
+.pad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pad .pm {
+  min-height: 72px; border-radius: 18px; border: 2px solid var(--line); background: var(--panel-2);
+  font-size: 30px; font-weight: 800; line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.pad .pm small { font-size: 16px; vertical-align: middle; }
+.pad .pm.down, .pad .pm.on { border-color: var(--cyan); background: #1d3a52; transform: translateY(2px); box-shadow: 0 0 18px #94dfe166; }
+.pad .pm:disabled, .cta.grab:disabled, .cta.next:disabled { opacity: .5; cursor: default; }
+.cta.grab { background: linear-gradient(180deg, #ffe58a, #f4c26f); color: #2a1a06; box-shadow: 0 6px 0 #9a6b15, 0 12px 22px #0007; font-size: 22px; }
+.cta.grab:active { box-shadow: 0 2px 0 #9a6b15; }
+.cta.grab.alert { background: linear-gradient(180deg, #9dffbf, #39d47a); color: #06281a; box-shadow: 0 6px 0 #1d7a45, 0 0 26px #5be28a; animation: alertpulse .35s ease-in-out infinite alternate; }
+.keys { margin: -4px 2px 0; font-size: 12.5px; color: var(--muted); }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.levels button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 66px; padding: 6px 4px;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.2;
+}
+.levels button .big { font-size: 24px; line-height: 1.1; }
+.levels button i { font-style: normal; color: var(--gold); font-size: 11.5px; letter-spacing: -1px; }
+.levels button[aria-pressed=true] { border-color: var(--lava); background: linear-gradient(180deg, #3a2516, #2a2030); }
+.levels button:disabled { opacity: .55; cursor: default; }
+.levels button[aria-pressed=true]:disabled { opacity: 1; }
+.dex .row.recs { grid-template-columns: repeat(5, 1fr); }
+.dex .recs button { font-size: 11.5px; min-height: 88px; padding: 6px 2px; line-height: 1.2; }
+.dex .recs button b { display: block; font-size: 11px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex .recs button.locked b { color: var(--muted); }
+.dex .recs button.on { border-color: var(--cyan); box-shadow: 0 0 0 3px #94dfe144; }
+.fact { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: #10263c; border: 1px solid #7fd6e033; font-size: 14px; line-height: 1.55; color: #cfe3f1; animation: slidein .3s ease-out; }
+.ghost.wide { min-height: 50px; font-size: 15.5px; font-weight: 700; color: var(--text); border-color: #7fd6e066; background: #14304a; }
+.result .stars { margin-left: 8px; color: var(--gold); font-size: 22px; letter-spacing: 1px; }
+.result .tip { margin: 6px 0 0; font-size: 14px; color: #ffe2a8; }
+@media (min-width: 861px) { #scene { height: clamp(420px, calc(100vh - 300px), 640px); } }
+@media (max-width: 860px) {
+  .pad .pm { min-height: 64px; }
+  .keys { display: none; }
+  .ticket.mini { padding: 4px 12px; }
+}
+@media (max-width: 380px) { .dex .recs button { font-size: 10px; } .levels button { font-size: 12px; } .pad .pm small { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .cta.grab.alert, .alarm { animation: none; } }
+
 /* ---------- 「實驗遊戲」標籤（所有新版實驗共用） ---------- */
 .topbar .gamepill { margin-right: auto; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ff8a3d, #ffc46b); color: #2a1406; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 10px #0006; }
 @media (max-width: 860px) { .topbar .gamepill { font-size: 12.5px; padding: 3px 10px; margin-left: 6px; } }

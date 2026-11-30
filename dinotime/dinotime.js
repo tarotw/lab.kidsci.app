@@ -26,24 +26,25 @@
   const STAR = {
     eorap: { ico: '🦎', name: ['早期的小恐龍（像始盜龍）', 'An early little dinosaur (like Eoraptor)'], short: ['小恐龍', 'Little dino'], fact: ['恐龍剛出現的時候，很多只有一公尺多長。在阿根廷的伊斯奇瓜拉斯托，找到的動物化石裡，恐龍只占大約 6%——那時候恐龍還不是老大！', 'When dinosaurs first appeared, many were only a metre or so long. At Ischigualasto in Argentina, dinosaurs make up only about 6% of the animal fossils found. Back then, dinosaurs were not in charge yet!'] },
     sauro: { ico: '🐊', name: ['蜥鱷（鱷魚的遠親）', 'Saurosuchus (a crocodile cousin)'], short: ['蜥鱷', 'Saurosuchus'], fact: ['', ''] },
-    plateo: { ico: '🦕', name: ['板龍', 'Plateosaurus'], short: ['板龍', 'Plateosaurus'], fact: ['', ''] },
+    plateo: { ico: '🦕', name: ['板龍', 'Plateosaurus'], short: ['板龍', 'Plateosaurus'], fact: ['板龍住在三疊紀晚期的德國，大的可以長到 10 公尺，是後來那些長脖子巨龍的遠親。三疊紀快結束的時候，恐龍越來越多、越長越大，開始當上老大。', 'Plateosaurus lived in Late Triassic Germany. Big ones grew to 10 metres, and it was a distant cousin of the later long-necked giants. Near the end of the Triassic, dinosaurs grew more common and bigger, and began to take charge.'] },
     steno: { ico: '🐬', name: ['魚龍（狹翼魚龍）', 'Ichthyosaur (Stenopterygius)'], short: ['魚龍', 'Ichthyosaur'], fact: ['魚龍<b>不是恐龍</b>，是住在海裡的爬行動物。德國南部找到很多魚龍媽媽的化石，肚子裡還有寶寶，有的寶寶正好生到一半——牠們在海裡直接生寶寶！', 'Ichthyosaurs are <b>not dinosaurs</b> but reptiles that lived in the sea. Many fossil ichthyosaur mothers from southern Germany still have babies inside, and some died halfway through giving birth: they had their babies right there in the sea!'] },
     plesio: { ico: '🦭', name: ['蛇頸龍', 'Plesiosaur'], short: ['蛇頸龍', 'Plesiosaur'], fact: ['', ''] },
     brachio: { ico: '🦕', name: ['腕龍', 'Brachiosaurus'], short: ['腕龍', 'Brachiosaurus'], fact: ['腕龍的頭可以抬到 9 公尺以上，比三層樓還高；體重的估計從 30 多噸到更重都有。牠脖子的骨頭裡有空氣，連著氣囊，就像鳥一樣。', 'Brachiosaurus could lift its head more than 9 metres up, higher than a three-storey building. Weight estimates start at over 30 tonnes and go higher. Its neck bones were full of air connected to air sacs, just like a bird’s.'] },
     diplo: { ico: '🦕', name: ['梁龍', 'Diplodocus'], short: ['梁龍', 'Diplodocus'], fact: ['', ''] },
     stego: { ico: '🦕', name: ['劍龍', 'Stegosaurus'], short: ['劍龍', 'Stegosaurus'], fact: ['劍龍背上的骨板做什麼用？很多科學家認為主要是用來「展示」給別的劍龍看，也可能幫一點忙散熱，到現在還在討論。美國猶他州還找到一塊異龍尾巴骨頭，上面的洞剛好對得上劍龍的尾刺！', 'What were the plates on its back for? Many scientists think they were mainly for showing off to other stegosaurs, and maybe helped a little with cooling, but it is still being discussed. In Utah there is even an Allosaurus tail bone with a hole that fits a Stegosaurus tail spike!'] },
     allo: { ico: '🦖', name: ['異龍', 'Allosaurus'], short: ['異龍', 'Allosaurus'], fact: ['', ''] },
-    archae: { ico: '🐦', name: ['始祖鳥', 'Archaeopteryx'], short: ['始祖鳥', 'Archaeopteryx'], fact: ['', ''] },
+    archae: { ico: '🐦', name: ['始祖鳥', 'Archaeopteryx'], short: ['始祖鳥', 'Archaeopteryx'], fact: ['始祖鳥大約像喜鵲那麼大，有羽毛，可是嘴裡有牙、翅膀上有爪、還有一條長長的骨頭尾巴。牠住在侏羅紀晚期德國南部的小島上，是「鳥是從恐龍來的」重要證據。', 'Archaeopteryx was about the size of a magpie, with feathers, but also teeth, clawed wings and a long bony tail. It lived on islands in Late Jurassic southern Germany and is key evidence that birds came from dinosaurs.'] },
     yutyr: { ico: '🦖', name: ['羽王龍', 'Yutyrannus'], short: ['羽王龍', 'Yutyrannus'], fact: ['羽王龍是暴龍的遠房親戚，大約 9 公尺長，化石上看得到長長的羽毛絲，是目前直接找到羽毛的恐龍裡最大的。同一片森林裡還有四隻翅膀的小盜龍！', 'Yutyrannus was a distant cousin of T. rex, about 9 metres long, and its fossils show long, thread-like feathers. It is the biggest dinosaur with feathers found directly on its fossils. Four-winged Microraptor lived in the same forests!'] },
     micro: { ico: '🪶', name: ['小盜龍', 'Microraptor'], short: ['小盜龍', 'Microraptor'], fact: ['', ''] },
     spino: { ico: '🦖', name: ['棘龍', 'Spinosaurus'], short: ['棘龍', 'Spinosaurus'], fact: ['棘龍背上有一面大帆、嘴巴長得像鱷魚，住在今天摩洛哥沙漠底下的一條大河邊。牠到底是潛水高手，還是站在淺水裡等魚的超大鷺鷥？到第 2 個玩法的實驗室，自己看證據！', 'Spinosaurus had a huge sail on its back and a crocodile-like snout, and lived by a great river under what is now the Moroccan desert. Was it a diving expert or a giant heron waiting for fish in the shallows? Look at the evidence yourself in the lab in activity 2!'] },
     carcha: { ico: '🦖', name: ['鯊齒龍', 'Carcharodontosaurus'], short: ['鯊齒龍', 'Carcharodontosaurus'], fact: ['', ''] },
     mosa: { ico: '🐊', name: ['滄龍', 'Mosasaurus'], short: ['滄龍', 'Mosasaurus'], fact: ['滄龍名字裡有「龍」，可是牠<b>不是恐龍</b>！牠是蜥蜴和蛇的遠親，嘴巴頂端還有第二排牙齒，可以把獵物往喉嚨裡送。這時候魚龍已經消失大約 2 千萬年了。', 'Mosasaurus has “saurus” in its name, but it is <b>not a dinosaur</b>! It was a distant cousin of lizards and snakes, with a second row of teeth in the roof of its mouth to help push prey down its throat. By now the ichthyosaurs had been gone for about 20 million years.'] },
-    trex: { ico: '🦖', name: ['暴龍', 'Tyrannosaurus rex'], short: ['暴龍', 'T. rex'], fact: ['', ''] },
+    trex: { ico: '🦖', name: ['暴龍', 'Tyrannosaurus rex'], short: ['暴龍', 'T. rex'], fact: ['暴龍活在大約 6 千 8 百萬到 6 千 6 百萬年前，是恐龍時代最後的大明星。牠和劍龍相隔大約 8 千 2 百萬年，比牠和我們之間的 6 千 6 百萬年還要久！', 'T. rex lived about 68 to 66 million years ago, one of the last big stars of the dinosaur age. It is about 82 million years from Stegosaurus, longer than the 66 million years between T. rex and us!'] },
     bird: { ico: '🐦', name: ['鳥', 'Birds'], short: ['鳥', 'Birds'], fact: ['', ''] },
     human: { ico: '🧒', name: ['我們', 'Us'], short: ['我們', 'Us'], fact: ['', ''] },
+    quetz: { ico: '🪽', name: ['風神翼龍', 'Quetzalcoatlus'], short: ['風神翼龍', 'Quetzalcoatlus'], fact: ['風神翼龍是地球上出現過最大的飛行動物之一，翅膀張開大約 10 公尺，跟小飛機差不多寬。翅膀是一片皮膜，靠一根超長的<b>第四根手指</b>撐開；長長的嘴巴裡<b>沒有牙齒</b>。牠是翼龍，<b>不是恐龍</b>：會飛的動物不一定是恐龍！', 'Quetzalcoatlus was one of the biggest flying animals ever, with wings about 10 metres across, as wide as a small plane. Each wing was a sheet of skin held out by one super-long <b>fourth finger</b>, and its long beak had <b>no teeth</b>. It was a pterosaur, <b>not a dinosaur</b>: not everything that flies is a dinosaur!'] },
   };
-  const KIND = { dino: ['恐龍', 'Dinosaur'], marine: ['不是恐龍：海生爬行動物', 'Not a dinosaur: a sea reptile'], croc: ['不是恐龍：鱷魚的遠親', 'Not a dinosaur: a crocodile cousin'], bird: ['會飛的恐龍', 'Flying dinosaurs'], human: ['人類', 'Humans'] };
+  const KIND = { dino: ['恐龍', 'Dinosaur'], marine: ['不是恐龍：海生爬行動物', 'Not a dinosaur: a sea reptile'], croc: ['不是恐龍：鱷魚的遠親', 'Not a dinosaur: a crocodile cousin'], bird: ['會飛的恐龍', 'Flying dinosaurs'], human: ['人類', 'Humans'], ptero: ['不是恐龍：翼龍', 'Not a dinosaur: a pterosaur'] };
   const EP = {
     hd2: { n: 2, title: ['隱形泡泡出動！兩億三千萬年前，恐龍還不是老大', 'Invisible bubble, go! 230 million years ago, dinosaurs were not in charge yet'] },
     hd3: { n: 3, title: ['差點被腕龍踩扁！骨頭裡有空氣的長脖子和梁龍甩尾之謎', 'Nearly squashed by Brachiosaurus! The air-filled long neck and the mystery of the Diplodocus tail'] },
@@ -51,18 +52,60 @@
     hd5: { n: 5, title: ['長羽毛的恐龍森林：始祖鳥的小島、火山邊的羽王龍和四隻翅膀的小盜龍', 'The feathered dinosaur forest: Archaeopteryx’s island, Yutyrannus by the volcano and four-winged Microraptor'] },
     hd6: { n: 6, title: ['地球史上最危險的河：棘龍是潛水高手，還是超大鷺鷥？', 'The most dangerous river in Earth’s history: was Spinosaurus a diving expert or a giant heron?'] },
     hd7: { n: 7, title: ['海怪出沒注意：魚龍在海裡生小魚龍，滄龍咬住好奇號！', 'Sea monsters ahead: ichthyosaurs give birth in the sea, and a mosasaur bites the Curiosity!'] },
+    hd8: { n: 8, title: ['跟風神翼龍一起飛：穿過雷雨，被長嘴戳泡泡！', 'Flying with Quetzalcoatlus: through a thunderstorm, and poked by a long beak!'] },
   };
-  // 每張車票的線索（故事裡的年代）
-  const CLUE = {
-    t2: ['小可和小博降落在盤古大陸，今天的阿根廷，灌木叢裡跑出一隻用兩條後腿跑的小恐龍。', 'Ko and Bo land on Pangaea, in today’s Argentina, and a little dinosaur running on two back legs dashes out of the bushes.'],
-    t3: ['好奇號降落在一隻大恐龍的兩隻前腳中間，牠的頭比三層樓還高！', 'The Curiosity lands right between the front feet of a giant whose head is higher than a three-storey building!'],
-    t4: ['莫里森森林裡，幾隻背上有兩排骨板的恐龍正在吃蕨類。', 'In the Morrison forest, a few dinosaurs with two rows of plates on their backs are eating ferns.'],
-    t5: ['中國遼寧的湖邊，一隻 9 公尺長、全身羽毛的大恐龍走過來，遠方的火山在噴灰。', 'By a lake in Liaoning, China, a 9-metre dinosaur covered in feathers walks up while a distant volcano puffs ash.'],
-    t6: ['好奇號浮在今天摩洛哥沙漠底下的一條大河上，一面背帆冒出水面！', 'The Curiosity floats on a great river under today’s Moroccan desert, and a sail rises out of the water!'],
-    t7a: ['好奇號第一次潛水，潛進今天德國南部的海，長得像海豚的爬行動物游過窗外。', 'The Curiosity dives for the first time, into the sea over today’s southern Germany, and a dolphin-shaped reptile swims past the window.'],
-    t7b: ['一隻跟公車差不多長的海怪，一口咬住好奇號！', 'A sea monster about as long as a bus bites the Curiosity!'],
-    trex: ['恐龍時代最後的大明星。先猜猜看：牠離劍龍比較近，還是離我們比較近？', 'The last big star of the dinosaur age. First guess: is it closer in time to Stegosaurus, or to us?'],
+  // ---------- 文字：時光機急送 ----------
+  // 每位乘客：哪一集、故事裡的年代（百萬年前）、車票上的線索
+  const RIDER = {
+    spino: { ep: 'hd6', at: 95, clue: ['今天摩洛哥沙漠底下的一條大河，水面冒出一面大背帆。', 'A great river under today’s Moroccan desert, where a huge sail rises out of the water.'] },
+    stego: { ep: 'hd4', at: 150, clue: ['莫里森森林，背上兩排骨板的恐龍正在吃蕨類。', 'The Morrison forest, where dinosaurs with two rows of back plates are eating ferns.'] },
+    eorap: { ep: 'hd2', at: 230, clue: ['盤古大陸，今天的阿根廷。那時候恐龍還不是老大！', 'Pangaea, in today’s Argentina. Back then dinosaurs were not in charge yet!'] },
+    yutyr: { ep: 'hd5', at: 125, clue: ['中國遼寧的湖邊，遠方的火山在噴灰，到處是有羽毛的恐龍。', 'A lake in Liaoning, China, with a volcano puffing ash and feathered dinosaurs everywhere.'] },
+    archae: { ep: 'hd5', at: 150, clue: ['德國南部炎熱乾燥的小島，像喜鵲那麼大、嘴裡有牙的鳥。', 'A hot, dry island in southern Germany: a magpie-sized bird with teeth.'] },
+    steno: { ep: 'hd7', at: 180, clue: ['今天德國南部的海，長得像海豚的爬行動物在游泳。', 'The sea over today’s southern Germany, where dolphin-shaped reptiles swim.'] },
+    plateo: { ep: 'hd2', at: 210, clue: ['三疊紀晚期的德國，大的板龍可以長到 10 公尺。', 'Late Triassic Germany, where big Plateosaurus grew to 10 metres.'] },
+    quetz: { ep: 'hd8', at: 67, clue: ['白堊紀晚期的美國德州天空，翅膀跟小飛機一樣寬。', 'The Late Cretaceous sky over Texas, with wings as wide as a small plane.'] },
+    trex: { ep: null, at: 67, clue: ['恐龍時代最後的大明星，住在北美洲。要在小行星撞擊<b>之前</b>到！', 'One of the last big stars of the dinosaur age, in North America. Get there <b>before</b> the asteroid!'] },
+    mosa: { ep: 'hd7', at: 70, clue: ['白堊紀晚期的海，跟公車差不多長的海怪。', 'A Late Cretaceous sea, with a sea monster about as long as a bus.'] },
   };
+  const LEVEL_TEXT = {
+    periods: { ico: '🕰️', name: ['三個紀', 'Three periods'], short: ['三個紀', 'Periods'] },
+    precise: { ico: '🎯', name: ['停準一點', 'Stop on the spot'], short: ['停準', 'Precise'] },
+    order: { ico: '🔀', name: ['先送誰？', 'Who goes first?'], short: ['先送誰', 'Who first'] },
+    impact: { ico: '☄️', name: ['小行星來了！', 'The asteroid is coming!'], short: ['小行星', 'Asteroid'] },
+  };
+  const READY = {
+    periods: ['好奇號變成時光機了！三位乘客要回家。<b>按住 ◀ 往過去</b>開動，看到發亮的<b>車站</b>就提早<b>按 ▶ 煞車</b>，速度變<b>綠色</b>再按<b>🛬 下車！</b>', 'The Curiosity is now a time machine, and three passengers want to go home! <b>Hold ◀ Past</b> to get going. When you see a glowing <b>stop</b>, brake early with <b>▶</b>, and when the speed turns <b>green</b> press <b>🛬 Drop off!</b>'],
+    precise: ['這次<b>車站藏起來了</b>！看車票上的年代，再看路邊的<b>里程牌</b>（像「1億2千萬」），停在對的年代下車。停錯了，乘客會說「這裡不是我家！」', 'This time the <b>stops are hidden</b>! Read the time on the ticket, watch the <b>signposts</b> by the road (like “120M”), and drop each passenger at the right time. Get it wrong and they will say “This isn’t my home!”'],
+    order: ['時光機停在<b>侏羅紀</b>，<b>板龍</b>和<b>風神翼龍</b>一起上車。燃料只夠走一條好路線：<b>先送誰？</b>停在誰的車站，誰就下車。', 'The time machine is parked in the <b>Jurassic</b>, and <b>Plateosaurus</b> and <b>Quetzalcoatlus</b> both climb aboard. There is only enough fuel for a good route: <b>who goes first?</b> Whoever’s stop you park at gets off.'],
+    impact: ['最後一關是真的事件：<b>6600 萬年前，一顆小行星撞上地球</b>。在撞擊<b>之前</b>把暴龍和滄龍送回家，下車後<b>馬上往未來逃</b>！', 'The last level really happened: <b>66 million years ago an asteroid hit the Earth</b>. Take T. rex and Mosasaurus home <b>before</b> it hits, then <b>escape to the future straight away</b>!'],
+  };
+  const FIX = {
+    fast: ['改進：離車站還有一段路就<b>按反方向煞車</b>，速度表變<b>綠色</b>再下車。', 'Fix: <b>brake with the other arrow</b> well before the stop, and drop off when the speed meter turns <b>green</b>.'],
+    early: ['改進：往<b>右邊（未來）</b>開一點，對照路邊的里程牌。', 'Fix: drive a little to the <b>right (the future)</b> and check the signposts.'],
+    late: ['改進：往<b>左邊（過去）</b>開一點，對照路邊的里程牌。', 'Fix: drive a little to the <b>left (the past)</b> and check the signposts.'],
+    after: ['改進：要停在紅色<b>撞擊線的左邊</b>（再早一點點）。', 'Fix: stop to the <b>left of the red impact line</b> (just a little earlier).'],
+    fuel: ['改進：不要開過頭再倒回來，那樣最浪費燃料。', 'Fix: do not overshoot and come back, that wastes the most fuel.'],
+    fuelorder: ['改進：<b>先送離你比較近的那一位</b>，再一路開到下一站，路線最短，燃料才夠。', 'Fix: <b>drop the nearer passenger first</b>, then carry on to the next stop. The shortest route saves fuel.'],
+    wallnew: ['改進：往未來開的時候，快到「今天」要<b>提早煞車</b>。', 'Fix: when heading for the future, <b>brake early</b> before reaching today.'],
+    wallold: ['改進：快到時光路盡頭要<b>提早煞車</b>。', 'Fix: <b>brake early</b> before the end of the time road.'],
+    boom: ['改進：一下車就<b>馬上按住 ▶</b> 往未來衝，衝過綠色的安全線！', 'Fix: the moment they get off, <b>hold ▶</b> and race to the future past the green safety line!'],
+  };
+  const CLEAR = {
+    periods: ['<b>三位都回家了！</b>離我們最近的是白堊紀，再來是侏羅紀，最遠的是三疊紀。恐龍時代從大約 2 億 3 千萬年前一直到 6600 萬年前，超過 1 億 6 千萬年！', '<b>All three are home!</b> Closest to us is the Cretaceous, then the Jurassic, and furthest back the Triassic. The age of dinosaurs ran from about 230 million to 66 million years ago, more than 160 million years!'],
+    precise: ['<b>停得好準！</b>你看懂里程牌了。羽王龍和始祖鳥都有羽毛，<b>鳥就是恐龍家族的一支</b>。', '<b>Spot on!</b> You can read the signposts now. Yutyrannus and Archaeopteryx both had feathers: <b>birds are a branch of the dinosaur family</b>.'],
+    order: ['<b>路線規劃大師！</b>先送近的板龍，再一路開到風神翼龍的年代，燃料剛好夠。風神翼龍是翼龍，<b>會飛的動物不一定是恐龍</b>！', '<b>Master route planner!</b> Drop the nearby Plateosaurus first, then drive all the way to Quetzalcoatlus’s time, and the fuel just lasts. Quetzalcoatlus was a pterosaur: <b>not everything that flies is a dinosaur</b>!'],
+    impact: ['<b>你逃出來了！</b>6600 萬年前小行星撞擊以後，除了鳥以外的恐龍都滅絕了。看天上：<b>鳥就是活著的恐龍</b>。你只開了 6600 萬年就到暴龍家；從劍龍到暴龍可要 8200 萬年！', '<b>You escaped!</b> After the asteroid hit 66 million years ago, all the dinosaurs except birds died out. Look up: <b>birds are living dinosaurs</b>. You drove only 66 million years to reach T. rex, but from Stegosaurus to T. rex is 82 million!'],
+  };
+  // 紀錄卡：四張真實事件，加上一張「失敗也能拿」的
+  const REC = {
+    dawn: { ico: '🦎', d: ['2億3千萬年前', '231M yrs ago'], name: ['恐龍剛出現', 'The first dinosaurs'], text: ['在今天阿根廷的伊斯奇瓜拉斯托，最早的一批恐龍只有一公尺多長，那裡的動物化石裡恐龍只占一小部分：牠們還不是老大。', 'At Ischigualasto in today’s Argentina, the first dinosaurs were only about a metre long and made up a small share of the fossils found there: they were not in charge yet.'], how: ['過第 1 關', 'Clear level 1'] },
+    arch: { ico: '🪶', d: ['1861', '1861'], name: ['找到始祖鳥', 'Archaeopteryx found'], text: ['德國南部的石灰岩裡先找到一根羽毛，接著是整隻始祖鳥：有羽毛，也有牙齒、爪子和骨頭尾巴，是恐龍變成鳥的重要證據。', 'First a single feather, then a whole Archaeopteryx turned up in limestone in southern Germany: feathers, but also teeth, claws and a bony tail. It is key evidence that birds came from dinosaurs.'], how: ['過第 2 關', 'Clear level 2'] },
+    elasmo: { ico: '🔄', d: ['1868', '1868'], name: ['頭裝到尾巴上', 'Head on the tail'], text: ['古生物學家柯普把一隻長脖子的海生爬行動物（薄片龍）的頭，裝在尾巴那一端！1870 年別的科學家指出來，他才改正。放錯地方，科學家也會，改過來就好。', 'Palaeontologist Edward Cope put the head of a long-necked sea reptile, Elasmosaurus, on the end of its tail! Another scientist pointed it out in 1870 and he fixed it. Even scientists put things in the wrong place: you just fix it.'], how: ['失敗一次', 'Fail once'] },
+    quetz: { ico: '🪽', d: ['1975', '1975'], name: ['風神翼龍有名字了', 'Quetzalcoatlus named'], text: ['美國德州大彎國家公園的河谷裡，冒出一根又長又空心、很薄的骨頭，原來是巨大翼龍的翅膀骨頭。1975 年取名風神翼龍。', 'In Big Bend National Park in Texas, a long, hollow, thin-walled bone was found poking out of a gully. It was the wing bone of a giant pterosaur, named Quetzalcoatlus in 1975.'], how: ['過第 3 關', 'Clear level 3'] },
+    impact: { ico: '☄️', d: ['6600萬年前', '66M yrs ago'], name: ['小行星撞擊', 'The asteroid strike'], text: ['一顆小行星撞上今天墨西哥的猶加敦半島。大火、黑煙和灰塵讓地球又暗又冷，除了鳥以外的恐龍都滅絕了。', 'An asteroid hit what is now the Yucatán Peninsula in Mexico. Fires, soot and dust made the Earth dark and cold, and all the dinosaurs except the birds died out.'], how: ['過第 4 關', 'Clear level 4'] },
+  };
+  const REC_IDS = ['dawn', 'arch', 'quetz', 'impact', 'elasmo'];
 
   // ---------- 文字：恐龍超能力實驗室 ----------
   const STATION = {
@@ -87,15 +130,19 @@
   const SIDE = { dive: ['🌊 潛水高手', '🌊 Diving expert'], wade: ['🦩 超大鷺鷥', '🦩 Giant heron'], both: ['🤝 兩邊都說得通', '🤝 Fits both'] };
 
   // ---------- 狀態 ----------
-  const IDS = [...M.TICKETS.map((t) => t.id), 'trex'];
-  let stamps = load('kidsci-dinotime-stamps', []); if (!Array.isArray(stamps)) stamps = []; stamps = stamps.filter((k) => IDS.includes(k) || k === 'home');
+  let records = load('kidsci-dinotime-records', []); if (!Array.isArray(records)) records = []; records = records.filter((k) => REC[k]);
+  let cleared = load('kidsci-dinotime-levels', []); if (!Array.isArray(cleared)) cleared = []; cleared = cleared.filter((i) => Number.isInteger(i) && M.LEVELS[i]);
+  let best = load('kidsci-dinotime-stars', {}); if (typeof best !== 'object' || !best || Array.isArray(best)) best = {};
   let badges = load('kidsci-dinotime-badges', []); if (!Array.isArray(badges)) badges = []; badges = badges.filter((k) => STATION[k]);
-  const firstOpen = () => IDS.find((k) => !stamps.includes(k) && (k !== 'trex' || sevenDone())) || 't2';
-  const sevenDone = () => M.TICKETS.every((t) => stamps.includes(t.id));
-  // tt：時光機。age 轉盤指著的年代、shown 畫面上的年代（慢慢跟上）、landed 上一次停下來的年代
-  const tt = { ticket: 't2', age: M.MAX, shown: M.MAX, stage: 'dial', landed: null, verdict: null, warpT: 0, arriveT: 0, dragged: false, guess: null, fresh: false, dest: null };
-  tt.ticket = firstOpen();
-  if (tt.ticket === 'trex' && !tt.guess) tt.stage = 'trexq';
+  const unlockedLevel = () => Math.min(M.LEVELS.length - 1, cleared.length ? Math.max(...cleared) + 1 : 0);
+  // cg：時光機急送。s 時光機（age 幾百萬年前、v 速度、fuel 燃料）、aboard 車上的乘客、legs 還沒上車的乘客、home 已經送到家的 [id, 年代]
+  const cg = { lv: 0, s: M.startState(0), stage: 'ready', aboard: [], legs: [], home: [], cam: 0, keys: { L: false, R: false }, held: { L: false, R: false, cv: 0 }, thrust: 0,
+    result: null, info: null, tries: 1, fails: 0, demo: false, auto: false, endT: 0, check: null, esc: 0, showRec: null, fresh: null, acc: 0, hint: {}, lastDrop: null, dropT: 0, period: '', mile: 0, stars: 0, warp: 0, flash: 0 };
+  function unlock(id) {
+    if (records.includes(id)) return false;
+    records.push(id); cg.fresh = id; save('kidsci-dinotime-records', records);
+    return true;
+  }
   const lab = {
     st: 'neck',
     neck: { air: Array(M.NECK).fill(false), ang: 0.26, trying: false, t: 0, result: null, tries: 0 },
@@ -171,7 +218,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
-  const VIEW = { time: { x0: -272, x1: 272, y0: -230, y1: 236 }, lab: { x0: -300, x1: 300, y0: -236, y1: 206 } };
+  const VIEW = { time: { x0: -300, x1: 300, y0: -230, y1: 250 }, lab: { x0: -300, x1: 300, y0: -236, y1: 206 } };
   const view = { ...VIEW.time };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
@@ -327,6 +374,24 @@
     if (o.teeth) { ctx.fillStyle = '#fff'; for (const x of [20, 23.5]) { ctx.beginPath(); ctx.moveTo(x, -2); ctx.lineTo(x + 1, 0.5); ctx.lineTo(x + 2, -2); ctx.fill(); } line(6, 2, 10, 8, 1.6, '#3a2a20'); }
     eye(14, -6, 1.8);
   }
+  /** 風神翼龍（翼龍，不是恐龍）：翅膀是皮膜，靠一根很長的第四根手指撐開；長嘴沒有牙齒（中心在 0,0，面向右邊） */
+  function pterosaur(o) {
+    const f = Math.sin(time * 2.2 + (o.ph || 0)), col = o.col, dark = o.dark, up = f * 18;
+    // 遠的翅膀
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.moveTo(6, -2); ctx.lineTo(-30, -40 - up * 0.6); ctx.lineTo(-82, -26 - up); ctx.quadraticCurveTo(-40, -6, -14, 4); ctx.closePath(); ctx.fill();
+    // 身體、腳
+    ctx.fillStyle = col; ell(0, 0, 20, 9, -0.1); line(-14, 4, -26, 12, 3, dark);
+    // 脖子和頭：頭冠、沒有牙齒的長嘴
+    ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(14, -4); ctx.quadraticCurveTo(30, -16, 40, -26); ctx.stroke();
+    ctx.fillStyle = o.crest; ctx.beginPath(); ctx.moveTo(36, -30); ctx.lineTo(26, -50); ctx.lineTo(46, -32); ctx.fill();
+    ctx.fillStyle = col; ell(42, -28, 9, 6, -0.2);
+    ctx.fillStyle = o.beak; ctx.beginPath(); ctx.moveTo(46, -33); ctx.lineTo(96, -20); ctx.lineTo(46, -22); ctx.fill();
+    line(50, -26, 92, -20.5, 1.2, dark); eye(42, -30, 2.4);
+    // 近的翅膀：前臂＋超長的第四根手指撐開皮膜
+    const tipX = -70, tipY = 30 + up;
+    ctx.fillStyle = o.wing; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-2, 10 + up * 0.3); ctx.lineTo(tipX, tipY); ctx.quadraticCurveTo(-46, 12, -16, 6); ctx.closePath(); ctx.fill();
+    line(10, 0, -2, 10 + up * 0.3, 3.5, dark); line(-2, 10 + up * 0.3, tipX, tipY, 2.6, dark);
+  }
   /** 海裡的爬行動物：kind 'ichthy' 魚龍、'mosa' 滄龍、'plesio' 蛇頸龍（中心在 0,0） */
   function swimmer(kind, o) {
     const ph = time * 2.4 + (o.ph || 0), w = Math.sin(ph), col = o.col, dark = o.dark;
@@ -379,38 +444,224 @@
       mosa: () => swimmer('mosa', { col: '#4f7466', dark: '#2f5045' }),
       plesio: () => swimmer('plesio', { col: '#6f92a8', dark: '#486a80', ph: 2 }),
       bird: () => flyer({ col: '#3f6fb0', accent: '#2a4f86' }),
+      quetz: () => pterosaur({ col: '#d9cbb4', dark: '#7a6a58', wing: 'rgba(196,128,92,.92)', crest: '#d8582e', beak: '#efe2c2' }),
     };
     if (P[id]) P[id]();
     ctx.restore();
     if (id === 'human') person(x, y, s * 1.6, '#e2543a');
   }
 
-  // ---------- 玩法一：時光機停哪一站？ ----------
-  const WIN = { x0: -262, x1: 262, y0: -222, y1: 94 }, HZ = -26;
-  const TRACK = { x0: -250, x1: 250, y: 168, h: 22 };
-  const ageX = (age) => mix(TRACK.x0, TRACK.x1, (M.MAX - age) / M.MAX);
-  const xAge = (x) => M.MAX - ((x - TRACK.x0) / (TRACK.x1 - TRACK.x0)) * M.MAX;
+  // ---------- 玩法一：時光機急送 ----------
+  // 畫面：上面一條全程時間軸（小地圖），中間是窗外的風景和「時光路」，下面是速度表和燃料表。
+  // 時光路上，100 萬年畫成 PX 單位；左邊是過去、右邊是未來。時光機的 age 越大越往左。
+  const PX = 14;
+  const SC = { x0: -296, x1: 296, y0: -174, y1: 150 };   // 窗外
+  const ROADY = 92;                                     // 路面上緣
+  const BAR = { x0: -284, x1: 232, y: -206, h: 14 };     // 上面的全程時間軸
   const PCOL = { tri: '#a65ca8', jur: '#3f9a63', cre: '#2f8fbf', ceno: '#c99a2e' };
-  const SCALE = { eorap: 0.55, sauro: 0.6, plateo: 0.72, brachio: 0.8, diplo: 0.55, stego: 0.62, allo: 0.6, yutyr: 0.72, carcha: 0.72, trex: 0.82, spino: 0.78, archae: 1.2, micro: 1.1, bird: 1.1, steno: 0.85, mosa: 0.62, plesio: 0.72, human: 0.55 };
-  let cast = [];
-  // 陸地上每位明星站的位置 [x, 腳底 y, 方向]
-  const POS = { eorap: [10, 88, 1], sauro: [-165, 66, 1], plateo: [-110, 84, 1], brachio: [-150, 82, 1], diplo: [16, 46, -1], stego: [52, 92, 1], allo: [-232, 92, 1], yutyr: [-80, 86, 1], carcha: [-120, 86, 1], spino: [160, 18, -1], trex: [-100, 88, 1], human: [-40, 88, 1] };
-  const starOf = (id) => (id === 'home' ? null : M.ticket(id).star);
-  function buildCast(age, main) {
-    const ids = M.residents(age).sort((a, b) => (b === main) - (a === main));
-    const air = [[-30, -128], [70, -160], [-150, -172]], sea = [[188, 38], [214, -2]];
-    const out = []; let ai = 0, si = 0;
-    for (const id of ids) {
-      const w = M.STARS[id].where; let p = null;
-      if (w === 'air') p = [...air[ai++], 1];
-      else if (w === 'sea') p = ids.includes('spino') ? [226, 64, 1] : [...sea[si++], 1];
-      else p = POS[id];
-      if (!p) continue;
-      out.push({ id, x: p[0], y: p[1], s: SCALE[id], dir: p[2] || 1, from: (w === 'sea' || w === 'river') ? 1 : (p[0] < 0 ? -1 : 1), main: id === main });
+  const DT = 1 / 120;
+  const lvNow = () => M.level(cg.lv);
+  const xOf = (age) => (cg.cam - age) * PX;              // 時光路上某個年代在畫面上的位置
+  const barX = (age) => mix(BAR.x0, BAR.x1, (M.ROAD - age) / M.ROAD);
+  const sName = (id) => L(STAR[id].name);
+  const shortMa = (m) => (lang ? (m <= 0 ? 'Today' : `${m}M`) : m <= 0 ? '今天' : M.zhMa(m, '').replace(/ /g, ''));
+  // 路邊的居民：[站的年代, 深度（0 前面、1 後面）, 方向]
+  const SIDE_AT = { eorap: [229.5, 0, 1], sauro: [231.5, 0.7, -1], plateo: [209, 0.25, 1], brachio: [154.5, 0.85, 1], diplo: [152.6, 1, -1], stego: [151.5, 0.15, 1], allo: [148.5, 0.5, -1], yutyr: [125, 0.15, 1], carcha: [97.6, 0.75, 1], spino: [96, 0.6, -1], trex: [67.2, 0.2, 1], human: [4.5, 0.1, 1] };
+  const AIR_AT = { archae: [150.4, 0.2, 1], micro: [122, 0.4, 1], quetz: [67.8, 0.1, -1], bird: [7, 0.3, 1], bird2: [16, 0.6, -1], bird3: [30, 0.2, 1] };
+  const SEA_AT = { steno: [179, 0.3, 1], mosa: [74, 0.4, -1] };
+  const WATER = [[188, 170], [101, 90], [82, 68]];       // 有水的年代（湖、河、海），畫在路後面
+  const SCALE = { eorap: 0.42, sauro: 0.4, plateo: 0.42, brachio: 0.5, diplo: 0.34, stego: 0.42, allo: 0.38, yutyr: 0.44, carcha: 0.42, spino: 0.46, trex: 0.5, human: 0.42, archae: 0.9, micro: 0.8, quetz: 0.62, bird: 0.8, steno: 0.6, mosa: 0.42 };
+  const vis = (x, m = 0) => x > SC.x0 - m && x < SC.x1 + m;
+  const levelRiders = (i = cg.lv) => M.level(i).legs.flat();
+  const showStop = (id) => lvNow().show || cg.hint[id] || cg.demo;
+  const ready = () => cg.stage === 'drive' && Math.abs(cg.s.v) <= M.VLAND && cg.aboard.some((id) => M.inWin(id, cg.s.age, lvNow().tol)) && !(lvNow().impact && cg.s.age < M.IMPACT);
+  const hereWin = () => cg.aboard.filter((id) => M.inWin(id, cg.s.age, lvNow().tol));
+
+  function resetRun(keepCheck = false) {
+    const lv = lvNow();
+    if (keepCheck && cg.check) {
+      const k = cg.check;
+      Object.assign(cg, { s: { ...cg.s, age: k.age, fuel: k.fuel, v: 0, burn: 0, hit: null }, aboard: [...k.aboard], legs: k.legs.map((l) => [...l]), home: k.home.map((h) => [...h]), stage: k.escape ? 'escape' : 'drive', esc: M.ESCAPE_T });
+      cg.cam = k.age;
+    } else {
+      const legs = lv.legs.map((l) => [...l]);
+      Object.assign(cg, { s: M.startState(cg.lv), aboard: legs.shift(), legs, home: [], stage: 'ready', check: null, esc: M.ESCAPE_T });
+      cg.cam = lv.start;
     }
-    return out;
+    Object.assign(cg, { result: null, info: null, endT: 0, acc: 0, lastDrop: null, dropT: 0, thrust: 0, flash: 0, warp: 0 });
+    cg.keys = { L: false, R: false }; cg.held = { L: false, R: false, cv: 0 };
+    cg.period = M.periodOf(cg.s.age).id; cg.mile = Math.round(cg.s.age / 10);
+    parts.length = 0; stopRoar();
   }
-  // 大陸：每一塊在盤古大陸時（0）和今天（1）的位置，示意用
+  function saveCheck(escape = false) { cg.check = { age: cg.s.age, fuel: cg.s.fuel, aboard: [...cg.aboard], legs: cg.legs.map((l) => [...l]), home: cg.home.map((h) => [...h]), escape }; }
+  function selectLevel(i) {
+    if (i > unlockedLevel() || ['drive', 'escape'].includes(cg.stage) || !M.LEVELS[i]) return;
+    ac(); cg.lv = i; cg.tries = 1; cg.fails = 0; cg.showRec = null; cg.demo = false; cg.auto = false; resetRun(); pop(560, 0.1); renderPanel();
+  }
+  function startRun(demo = false) {
+    if (['drive', 'escape'].includes(cg.stage)) return;
+    ac(); if (cg.stage !== 'ready' || demo) resetRun();
+    cg.demo = !!demo; cg.stage = 'drive'; cg.showRec = null; saveCheck();
+    tone('sine', 300, 700, 0.35, 0.1); boardFx(cg.aboard); renderPanel();
+    if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function retry() {
+    if (['drive', 'escape'].includes(cg.stage)) return;
+    ac(); cg.tries++;
+    const full = !cg.check || cg.result === 'fuel' || cg.stage === 'clear' || cg.demo;
+    cg.demo = false; cg.auto = false;
+    if (full) { resetRun(); startRun(); return; }
+    resetRun(true); tone('sine', 300, 700, 0.3, 0.08); renderPanel();
+  }
+  function demo() { if (['drive', 'escape'].includes(cg.stage)) return; cg.auto = false; resetRun(); startRun(true); }
+  function boardFx(ids) { ids.forEach((id, k) => setTimeout(() => { floatText(`${STAR[id].ico} ${T('上車了！', 'All aboard!')}`, xOf(cg.s.age), ROADY - 120 - k * 26); pop(700 + k * 120, 0.08); }, k * 250)); }
+  function nextRider() {
+    if (cg.stage !== 'drop') return;
+    ac();
+    if (!cg.aboard.length) { cg.aboard = cg.legs.shift() || []; boardFx(cg.aboard); }
+    cg.stage = 'drive'; saveCheck(); renderPanel();
+  }
+  function land() {
+    if (cg.stage !== 'drive') return;
+    ac(); const lv = lvNow(), r = M.tryLand(cg.s, cg.aboard, lv);
+    tone('square', 190, 120, 0.14, 0.12);
+    if (r.result !== 'ok') { finishFail(r.result, r); return; }
+    // 下車！
+    for (const id of r.drop) cg.home.push([id, cg.s.age]);
+    cg.aboard = cg.aboard.filter((id) => !r.drop.includes(id));
+    cg.s = { ...cg.s, v: 0 }; cg.lastDrop = r.drop; cg.dropT = 0; cg.fresh = null;
+    confetti(xOf(cg.s.age), ROADY - 40); ding(); setTimeout(() => ding(), 240);
+    floatText(`${r.drop.map((id) => STAR[id].ico).join('')} ${T('回家了！', 'Home!')}`, xOf(cg.s.age), ROADY - 130);
+    if (!cg.aboard.length && !cg.legs.length) {
+      if (lv.impact) { cg.stage = 'escape'; cg.esc = M.ESCAPE_T; saveCheck(true); boom(0.35); }
+      else finishClear();
+    } else cg.stage = 'drop';
+    renderPanel();
+  }
+  function finishFail(reason, info = null) {
+    cg.stage = 'fail'; cg.result = reason; cg.info = info; cg.endT = 0; cg.fails++; cg.fresh = null; stopRoar();
+    cg.held = { L: false, R: false, cv: 0 }; cg.keys = { L: false, R: false };
+    const x = xOf(cg.s.age);
+    if (info && info.who) cg.hint[info.who] = true;
+    if (lvNow().show === false) for (const id of cg.aboard) cg.hint[id] = true;
+    if (['fast', 'wallnew', 'wallold'].includes(reason)) { crash(x, ROADY - 50); }
+    else if (reason === 'boom') { cg.flash = 1; explode(x, ROADY - 60); }
+    else if (reason === 'fuel') { tone('sawtooth', 220, 50, 1.1, 0.08); for (let i = 0; i < 16; i++) puff(x + rnd(-30, 30), ROADY - 60, rnd(-30, 30), rnd(-60, -20), 'smoke', rnd(6, 12), rnd(1, 2), '120,120,130'); }
+    else { tone('sine', 340, 200, 0.4, 0.12); setTimeout(() => tone('sine', 280, 160, 0.45, 0.1), 220); if (!reduce) shake = 0.15; }
+    if (!cg.demo) unlock('elasmo');
+    renderPanel();
+  }
+  function finishClear() {
+    const lv = lvNow();
+    cg.stage = 'clear'; cg.endT = 0; cg.stars = M.starsFor(cg.s.fuel, cg.lv); stopRoar();
+    if (lv.impact) { cg.s = { ...cg.s, age: 0, v: 0 }; cg.cam = 0; cg.warp = 1; cg.home = []; }
+    confetti(xOf(cg.s.age), ROADY - 60); setTimeout(() => confetti(xOf(cg.s.age) - 120, ROADY - 90), 300);
+    ding(); setTimeout(() => ding(), 260); setTimeout(() => boom(0.25), 420);
+    if (!cg.demo) {
+      if (!cleared.includes(cg.lv)) { cleared.push(cg.lv); save('kidsci-dinotime-levels', cleared); }
+      if ((best[cg.lv] || 0) < cg.stars) { best[cg.lv] = cg.stars; save('kidsci-dinotime-stars', best); }
+      unlock(['dawn', 'arch', 'quetz', 'impact'][cg.lv]);
+    }
+    renderPanel();
+  }
+  function crash(x, y) {
+    for (let i = 0; i < 26; i++) { const a = rnd(6.28), v = rnd(30, 160); puff(x + rnd(-20, 20), y + rnd(-10, 10), Math.cos(a) * v, Math.sin(a) * v, 'fire', rnd(4, 9), rnd(0.3, 0.8)); }
+    for (let i = 0; i < 26; i++) puff(x + rnd(-30, 30), y + rnd(-10, 10), rnd(-40, 40), rnd(-70, -20), 'smoke', rnd(8, 16), rnd(1.2, 2.6), '80,76,84');
+    for (let i = 0; i < 10; i++) { const a = rnd(-3, -0.2), v = rnd(100, 220); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'debris', rnd(2, 5), rnd(1, 1.8)); }
+    boom(0.55); if (!reduce) shake = 0.45;
+  }
+  const inputThrust = () => {
+    const L = cg.held.L || cg.keys.L || cg.held.cv === 1, R = cg.held.R || cg.keys.R || cg.held.cv === -1;
+    return (L ? 1 : 0) - (R ? 1 : 0);
+  };
+  function stepTime(dt) {
+    stepParts(dt);
+    const lv = lvNow();
+    cg.flash = Math.max(0, cg.flash - dt * 1.6); cg.warp = Math.max(0, cg.warp - dt * 0.9);
+    if (cg.stage === 'drive' || cg.stage === 'escape') {
+      const esc = cg.stage === 'escape';
+      let auto = null;
+      if (cg.demo || cg.auto) auto = esc ? { thrust: -1, land: false } : M.autopilot(cg.s, cg.aboard, lv);
+      const th = auto ? auto.thrust : inputThrust();
+      cg.thrust = th;
+      cg.acc += dt;
+      while (cg.acc >= DT && (cg.stage === 'drive' || cg.stage === 'escape')) {
+        cg.acc -= DT;
+        cg.s = M.drive(cg.s, th, DT, esc);
+        if (esc) {
+          cg.esc -= DT;
+          if (cg.s.age <= M.SAFE) { escaped(); break; }
+          if (cg.esc <= 0) { finishFail('boom'); break; }
+        } else {
+          const end = M.checkEnd(cg.s, cg.aboard, lv);
+          if (end) { finishFail(end); break; }
+          if (auto && auto.land) { land(); break; }
+        }
+      }
+      // 聲音：引擎的嗡嗡聲，越快越高
+      if (cg.s.burn) setRoar(0.32, 220 + Math.abs(cg.s.v) * 14); else setRoar(Math.abs(cg.s.v) > 6 ? 0.12 : 0, 160 + Math.abs(cg.s.v) * 8, 0.3);
+      // 經過里程牌、進入新的年代
+      const mile = Math.round(cg.s.age / 10);
+      if (mile !== cg.mile) { cg.mile = mile; tone('sine', 1400, 1300, 0.04, 0.03); }
+      const per = M.periodOf(cg.s.age).id;
+      if (per !== cg.period) { cg.period = per; floatText(T(`歡迎來到${L(PERIOD[per].name)}！`, `Welcome to the ${L(PERIOD[per].name)}!`), 0, -60); pop(900, 0.06); }
+      if (cg.s.burn && Math.random() < dt * 30) { const x = xOf(cg.s.age) + cg.s.burn * 44; puff(x, ROADY - 52 + rnd(-6, 6), cg.s.burn * rnd(40, 90), rnd(-10, 10), 'spark', rnd(1.5, 3), rnd(0.2, 0.45)); }
+    } else if (cg.stage === 'drop') {
+      cg.dropT += dt;
+      if ((cg.demo || cg.auto) && cg.dropT > 1.4) nextRider();
+      else if (!cg.demo && !cg.auto && inputThrust() && cg.dropT > 0.5) nextRider();
+      stopRoar();
+    } else { cg.endT += dt; stopRoar(); }
+    // 鏡頭：跟著時光機，往前多看一點
+    const want = cg.s.age + clamp(cg.s.v * 0.25, -10, 10);
+    cg.cam += (want - cg.cam) * (reduce ? 1 : Math.min(1, dt * 6));
+    updateTime();
+  }
+  function escaped() {
+    cg.stage = 'drive'; tone('sine', 400, 1200, 0.5, 0.1);
+    floatText(T('安全了！', 'Safe!'), 0, -40);
+    finishClear();
+  }
+
+  // ---------- 畫：窗外的風景 ----------
+  // ---------- 粒子：火花、煙、碎片、彩帶 ----------
+  const parts = [];
+  function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.kind === 'smoke') { p.vy -= 14 * dt; p.vx *= 1 - dt * 0.8; p.r += dt * 16; }
+      else if (p.kind === 'fire') { p.vx *= 1 - dt * 2; p.vy *= 1 - dt * 2; p.r += dt * 10; }
+      else if (p.kind === 'debris') p.vy += 340 * dt;
+      else if (p.kind === 'confetti') { p.vy += 120 * dt; p.vx *= 1 - dt * 1.5; }
+      else if (p.kind === 'spark') { p.vy += 60 * dt; }
+      else if (p.kind === 'ash') { p.vx = Math.sin(time * 2 + p.rot) * 12; }
+    }
+  }
+  function drawParts() {
+    for (const p of parts) {
+      const a = p.life / p.max;
+      if (p.kind === 'smoke') { ctx.fillStyle = `rgba(${p.col || '200,196,205'},${0.5 * a})`; ell(p.x, p.y, p.r, p.r); }
+      else if (p.kind === 'fire') { ctx.fillStyle = a > 0.6 ? `rgba(255,244,190,${a})` : a > 0.3 ? `rgba(255,170,60,${a})` : `rgba(220,70,40,${a})`; ell(p.x, p.y, p.r, p.r); }
+      else if (p.kind === 'debris') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = `rgba(190,196,206,${Math.min(1, a * 2)})`; ctx.fillRect(-p.r, -p.r * 0.4, p.r * 2, p.r * 0.8); ctx.restore(); }
+      else if (p.kind === 'confetti') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a * 2); ctx.fillStyle = p.col; ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r); ctx.restore(); ctx.globalAlpha = 1; }
+      else if (p.kind === 'spark') { ctx.fillStyle = `rgba(255,${200 + 55 * a},${120 + 100 * a},${a})`; ell(p.x, p.y, p.r, p.r); }
+      else if (p.kind === 'ash') { ctx.fillStyle = `rgba(70,70,76,${Math.min(0.8, a)})`; ell(p.x, p.y, p.r, p.r); }
+    }
+  }
+  function explode(x, y) {
+    for (let i = 0; i < 60; i++) { const a = rnd(6.28), v = rnd(30, 230); puff(x + rnd(-14, 14), y + rnd(-20, 20), Math.cos(a) * v, Math.sin(a) * v, 'fire', rnd(5, 14), rnd(0.5, 1.2)); }
+    for (let i = 0; i < 36; i++) { const a = rnd(6.28), v = rnd(10, 90); puff(x, y + rnd(-30, 30), Math.cos(a) * v, Math.sin(a) * v - 20, 'smoke', rnd(10, 22), rnd(1.6, 3.4), '70,64,72'); }
+    for (let i = 0; i < 16; i++) { const a = rnd(-3.0, -0.1), v = rnd(120, 300); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, 'debris', rnd(3, 8), rnd(1.4, 2.4)); }
+    boom(1); if (!reduce) shake = 0.7;
+  }
+  function confetti(x, y) {
+    const cols = ['#ffd34d', '#ff8a3d', '#94dfe1', '#ed9fba', '#9fe3b4', '#ffffff'];
+    for (let i = 0; i < 60; i++) { const a = rnd(-Math.PI, 0), v = rnd(80, 260); puff(x + rnd(-30, 30), y, Math.cos(a) * v, Math.sin(a) * v, 'confetti', rnd(3, 6), rnd(1.4, 2.4), cols[i % cols.length]); }
+  }
+
   const LANDS = [
     { p0: [-0.18, -0.32], p1: [-0.58, -0.38], r: [0.3, 0.2] },   // 北美
     { p0: [-0.16, 0.22], p1: [-0.38, 0.36], r: [0.16, 0.26] },    // 南美
@@ -441,168 +692,242 @@
     else if (kind === 'grass') { ctx.strokeStyle = '#6fb34a'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * 3, 0); ctx.lineTo(i * 4 + sw, -12 - Math.abs(i)); ctx.stroke(); } }
     ctx.restore();
   }
-  function drawScene(age) {
-    ctx.save(); ctx.beginPath(); ctx.roundRect(WIN.x0, WIN.y0, WIN.x1 - WIN.x0, WIN.y1 - WIN.y0, 22); ctx.clip();
-    const sky = ctx.createLinearGradient(0, WIN.y0, 0, HZ);
-    sky.addColorStop(0, lerpCol([[250, '#f0a65e'], [200, '#e9b46e'], [150, '#7fc4e4'], [100, '#73bce8'], [60, '#6fb6ea'], [0, '#6ab0f0']], age));
-    sky.addColorStop(1, lerpCol([[250, '#fde0b2'], [150, '#e4f4ea'], [0, '#e9f6ff']], age));
-    ctx.fillStyle = sky; ctx.fillRect(WIN.x0, WIN.y0, 600, 400);
-    // 太陽、雲
-    ctx.fillStyle = 'rgba(255,240,180,.9)'; ell(-190, -176, 22, 22);
-    ctx.fillStyle = 'rgba(255,255,255,.78)';
-    for (const [x0, y, w] of [[-120, -196, 60], [120, -184, 76], [10, -206, 48]]) { const cx = ((x0 + time * 6 + 900) % 600) - 300; ell(cx, y, w * 0.5, 10); ell(cx - w * 0.2, y + 5, w * 0.32, 8); }
-    // 遠方的山、火山（遼寧那一站）
+  // 偽亂數：同一個位置每次都長一樣的植物
+  const hash = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const wet = (age) => WATER.some(([o, y]) => age <= o && age >= y);
+  function plantKind(age, r) {
+    if (age <= 30 && r < 0.35) return 'grass';
+    if (age <= 66) return r < 0.6 ? 'tree' : r < 0.8 ? 'flower' : 'fern';
+    if (age <= 100 && r < 0.3) return 'tree';
+    if (age <= 125 && r < 0.5) return 'flower';
+    if (age > 201) return r < 0.35 ? 'conifer' : r < 0.6 ? 'cycad' : r < 0.75 ? 'fern' : null;   // 三疊紀：乾，植物比較少
+    return r < 0.4 ? 'conifer' : r < 0.7 ? 'cycad' : 'fern';
+  }
+  function drawScenery() {
+    const lv = lvNow(), age = cg.cam, ashy = cg.stage === 'fail' && cg.result === 'after';
+    ctx.save(); ctx.beginPath(); ctx.roundRect(SC.x0, SC.y0, SC.x1 - SC.x0, SC.y1 - SC.y0, 20); ctx.clip();
+    const sky = ctx.createLinearGradient(0, SC.y0, 0, 20);
+    sky.addColorStop(0, ashy ? '#4a4548' : lerpCol([[250, '#f0a65e'], [200, '#e9b46e'], [150, '#7fc4e4'], [100, '#73bce8'], [60, '#6fb6ea'], [0, '#6ab0f0']], age));
+    sky.addColorStop(1, ashy ? '#7a6f6a' : lerpCol([[250, '#fde0b2'], [150, '#e4f4ea'], [0, '#e9f6ff']], age));
+    ctx.fillStyle = sky; ctx.fillRect(SC.x0, SC.y0, 600, 400);
+    // 逃離小行星：天空變紅
+    if (cg.stage === 'escape') { ctx.fillStyle = `rgba(255,80,40,${0.18 + 0.12 * Math.sin(time * 9)})`; ctx.fillRect(SC.x0, SC.y0, 600, 400); }
+    ctx.fillStyle = 'rgba(255,240,180,.9)'; ell(-200, -140, 20, 20);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const [x0, y, w] of [[-120, -150, 60], [130, -136, 76], [10, -160, 48]]) { const cx = ((x0 + age * PX * 0.08 + time * 6 + 9000) % 640) - 320; ell(cx, y, w * 0.5, 10); ell(cx - w * 0.2, y + 5, w * 0.32, 8); }
+    // 遠方的山（慢慢跟著動）
     ctx.fillStyle = lerpCol([[250, '#c98f63'], [150, '#7f9f8a'], [0, '#86a6b8']], age);
-    ctx.beginPath(); ctx.moveTo(WIN.x0, HZ); for (let x = WIN.x0; x <= WIN.x1; x += 24) ctx.lineTo(x, HZ - 26 - 18 * Math.sin(x * 0.02 + 1) - 10 * Math.sin(x * 0.05)); ctx.lineTo(WIN.x1, HZ); ctx.fill();
-    if (age >= 115 && age <= 135) {
-      ctx.fillStyle = '#6b5a52'; ctx.beginPath(); ctx.moveTo(30, HZ); ctx.lineTo(78, HZ - 78); ctx.lineTo(98, HZ - 78); ctx.lineTo(150, HZ); ctx.fill();
-      for (let i = 0; i < 6; i++) { const f = (time * 0.25 + i / 6) % 1; ctx.fillStyle = `rgba(90,86,92,${0.55 * (1 - f)})`; ell(88 + f * 40, HZ - 86 - f * 90, 12 + f * 26, 10 + f * 18); }
-    }
+    ctx.beginPath(); ctx.moveTo(SC.x0, 20); const off = age * PX * 0.25;
+    for (let x = SC.x0; x <= SC.x1 + 24; x += 24) { const u = x - off; ctx.lineTo(x, -2 - 24 * Math.sin(u * 0.018 + 1) - 12 * Math.sin(u * 0.047)); }
+    ctx.lineTo(SC.x1, 20); ctx.fill();
+    // 遼寧的火山（大約 1 億 2 千 5 百萬年前）
+    const vx = xOf(127) * 0.5;
+    if (Math.abs(vx) < 380) { ctx.fillStyle = '#6b5a52'; ctx.beginPath(); ctx.moveTo(vx - 60, 14); ctx.lineTo(vx - 12, -62); ctx.lineTo(vx + 8, -62); ctx.lineTo(vx + 60, 14); ctx.fill(); for (let i = 0; i < 5; i++) { const f = (time * 0.25 + i / 5) % 1; ctx.fillStyle = `rgba(90,86,92,${0.5 * (1 - f)})`; ell(vx - 2 + f * 30, -70 - f * 70, 10 + f * 20, 8 + f * 14); } }
     // 地面
-    ctx.fillStyle = lerpCol([[250, '#d0a066'], [200, '#b9a560'], [150, '#7fa858'], [66, '#73a556'], [0, '#7dbb58']], age);
-    ctx.fillRect(WIN.x0, HZ, 600, 200);
-    ctx.fillStyle = 'rgba(0,0,0,.06)'; for (const [x, y, r] of [[-200, 20, 40], [-60, 50, 60], [60, 10, 30]]) ell(x, y, r, r * 0.25);
-    // 植物：什麼年代長什麼（示意）
-    for (const [x, s] of [[-238, 0.9], [-96, 1.1], [-40, 0.8], [40, 1]]) plant(age <= 60 ? 'tree' : 'conifer', x, HZ + 6, s, age);
-    if (age > 66) for (const [x, s] of [[-200, 0.9], [-70, 0.8], [96, 0.9]]) plant('cycad', x, HZ + 30, s, age);
-    for (const [x, y] of [[-250, 70], [-120, 90], [10, 92], [80, 60], [-180, 40]]) plant('fern', x, y, 1, age);
-    if (age <= 125) for (const [x, y] of [[-216, 60], [-140, 76], [-26, 84], [40, 74], [-90, 52], [64, 92]]) plant('flower', x, y, 1, age);
-    if (age <= 30) for (let x = -250; x < 100; x += 28) plant('grass', x + (x % 3) * 4, 64 + (x % 5) * 5, 1, age);
-    // 海（右邊）
-    const sea = ctx.createLinearGradient(0, HZ, 0, WIN.y1);
-    sea.addColorStop(0, age >= 90 && age <= 105 ? '#4f8fa0' : '#3c94c8'); sea.addColorStop(1, age >= 90 && age <= 105 ? '#2c5c66' : '#16507e');
-    ctx.fillStyle = sea; ctx.beginPath(); ctx.moveTo(118, HZ + 4); ctx.lineTo(WIN.x1, HZ + 4); ctx.lineTo(WIN.x1, WIN.y1); ctx.lineTo(96, WIN.y1); ctx.quadraticCurveTo(104, 30, 118, HZ + 4); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 118; x <= WIN.x1; x += 10) ctx.lineTo(x, HZ + 4 + 1.6 * Math.sin(x * 0.08 + time * 2)); ctx.stroke();
-    // 住在這裡的明星
-    const showCast = tt.landed !== null && tt.age === tt.landed && tt.stage !== 'warp';
-    if (showCast) {
-      const a = reduce ? 1 : ease(tt.arriveT / 1.1);
-      const order = [...cast].sort((p, q) => p.y - q.y), wet = (c) => ['sea', 'river'].includes(M.STARS[c.id].where), off = (c) => (reduce ? 0 : (1 - a) * (wet(c) ? 200 : 340) * c.from);
-      ctx.fillStyle = 'rgba(30,40,20,.2)'; for (const c of order) if (M.STARS[c.id].where === 'land') ell(c.x + off(c) + (c.id === 'brachio' ? 0 : 0), c.y + 1, 70 * c.s, 9 * c.s);
-      inked(() => { for (const c of order) drawStar(c.id, c.x + off(c), c.y, c.s, c.dir, a < 1); });
-      // 前面一層半透明的水，蓋住泡在水裡的部分
-      ctx.fillStyle = 'rgba(40,120,175,.42)'; ctx.beginPath(); ctx.moveTo(118, HZ + 4); ctx.lineTo(WIN.x1, HZ + 4); ctx.lineTo(WIN.x1, WIN.y1); ctx.lineTo(96, WIN.y1); ctx.quadraticCurveTo(104, 30, 118, HZ + 4); ctx.fill();
-      if (a > 0.9) for (const c of cast) {
-        const w = M.STARS[c.id].where, top = w === 'air' ? c.y - 26 : w === 'sea' ? c.y - 34 : w === 'river' ? c.y - 100 : c.y - (c.id === 'brachio' ? 214 : c.id === 'diplo' ? 112 : c.id === 'human' ? 150 : 118) * c.s;
-        label(`${STAR[c.id].ico} ${L(STAR[c.id].short)}${c.main ? ' ★' : ''}`, c.x + (c.id === 'brachio' ? 50 : c.id === 'diplo' ? -40 : 0), Math.max(WIN.y0 + 14, top), { size: c.main ? 14 : 12, color: c.main ? '#ffe9a8' : '#ffffff' });
-      }
-    } else {
-      // 還沒到：模模糊糊的問號
-      ctx.fillStyle = 'rgba(255,255,255,.16)'; ell(-40, 40, 70, 30);
-      label('？', -40, 36, { size: 30, color: 'rgba(255,255,255,.75)' });
+    ctx.fillStyle = ashy ? '#6f675c' : lerpCol([[250, '#d0a066'], [200, '#b9a560'], [150, '#7fa858'], [66, '#73a556'], [0, '#7dbb58']], age);
+    ctx.fillRect(SC.x0, 10, 600, 200);
+    // 水：湖、河、海
+    for (const [o, y] of WATER) {
+      const a = xOf(o), b = xOf(y); if (b < SC.x0 - 40 || a > SC.x1 + 40) continue;
+      const g = ctx.createLinearGradient(0, 22, 0, ROADY - 28); g.addColorStop(0, '#5aa8d0'); g.addColorStop(1, '#1f5f8e');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(a, 22, b - a, ROADY - 50, 22); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = Math.max(a + 10, SC.x0); x <= Math.min(b - 10, SC.x1); x += 10) ctx.lineTo(x, 26 + 1.6 * Math.sin(x * 0.08 + time * 2)); ctx.stroke();
     }
+    // 植物：每 2 百萬年左右一棵，什麼年代長什麼（示意）
+    const lo = Math.floor((cg.cam - 26) / 2), hi = Math.ceil((cg.cam + 26) / 2);
+    for (const row of [0, 1]) for (let k = hi; k >= lo; k--) {
+      const a = k * 2 + hash(k + row * 999) * 1.6; if (a < 0 || a > M.ROAD || wet(a)) continue;
+      const kind = plantKind(a, hash(k * 7 + row * 31)); if (!kind) continue;
+      plant(kind, xOf(a), row ? ROADY - 2 : 22, row ? 0.9 : 0.62, a);
+    }
+    drawLocals();
     ctx.restore();
-    miniMap(WIN.x0 + 12, WIN.y0 + 12, 104, 60, age);
-    label(age <= 0 ? T('今天', 'Today') : L(PERIOD[M.periodOf(age).id].name), 0, WIN.y0 + 20, { size: 17, color: '#fff6dc' });
-    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(WIN.x0, WIN.y0, WIN.x1 - WIN.x0, WIN.y1 - WIN.y0, 22); ctx.stroke();
+  }
+  /** 路邊的居民：活在這個年代的動物（這一關的乘客除外）、還有已經送到家的乘客。 */
+  function drawLocals() {
+    const mine = levelRiders(), list = [];
+    const add = (id, [a, dep, dir], kind) => { const x = xOf(a); if (Math.abs(x) < 420) list.push({ id: id.replace(/\d$/, ''), x, a, dep, dir, kind }); };
+    for (const k of Object.keys(SIDE_AT)) if (!mine.includes(k)) add(k, SIDE_AT[k], 'land');
+    for (const k of Object.keys(AIR_AT)) if (!mine.includes(k)) add(k, AIR_AT[k], 'air');
+    for (const k of Object.keys(SEA_AT)) if (!mine.includes(k)) add(k, SEA_AT[k], 'sea');
+    for (const [id, a] of cg.home) { const w = M.STARS[id].where, at = w === 'air' ? AIR_AT[id] : w === 'sea' ? SEA_AT[id] : SIDE_AT[id]; add(id, [a, at ? at[1] : 0.2, at ? at[2] : 1], w === 'air' ? 'air' : w === 'sea' ? 'sea' : 'land'); list[list.length - 1].home = true; }
+    list.sort((p, q) => q.dep - p.dep);
+    const pos = (c) => {
+      const s = (SCALE[c.id] || 0.45) * (1 - c.dep * 0.35);
+      if (c.kind === 'air') return [c.x, -100 - c.dep * 30 + Math.sin(time * 1.5 + c.x) * 6, s];
+      if (c.kind === 'sea') return [c.x, 40 + c.dep * 12, s];
+      const dep = wet(c.a) && c.id !== 'spino' ? Math.min(c.dep, 0.2) : c.dep;
+      return [c.x + (c.home ? 76 : 0), ROADY - 4 - dep * 64, s];
+    };
+    ctx.fillStyle = 'rgba(30,40,20,.18)'; for (const c of list) if (c.kind === 'land') { const [x, y, s] = pos(c); ell(x, y + 1, 60 * s, 7 * s); }
+    inked(() => { for (const c of list) { const [x, y, s] = pos(c); drawStar(c.id, x, y, s, c.dir, false); } });
+    // 水面蓋住游泳的
+    for (const c of list) if (c.kind === 'sea') { const [x, y] = pos(c); ctx.fillStyle = 'rgba(40,120,175,.35)'; ctx.fillRect(x - 60, y - 2, 120, Math.max(0, ROADY - 28 - y)); }
+    for (const c of list) if (c.home) { const [x, y] = pos(c), top = c.kind === 'land' ? y - 120 * (SCALE[c.id] || 0.45) / 0.45 * 0.85 : y - 34; label(`🏠 ${STAR[c.id].ico}`, x, top - 6 + Math.sin(time * 4) * 3, { size: 14, color: '#fff3c4' }); }
+  }
+  function drawRoad() {
+    const lv = lvNow(), y0 = ROADY, h = 26;
+    ctx.fillStyle = '#2b3140'; ctx.fillRect(SC.x0, y0, SC.x1 - SC.x0, h);
+    for (const p of M.PERIODS) { const a = Math.max(SC.x0, xOf(Math.min(p.from, M.ROAD))), b = Math.min(SC.x1, xOf(p.to)); if (b > a) { ctx.fillStyle = PCOL[p.id]; ctx.fillRect(a, y0, b - a, 6); } }
+    if (xOf(M.ROAD) > SC.x0) { ctx.fillStyle = '#0b1424'; ctx.fillRect(SC.x0, y0, xOf(M.ROAD) - SC.x0, h); }
+    if (xOf(0) < SC.x1) { ctx.fillStyle = '#0b1424'; ctx.fillRect(xOf(0), y0, SC.x1 - xOf(0), h); }
+    // 路中間的虛線（每 100 萬年一段）
+    ctx.fillStyle = 'rgba(255,240,200,.55)';
+    for (let k = Math.max(0, Math.floor(cg.cam - 24)); k <= Math.min(M.ROAD, Math.ceil(cg.cam + 24)); k++) ctx.fillRect(xOf(k) - 4, y0 + 15, 8, 2);
+    // 車站：發亮的下車範圍
+    const stops = new Set(cg.aboard.filter(showStop));
+    if (cg.stage === 'fail' && cg.info && cg.info.who) stops.add(cg.info.who);
+    for (const id of stops) {
+      const [o, y] = M.windowOf(id, lv.tol), a = xOf(o), b = xOf(y); if (b < SC.x0 - 60 || a > SC.x1 + 60) continue;
+      const inside = M.inWin(id, cg.s.age, lv.tol), k = 0.5 + 0.5 * Math.sin(time * 5);
+      ctx.fillStyle = inside ? `rgba(110,240,150,${0.45 + 0.2 * k})` : `rgba(255,214,90,${0.3 + 0.2 * k})`; ctx.fillRect(a, y0 - 4, b - a, h + 8);
+      ctx.strokeStyle = inside ? '#7dffa6' : '#ffd36b'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]); ctx.strokeRect(a, y0 - 4, b - a, h + 8); ctx.setLineDash([]);
+      for (const x of [a, b]) { line(x, y0 - 4, x, y0 - 30, 3, '#5a4a2a'); }
+      const lx = clamp((a + b) / 2, Math.max(a, SC.x0) + 30, Math.min(b, SC.x1) - 30);
+      if (vis(lx)) label(`${STAR[id].ico} ${L(STAR[id].short)}${T('站', ' stop')}`, lx, y0 + 14, { size: 13, color: '#fff', outline: 'rgba(40,30,10,.9)' });
+    }
+    // 里程牌：每 500 萬年一根，每 1000 萬年寫字
+    for (let m = Math.ceil((cg.cam - 24) / 5) * 5; m <= cg.cam + 24; m += 5) {
+      if (m < 0 || m > M.ROAD) continue;
+      const x = xOf(m), big = m % 10 === 0;
+      line(x, y0 + h, x, y0 + h + (big ? 10 : 6), 2, '#c6d6e8');
+      if (big && vis(x, -20)) label(shortMa(m), x, y0 + h + 17, { size: 12, color: '#e8f2ff' });
+    }
+    // 年代的分界牌
+    for (const [b, older, newer] of [[252, null, 'tri'], [201, 'tri', 'jur'], [145, 'jur', 'cre'], [66, 'cre', 'ceno']]) {
+      const x = xOf(b); if (!vis(x, -70)) continue;
+      if (b === 66 && lv.impact) continue;
+      line(x, y0, x, y0 - 128, 4, '#6b4a2e');
+      ctx.fillStyle = '#f3e4c2'; ctx.beginPath(); ctx.roundRect(x - 64, y0 - 150, 128, 26, 8); ctx.fill(); ctx.strokeStyle = '#6b4a2e'; ctx.lineWidth = 2; ctx.stroke();
+      label(`${older ? `◀ ${L(PERIOD[older].name)}` : ''}${older ? ' │ ' : ''}${L(PERIOD[newer].name)} ▶`, x, y0 - 137, { size: 12, color: '#3a2a12', outline: 'rgba(255,248,230,.9)' });
+    }
+    // 第 4 關：小行星撞擊線、安全線
+    if (lv.impact) {
+      const x = xOf(M.IMPACT), k = 0.6 + 0.4 * Math.sin(time * 6);
+      ctx.fillStyle = `rgba(255,60,40,${0.35 * k})`; ctx.fillRect(x, SC.y0, 10, SC.y1 - SC.y0);
+      line(x, SC.y0, x, y0 + h, 3, '#ff5a3c');
+      if (vis(x, -10)) label(T('☄️ 撞擊：6600 萬年前', '☄️ Impact: 66M years ago'), x + 6, -78, { size: 13, color: '#ffd9c8', align: 'left' });
+      if (cg.stage === 'escape' || (cg.stage === 'fail' && cg.result === 'boom')) {
+        const sx = xOf(M.SAFE); line(sx, SC.y0, sx, y0 + h, 4, '#7dffa6'); if (vis(sx, -20)) label(T('安全線 ▶', 'Safe line ▶'), sx - 6, -60, { size: 14, color: '#c8ffd8', align: 'right' });
+      }
+    }
+  }
+  /** 好奇號時光機：(x, y) 中心 */
+  function drawMachine(x, y) {
+    const s = cg.s, st = cg.stage, crashed = st === 'fail' && ['fast', 'wallnew', 'wallold', 'boom'].includes(cg.result);
+    // 指到路上的光束：時光機現在在的年代
+    const pin = ready() ? '#7dffa6' : '#ffd36b';
+    ctx.fillStyle = ready() ? 'rgba(125,255,166,.25)' : 'rgba(255,211,107,.2)'; ctx.beginPath(); ctx.moveTo(x - 10, y + 18); ctx.lineTo(x + 10, y + 18); ctx.lineTo(x + 3, ROADY); ctx.lineTo(x - 3, ROADY); ctx.fill();
+    ctx.fillStyle = pin; ctx.beginPath(); ctx.moveTo(x - 8, ROADY - 9); ctx.lineTo(x + 8, ROADY - 9); ctx.lineTo(x, ROADY + 1); ctx.fill();
+    ctx.save(); ctx.translate(x, y + Math.sin(time * 3) * (st === 'drive' ? 2 : 1));
+    ctx.rotate(crashed ? (cg.result === 'boom' ? cg.endT * 9 : 0.32) : clamp(-s.v * 0.006, -0.22, 0.22));
+    // 噴射：往過去開，火花往右噴
+    if (s.burn && (st === 'drive' || st === 'escape')) {
+      const d = s.burn, len = 26 + rnd(16);
+      const g = ctx.createLinearGradient(d * 40, 0, d * (40 + len), 0); g.addColorStop(0, 'rgba(180,240,255,1)'); g.addColorStop(0.5, 'rgba(120,180,255,.7)'); g.addColorStop(1, 'rgba(160,100,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(d * 40, -9); ctx.quadraticCurveTo(d * (40 + len), 0, d * 40, 9); ctx.fill();
+    }
+    ctx.shadowColor = st === 'escape' ? '#ff6b4a' : '#9fe7ff'; ctx.shadowBlur = 10 + 6 * Math.sin(time * 4);
+    ctx.fillStyle = '#e9eef6'; ctx.beginPath(); ctx.roundRect(-42, -20, 84, 40, 20); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#c9d3e2'; ctx.fillRect(-42, 6, 84, 5);
+    ctx.fillStyle = '#e2543a'; ctx.beginPath(); ctx.roundRect(-8, -26, 16, 8, 3); ctx.fill();
+    ctx.fillStyle = '#ffd36b'; ell(0, -27, 3, 3);
+    // 窗戶：看得到車上的乘客
+    const seats = [-20, 4, 26];
+    for (let i = 0; i < 2; i++) { ctx.fillStyle = '#6fd0e8'; ell(seats[i], -2, 11, 10); }
+    ctx.strokeStyle = '#8a97aa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-42, -20, 84, 40, 20); ctx.stroke();
+    ctx.fillStyle = '#e2543a'; ctx.beginPath(); ctx.roundRect(22, -8, 14, 12, 4); ctx.fill();
+    ctx.restore();
+    cg.aboard.slice(0, 2).forEach((id, i) => label(STAR[id].ico, x + seats[i], y - 2, { size: 15, outline: 'rgba(0,0,0,0)' }));
+    if (crashed && cg.result !== 'boom') label('💫', x + 30 + Math.sin(time * 6) * 8, y - 36, { size: 20 });
+    if (st === 'fail' && cg.result === 'fuel') label('🪫', x, y - 40, { size: 20 });
+  }
+  /** 停錯年代：乘客下車看一看，「這裡不是我家！」 */
+  function drawLost(x) {
+    const id = (cg.info && cg.info.who) || cg.aboard[0]; if (!id) return;
+    const w = M.STARS[id].where, k = ease(cg.endT / 0.8), px = x + 40 + k * 46;
+    const py = w === 'air' ? ROADY - 70 : w === 'sea' ? ROADY - 6 : ROADY - 4;
+    inked(() => drawStar(id, px, py, (SCALE[id] || 0.45) * 1.05, Math.sin(time * 3) > 0 ? 1 : -1, false));
+    label(T('這裡不是我家！', 'This isn’t my home!'), px, py - (w === 'air' ? 40 : 76), { size: 14, color: '#fff3c4' });
+    label('❓', px + 30, py - (w === 'air' ? 60 : 98) + Math.sin(time * 5) * 4, { size: 22 });
+  }
+  function drawAsteroid() {
+    const k = clamp(1 - cg.esc / M.ESCAPE_T, 0, 1), ax = mix(-200, -60, k * 0.7), ay = mix(-150, -70, k * 0.7), r = 14 + k * 40;
+    const g = ctx.createLinearGradient(ax - 120, ay - 90, ax, ay); g.addColorStop(0, 'rgba(255,200,120,0)'); g.addColorStop(1, 'rgba(255,140,60,.9)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ax - 150, ay - 110); ctx.lineTo(ax + r * 0.6, ay - r * 0.8); ctx.lineTo(ax - r * 0.6, ay + r * 0.8); ctx.fill();
+    ctx.fillStyle = '#5a4a44'; ell(ax, ay, r, r * 0.9); ctx.fillStyle = '#3e322e'; ell(ax - r * 0.3, ay - r * 0.2, r * 0.25, r * 0.22); ell(ax + r * 0.3, ay + r * 0.3, r * 0.18, r * 0.16);
   }
   function drawWarp() {
-    const t = tt.warpT;
-    ctx.save(); ctx.beginPath(); ctx.roundRect(WIN.x0, WIN.y0, WIN.x1 - WIN.x0, WIN.y1 - WIN.y0, 22); ctx.clip();
-    ctx.fillStyle = '#0b0f2a'; ctx.fillRect(WIN.x0, WIN.y0, 600, 400);
-    const cx = 0, cy = -64;
-    for (let i = 0; i < 14; i++) {
-      const k = ((i / 14 + t * 1.4) % 1), r = 8 + k * k * 320;
-      ctx.strokeStyle = `hsla(${(i * 37 + t * 400) % 360},90%,65%,${0.85 * (1 - k * 0.6)})`; ctx.lineWidth = 2 + k * 10;
-      ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 0.62, t * 2 + i * 0.3, 0, 7); ctx.stroke();
-    }
-    ctx.font = '700 18px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.8)';
-    for (let i = 0; i < 10; i++) { const a = i * 0.63 + t * 5, k = (t * 1.6 + i / 10) % 1; ctx.globalAlpha = 1 - k; ctx.fillText(['🕰️', '⏳', '🦖', '🌋', '🦕', '⭐'][i % 6], cx + Math.cos(a) * k * 260, cy + Math.sin(a) * k * 150); }
-    ctx.globalAlpha = 1; ctx.restore();
-    label(`${ma(Math.round(mix(tt.from, tt.dest, ease(t / 1.3))))}`, 0, -64, { size: 26, color: '#fff6dc' });
+    const t = 1 - cg.warp;
+    ctx.save(); ctx.globalAlpha = cg.warp;
+    for (let i = 0; i < 12; i++) { const k = (i / 12 + t * 1.4) % 1, r = 8 + k * k * 340; ctx.strokeStyle = `hsla(${(i * 37 + t * 400) % 360},90%,65%,${0.85 * (1 - k * 0.6)})`; ctx.lineWidth = 2 + k * 10; ctx.beginPath(); ctx.ellipse(0, -10, r, r * 0.62, t * 2 + i * 0.3, 0, 7); ctx.stroke(); }
+    ctx.restore();
   }
-  function drawDash() {
-    ctx.fillStyle = '#13213a'; ctx.beginPath(); ctx.roundRect(WIN.x0, 102, WIN.x1 - WIN.x0, 128, 18); ctx.fill();
-    // 年代色帶
-    for (const p of M.PERIODS) {
-      const a = ageX(Math.min(p.from, M.MAX + 2)), b = ageX(p.to);
-      ctx.fillStyle = PCOL[p.id]; ctx.beginPath(); ctx.roundRect(a, TRACK.y - TRACK.h / 2, b - a, TRACK.h, p.id === 'tri' ? [10, 0, 0, 10] : p.id === 'ceno' ? [0, 10, 10, 0] : 0); ctx.fill();
-      label(L(PERIOD[p.id].name), (a + b) / 2, TRACK.y, { size: 11.5, color: '#fff' });
+  function drawBar() {
+    const lv = lvNow(), y = BAR.y, h = BAR.h;
+    ctx.fillStyle = 'rgba(10,18,32,.9)'; ctx.beginPath(); ctx.roundRect(BAR.x0 - 10, y - 20, BAR.x1 - BAR.x0 + 20, h + 34, 10); ctx.fill();
+    for (const p of M.PERIODS) { const a = barX(Math.min(p.from, M.ROAD)), b = barX(p.to); ctx.fillStyle = PCOL[p.id]; ctx.fillRect(a, y, b - a, h); label(p.id === 'ceno' ? T('恐龍以後', 'After dinos') : L(PERIOD[p.id].name), (a + b) / 2, y + h / 2, { size: 11, color: '#fff' }); }
+    for (const id of new Set([...cg.aboard.filter(showStop), ...cg.home.map((h2) => h2[0])])) {
+      const done = cg.home.some((h2) => h2[0] === id), [o, yy] = done ? [cg.home.find((h2) => h2[0] === id)[1] + 0.8, cg.home.find((h2) => h2[0] === id)[1] - 0.8] : M.windowOf(id, lv.tol);
+      ctx.fillStyle = done ? '#9fe3b4' : '#ffd36b'; ctx.fillRect(barX(o), y - 5, Math.max(3, barX(yy) - barX(o)), 4);
+      label(done ? '✔' : STAR[id].ico, (barX(o) + barX(yy)) / 2, y - 12, { size: 12, color: '#c8ffd8' });
     }
-    // 刻度
-    for (const [age, zh, en] of [[250, '2億5千萬', '250M'], [200, '2億', '200M'], [150, '1億5千萬', '150M'], [100, '1億', '100M'], [50, '5千萬', '50M'], [0, '今天', 'Today']]) {
-      line(ageX(age), TRACK.y + 12, ageX(age), TRACK.y + 18, 2, '#8ba4c0');
-      label(T(zh, en), ageX(age), TRACK.y + 29, { size: 11, color: '#c6d6e8', align: age === 250 ? 'left' : age === 0 ? 'right' : 'center' });
+    if (lv.impact) { line(barX(M.IMPACT), y - 4, barX(M.IMPACT), y + h + 4, 2.5, '#ff5a3c'); }
+    const mx = barX(cg.s.age);
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(mx - 6, y + h + 9); ctx.lineTo(mx + 6, y + h + 9); ctx.lineTo(mx, y + h + 1); ctx.fill();
+  }
+  function drawGauges() {
+    const y = 166, s = cg.s, lv = lvNow(), v = Math.abs(s.v), esc = cg.stage === 'escape' || (cg.stage === 'fail' && cg.result === 'boom');
+    ctx.fillStyle = 'rgba(10,18,32,.9)'; ctx.beginPath(); ctx.roundRect(-296, y - 10, 592, 66, 14); ctx.fill();
+    // 速度表
+    const x0 = -280, w = 260, f = Math.min(1, v / M.VMAX), g = M.VLAND / M.VMAX;
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(x0, y + 22, w, 16);
+    ctx.fillStyle = 'rgba(80,220,120,.35)'; ctx.fillRect(x0, y + 22, w * g, 16);
+    ctx.fillStyle = v <= M.VLAND ? '#5be28a' : v <= 15 ? '#ffc34d' : '#ff6b5a'; ctx.fillRect(x0, y + 22, w * f, 16);
+    const dir = s.v > 0.5 ? T('◀ 往過去', '◀ to the past') : s.v < -0.5 ? T('往未來 ▶', 'to the future ▶') : T('停住', 'stopped');
+    label(`${T('速度', 'Speed')} ${Math.round(v)}　${dir}`, x0, y + 8, { size: 13, color: v <= M.VLAND ? '#7dffa6' : '#ffffff', align: 'left' });
+    // 燃料表、或撞擊倒數
+    const x1 = 20, w1 = 260;
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(x1, y + 22, w1, 16);
+    if (esc) {
+      const k = clamp(cg.esc / M.ESCAPE_T, 0, 1);
+      ctx.fillStyle = k > 0.4 ? '#ffb36b' : '#ff4a3a'; ctx.fillRect(x1, y + 22, w1 * k, 16);
+      label(`☄️ ${T('撞擊倒數', 'Impact in')} ${Math.max(0, cg.esc).toFixed(1)}${T(' 秒', ' s')}`, x1, y + 8, { size: 13, color: '#ffd9c8', align: 'left' });
+    } else {
+      const k = s.fuel / lv.fuel;
+      ctx.fillStyle = k > 0.25 ? '#94dfe1' : k > 0.1 ? '#ffc34d' : '#ff6b5a'; ctx.fillRect(x1, y + 22, w1 * k, 16);
+      const tight = w1 * (lv.stars[0] - lv.stars[1]) < 40;
+      lv.stars.forEach((t, i) => { line(x1 + w1 * t, y + 18, x1 + w1 * t, y + 42, 1.5, 'rgba(255,255,255,.7)'); label(i ? '★★' : '★★★', x1 + w1 * t + (i && tight ? -3 : 3), y + 49, { size: 10, color: '#f4c26f', align: i && tight ? 'right' : 'left' }); });
+      label(`⚡ ${T('時光燃料', 'Time fuel')} ${Math.ceil(s.fuel)}`, x1, y + 8, { size: 13, color: '#cfe9f1', align: 'left' });
     }
-    // 蓋好章的明星
-    const seen = {};
-    if (!['ruler', 'home'].includes(tt.stage)) for (const k of stamps) { if (k === 'home') continue; const at = M.snap(k === 'trex' ? 66 : M.ticket(k).at), n = seen[at] = (seen[at] || 0) + 1; ctx.font = '13px system-ui'; ctx.textAlign = 'center'; ctx.fillText(STAR[starOf(k)].ico, ageX(at), TRACK.y - 16 - (n - 1) * 13); }
-    if (tt.stage === 'ruler' || tt.stage === 'home' && stamps.includes('trex')) {
-      const br = (a0, a1, y, ly, col, txt) => { const x0 = ageX(a0), x1 = ageX(a1); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y + 8); ctx.lineTo(x0, y); ctx.lineTo(x1, y); ctx.lineTo(x1, y + 8); ctx.stroke(); line((x0 + x1) / 2, y, (x0 + x1) / 2, ly + 7, 1.5, col); label(txt, (x0 + x1) / 2, ly, { size: 13, color: col }); };
-      br(M.STARS.stego.lived[1], M.STARS.trex.lived[0], 146, 114, '#ffb36b', `🦕↔🦖 ${ma(M.gapStegoTrex(), '')}`);
-      br(M.STARS.trex.lived[1], 0, 146, 132, '#9fe3b4', `🦖↔🧒 ${ma(M.gapTrexNow(), '')}`);
-      return;
-    }
-    // 時光機
-    const px = ageX(tt.age), x = clamp(px, -232, 232), y = 140, glow = 0.5 + 0.5 * Math.sin(time * 4);
-    ctx.fillStyle = '#ffd36b'; ctx.beginPath(); ctx.moveTo(px - 7, y + 14); ctx.lineTo(px + 7, y + 14); ctx.lineTo(px, y + 22); ctx.fill();
-    ctx.shadowColor = '#ffd36b'; ctx.shadowBlur = 8 + glow * 10;
-    ctx.fillStyle = '#e9eef6'; ctx.beginPath(); ctx.roundRect(x - 26, y - 14, 52, 28, 14); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.fillStyle = '#6fd0e8'; ell(x - 6, y - 2, 9, 8); ctx.fillStyle = '#e2543a'; ctx.beginPath(); ctx.roundRect(x + 6, y - 6, 14, 12, 4); ctx.fill();
-    ctx.strokeStyle = '#8a97aa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x - 26, y - 14, 52, 28, 14); ctx.stroke();
-    label(ma(tt.age), x, 116, { size: 15, color: '#fff6dc' });
-    if (!tt.dragged && tt.stage === 'dial') { const k = (time * 0.7) % 1; ctx.globalAlpha = Math.sin(k * Math.PI); ctx.font = '30px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', x + 10 + k * 60, y + 34); ctx.globalAlpha = 1; }
   }
   function drawTime() {
     screen(); ctx.fillStyle = '#0b1424'; ctx.fillRect(0, 0, cw, ch); world();
-    if (tt.stage === 'warp') drawWarp(); else drawScene(tt.shown);
-    drawDash();
+    drawScenery();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(SC.x0, SC.y0, SC.x1 - SC.x0, SC.y1 - SC.y0, 20); ctx.clip();
+    drawRoad();
+    if (cg.stage === 'escape') { drawAsteroid(); if (Math.random() < 0.3) puff(rnd(-300, 300), SC.y0, rnd(-20, 20), rnd(30, 60), 'ash', rnd(1.5, 3), 3); }
+    const mx = xOf(cg.s.age);
+    if (cg.stage === 'fail' && ['early', 'late', 'after'].includes(cg.result)) drawLost(mx);
+    drawMachine(mx, ROADY - 52);
+    // 開很快：時間的風
+    if (Math.abs(cg.s.v) > 12 && !reduce) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 10; i++) { const yy = -150 + i * 26, xx = ((i * 173 + cg.cam * PX * 1.3) % 640) - 320; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + Math.sign(cg.s.v) * Math.abs(cg.s.v) * 2, yy); ctx.stroke(); } }
+    drawParts();
+    if (cg.stage === 'fail' && cg.result === 'after') { ctx.fillStyle = 'rgba(60,55,58,.28)'; ctx.fillRect(SC.x0, SC.y0, 600, 400); if (Math.random() < 0.5) puff(rnd(-300, 300), SC.y0, 0, rnd(20, 40), 'ash', rnd(1.5, 3), 5); }
+    if (cg.flash > 0) { ctx.fillStyle = `rgba(255,250,235,${cg.flash})`; ctx.fillRect(SC.x0, SC.y0, 600, 400); }
+    if (cg.warp > 0) drawWarp();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(SC.x0, SC.y0, SC.x1 - SC.x0, SC.y1 - SC.y0, 20); ctx.stroke();
+    miniMap(SC.x1 - 112, SC.y0 + 10, 100, 56, cg.cam);
+    label(cg.s.age < 0.5 ? T('今天', 'Today') : L(PERIOD[M.periodOf(cg.s.age).id].name), 0, SC.y0 + 18, { size: 17, color: '#fff6dc' });
+    if (!(cg.stage === 'fail' && ['early', 'late', 'after'].includes(cg.result))) label(ma(Math.round(cg.s.age)), mx, ROADY - 92, { size: 15, color: ready() ? '#7dffa6' : '#fff6dc' });
+    if (cw > 560) label(`${LEVEL_TEXT[lvNow().id].ico} ${T(`第 ${cg.lv + 1} 關：`, `Level ${cg.lv + 1}: `)}${L(LEVEL_TEXT[lvNow().id].name)}`, SC.x0 + 12, SC.y0 + 18, { size: 13.5, align: 'left', color: '#ffe9a8' });
+    if (cg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 出發！」', 'Press “🚀 Go!”'), 0, -50, { size: 20, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (cg.stage === 'escape') { const k = 0.5 + 0.5 * Math.sin(time * 10); label(T('☄️ 快往未來逃！按住 ▶', '☄️ Escape to the future! Hold ▶'), 0, -50, { size: 20, color: `rgba(255,${200 + 55 * k},${180 * k},1)` }); }
+    if (cg.stage === 'drive' && !cg.demo && cg.s.t < 2.5 && !cg.thrust && cg.home.length === 0) { const dirL = cg.aboard.some((id) => M.center(id, lvNow().tol) > cg.s.age); label(dirL ? '👈' : '👉', mx + (dirL ? -70 : 70) + Math.sin(time * 6) * 8, ROADY - 52, { size: 28 }); }
+    drawBar();
+    drawGauges();
   }
-  function stepTime(dt) {
-    if (tt.stage === 'warp') { tt.warpT += dt; if (tt.warpT > (reduce ? 0.35 : 1.3)) land(); return; }
-    tt.arriveT += dt;
-    tt.shown += (tt.age - tt.shown) * Math.min(1, dt * 10);
-    if (Math.abs(tt.shown - tt.age) < 0.3) tt.shown = tt.age;
-  }
-  function setAge(age, quiet) {
-    if (!['dial', 'stamp'].includes(tt.stage)) return;
-    const a = M.snap(age);
-    if (a === tt.age) return;
-    if (tt.stage === 'stamp') { tt.stage = 'dial'; tt.fresh = false; }
-    tt.age = a; tt.dragged = true;
-    if (!quiet) tone('sine', 300 + (M.MAX - a) * 3, 300 + (M.MAX - a) * 3, 0.05, 0.05);
-    updateTalk();
-  }
-  function travel() {
-    if (tt.stage !== 'dial') return;
-    ac(); tt.from = tt.landed ?? M.MAX; tt.dest = tt.age; tt.stage = 'warp'; tt.warpT = 0; tt.verdict = null;
-    burst('bandpass', 300, 2600, 1.2, 0.5, 0, 2); tone('sawtooth', 120, 900, 1.1, 0.06); tone('sine', 1600, 400, 1.2, 0.05, 0.1);
-    renderPanel();
-  }
-  function land() {
-    tt.landed = tt.dest; tt.age = tt.dest; tt.shown = tt.dest; tt.arriveT = 0;
-    if (tt.ticket === 'home') {
-      cast = buildCast(0, 'bird'); tt.stage = 'home';
-      if (!stamps.includes('home')) { stamps.push('home'); save('kidsci-dinotime-stamps', stamps); }
-      ding(); floatText(T('回到今天！', 'Back to today!'), 0, -120); renderPanel(); return;
-    }
-    const star = starOf(tt.ticket);
-    cast = buildCast(tt.landed, star);
-    tt.verdict = M.judge(tt.ticket, tt.landed);
-    if (tt.verdict.ok) {
-      tt.fresh = !stamps.includes(tt.ticket);
-      if (tt.fresh) { stamps.push(tt.ticket); save('kidsci-dinotime-stamps', stamps); }
-      tt.stage = tt.ticket === 'trex' ? 'ruler' : 'stamp';
-      boom(0.3); setTimeout(ding, 250); floatText(T('找到了！', 'Found it!'), 0, -110);
-    } else {
-      tt.stage = 'dial';
-      tone('sine', 340, 200, 0.4, 0.12); if (!reduce) shake = 0.15;
-      floatText(tt.verdict.kind === 'early' ? T('太早了！', 'Too early!') : T('太晚了！', 'Too late!'), 0, -110);
-    }
-    renderPanel();
-  }
-  function pickTicket(id) {
-    if (tt.stage === 'warp') return;
-    if (id === 'trex' && !sevenDone()) { tt.note = 'locked'; updateTalk(true); return; }
-    ac(); pop(560, 0.08);
-    tt.ticket = id; tt.verdict = null; tt.fresh = false; tt.note = '';
-    tt.stage = id === 'trex' && !tt.guess ? 'trexq' : 'dial';
-    renderPanel();
-  }
-  function guessTrex(g) { if (tt.stage !== 'trexq') return; ac(); tt.guess = g; tt.stage = 'dial'; pop(620, 0.1); renderPanel(); }
-  function goHome() { if (!['ruler', 'stamp', 'dial'].includes(tt.stage)) return; tt.ticket = 'home'; tt.age = 0; tt.stage = 'dial'; travel(); }
-  function nextTicket() { const k = firstOpen(); if (stamps.includes(k)) return; pickTicket(k); }
-  function resetTrip() { stamps = []; save('kidsci-dinotime-stamps', stamps); Object.assign(tt, { ticket: 't2', age: M.MAX, shown: M.MAX, stage: 'dial', landed: null, verdict: null, guess: null, fresh: false, dragged: false }); cast = []; renderPanel(); }
 
   // ---------- 玩法二：恐龍超能力實驗室 ----------
   function labBackdrop(top, bottom) {
@@ -831,28 +1156,49 @@
   function setStation(k) { if (!STATION[k] || lab.st === k) return; lab.st = k; $('#float')?.replaceChildren(); pop(520, 0.06); renderPanel(); }
 
   // ---------- 版面 ----------
-  const sName = (id) => L(STAR[id].name);
   const epLabel = (ep) => T(`好奇號・恐龍 第 ${EP[ep].n} 集`, `Curiosity dinosaurs, episode ${EP[ep].n}`);
   const listNames = (ids) => ids.map((id) => `${STAR[id].ico}${L(STAR[id].short)}`).join(T('、', ', '));
-  function verdictText() {
-    const v = tt.verdict, id = starOf(tt.ticket), nm = `<b>${sName(id)}</b>`, gap = `<b>${ma(round5(v.gap), '')}</b>`;
-    const here = M.residents(tt.landed).filter((k) => k !== 'human');
-    const seen = here.length ? T(`這裡看得到：${listNames(here)}。`, `Living here: ${listNames(here)}.`) : '';
-    if (v.kind === 'early') return T(`<b>太早了！</b>這時候${nm}還沒出現，還要再過大約 ${gap}。把時光機往<b>右邊</b>（離今天近一點）拖。${seen}`, `<b>Too early!</b> ${nm} has not appeared yet. It is still about ${gap} away. Drag the time machine to the <b>right</b> (closer to today). ${seen}`);
-    const over = tt.landed < 66 && M.STARS[id].kind === 'dino' ? T('恐龍時代已經結束了，只剩下會飛的恐龍：鳥。', 'The age of dinosaurs is over. Only the flying dinosaurs, the birds, are left. ') : '';
-    return T(`<b>太晚了！</b>${over}${nm}已經消失大約 ${gap}了。把時光機往<b>左邊</b>（更久以前）拖。${seen}`, `<b>Too late!</b> ${over}${nm} disappeared about ${gap} ago. Drag the time machine to the <b>left</b> (further back). ${seen}`);
+  const starRow = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+  function failText() {
+    const r = cg.result, info = cg.info || {}, lv = lvNow();
+    const fix = r === 'fuel' && lv.id === 'order' ? FIX.fuelorder : FIX[r];
+    let head = '';
+    if (r === 'early') head = T(`<b>太早了！</b>${sName(info.who)}下車一看，四周的動物都沒見過牠：牠的家還要再過大約 <b>${ma(round5(info.gap), '')}</b> 才會出現。`, `<b>Too early!</b> ${sName(info.who)} steps out and none of the animals here have ever seen anything like it: its home is still about <b>${ma(round5(info.gap), '')}</b> in the future.`);
+    else if (r === 'late') {
+      const over = cg.s.age < M.IMPACT && M.STARS[info.who].kind === 'dino' ? T('恐龍時代都結束了，只剩下鳥！', 'The age of dinosaurs is over and only the birds are left! ') : '';
+      head = T(`<b>太晚了！</b>${over}${sName(info.who)}已經消失大約 <b>${ma(round5(info.gap), '')}</b>了，牠找不到任何同伴。`, `<b>Too late!</b> ${over}${sName(info.who)} disappeared about <b>${ma(round5(info.gap), '')}</b> ago, and it cannot find a single friend.`);
+    } else if (r === 'after') head = T('<b>太晚了，小行星已經撞過了！</b>天空灰灰暗暗，大恐龍都不見了，只剩下一些小動物和鳥。', '<b>Too late, the asteroid has already hit!</b> The sky is dark and grey, the big dinosaurs are gone, and only some small animals and birds are left.');
+    else if (r === 'fast') head = T('<b>太快了，煞不住！</b>時光機「嘰——碰！」撞得冒煙，乘客頭暈眼花。', '<b>Too fast to stop!</b> Screeeech, bump! The time machine is smoking and the passengers are dizzy.');
+    else if (r === 'fuel') head = T(`<b>時光燃料用完了！</b>時光機「噗噗噗」熄火，卡在 ${ma(Math.round(cg.s.age))}。`, `<b>Out of time fuel!</b> Put-put-put… the time machine stalls ${ma(Math.round(cg.s.age))}.`);
+    else if (r === 'wallnew') head = T('<b>撞到「今天」的牆了！</b>時光機不能開到未來。', '<b>Crashed into the wall of “today”!</b> The time machine cannot go into the future.');
+    else if (r === 'wallold') head = T('<b>撞到時光路的盡頭了！</b>再過去就不是這次的路線。', '<b>Crashed into the end of the time road!</b> Beyond here is not on this trip.');
+    else if (r === 'boom') head = T('<b>衝擊波來了！</b>時光機被吹得翻了好幾個跟斗……還好隊長把你拉回來了。', '<b>Here comes the blast!</b> The time machine tumbles head over heels… luckily the Captain pulls you back.');
+    const card = cg.fresh === 'elasmo' ? T(' 送錯地方也沒關係，科學家也犯過這種錯：你拿到一張<b>紀錄卡</b>！', ' Getting it wrong is fine: scientists have done it too. You got a <b>record card</b>!') : '';
+    return `${head} ${L(fix)}${card}`;
   }
   function timeTalk() {
-    if (tt.stage === 'warp') return T('時光機出發！咻——穿過時間隧道……', 'Off we go! Whoosh, through the time tunnel…');
-    if (tt.stage === 'trexq') return T('七張車票都蓋好章了！最後一個小驚喜：<b>暴龍</b>。先猜猜看：暴龍和劍龍住的年代比較近，還是暴龍和<b>我們</b>比較近？', 'All seven tickets are stamped! One last surprise: <b>T. rex</b>. First, guess: is T. rex closer in time to Stegosaurus, or to <b>us</b>?');
-    if (tt.stage === 'ruler') return (tt.guess === 'us' ? T('<b>你猜對了！</b>', '<b>You guessed right!</b> ') : T('<b>很多人都猜錯喔！</b>', '<b>Lots of people get this wrong!</b> ')) + T(`就算拿最晚的劍龍和最早的暴龍比，牠們也相隔大約 <b>${ma(M.gapStegoTrex(), '')}</b>，比暴龍到今天的 <b>${ma(M.gapTrexNow(), '')}</b> 還要久。恐龍時代真的好長！`, `Even comparing the last Stegosaurus with the first T. rex, they are about <b>${ma(M.gapStegoTrex(), '')}</b> apart, longer than the <b>${ma(M.gapTrexNow(), '')}</b> from T. rex to today. The age of dinosaurs was really long!`);
-    if (tt.stage === 'home') return T('回到今天了！看看天上：<b>鳥就是活著的恐龍</b>。6 千 6 百萬年前的大滅絕以後，恐龍裡只有鳥這一群活了下來。', 'Back to today! Look up: <b>birds are living dinosaurs</b>. After the great extinction 66 million years ago, the birds were the only dinosaurs that survived.');
-    if (tt.stage === 'stamp') return T(`<b>找到了！</b>${sName(starOf(tt.ticket))}就住在 ${ma(tt.landed)}。蓋章！`, `<b>Found it!</b> ${sName(starOf(tt.ticket))} lived ${ma(tt.landed)}. Stamped!`);
-    if (tt.note === 'locked') return T('暴龍的小驚喜，要先把<b>七張車票</b>都蓋好章才會打開喔。', 'The T. rex surprise opens once all <b>seven tickets</b> are stamped.');
-    if (tt.verdict && tt.age === tt.landed) return verdictText();
-    if (!tt.dragged && tt.landed === null) return T('好奇號變成時光機了！每一張車票是一集故事裡的明星。<b>拖動下面的時光機</b>，停在故事裡的年代，再按<b>出發</b>。', 'The Curiosity is now a time machine! Each ticket is a star from one episode. <b>Drag the time machine below</b> to the time in the story, then press <b>Go</b>.');
-    const p = PERIOD[M.periodOf(tt.age).id];
-    return tt.age === 0 ? T('轉盤指著<b>今天</b>。準備好就按<b>出發</b>！', 'The dial points to <b>today</b>. Press <b>Go</b> when ready!') : T(`轉盤指著 <b>${ma(tt.age)}</b>，是<b>${L(p.name)}</b>。${L(p.world)}準備好就按<b>出發</b>！`, `The dial points to <b>${ma(tt.age)}</b>, the <b>${L(p.name)}</b>. ${L(p.world)} Press <b>Go</b> when ready!`);
+    const lv = lvNow(), s = cg.s;
+    if (cg.stage === 'ready') return L(READY[lv.id]) + (cg.fails ? T(' 這次一定行！', ' You can do it this time!') : '');
+    if (cg.stage === 'fail') return failText();
+    if (cg.stage === 'clear') return cg.demo ? T('看到了嗎？<b>先加速，離車站還有一段就反方向煞車</b>，慢到綠色再下車。<b>換你試試看！</b>', 'See? <b>Speed up, brake with the other arrow well before the stop</b>, and drop off when the speed is green. <b>Your turn!</b>') : `${L(CLEAR[lv.id])} ${T(`你拿到 <b>${starRow(cg.stars)}</b>。`, `You got <b>${starRow(cg.stars)}</b>.`)}`;
+    if (cg.stage === 'drop') {
+      const id = cg.lastDrop[cg.lastDrop.length - 1], f = STAR[id].fact[lang];
+      const more = cg.aboard.length ? T(` 車上還有${listNames(cg.aboard)}。`, ` Still aboard: ${listNames(cg.aboard)}.`) : '';
+      return `<b>${listNames(cg.lastDrop)}${T('回家了！', ' home!')}</b> ${f}${more}`;
+    }
+    if (cg.stage === 'escape') return T('<b>小行星來了！</b>下車的乘客回到牠們的時代了，可是時光機要<b>馬上按住 ▶ 往未來逃</b>，衝過綠色的安全線！', '<b>The asteroid is coming!</b> The passengers are back in their own time, but the time machine must <b>hold ▶ and escape to the future</b>, past the green safety line!');
+    if (cg.demo) return T('看隊長示範：<b>先加速，離車站還有一段就反方向煞車</b>，慢到綠色再下車。', 'Watch the Captain: <b>speed up, brake with the other arrow well before the stop</b>, and drop off when the speed is green.');
+    if (ready()) return T(`<b>就是現在！按「🛬 下車！」</b>${listNames(hereWin())}的家到了。`, `<b>Now! Press “🛬 Drop off!”</b> This is ${listNames(hereWin())}’s home.`);
+    const v = Math.abs(s.v), inStop = hereWin().length > 0;
+    if (inStop && v > M.VLAND) return T('<b>到站了，可是太快！</b>按反方向的箭頭煞車！', '<b>This is the stop, but you are too fast!</b> Brake with the other arrow!');
+    if (s.fuel <= 0) return T('<b>燃料用完了……</b>只能看它滑到哪裡了。', '<b>Out of fuel…</b> let’s see where it rolls to.');
+    if (s.fuel < lv.fuel * 0.12) return T('<b>燃料快用完了！</b>省著點開。', '<b>Fuel is nearly gone!</b> Drive carefully.');
+    // 離最近的車站多遠、在哪一邊
+    let near = null, nd = Infinity; for (const id of cg.aboard) { const d = M.center(id, lv.tol) - s.age; if (Math.abs(d) < Math.abs(nd)) { nd = d; near = id; } }
+    if (near && Math.abs(nd) < 26 && v > 14 && Math.sign(s.v) === Math.sign(nd)) return T('<b>快到了，太快囉！</b>現在就按反方向煞車！', '<b>Almost there and too fast!</b> Brake with the other arrow now!');
+    if (near && Math.abs(nd) > 3 && Math.sign(s.v) !== Math.sign(nd) && v > 3) return nd > 0 ? T('<b>開過頭了！</b>往<b>左邊（過去）</b>倒回去。', '<b>You overshot!</b> Go back <b>left (to the past)</b>.') : T('<b>開過頭了！</b>往<b>右邊（未來）</b>倒回去。', '<b>You overshot!</b> Go back <b>right (to the future)</b>.');
+    const tk = cg.aboard.map((id) => `${STAR[id].ico}<b>${L(STAR[id].short)}</b>${T('：', ': ')}${lv.id === 'periods' ? `${L(PERIOD[M.periodOf(RIDER[id].at).id].name)}${T('，', ', ')}` : ''}${T('大約', 'about ')}${ma(RIDER[id].at)}`).join(T('；', '; '));
+    return `${T('要去：', 'Going to: ')}${tk}${T('。', '.')}${near ? (nd > 0 ? T(' 往<b>左邊（過去）</b>開。', ' Drive <b>left (to the past)</b>.') : T(' 往<b>右邊（未來）</b>開。', ' Drive <b>right (to the future)</b>.')) : ''}`;
   }
   function labTalk() {
     if (lab.st === 'neck') {
@@ -884,57 +1230,87 @@
     const el = $('#talk'); if (!el) return;
     const t = tab === 'time' ? timeTalk() : labTalk();
     if (el.innerHTML !== t) el.innerHTML = t;
-    canvas?.setAttribute('aria-label', tab === 'time' ? T(`時光機的窗外：${ma(tt.age)}，${L(PERIOD[M.periodOf(tt.age).id].name)}。下面是時間軸，可以左右拖動時光機。`, `Outside the time machine: ${ma(tt.age)}, ${L(PERIOD[M.periodOf(tt.age).id].name)}. Below is a timeline; drag the time machine left or right.`) : L(STATION[lab.st].name));
+    canvas?.setAttribute('aria-label', tab === 'time' ? T(`時光路：時光機在 ${ma(Math.round(cg.s.age))}，${L(PERIOD[M.periodOf(cg.s.age).id].name)}，速度 ${Math.round(Math.abs(cg.s.v))}，燃料 ${Math.ceil(cg.s.fuel)}。左邊是過去、右邊是未來。`, `Time road: the time machine is ${ma(Math.round(cg.s.age))}, ${L(PERIOD[M.periodOf(cg.s.age).id].name)}, speed ${Math.round(Math.abs(cg.s.v))}, fuel ${Math.ceil(cg.s.fuel)}. Left is the past, right is the future.`) : L(STATION[lab.st].name));
   }
   const talkBox = () => `<div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite"></p></div>`;
-  function ticketCard(id) {
-    if (id === 'home') return `<div class="ticket"><div class="tk-top"><span>🏠 ${T('回家車票', 'Ticket home')}</span></div><h3><span class="big">🧒</span>${T('今天', 'Today')}</h3><p>${T('時光機要開回今天了！', 'The time machine is heading back to today!')}</p></div>`;
-    const star = starOf(id), k = M.STARS[star].kind;
-    const head = id === 'trex' ? T('🦖 小驚喜車票', '🦖 Surprise ticket') : `🎫 ${epLabel(M.ticket(id).ep)}`;
-    const when = id === 'trex' ? T('提示：牠是恐龍時代<b>最後</b>的大明星。', 'Hint: it was one of the <b>last</b> big stars of the dinosaur age.') : T(`故事裡的年代：<b>${ma(M.ticket(id).at)}</b>`, `When in the story: <b>${ma(M.ticket(id).at)}</b>`);
-    return `<div class="ticket"><div class="tk-top"><span>${head}</span><i class="kind k-${k}">${L(KIND[k])}</i></div>
-      <h3><span class="big">${STAR[star].ico}</span>${sName(star)}</h3>
-      <p>${L(CLUE[id])}</p><p class="when">⏱ ${when}</p></div>`;
+  /** 車票：乘客是誰、哪一集、要去哪個年代 */
+  function riderCard(id, mini = false) {
+    const lv = lvNow(), k = M.STARS[id].kind, R = RIDER[id], home = cg.home.some((h) => h[0] === id);
+    const head = R.ep ? `🎫 ${epLabel(R.ep)}` : T('🦖 特別車票', '🦖 Special ticket');
+    const when = `${lv.id === 'periods' ? `<b>${L(PERIOD[M.periodOf(R.at).id].name)}</b>・` : ''}${T('大約', 'about ')}<b>${ma(R.at)}</b>`;
+    if (mini) return `<div class="ticket mini${home ? ' done' : ''}"><span class="big">${STAR[id].ico}</span><div><b>${sName(id)}</b>${home ? ` ✔ ${T('到家了', 'home')}` : ''}<p class="when">⏱ ${when}</p></div></div>`;
+    return `<div class="ticket${home ? ' done' : ''}"><div class="tk-top"><span>${head}</span><i class="kind k-${k}">${L(KIND[k])}</i></div>
+      <h3><span class="big">${STAR[id].ico}</span>${sName(id)}${home ? ` <small>✔ ${T('到家了', 'home')}</small>` : ''}</h3>
+      <p>${L(R.clue)}</p><p class="when">⏱ ${T('要去：', 'Destination: ')}${when}</p></div>`;
   }
-  function passport() {
-    return `<div class="dex"><h3>${T('時光護照', 'Time passport')}<span>${IDS.filter((k) => stamps.includes(k)).length} / ${IDS.length}</span></h3>
-      <div class="row pass">${IDS.map((k) => { const got = stamps.includes(k), lock = k === 'trex' && !sevenDone(); return `<button type="button" data-ticket="${k}" class="${got ? 'got' : 'locked'}${tt.ticket === k ? ' on' : ''}${tt.fresh && tt.ticket === k ? ' fresh' : ''}" aria-pressed="${tt.ticket === k}" ${tt.stage === 'warp' ? 'disabled' : ''}><span class="big">${lock ? '🔒' : STAR[starOf(k)].ico}</span><span>${L(STAR[starOf(k)].short)}</span>${got ? '<i class="stamp">✔</i>' : ''}</button>`; }).join('')}</div></div>`;
+  function dexHtml() {
+    return `<div class="dex"><h3>${T('時光紀錄卡', 'Time record cards')}<span>${records.length} / ${REC_IDS.length}</span></h3>
+      <div class="row recs">${REC_IDS.map((r) => { const R = REC[r], got = records.includes(r); return `<button type="button" data-rec="${r}" class="${got ? 'got' : 'locked'}${cg.fresh === r ? ' fresh' : ''}${cg.showRec === r ? ' on' : ''}" aria-pressed="${cg.showRec === r}"><span class="big">${got ? R.ico : '❔'}</span><b>${L(R.d)}</b><span>${got ? L(R.name) : L(R.how)}</span></button>`; }).join('')}</div>
+      ${cg.showRec ? `<p class="fact">${REC[cg.showRec].ico} ${records.includes(cg.showRec) ? L(REC[cg.showRec].text) : T(`還沒拿到。${L(REC[cg.showRec].how)}就會得到這張卡。`, `Not yet. ${L(REC[cg.showRec].how)} to get this card.`)}</p>` : ''}</div>`;
   }
   function renderTime(panel) {
-    const st = tt.stage, star = starOf(tt.ticket);
+    const lv = lvNow(), top = unlockedLevel(), st = cg.stage, moving = st === 'drive' || st === 'escape';
+    const all = levelRiders();
     let body = '';
-    if (st === 'trexq') body = `${ticketCard('trex')}<div class="pair"><button class="cta pick2" id="g-stego" type="button">🦕 ${T('離劍龍比較近', 'Closer to Stegosaurus')}</button><button class="cta pick2" id="g-us" type="button">🧒 ${T('離我們比較近', 'Closer to us')}</button></div>`;
-    else if (st === 'home') body = `<div class="result"><div class="head"><span class="big">🐦</span><h3>${T('鳥是活著的恐龍', 'Birds are living dinosaurs')}<small>${T('今天', 'Today')}</small></h3></div>
-        <p class="real">📍 ${T('鳥和暴龍、小盜龍是同一個大家族的親戚：骨頭裡有空氣、身上有羽毛、會下蛋。下次看到麻雀和鴿子，跟牠們打聲招呼吧！', 'Birds belong to the same big family as T. rex and Microraptor: air-filled bones, feathers and eggs. Next time you see a sparrow or a pigeon, say hello to a dinosaur!')}</p></div>
-        <button class="cta next" id="to-lab" type="button">${T('下一步：恐龍超能力實驗室 →', 'Next: the dinosaur superpower lab →')}</button><button class="ghost" id="again" type="button">⟲ ${T('重新坐一次時光機', 'Ride the time machine again')}</button>`;
-    else if (st === 'ruler') body = `<div class="result"><div class="head"><span class="big">📏</span><h3>${T('時間尺', 'The time ruler')}${tt.fresh ? `<span class="new">${T('蓋章！', 'Stamped!')}</span>` : ''}<small>🦕 ${T('劍龍', 'Stegosaurus')} ↔ 🦖 ${T('暴龍', 'T. rex')} ↔ 🧒 ${T('我們', 'Us')}</small></h3></div>
-        <p>🦕↔🦖 <b class="tall">${ma(M.gapStegoTrex(), '')}</b>　🦖↔🧒 <b class="tall">${ma(M.gapTrexNow(), '')}</b></p>
-        <p class="real">📍 ${T('暴龍大約活在 6 千 8 百萬到 6 千 6 百萬年前，是最後一批恐龍；劍龍在大約 1 億 5 千萬年前就消失了。', 'T. rex lived about 68 to 66 million years ago, among the very last dinosaurs. Stegosaurus had disappeared about 150 million years ago.')}</p></div>
-        <button class="cta" id="home" type="button">🏠 ${T('開時光機回家（今天）', 'Fly the time machine home (today)')}</button>`;
-    else {
-      body = ticketCard(tt.ticket);
-      if (st === 'stamp') {
-        const f = STAR[star].fact[lang];
-        body += `<div class="result"><div class="head"><span class="big">${STAR[star].ico}</span><h3>${sName(star)}${tt.fresh ? `<span class="new">${T('蓋章！', 'Stamped!')}</span>` : ''}<small>${ma(tt.landed)}・${L(PERIOD[M.periodOf(tt.landed).id].name)}</small></h3></div>${f ? `<p class="real">📍 ${f}</p>` : ''}</div>`;
-        const k = firstOpen();
-        body += stamps.includes(k) ? `<button class="cta" id="home" type="button">🏠 ${T('開時光機回家（今天）', 'Fly the time machine home (today)')}</button>`
-          : `<button class="cta" id="next-ticket" type="button">${k === 'trex' ? `🦖 ${T('打開小驚喜車票', 'Open the surprise ticket')}` : `🎫 ${T('下一張車票', 'Next ticket')}`}</button>`;
-      } else {
-        body += `<div class="pair"><button class="ghost" id="older" type="button" ${st !== 'dial' ? 'disabled' : ''}>◀ ${T('更久以前', 'Earlier')}</button><button class="ghost" id="newer" type="button" ${st !== 'dial' ? 'disabled' : ''}>${T('離今天近一點', 'Later')} ▶</button></div>
-          <button class="cta" id="go" type="button" ${st !== 'dial' ? 'disabled' : ''}>🚀 ${st === 'warp' ? T('穿越中……', 'Travelling…') : T('出發！', 'Go!')}</button>`;
-      }
+    if (st === 'ready') body = `<button class="cta" id="go" type="button">🚀 ${T('出發！', 'Go!')}</button>
+      <div class="queue">${T('這一關的乘客：', 'Passengers: ')}${lv.legs.map((leg) => leg.map((id) => `${STAR[id].ico}${L(STAR[id].short)}`).join(' + ')).join(' → ')}</div>
+      ${cg.aboard.map((id) => riderCard(id)).join('')}`;
+    else if (moving || st === 'drop') {
+      body = `${st === 'escape' ? `<p class="alarm">☄️ ${T('撞擊倒數！按住 <b>往未來 ▶</b>', 'Impact countdown! Hold <b>Future ▶</b>')}</p>` : `<div class="tickets">${(cg.aboard.length ? cg.aboard : cg.lastDrop || []).map((id) => riderCard(id, true)).join('')}</div>`}
+        <div class="pad">
+          <button class="pm hold" id="past" type="button" ${cg.demo ? 'disabled' : ''}>◀ <small>${T('往過去', 'Past')}</small></button>
+          <button class="pm hold" id="future" type="button" ${cg.demo ? 'disabled' : ''}><small>${T('往未來', 'Future')}</small> ▶</button>
+        </div>
+        ${st === 'drop' ? `<button class="cta next" id="nextrider" type="button" ${cg.demo ? 'disabled' : ''}>${cg.aboard.length ? `🚀 ${T('繼續開！', 'Keep driving!')}` : `🎫 ${T('下一位乘客上車', 'Next passenger, all aboard')}`}</button>`
+    : st === 'escape' ? '' : `<button class="cta grab" id="land" type="button" ${cg.demo ? 'disabled' : ''}>🛬 ${T('下車！', 'Drop off!')}</button>`}
+        <p class="keys">${T('鍵盤：← 往過去、→ 往未來、↓ 或 Enter 下車；也可以按住畫面左半邊或右半邊', 'Keyboard: ← past, → future, ↓ or Enter to drop off. You can also hold the left or right half of the picture')}</p>`;
+    } else if (st === 'fail') {
+      body = `${cg.aboard.length ? `<div class="tickets">${cg.aboard.map((id) => riderCard(id, true)).join('')}</div>` : ''}
+        <button class="cta" id="retry" type="button">🔧 ${cg.result === 'fuel' || !cg.check ? T('重新規劃，再開一次', 'Plan again and drive again') : T('從這位乘客再試一次', 'Try this passenger again')}</button>
+        ${cg.fails >= 2 && !cg.demo ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}`;
+    } else if (st === 'clear') {
+      const R = REC[['dawn', 'arch', 'quetz', 'impact'][cg.lv]];
+      body = cg.demo ? `<button class="cta" id="retry" type="button">🙋 ${T('換我試試看', 'My turn')}</button>`
+        : `<div class="result"><div class="head"><span class="big">${LEVEL_TEXT[lv.id].ico}</span><h3>${T(`第 ${cg.lv + 1} 關過關！`, `Level ${cg.lv + 1} cleared!`)}<span class="stars" aria-label="${T(`${cg.stars} 顆星`, `${cg.stars} stars`)}">${starRow(cg.stars)}</span><small>${T(`剩下燃料 ${Math.ceil(cg.s.fuel)}／${lv.fuel}`, `Fuel left ${Math.ceil(cg.s.fuel)} / ${lv.fuel}`)}${best[cg.lv] ? T(`・最佳 ${starRow(best[cg.lv])}`, ` · best ${starRow(best[cg.lv])}`) : ''}</small></h3></div>
+          <p class="real">${R.ico} ${T('紀錄卡：', 'Record card: ')}<b>${L(R.name)}</b>（${L(R.d)}）${L(R.text)}</p>${cg.stars < 3 ? `<p class="tip">⭐ ${T('想拿三顆星？少開冤枉路：提早煞車、不要開過頭，燃料就會剩比較多。', 'Want three stars? No wasted driving: brake early and do not overshoot, and you will have more fuel left.')}</p>` : ''}</div>
+          ${cg.lv < M.LEVELS.length - 1 ? `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LEVEL_TEXT[M.LEVELS[cg.lv + 1].id].name)} →`, `Next level: ${L(LEVEL_TEXT[M.LEVELS[cg.lv + 1].id].name)} →`)}</button>`
+    : `<button class="cta next" id="to-lab" type="button">${T('下一步：恐龍超能力實驗室 →', 'Next: the dinosaur superpower lab →')}</button>`}
+          <button class="ghost" id="retry" type="button">⟲ ${T('再玩一次這關', 'Play this level again')}</button>`;
     }
-    panel.innerHTML = `${talkBox()}${body}${passport()}`;
-    $('#g-stego')?.addEventListener('click', () => guessTrex('stego'));
-    $('#g-us')?.addEventListener('click', () => guessTrex('us'));
+    panel.innerHTML = `${talkBox()}${body}
+      <div class="levels" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" class="${cleared.includes(i) ? 'got' : ''}" aria-pressed="${cg.lv === i}" ${i > top || moving ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].short)}</span>${best[i] ? `<i>${starRow(best[i])}</i>` : ''}</button>`).join('')}</div>
+      ${dexHtml()}`;
+    $('#go')?.addEventListener('click', () => startRun());
+    $('#retry')?.addEventListener('click', retry);
+    $('#demo')?.addEventListener('click', demo);
+    $('#land')?.addEventListener('click', land);
+    $('#nextrider')?.addEventListener('click', nextRider);
+    $('#nextlv')?.addEventListener('click', () => selectLevel(cg.lv + 1));
     $('#to-lab')?.addEventListener('click', () => setTab('lab'));
-    $('#again')?.addEventListener('click', resetTrip);
-    $('#home')?.addEventListener('click', goHome);
-    $('#next-ticket')?.addEventListener('click', nextTicket);
-    $('#older')?.addEventListener('click', () => { ac(); setAge(tt.age + M.SNAP); });
-    $('#newer')?.addEventListener('click', () => { ac(); setAge(tt.age - M.SNAP); });
-    $('#go')?.addEventListener('click', travel);
-    panel.querySelectorAll('[data-ticket]').forEach((b) => { b.onclick = () => pickTicket(b.dataset.ticket); });
+    bindHold($('#past'), (on) => { cg.held.L = on; });
+    bindHold($('#future'), (on) => { cg.held.R = on; });
+    panel.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => selectLevel(+b.dataset.lv); });
+    panel.querySelectorAll('[data-rec]').forEach((b) => { b.onclick = () => { cg.showRec = cg.showRec === b.dataset.rec ? null : b.dataset.rec; pop(700, 0.06); renderPanel(); }; });
+    timeKey = '';
+  }
+  function bindHold(el, set) {
+    if (!el) return;
+    const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
+    const off = () => { set(false); el.classList.remove('down'); };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); e.stopPropagation(); set(true); el.classList.add('down'); } });
+    el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); off(); } });
+  }
+  let timeKey = '';
+  function updateTime() {
+    if (tab !== 'time' || !$('#talk')) return;
+    const t = timeTalk(), r = ready(), key = `${t}|${r}|${cg.thrust}|${cg.stage}`;
+    if (key === timeKey) return; timeKey = key;
+    updateTalk();
+    $('#land')?.classList.toggle('alert', r);
+    $('#past')?.classList.toggle('on', cg.thrust > 0); $('#future')?.classList.toggle('on', cg.thrust < 0);
   }
   function renderLab(panel) {
     const tabs = `<div class="stations" role="group" aria-label="${T('三個小實驗', 'Three mini labs')}">${Object.keys(STATION).map((k) => `<button type="button" id="st-${k}" data-st="${k}" aria-pressed="${lab.st === k}" class="${badges.includes(k) ? 'got' : ''}"><span class="big">${STATION[k].ico}</span><span>${L(STATION[k].name)}</span>${badges.includes(k) ? '<i class="stamp">✔</i>' : ''}</button>`).join('')}</div>`;
@@ -991,12 +1367,13 @@
     updateTalk();
     if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
   }
-  const noteText = () => (tab === 'time' ? T('示意圖，沒有照真實比例；大陸的位置是簡化的', 'Illustration, not to scale; continent positions are simplified') : T('示意圖，沒有照真實比例', 'Illustration, not to scale'));
+  const noteText = () => (tab === 'time' ? T('時光路照時間比例畫；風景、動物大小和大陸是示意', 'The time road is to scale; scenery, animal sizes and continents are illustrations') : T('示意圖，沒有照真實比例', 'Illustration, not to scale'));
   function setTab(next) {
     if (tab === next) return;
-    tab = next; stopRoar(); $('#float').replaceChildren();
+    if (['drive', 'escape'].includes(cg.stage)) resetRun();
+    tab = next; stopRoar(); $('#float').replaceChildren(); parts.length = 0;
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-    canvas.style.touchAction = tab === 'time' ? 'pan-y' : 'manipulation';
+    canvas.style.touchAction = tab === 'time' ? 'none' : 'manipulation';
     $('#note').textContent = noteText();
     renderPanel();
     if (matchMedia('(max-width: 860px)').matches) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1014,13 +1391,13 @@
       </header>
       <main class="wrap">
         <section class="hero">
-          <p class="eyebrow">🎧 ${T(C.podcast.ep, 'Curiosity: dinosaurs 2–7')} · ${T('🚀 好奇號時光大冒險', '🚀 Curiosity’s time adventure')}</p>
+          <p class="eyebrow">🎧 ${T('好奇號・恐龍 2–8', 'Curiosity: dinosaurs 2–8')} · ${T('🚀 好奇號時光大冒險', '🚀 Curiosity’s time adventure')}</p>
           <h1>${T('好奇號<em>時光機</em>：恐龍時代大冒險', 'The Curiosity <em>time machine</em>: a trip through the age of dinosaurs')}</h1>
-          <p class="sub">${T('轉動時光轉盤，把每一集的明星送回牠的年代，再到實驗室試試恐龍的超能力。', 'Turn the time dial to send each episode’s star back to its own time, then try out dinosaur superpowers in the lab.')}</p>
+          <p class="sub">${T('開著時光機，在燃料用完之前把每一集的明星準時送回家：開太快會煞不住，停錯年代乘客會說「這裡不是我家！」最後還要趕在小行星撞擊之前逃出來。', 'Drive the time machine and get each episode’s star home before the fuel runs out. Go too fast and you cannot stop; stop at the wrong time and the passenger says “This isn’t my home!” And at the end, escape before the asteroid hits.')}</p>
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
-          <button type="button" role="tab" data-tab="time" aria-selected="${tab === 'time'}"><span class="n">1</span><span class="t">🕰️ ${T('時光機停哪一站？', 'Where does the time machine stop?')}<small>${T('把明星送回牠的年代', 'Send each star back to its time')}</small></span></button>
-          <button type="button" role="tab" data-tab="lab" aria-selected="${tab === 'lab'}"><span class="n">2</span><span class="t">🧪 ${T('恐龍超能力實驗室', 'Dinosaur superpower lab')}<small>${T('空氣骨頭、棘龍之謎、魚龍寶寶', 'Air bones, Spinosaurus, ichthyosaur birth')}</small></span></button>
+          <button type="button" role="tab" data-tab="time" aria-selected="${tab === 'time'}"><span class="n">1</span><span class="t">🕰️ ${T('時光機急送', 'Time machine express')}<small>${T('加速、煞車、準時下車！', 'Speed up, brake, drop off on time!')}</small></span></button>
+          <button type="button" role="tab" data-tab="lab" aria-selected="${tab === 'lab'}"><span class="n">2</span><span class="t">🧪 ${T('超能力實驗室', 'Superpower lab')}<small>${T('空氣骨頭、棘龍之謎、魚龍寶寶', 'Air bones, Spinosaurus, ichthyosaur birth')}</small></span></button>
         </div>
         <div class="lab">
           <section class="stage" aria-label="${T('時光機和實驗室', 'Time machine and lab')}">
@@ -1034,16 +1411,16 @@
         <section class="why">
           <h2>${T('時光機帶回來的三個祕密', 'Three secrets from the time machine')}</h2>
           <div class="steps">
+            <article><div class="ico">📏</div><h3>${T('恐龍時代好長', 'The age of dinosaurs was long')}</h3><p>${T('恐龍時代從大約 2 億 3 千萬年前一直到 6600 萬年前。劍龍和暴龍相隔大約 8200 萬年，比暴龍和我們之間的 6600 萬年還要久！你在時光路上開一次就感覺得到。', 'The age of dinosaurs ran from about 230 million to 66 million years ago. Stegosaurus and T. rex lived about 82 million years apart, longer than the 66 million years between T. rex and us! Drive the time road once and you will feel it.')}</p></article>
             <article><div class="ico">🐦</div><h3>${T('鳥是活著的恐龍', 'Birds are living dinosaurs')}</h3><p>${T('始祖鳥嘴裡有牙、翅膀有爪；小盜龍有四隻翅膀。6 千 6 百萬年前的大滅絕以後，恐龍家族只剩下鳥這一群活下來，到今天還在你家窗外飛。', 'Archaeopteryx had teeth and clawed wings, and Microraptor had four wings. After the great extinction 66 million years ago, the birds were the only dinosaurs left, and they still fly past your window today.')}</p></article>
-            <article><div class="ico">🐬</div><h3>${T('魚龍和滄龍不是恐龍', 'Ichthyosaurs and mosasaurs are not dinosaurs')}</h3><p>${T('名字裡有「龍」，可是牠們是住在海裡的爬行動物。魚龍在大約 9 千萬年前就消失了；滄龍是蜥蜴和蛇的遠親，和恐龍一起在 6 千 6 百萬年前滅絕。', 'They have “dragon” or “saurus” in their names, but they were sea reptiles. Ichthyosaurs vanished about 90 million years ago. Mosasaurs, distant cousins of lizards and snakes, died out with the dinosaurs 66 million years ago.')}</p></article>
-            <article><div class="ico">🗣️</div><h3>${T('科學家也會吵架', 'Scientists argue too')}</h3><p>${T('棘龍到底是潛水高手，還是站在淺水的大鷺鷥？從 2014 年吵到現在。兩邊都拿出證據、互相檢查，這就是科學一步一步找答案的方法。', 'Was Spinosaurus a diving expert or a giant heron in the shallows? Scientists have argued since 2014. Both sides bring evidence and check each other’s work: that is how science finds answers, step by step.')}</p></article>
+            <article><div class="ico">🪽</div><h3>${T('有「龍」不一定是恐龍', 'Not every “saurus” is a dinosaur')}</h3><p>${T('會飛的風神翼龍是翼龍，海裡的魚龍和滄龍是海生爬行動物，牠們都<b>不是恐龍</b>。魚龍在大約 9 千萬年前就消失了；風神翼龍和滄龍跟大恐龍一起，在 6600 萬年前的小行星撞擊以後滅絕。', 'Flying Quetzalcoatlus was a pterosaur, and ichthyosaurs and mosasaurs were sea reptiles: <b>none of them were dinosaurs</b>. Ichthyosaurs vanished about 90 million years ago; Quetzalcoatlus and mosasaurs died out with the big dinosaurs after the asteroid struck 66 million years ago.')}</p></article>
           </div>
           <p class="more">${T('還沒玩過嗎？', 'Not played it yet?')} <a href="../dinotrack/">${T('恐龍腳印偵探：量腳印算速度，看骨頭怎麼變成化石', 'Dinosaur footprint detective: measure tracks to find speed, and see how bones become fossils')}</a></p>
         </section>
         <section class="listen">
           <img src="logo.png" alt="" width="132" height="53">
           <div><h2>🎧 ${T(C.podcast.ep, 'Curiosity: dinosaurs 2–7')}｜${L(C.podcast.title)}</h2>
-            <p>${T('這個實驗遊戲來自《科學好好聽：好奇號・宇宙大冒險》的恐龍時光大冒險，第 2 到第 7 集：', 'This experiment game goes with episodes 2 to 7 of the dinosaur time adventure in Science Good Listen: Curiosity’s Space Adventure:')}</p>
+            <p>${T('這個實驗遊戲來自《科學好好聽：好奇號・宇宙大冒險》的恐龍時光大冒險，第 2 到第 8 集：', 'This experiment game goes with episodes 2 to 8 of the dinosaur time adventure in Science Good Listen: Curiosity’s Space Adventure:')}</p>
             <ol class="eps">${Object.keys(EP).map((k) => `<li><a href="https://play.kidsci.app/ep/${k}/">${T(`第 ${EP[k].n} 集`, `Ep. ${EP[k].n}`)}：${L(EP[k].title)}</a></li>`).join('')}</ol>
             <div class="links"><a class="link-btn" href="${C.podcast.url}">${T('到宇宙島的恐龍化石島聽故事', 'Listen on Dinosaur Fossil Island')}</a></div></div>
         </section>
@@ -1054,26 +1431,28 @@
       </main>
       <footer><a href="../catalog/">${T('全部實驗遊戲', 'All experiment games')}</a> · ${T('科學好好聽實驗遊戲', 'Science Good Listen experiment games')}</footer>`;
     if (open) $('#grown').open = true;
-    canvas = $('#scene'); ctx = canvas.getContext('2d'); $('#note').textContent = noteText();
-    canvas.style.touchAction = tab === 'time' ? 'pan-y' : 'manipulation';
+    canvas = $('#scene'); ctx = canvas.getContext('2d'); $('#note').textContent = noteText(); timeKey = '';
+    canvas.style.touchAction = tab === 'time' ? 'none' : 'manipulation';
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };
     $('#en').onclick = () => { if (!lang) { lang = 1; render(); } };
     document.querySelectorAll('[role=tab]').forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
     $('#sound').onclick = () => { if (audio.on) stopRoar(); audio.on = !audio.on; $('#sound').textContent = audio.on ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', audio.on); if (audio.on) pop(600, 0.1); };
-    let drag = false;
     canvas.onpointerdown = (e) => {
       const [x, y] = toWorld(e);
-      if (tab === 'time') { if (y > 100 && ['dial', 'stamp'].includes(tt.stage)) { ac(); drag = true; canvas.setPointerCapture(e.pointerId); setAge(xAge(x)); } return; }
+      if (tab === 'time') {
+        if (cg.stage === 'ready') { startRun(); return; }
+        if (cg.stage === 'drop' && !cg.demo) { nextRider(); return; }
+        if (['drive', 'escape'].includes(cg.stage) && !cg.demo) { ac(); const r = canvas.getBoundingClientRect(); cg.held.cv = e.clientX - r.left < r.width / 2 ? 1 : -1; try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } }
+        return;
+      }
       if (lab.st === 'neck') { let best = -1, bd = 22; for (let i = 0; i < M.NECK; i++) { const [px, py] = segAt(i, lab.neck.ang), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = i; } } if (best >= 0) toggleBone(best); }
       else if (lab.st === 'egg') { if (lab.egg.stage === 'push') push(); else if (lab.egg.stage === 'swim') swimUp(); }
     };
-    canvas.onpointermove = (e) => { if (!drag || tab !== 'time') return; setAge(xAge(toWorld(e)[0])); };
-    canvas.onpointerup = canvas.onpointercancel = () => { drag = false; };
+    canvas.onpointermove = (e) => { if (tab !== 'time' || !cg.held.cv) return; const r = canvas.getBoundingClientRect(); cg.held.cv = e.clientX - r.left < r.width / 2 ? 1 : -1; };
+    canvas.onpointerup = canvas.onpointercancel = () => { cg.held.cv = 0; };
     canvas.onkeydown = (e) => {
-      if (tab === 'time') {
-        if (e.key === 'ArrowLeft') { ac(); setAge(tt.age + M.SNAP); e.preventDefault(); } else if (e.key === 'ArrowRight') { ac(); setAge(tt.age - M.SNAP); e.preventDefault(); }
-        else if (e.key === 'Enter') { travel(); e.preventDefault(); }
-      } else if (lab.st === 'neck') { const k = parseInt(e.key, 10); if (k >= 1 && k <= M.NECK) { toggleBone(k - 1); e.preventDefault(); } else if (e.key === 'Enter') { liftNeck(); e.preventDefault(); } }
+      if (tab === 'time') return;
+      if (lab.st === 'neck') { const k = parseInt(e.key, 10); if (k >= 1 && k <= M.NECK) { toggleBone(k - 1); e.preventDefault(); } else if (e.key === 'Enter') { liftNeck(); e.preventDefault(); } }
       else if (lab.st === 'egg' && (e.key === ' ' || e.key === 'Enter')) { if (lab.egg.stage === 'push') push(); else if (lab.egg.stage === 'swim') swimUp(); e.preventDefault(); }
     };
     new ResizeObserver(resize).observe(canvas);
@@ -1102,7 +1481,25 @@
     if (key === eggKey) return; eggKey = key;
     i.style.width = `${air * 100}%`; i.style.background = air > 0.4 ? '' : '#ff6b5a';
   }
+  // 鍵盤（玩法一）：← 往過去、→ 往未來、↓ 或 Enter 下車
+  const isKey = (e, list) => list.includes(e.key);
+  const K_PAST = ['ArrowLeft', 'a', 'A'], K_FUT = ['ArrowRight', 'd', 'D'], K_LAND = ['ArrowDown', 'Enter', 's', 'S'];
+  window.addEventListener('keydown', (e) => {
+    if (tab !== 'time' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, onBody = t === document.body || t === canvas;
+    if (t.closest && t.closest('a, summary, [role=tab], .switch, [data-lv], [data-rec], .stage-tools')) return;
+    if ((cg.stage === 'drive' || cg.stage === 'escape') && !cg.demo) {
+      if (isKey(e, K_PAST)) { ac(); cg.keys.L = true; e.preventDefault(); }
+      else if (isKey(e, K_FUT)) { ac(); cg.keys.R = true; e.preventDefault(); }
+      else if (isKey(e, K_LAND) || (e.key === ' ' && onBody)) { if (!e.repeat) land(); e.preventDefault(); }
+    } else if (cg.stage === 'drop' && !cg.demo && (isKey(e, K_PAST) || isKey(e, K_FUT) || ((e.key === 'Enter' || e.key === ' ') && onBody))) { nextRider(); if (isKey(e, K_PAST)) cg.keys.L = true; if (isKey(e, K_FUT)) cg.keys.R = true; e.preventDefault(); }
+    else if (cg.stage === 'ready' && onBody && (e.key === ' ' || e.key === 'Enter')) { startRun(); e.preventDefault(); }
+  });
+  window.addEventListener('keyup', (e) => { if (isKey(e, K_PAST)) cg.keys.L = false; if (isKey(e, K_FUT)) cg.keys.R = false; });
+  window.addEventListener('blur', () => { cg.keys = { L: false, R: false }; cg.held = { L: false, R: false, cv: 0 }; });
+  if (cleared.length) cg.lv = unlockedLevel();
+  resetRun();
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__dinotime = { tt, lab, M, setAge, travel, pickTicket, guessTrex, goHome, nextTicket, resetTrip, setTab, setStation, toggleBone, liftNeck, placeCard, vote, chooseWay, push, swimUp, eggAgain, ageX, get stamps() { return stamps; }, get badges() { return badges; }, get cam() { return cam; }, get tab() { return tab; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__dinotime = { cg, lab, M, startRun, retry, demo, land, nextRider, selectLevel, setTab, setStation, toggleBone, liftNeck, placeCard, vote, chooseWay, push, swimUp, eggAgain, xOf, play(i) { if (i !== undefined) cg.lv = i; resetRun(); cg.auto = true; startRun(); cg.auto = true; }, get records() { return records; }, get cleared() { return cleared; }, get best() { return best; }, get badges() { return badges; }, get cam() { return cam; }, get tab() { return tab; } };
 })();

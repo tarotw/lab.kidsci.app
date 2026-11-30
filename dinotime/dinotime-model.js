@@ -1,5 +1,5 @@
 'use strict';
-// 好奇號時光機的教學模型：年代、誰住在什麼時候、時光機的誤差、空氣骨頭、棘龍證據、魚龍生寶寶（純函式，畫面在 dinotime.js）。
+// 好奇號時光機的教學模型：年代、誰住在什麼時候、時光機急送（開時光機、煞車、下車）、空氣骨頭、棘龍證據、魚龍生寶寶（純函式，畫面在 dinotime.js）。
 (function (root) {
   // ---------- 時光轉盤 ----------
   const MAX = 250;   // 轉盤最遠到 2 億 5 千萬年前
@@ -30,6 +30,7 @@
     carcha: { lived: [99, 94], kind: 'dino', where: 'land' },      // 鯊齒龍
     mosa: { lived: [82, 66], kind: 'marine', where: 'sea' },       // 滄龍
     trex: { lived: [68, 66], kind: 'dino', where: 'land' },        // 暴龍
+    quetz: { lived: [68, 66], kind: 'ptero', where: 'air' },       // 風神翼龍：美國德州大彎國家公園（第 8 集），翼龍，不是恐龍
     bird: { lived: [60, 0], kind: 'bird', where: 'air' },          // 鳥（恐龍時代以後畫在畫面上）
     human: { lived: [0, 0], kind: 'human', where: 'land' },        // 我們
   };
@@ -80,6 +81,110 @@
     return parts.join(' ') + (qian || bai ? '萬' : '') + suffix;
   }
 
+  // ---------- 時光機急送（玩法一） ----------
+  // 時間軸上的位置用「幾百萬年前」（age）；速度 v 的單位是「每秒幾百萬年」，正的是往過去（左邊）、負的是往未來（右邊）。
+  // 推力、阻力、燃料都是遊戲設定：只保留「推了會越來越快、放開會慢慢滑、要提早煞車、開過頭要倒回來很浪費」。
+  const ACC = 30;        // 按住往過去／往未來：每秒多 30 百萬年／秒的速度
+  const DRAG = 0.6;      // 放開以後，速度每秒變成原來的 e^-0.6（大約 55%），所以會滑一段才停
+  const VMAX = 40;       // 最快每秒 4 千萬年
+  const VLAND = 4;       // 速度在這個以下（綠色）才能平穩下車
+  const STALL = 3;       // 燃料用完熄火以後的阻力：很快就停下來
+  const ROAD = 250;      // 時光路最遠到 2 億 5 千萬年前
+  const IMPACT = 66;     // 小行星撞擊：6600 萬年前
+  const ESCAPE_T = 5;    // 第 4 關：下車以後，幾秒內要逃離撞擊的年代（遊戲設定）
+  const SAFE = 45;       // 開到 4 千 5 百萬年前（或更接近今天）就安全了（遊戲設定）
+  // 燃料：每穿越 100 萬年用掉 1 格。stars：剩下的燃料比例到多少給三顆星、兩顆星。
+  const LEVELS = [
+    { id: 'periods', start: 0, fuel: 330, tol: 6, show: true, legs: [['spino'], ['stego'], ['eorap']], stars: [0.25, 0.1] },
+    { id: 'precise', start: 0, fuel: 250, tol: 3, show: false, legs: [['yutyr'], ['archae'], ['steno']], stars: [0.2, 0.08] },
+    { id: 'order', start: 185, fuel: 190, tol: 3, show: true, legs: [['plateo', 'quetz']], stars: [0.12, 0.05] },
+    { id: 'impact', start: 0, fuel: 110, tol: 2, show: true, legs: [['trex', 'mosa']], impact: true, stars: [0.25, 0.1] },
+  ];
+  const level = (i) => { const l = LEVELS[i]; if (!l) throw new RangeError('level'); return l; };
+  /** 下車的範圍 [最早, 最晚]：活著的年代前後各放寬 tol；活到 6600 萬年前的，不能放寬到撞擊以後。 */
+  function windowOf(id, tol) {
+    const [o, y] = STARS[id].lived;
+    return [Math.min(ROAD, o + tol), y === END ? END : Math.max(0, y - tol)];
+  }
+  const inWin = (id, age, tol) => { const [o, y] = windowOf(id, tol); return age <= o && age >= y; };
+  const center = (id, tol) => { const [o, y] = windowOf(id, tol); return (o + y) / 2; };
+  const startState = (i) => ({ age: level(i).start, v: 0, fuel: level(i).fuel, t: 0, burn: 0, hit: null });
+  /** 往前算 dt 秒。thrust：1 往過去、-1 往未來、0 放開。回傳新的狀態。free：不用燃料（逃離小行星的時候）。 */
+  function drive(s, thrust, dt, free = false) {
+    const on = thrust && (free || s.fuel > 0) ? Math.sign(thrust) : 0;
+    // 燃料用完：時光機「熄火」，很快就停下來
+    let v = s.v * Math.exp(-(free || s.fuel > 0 ? DRAG : STALL) * dt) + on * ACC * dt;
+    v = clamp(v, -VMAX, VMAX);
+    let age = s.age + v * dt, hit = null;
+    if (age > ROAD) { if (Math.abs(v) > VLAND) hit = 'old'; age = ROAD; v = 0; }
+    if (age < 0) { if (Math.abs(v) > VLAND) hit = 'new'; age = 0; v = 0; }
+    const fuel = free ? s.fuel : Math.max(0, s.fuel - Math.abs(age - s.age));
+    return { age, v, fuel, t: s.t + dt, burn: on, hit };
+  }
+  /** 按「下車！」：ok（drop＝在這裡下車的乘客）、fast 太快、after 撞擊以後、early 太早、late 太晚（who＝最接近的乘客、gap＝差幾百萬年）。 */
+  function tryLand(s, aboard, lv) {
+    if (Math.abs(s.v) > VLAND) return { result: 'fast' };
+    if (lv.impact && s.age < IMPACT) return { result: 'after', gap: IMPACT - s.age };
+    const drop = aboard.filter((id) => inWin(id, s.age, lv.tol));
+    if (drop.length) return { result: 'ok', drop };
+    let who = null, bd = Infinity;
+    for (const id of aboard) { const [o, y] = windowOf(id, lv.tol); const d = s.age > o ? s.age - o : y - s.age; if (d < bd) { bd = d; who = id; } }
+    const [o, y] = STARS[who].lived;
+    return s.age > o ? { result: 'early', who, gap: s.age - o } : { result: 'late', who, gap: y - s.age };
+  }
+  /** 沒按下車也會失敗：撞到時光路的兩頭、燃料用完停在不對的地方。 */
+  function checkEnd(s, aboard, lv) {
+    if (s.hit) return s.hit === 'new' ? 'wallnew' : 'wallold';
+    if (s.fuel <= 0 && Math.abs(s.v) < 0.3 && !aboard.some((id) => inWin(id, s.age, lv.tol))) return 'fuel';
+    return null;
+  }
+  /** 星星：剩下的燃料越多越好。 */
+  const starsFor = (fuel, i) => { const lv = level(i), f = fuel / lv.fuel; return f >= lv.stars[0] ? 3 : f >= lv.stars[1] ? 2 : 1; };
+  /** 最省燃料的路線長度（先送近的）：給大人看、也拿來測試。 */
+  function routeLength(i, order) {
+    const lv = level(i); let at = lv.start, len = 0;
+    for (const leg of lv.legs) {
+      const ids = order && leg.length > 1 ? order : leg;
+      let left = [...ids];
+      while (left.length) {
+        const id = order && leg.length > 1 ? left[0] : left.reduce((a, b) => (Math.abs(center(a, lv.tol) - at) <= Math.abs(center(b, lv.tol) - at) ? a : b));
+        const c = center(id, lv.tol); len += Math.abs(c - at); at = c;
+        left = left.filter((k) => !inWin(k, c, lv.tol));
+      }
+    }
+    return len;
+  }
+  /** 隊長示範：往最近的下車範圍開，越接近越慢，進了範圍又夠慢就下車。target 可以指定要先去誰。 */
+  function autopilot(s, aboard, lv, target) {
+    let tgt = target && aboard.includes(target) ? target : null, bd = Infinity;
+    if (!tgt) for (const id of aboard) { const d = Math.abs(center(id, lv.tol) - s.age); if (d < bd) { bd = d; tgt = id; } }
+    if (!tgt) return { thrust: 0, land: false };
+    const [o, y] = windowOf(tgt, lv.tol), c = lv.impact ? Math.min((o + y) / 2, y + 1.6) : (o + y) / 2, d = c - s.age;
+    const want = Math.sign(d) * Math.min(VMAX, Math.sqrt(2 * ACC * 0.7 * Math.abs(d)));
+    const dv = want - s.v, thrust = dv > 0.8 ? 1 : dv < -0.8 ? -1 : 0;
+    const land = Math.abs(d) < Math.max(0.6, (o - y) * 0.3) && Math.abs(s.v) < VLAND * 0.6;
+    return { thrust, land, target: tgt };
+  }
+  /** 從頭到尾跑一關（不含逃離小行星）：policy(s, aboard, lv) 回傳 {thrust, land}。 */
+  function simulate(i, policy, dt = 1 / 60) {
+    const lv = level(i); let s = startState(i), legs = lv.legs.map((l) => [...l]), aboard = legs.shift();
+    for (let k = 0; k < 60 * 120; k++) {
+      const inp = policy(s, aboard, lv);
+      if (inp.land) {
+        const r = tryLand(s, aboard, lv);
+        if (r.result !== 'ok') return { result: r.result, s, r };
+        aboard = aboard.filter((id) => !r.drop.includes(id));
+        if (!aboard.length) { if (!legs.length) return { result: 'ok', s, stars: starsFor(s.fuel, i) }; aboard = legs.shift(); }
+        s = { ...s, v: 0 };
+        continue;
+      }
+      s = drive(s, inp.thrust, dt);
+      const end = checkEnd(s, aboard, lv);
+      if (end) return { result: end, s };
+    }
+    return { result: 'timeout', s };
+  }
+
   // ---------- 空氣骨頭（腕龍的脖子） ----------
   // 把脖子分成 8 節，從肩膀算起第 1 到第 8 節。每一節：肌肉和皮 1 份重，骨頭實心 1 份、有空氣 0.45 份（研究估計空氣讓一節頸椎輕了大約五到六成）。
   // 抬頭要花的力氣＝每一節的重量 × 離肩膀多遠，全部加起來（像蹺蹺板）。肌肉的力氣是遊戲設定的。
@@ -125,6 +230,7 @@
 
   const api = {
     MAX, SNAP, TOL, PERIODS, STARS, TICKETS, BONUS, ticket, snap, periodOf, residents, judge, gapStegoTrex, gapTrexNow, drift, zhMa,
+    ACC, DRAG, STALL, VMAX, VLAND, ROAD, IMPACT, ESCAPE_T, SAFE, LEVELS, level, windowOf, inWin, center, startState, drive, tryLand, checkEnd, starsFor, routeLength, autopilot, simulate,
     NECK, SOFT, SOLID, AIRY, HEAD, STRONG, WEAK, neckLoad, neckLift, neckWeight,
     EVIDENCE, evidence, balance,
     PUSHES, AIR, SWIM, COOLDOWN, holdingBreath, fastest,

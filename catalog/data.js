@@ -258,8 +258,8 @@ window.CATALOG=[
       "The Curiosity time machine: a trip through the age of dinosaurs"
     ],
     "question": [
-      "轉動時光轉盤，把每一集遇到的明星送回牠的年代：暴龍離劍龍比較近，還是離我們比較近？再到實驗室試試空氣骨頭、棘龍之謎和魚龍生寶寶！",
-      "Turn the time dial to send each episode's star back to its own time: is T. rex closer to Stegosaurus or to us? Then try air-filled bones, the Spinosaurus mystery and an ichthyosaur birth in the lab!"
+      "開著好奇號時光機，把每一集的明星準時送回牠的年代：開太快會煞不住，停錯年代乘客會迷路！暴龍離劍龍比較近，還是離我們比較近？再到實驗室試試空氣骨頭、棘龍之謎和魚龍生寶寶！",
+      "Drive the Curiosity time machine and get each episode's star home to its own time: go too fast and you can't stop, stop at the wrong time and the passenger is lost! Is T. rex closer to Stegosaurus or to us? Then try air-filled bones, the Spinosaurus mystery and an ichthyosaur birth in the lab!"
     ],
     "href": "../dinotime/",
     "topic": "animal",
