@@ -5,6 +5,7 @@
 import html, json, os, re
 
 FEATURED = [
+    ("powertrip", "EP.91・92"),
     ("faraday", "EP.70"),
     ("compass", "EP.64・69"),
     ("zapstorm", "EP.90"),

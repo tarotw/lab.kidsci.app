@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I12",
+    "title": [
+      "電力小精靈大冒險",
+      "The power sprites’ big trip"
+    ],
+    "question": [
+      "按下開關燈就亮，電是從哪裡來的？當一次電網調度員，讓發電跟上全城的用電；再帶電力小精靈從發電廠升壓、降壓，平安回到你家！",
+      "Flip a switch and the light comes on, but where does the electricity come from? Be the grid controller and keep power in step with a whole city, then guide the power sprites from the plant, stepping up and down, safely to your home!"
+    ],
+    "href": "../powertrip/",
+    "topic": "physics",
+    "icon": "⚡"
+  },
+  {
     "id": "I10",
     "title": [
       "法拉第的發電魔術",
