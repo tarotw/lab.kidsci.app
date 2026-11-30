@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I10",
+    "title": [
+      "法拉第的發電魔術",
+      "Faraday's power-up magic"
+    ],
+    "question": [
+      "把磁鐵在線圈裡推進、拉出，燈泡就亮了！搖得越快、線圈越多圈，電就越多，可是太大力會燒斷保險絲。再讓電變成磁鐵，開一台想吸就吸、想放就放的廢鐵起重機！",
+      "Push a magnet in and out of a coil and the bulb lights up! The faster you move it and the more turns of wire, the more electricity you make, but too much blows the fuse. Then turn electricity into a magnet and drive a scrapyard crane that grabs and lets go whenever you want!"
+    ],
+    "href": "../faraday/",
+    "topic": "physics",
+    "icon": "🧲"
+  },
+  {
     "id": "I09",
     "title": [
       "磁鐵的隱形手",

@@ -47,6 +47,7 @@ const PREP = {
   dinotrack: async (p) => { await p.evaluate(() => { const d = window.__dinotrack; d.selectLevel(0); d.startLevel(); d.autoMeasure(); d.startChase(); d.trk.autoRun = true; }); await p.waitForTimeout(4500); },
   zapstorm: async (p) => { await p.evaluate(() => window.__zapstorm.play(0)); await p.waitForTimeout(2600); },
   compass: async (p) => { await p.evaluate(() => window.__compass.play(3)); await p.waitForTimeout(7000); },
+  faraday: async (p) => { await p.evaluate(() => window.__faraday.play(2, 30)); await p.waitForTimeout(3000); },
   gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.play(2); g.speed = 4; }); await p.waitForTimeout(6000); await p.evaluate(() => { window.__gasrise.speed = 1; }); await p.waitForTimeout(800); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
   plates: async (p) => { await p.evaluate(() => window.__plates.play(4)); await p.waitForTimeout(9500); },
