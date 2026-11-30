@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I11",
+    "title": [
+      "靜電英雄：氣球和閃電",
+      "Static heroes: balloons and lightning"
+    ],
+    "question": [
+      "用頭髮摩擦氣球，它就能吸起紙片、讓水流轉彎、把另一顆氣球推開！電荷要剛剛好：太少吸不動，太多會「啪」一聲跳火花。雲裡的電越積越多就變成閃電，你能用避雷針保護小鎮嗎？",
+      "Rub a balloon on your hair and it can lift paper, bend water and push another balloon away! The charge must be just right: too little and nothing moves, too much and it goes “snap” with a spark. When charge builds up in a cloud it becomes lightning. Can you protect the town with lightning rods?"
+    ],
+    "href": "../zapstorm/",
+    "topic": "physics",
+    "icon": "⚡"
+  },
+  {
     "id": "101",
     "title": [
       "台北 101：金球怎麼幫忙？",

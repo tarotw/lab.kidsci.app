@@ -5,6 +5,7 @@
 import html, json, os, re
 
 FEATURED = [
+    ("zapstorm", "EP.90"),
     # (資料夾, 集數標籤, 圖檔——省略就是 og.jpg)
     ("angler", "SP.66"),
     ("chopsticks", "C.37"),
