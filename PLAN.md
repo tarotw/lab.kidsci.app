@@ -25,7 +25,7 @@
 修正批次（一次一批）：
 - [x] **G1**：gasrise、plates、hotplanet（C 級，第一個分頁重做成真正的遊戲）— 2026-11-29 完成：泡泡快逃！、板塊任務、冰火探測車
 - [x] **G2**：seisloc、dinotrack、atmos、moonface、minimoon（B 級）— 2026-11-29 完成：地震預警、腳印追蹤、高空氣球任務、守住背面、光點獵人
-- [ ] **G3**：spotid、kingcrab、dinotime、starlight、penplanet（B 級）
+- [x] **G3**：spotid、kingcrab、dinotime、starlight、penplanet（B 級）— 2026-11-30 完成：水下快拍、脫殼求生、時光機急送、宇宙眼鏡挑戰、重力拔河。29 個新版實驗遊戲的遊戲感檢查全部完成
 
 ## 例行工作（小，隨時可以叫）
 - **「例行」**：集數上架後把實驗的「聽故事」按鈕改連單集頁 `https://play.kidsci.app/ep/<代碼>/`，並在宇宙島確認實驗按鈕出現。
