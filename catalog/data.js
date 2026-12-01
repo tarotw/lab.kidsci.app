@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I20",
+    "title": [
+      "原子能量屋和甜甜圈跑道",
+      "The atom power house and the donut racetrack"
+    ],
+    "question": [
+      "一顆小小的中子撞上鈾原子，竟然能點亮整座城市！拖動控制棒，讓連鎖反應不多也不少；再到地底 27 公里的甜甜圈跑道，讓質子正面對撞，找出希格斯粒子！",
+      "One tiny neutron hits a uranium atom, and a whole city lights up! Drag the control rods to keep the chain reaction just right, then go to the 27 km donut racetrack underground, smash protons head-on and find the Higgs boson!"
+    ],
+    "href": "../reactor/",
+    "topic": "physics",
+    "icon": "💥"
+  },
+  {
     "id": "I19",
     "title": [
       "材料英雄鍛造坊",

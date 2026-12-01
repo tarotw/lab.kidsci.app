@@ -5,6 +5,7 @@
 import html, json, os, re
 
 FEATURED = [
+    ("reactor", "EP.56・93"),
     ("matforge", "EP.60・61・62"),
     ("fireworks", "EP.54・59"),
     ("atomlab", "EP.53・55・58"),
