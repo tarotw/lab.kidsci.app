@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I15",
+    "title": [
+      "聲音和熱的小精靈",
+      "The sprites of sound and heat"
+    ],
+    "question": [
+      "空氣裡的小精靈推推擠擠，把聲音一路傳進耳朵；東西變熱，就是裡面的小精靈跳得更快！用手指搖動喇叭叫醒小熊、震碎冰杯、數秒算雷有多遠，再當熱的魔法師，用手心融化金屬。",
+      "Sprites in the air push and squeeze to pass sound all the way to your ear, and when something heats up, the sprites inside it dance faster! Shake a speaker with your finger to wake a bear, shatter an ice cup and count how far away the thunder is, then become a heat wizard and melt a metal in your hand."
+    ],
+    "href": "../soundheat/",
+    "topic": "physics",
+    "icon": "🎵"
+  },
+  {
     "id": "I16",
     "title": [
       "甩出去！轉圈圈和月亮的拔河",
