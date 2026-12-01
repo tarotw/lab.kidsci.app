@@ -81,12 +81,12 @@ window.CONFIG={
     ]
   ],
   "podcast": {
-    "ep": "EP.126",
+    "ep": "EP.127",
     "title": [
-      "地球也會長青春痘？火山三兄弟來了！",
-      "Does Earth get pimples? Meet the three volcano brothers!"
+      "潛入火山肚子裡！大碗公湖與噴水鬧鐘",
+      "Dive into a volcano's belly! The big-bowl lake and the water-spouting alarm clock"
     ],
-    "url": "https://play.kidsci.app/ep/126/",
+    "url": "https://play.kidsci.app/ep/127/",
     "island": "https://play.kidsci.app/?isle=volcano"
   },
   "formula": [
