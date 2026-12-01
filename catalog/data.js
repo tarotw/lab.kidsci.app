@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I19",
+    "title": [
+      "材料英雄鍛造坊",
+      "The material hero forge"
+    ],
+    "question": [
+      "同樣是碳原子，排成千層蛋糕是鉛筆芯，排成堅固城堡就是鑽石！動手排原子、敲金箔、做擋風玻璃，再當慢遊行偵探，快轉時間拍下瀝青滴落的那一瞬間。",
+      "The same carbon atoms make pencil lead as a layer cake and diamond as a strong castle! Arrange atoms, beat gold leaf and build a windscreen, then become a slow-parade detective and fast-forward time to catch a drop of pitch as it falls."
+    ],
+    "href": "../matforge/",
+    "topic": "physics",
+    "icon": "💎"
+  },
+  {
     "id": "I18",
     "title": [
       "煙火師的化學密碼",

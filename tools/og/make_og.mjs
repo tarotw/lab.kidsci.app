@@ -55,6 +55,7 @@ const PREP = {
   machinist: async (p) => { await p.evaluate(() => window.__machinist.play(3)); await p.waitForTimeout(5000); },
   atomlab: async (p) => { await p.evaluate(() => window.__atomlab.play(2)); await p.waitForTimeout(3500); },
   fireworks: async (p) => { await p.evaluate(() => window.__fireworks.showcase()); await p.waitForTimeout(700); },
+  matforge: async (p) => { await p.evaluate(() => { __matforge.begin(); for (let i = 0; i < 15; i++) __matforge.setSlot(i, false); __matforge.setHold(true); }); await p.waitForTimeout(1500); },
   gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.play(2); g.speed = 4; }); await p.waitForTimeout(6000); await p.evaluate(() => { window.__gasrise.speed = 1; }); await p.waitForTimeout(800); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
   plates: async (p) => { await p.evaluate(() => window.__plates.play(4)); await p.waitForTimeout(9500); },
