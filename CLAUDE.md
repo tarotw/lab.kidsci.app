@@ -45,6 +45,7 @@
 3. 登記：**全新的實驗**用 `python3 tools/register.py <代號> <集數代碼…>`，**重做既有的實驗**用 `python3 tools/sync.py <代號> <舊標題…>`，兩個都會一次改好首頁、目錄和宇宙島的 `labs.json`。它們做的事是：首頁 `index.html` 加卡片（同主題那一區，並把頁面上「N 個實驗」的數字都加一）、`catalog/data.js` 加一筆、
    `catalog/index.html` 的 JSON-LD 加一筆並更新 `data.js?v=`。最後會自動跑 `tools/build_sitemap.py` 重建根目錄的 `sitemap.xml`（首頁、目錄、每個實驗）和 `robots.txt`；手動加或刪資料夾時自己跑一次。
    它們（還有 `mkindex.py`）也會跑 `tools/seo_about.py`：在每個實驗頁最下面寫靜態的「關於這個實驗遊戲」（問題、說明、連到宇宙島單集頁 `play.kidsci.app/ep/<代碼>/`、同主題 6 個實驗、首頁／目錄／宇宙島連結），讓搜尋引擎不用跑 JavaScript 也看得懂、找得到別的實驗。手動改了宇宙島 `labs.json` 或改了 config.js 的標題／問題，就重跑 `python3 tools/seo_about.py`。
+   每一頁也會由 `tools/share_inject.py` 加上根目錄的 `share.js`（「🔗 分享」按鈕：放在 `.topbar` 語言切換左邊，沒有工具列就在右下角；在宇宙島框架裡不顯示），新增資料夾後自動處理。
 4. **做分享圖**（上面那一節）。新版（像小遊戲的）實驗要放進首頁的「精選實驗」：在 `tools/hub_featured.py` 的 `FEATURED` 加一行，再跑 `python3 tools/hub_featured.py`。
 5. 用瀏覽器實際玩一輪（桌機和手機寬度、中英文、沒有 console 錯誤）再提交。
 6. 到宇宙島的 `data/labs.json` 加上 `{id, slug, title, question, topic, url, episodes}`，照那邊的 CLAUDE.md 重建、推送、看 Actions。
