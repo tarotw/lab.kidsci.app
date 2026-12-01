@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I13",
+    "title": [
+      "簡單機械大力士",
+      "Simple machine strongman"
+    ],
+    "question": [
+      "你只有 30 公斤的力氣，卻要翹起大石頭、把西瓜推上卡車、騎車爬陡坡，還要像阿基米德一樣拉動大船！槓桿、斜坡、齒輪和滑輪怎麼讓你變大力士？省了力，又要付出什麼？",
+      "You can only push with 30 kg, yet you must lever up a boulder, push watermelons onto a truck, ride up steep hills and haul a ship like Archimedes! How do levers, ramps, gears and pulleys make you a strongman, and what do you pay for the force you save?"
+    ],
+    "href": "../machinist/",
+    "topic": "physics",
+    "icon": "🏗️"
+  },
+  {
     "id": "I15",
     "title": [
       "聲音和熱的小精靈",
