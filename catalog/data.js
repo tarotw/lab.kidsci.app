@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I18",
+    "title": [
+      "煙火師的化學密碼",
+      "The firework maker's chemistry code"
+    ],
+    "question": [
+      "觀眾要紅色、紫色，還是綠加藍？把對的金屬「星火球」裝進煙火彈、按住點引信，在炸開區按「炸開！」。再當變身偵探：這是換衣服，還是變成別人？",
+      "Red, purple, or green and blue? Load the right metal “stars” into the shell, hold to light the fuse and press “Burst!” in the burst zone. Then be a change detective: is it just a change of clothes, or something brand new?"
+    ],
+    "href": "../fireworks/",
+    "topic": "physics",
+    "icon": "🎆"
+  },
+  {
     "id": "I17",
     "title": [
       "原子積木工廠",
