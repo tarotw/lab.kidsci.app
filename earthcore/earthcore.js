@@ -169,6 +169,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const RP = 150;                                             // 掃描畫面上星球的半徑
   const viewTarget = () => (tab === 'dig' ? { x0: -240, x1: 240, y0: dig.y - 200, y1: dig.y + 240 } : { x0: -230, x1: 230, y0: -215, y1: 215 });
   const view = viewTarget();
@@ -182,6 +183,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
@@ -354,8 +356,8 @@
       ctx.strokeStyle = '#1e140d'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-140, -2); ctx.lineTo(-140, Y.kola); ctx.stroke();
       ctx.strokeStyle = '#aab4c0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-140, -2); ctx.lineTo(-140, Y.kola - 3); ctx.stroke();
       ctx.fillStyle = '#e24b3b'; ctx.beginPath(); ctx.moveTo(-140, Y.kola); ctx.lineTo(-146, Y.kola - 9); ctx.lineTo(-134, Y.kola - 9); ctx.fill();
-      label(T('🚩 人類最深的洞', '🚩 Deepest hole ever'), -140, Y.kola + 18, { size: 12.5 });
-      label(T('約 12 公里', 'about 12 km'), -140, Y.kola + 36, { size: 12.5, color: '#ffe08a' });
+      label(T('🚩 人類最深的洞', '🚩 Deepest hole ever'), -140, Y.kola + 18, { size: narrow ? 11.5 : 12.5 });
+      label(T('約 12 公里', 'about 12 km'), -140, Y.kola + 36, { size: narrow ? 11.5 : 12.5, color: '#ffe08a' });
       label(T('拼圖一樣的板塊', 'Plates like a jigsaw'), 176, 26, { size: 12, color: '#ffe9cf' });
     }
     // 地函：又熱又軟的固體，像麥芽糖慢慢流
@@ -443,11 +445,18 @@
     drawShip(x, tip);
     // 船旁邊的讀數
     const km = digKm();
-    label(T(`深度 ${fmt(km)} 公里`, `${fmt(km)} km deep`), x + 30, tip - 62, { size: 14, align: 'left' });
-    label(tempText(km), x + 30, tip - 42, { size: 13, align: 'left', color: '#ffd9a0' });
+    label(T(`深度 ${fmt(km)} 公里`, `${fmt(km)} km deep`), x + 30, tip - (narrow ? 66 : 62), { size: narrow ? 13 : 14, align: 'left' });
+    label(tempText(km), x + 30, tip - (narrow ? 40 : 42), { size: narrow ? 12 : 13, align: 'left', color: '#ffd9a0' });
     if (!dig.started) {
       const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '44px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👇', -6, 50 + t * 26); ctx.globalAlpha = 1;
-      label(T('按住畫面往下鑽', 'Press and hold to drill'), 0, 118, { size: 15, color: '#fff3d6' });
+      const hintTxt = T('按住畫面往下鑽', 'Press and hold to drill');
+      let tx = 0;
+      if (narrow) {   // 窄螢幕：讓開左邊「人類最深的洞」（英文比較長，再往右推）
+        ctx.font = `700 13px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif`;
+        const w = ctx.measureText(hintTxt).width;
+        tx = (Math.min(Math.max(sx(34), 140 + w / 2), cw - 8 - w / 2) - cam.ox) / cam.s;
+      }
+      label(hintTxt, tx, 118, { size: narrow ? 13 : 15, color: '#fff3d6' });
     }
     drawHud();
   }

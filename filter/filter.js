@@ -258,7 +258,7 @@
     } else if (feed.shipIn < 2.6 && feed.started && !feed.done) label(T('🚢 大船要來了！往下潛', '🚢 Ship coming! Dive down'), 190, SEA + 22, { size: 14, color: '#ffe08a' });
     // 深度提示
     label(T('↓ 海面附近浮游生物最多', '↓ Most plankton is near the surface'), -292, SEA - 16, { size: 12.5, align: 'left', color: '#123a5c', outline: 'rgba(255,255,255,.8)' });
-    label(T('越深越少', 'Fewer deeper down'), -292, 200, { size: 12.5, align: 'left', color: '#9fc3de' });
+    label(T('越深越少', 'Fewer deeper down'), -292, cw < 360 ? Math.min(200, (ch - 36 - cam.oy) / cam.s) : 200, { size: 12.5, align: 'left', color: '#9fc3de' }); // 很窄（iPhone SE）：不要壓到下面的說明字
     if (feed.jaw > 0.5) { label(T('水從鰓流出去', 'Water leaves through the gills'), SX + 4, feed.y + 62, { size: 12.5 }); label(T('食物留在嘴裡', 'Food stays inside'), SX + 168, feed.y - 36, { size: 12.5 }); }
     if (!feed.started) { const t = (time * 0.8) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', SX + 30, feed.y - 60 + (t - 0.5) * 70); ctx.globalAlpha = 1; }
   }

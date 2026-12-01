@@ -96,6 +96,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { x0: -340, x1: 340, y0: -300, y1: 300 };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
@@ -108,6 +109,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     fit();
   }
@@ -227,8 +229,14 @@
     const hot = fo.drag || (!fo.measured && Math.abs(jx - JAW0 - BONE_W) < 6);
     ctx.fillStyle = hot ? '#ffe2a8' : '#e7ecf2'; ctx.beginPath(); ctx.moveTo(jx, BEAM_Y - 22); ctx.lineTo(jx + 62, BEAM_Y - 22); ctx.lineTo(jx + 62, BEAM_Y + 22); ctx.lineTo(jx + 30, BEAM_Y + 40); ctx.lineTo(jx + 12, BONE_Y - 0.03 * BONE_W + 14); ctx.lineTo(jx, BONE_Y - 0.03 * BONE_W + 6); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#6c7886'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#1d2a36'; ctx.beginPath(); ctx.roundRect(jx + 8, BEAM_Y - 17, 50, 22, 5); ctx.fill();
-    label(`${num(fo.jaw)} cm`, jx + 33, BEAM_Y - 6, { size: 12.5, color: '#8ff7b0', outline: '#1d2a36' });
+    if (narrow) {   // 窄螢幕：讀數放在爪的左邊（尺上面），不要躲到右上角的喇叭按鈕下面
+      const bw = 46 / cam.s, bh = 20 / cam.s, bx = jx - 4 - bw;
+      ctx.fillStyle = '#1d2a36'; ctx.beginPath(); ctx.roundRect(bx, BEAM_Y - 6 - bh / 2, bw, bh, 5 / cam.s); ctx.fill();
+      label(`${num(fo.jaw)} cm`, bx + bw / 2, BEAM_Y - 6, { size: 12, color: '#8ff7b0', outline: '#1d2a36' });
+    } else {
+      ctx.fillStyle = '#1d2a36'; ctx.beginPath(); ctx.roundRect(jx + 8, BEAM_Y - 17, 50, 22, 5); ctx.fill();
+      label(`${num(fo.jaw)} cm`, jx + 33, BEAM_Y - 6, { size: 12.5, color: '#8ff7b0', outline: '#1d2a36' });
+    }
     for (let k = 0; k < 3; k++) { ctx.strokeStyle = '#8a96a3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(jx + 20 + k * 9, BEAM_Y + 10); ctx.lineTo(jx + 20 + k * 9, BEAM_Y + 18); ctx.stroke(); }
   }
   function drawBone() {
@@ -237,7 +245,14 @@
     // 水蟒的脊椎放旁邊比
     const aw = M.ANACONDA_CM * PXCM;
     vertebra(222, 205, aw, { base: '#efe3cc', shade: '#c7b493', dark: '#5b4a35' });
-    label(T(`現代水蟒的脊椎 大約 ${num(M.ANACONDA_CM)} 公分`, `Modern anaconda backbone ≈ ${num(M.ANACONDA_CM)} cm`), 222, 268, { size: 12.5, color: '#fff3d6' });
+    const ana = T(`現代水蟒的脊椎 大約 ${num(M.ANACONDA_CM)} 公分`, `Modern anaconda backbone ≈ ${num(M.ANACONDA_CM)} cm`);
+    if (narrow) {   // 窄螢幕：靠右、小一點，不要壓到左下的說明字；放不下就分兩行
+      const rx = (cw - 8 - cam.ox) / cam.s;
+      ctx.font = `700 10.5px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif`;
+      const cut = ana.search(/ (大約|≈)/);
+      if (ctx.measureText(ana).width > cw - 165 && cut > 0) { label(ana.slice(0, cut), rx, 268 - 13 / cam.s, { size: 10.5, color: '#fff3d6', align: 'right' }); label(ana.slice(cut + 1), rx, 268, { size: 10.5, color: '#fff3d6', align: 'right' }); }
+      else label(ana, rx, 268, { size: 10.5, color: '#fff3d6', align: 'right' });
+    } else label(ana, 222, 268, { size: 12.5, color: '#fff3d6' });
     label(T('泰坦巨蟒的脊椎骨化石（從前面看）', 'Titanoboa backbone fossil (front view)'), BONE_X, 110, { size: 13, color: '#fff3d6' });
     caliper();
     if (fo.measured) {

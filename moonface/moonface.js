@@ -151,6 +151,7 @@
   function boing() { tone('sine', 760, 150, 0.55, 0.16); tone('triangle', 380, 90, 0.6, 0.1, 0.05); burst('lowpass', 700, 120, 0.5, 0.22); }
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   // 寬的畫面（桌機）和接近正方形的畫面（手機）各一種排法；太陽一律在左邊
   const GEO = {
     lock: {
@@ -163,7 +164,9 @@
     },
   };
   let mode = 'wide';
-  const geo = () => GEO[tab][mode];
+  // 很窄（iPhone SE）：望遠鏡小一點、往左下移，不要躲到右上角的喇叭按鈕下面
+  GEO.lock.narrow = { ...GEO.lock.tall, IN: { x: 128, y: -150, r: 56 } };
+  const geo = () => (narrow && tab === 'lock' && mode === 'tall' ? GEO.lock.narrow : GEO[tab][mode]);
   const view = { ...GEO.lock.wide.view };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
@@ -175,6 +178,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     mode = cw / ch >= 1.2 ? 'wide' : 'tall';
     Object.assign(view, geo().view); fit(); placeSpots(true);
@@ -544,17 +548,17 @@
       if (lk.stage === 'fail' && lk.result !== 'signal') { ctx.fillStyle = `rgba(255,70,60,${0.18 + 0.1 * Math.sin(time * 8)})`; ctx.fillRect(I.x - I.r, I.y - I.r, 2 * I.r, 2 * I.r); }
     }, T('🔭 地球上看到', '🔭 Seen from Earth'));
     const vt = lk.stage === 'fail' && lk.result !== 'signal' ? T('😱 背面！', '😱 Far side!') : z === 'face' ? T('😊 正面', '😊 Front face') : T('⚠️ 臉快不見了', '⚠️ Face slipping away');
-    label(vt, I.x, I.y + I.r + (mode === 'wide' ? 15 : 31), { size: mode === 'wide' ? 16 : 13, color: lk.stage === 'fail' ? '#ff8a7a' : col });
+    label(vt, I.x, narrow && mode === 'tall' ? (sy(I.y + I.r + 13) + 16 - cam.oy) / cam.s : I.y + I.r + (mode === 'wide' ? 15 : 31), { size: mode === 'wide' ? 16 : 13, color: lk.stage === 'fail' ? '#ff8a7a' : col });
     gauge(G.G, lv);
     // 上方：關卡、進度
-    const v = G.view, fs = mode === 'wide' ? 15 : 12.5, topY = v.y0 + (mode === 'wide' ? 20 : 18);
+    const v = G.view, fs = mode === 'wide' ? 15 : 12.5, topY = narrow && mode === 'tall' ? (13 - cam.oy) / cam.s : v.y0 + (mode === 'wide' ? 20 : 18);
     const lt = LEVEL_TEXT[lv.id];
     label(`${lt.ico} ${T(`第 ${lk.lv + 1} 關：`, `Level ${lk.lv + 1}: `)}${L(lt.name)}`, ex + 10, topY, { size: fs });
     const pct = Math.round(M.progress(s, lv) * 100);
     let sub = T(`🛰️ 繞地球 ${pct}%`, `🛰️ Orbit ${pct}%`);
     if (lv.laps > 1) sub += T(`・第 ${Math.min(lv.laps, Math.floor(s.m / TAU) + 1)}/${lv.laps} 圈`, ` · lap ${Math.min(lv.laps, Math.floor(s.m / TAU) + 1)}/${lv.laps}`);
     if (lv.link) sub += `・📷 ${M.photos(s)}/${lv.need}`;
-    label(sub, ex + 10, topY + (mode === 'wide' ? 22 : 19), { size: mode === 'wide' ? 13 : 11.5, color: '#ffe9a8' });
+    label(sub, ex + 10, narrow && mode === 'tall' ? (29 - cam.oy) / cam.s : topY + (mode === 'wide' ? 22 : 19), { size: mode === 'wide' ? 13 : 11.5, color: '#ffe9a8' }); // 很窄：兩行之間至少隔 16 點
     if (lk.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「▶ 出發」', 'Press “▶ Go”'), ex, ey + G.ER + 26, { size: mode === 'wide' ? 17 : 14, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (lk.stage === 'run' && !lk.demo && s.held === 0 && s.t > 0.6 && !hints[lk.lv]) hand(mx + 26, my + 6);
   }

@@ -152,6 +152,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const view = { x0: -500, x1: 500, y0: -290, y1: 290 };
   let cam = { s: 1, ox: 0, oy: 0 };
   const wide = () => cw / Math.max(1, ch) > 1.55;
@@ -165,6 +166,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
@@ -506,13 +508,20 @@
     drawParts(ox);
     // 文字
     const wxs = (px) => (px - cam.ox) / cam.s;
-    label(T('🌅 黃昏線', '🌅 Sunset line'), lineX, -150, { size: 13, color: '#ffd9a8' });
-    label(T('🌙 黑夜 −180°C', '🌙 Night −180 °C'), Math.max(lineX - band - 30, wxs(150)), -112, { size: 14, color: '#b9dcff' });
-    label(T('☀️ 白天 430°C', '☀️ Day 430 °C'), Math.min(lineX + band + 30, wxs(cw - 80)), -112, { size: 14, color: '#ffe2a8' });
+    label(T('🌅 黃昏線', '🌅 Sunset line'), lineX, narrow ? Math.max(-150, (76 - cam.oy) / cam.s) : -150, { size: 13, color: '#ffd9a8' });
+    if (narrow) {
+      // 窄螢幕：黑夜靠右對齊在黃昏線左邊、白天靠左對齊在右邊，兩個不會疊在一起
+      const mid = clamp(sx(lineX), 166, cw - 94);
+      label(T('🌙 黑夜 −180°C', '🌙 Night −180 °C'), wxs(mid - 3), -112, { size: 12, color: '#b9dcff', align: 'right' });
+      label(T('☀️ 白天 430°C', '☀️ Day 430 °C'), wxs(mid + 3), -112, { size: 12, color: '#ffe2a8', align: 'left' });
+    } else {
+      label(T('🌙 黑夜 −180°C', '🌙 Night −180 °C'), Math.max(lineX - band - 30, wxs(150)), -112, { size: 14, color: '#b9dcff' });
+      label(T('☀️ 白天 430°C', '☀️ Day 430 °C'), Math.min(lineX + band + 30, wxs(cw - 80)), -112, { size: 14, color: '#ffe2a8' });
+    }
     label(T('不冷不熱', 'Just right'), lineX + (cz[0] + cz[1]) / 2, 26, { size: 12.5, color: '#9dffbf' });
     if (fx < view.x1 + 20) label('🏁', fx + 14, -96, { size: 18 });
     if (M.sunReversing(s.t, lv) && rv.stage === 'drive') { const k = 0.6 + 0.4 * Math.sin(time * 8); label(T('☀️ 太陽倒退了！按住 ◀', '☀️ The Sun is going back! Hold ◀'), 0, -186, { size: 18, weight: 900, color: `rgba(255,214,120,${k})` }); }
-    if (rv.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚙 出發！」', 'Press “🚙 Go!”'), 0, -78, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (rv.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚙 出發！」', 'Press “🚙 Go!”'), narrow ? 20 : 0, narrow ? -70 : -78, { size: narrow ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (rv.stage === 'drive' && s.stuck > 0) label(T('爬出隕石坑……', 'Climbing out…'), s.x - ox, -96, { size: 13, color: '#ffd9a8' });
     if (rv.demo && rv.stage === 'drive') label(T('👀 隊長示範中', '👀 Captain’s demo'), 0, -160, { size: 14, color: '#d4fffa' });
     hud();
@@ -548,8 +557,8 @@
     ctx.font = "700 11.5px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillStyle = '#c6d3e0';
     ctx.fillText(T('探測車', 'Rover'), x0 + w / 2, ty + h + 34);
     world();
-    label(`${LV_TEXT[lv.id].ico} ${T(`第 ${rv.lv + 1} 關：`, `Level ${rv.lv + 1}: `)}${L(LV_TEXT[lv.id].name)}`, 0, (44 - cam.oy) / cam.s, { size: 15 });
-    label(T(`第 ${rv.tries} 次`, `Try ${rv.tries}`), 0, (64 - cam.oy) / cam.s, { size: 12.5, color: '#ffd9a8' });
+    label(`${LV_TEXT[lv.id].ico} ${T(`第 ${rv.lv + 1} 關：`, `Level ${rv.lv + 1}: `)}${L(LV_TEXT[lv.id].name)}`, 0, (44 - cam.oy) / cam.s, { size: narrow ? 14 : 15 });
+    label(T(`第 ${rv.tries} 次`, `Try ${rv.tries}`), 0, ((narrow ? 60 : 64) - cam.oy) / cam.s, { size: narrow ? 11.5 : 12.5, color: '#ffd9a8' });
   }
 
   // ---------- 畫金星 13 號 ----------

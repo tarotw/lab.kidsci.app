@@ -294,7 +294,7 @@
     if (!wet) { ctx.fillStyle = '#ffd95a'; ctx.beginPath(); ctx.arc(-200, -320, 30, 0, 7); ctx.fill(); ctx.strokeStyle = '#ffd95a'; ctx.lineWidth = 4; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + time * 0.4; ctx.beginPath(); ctx.moveTo(-200 + Math.cos(a) * 38, -320 + Math.sin(a) * 38); ctx.lineTo(-200 + Math.cos(a) * 50, -320 + Math.sin(a) * 50); ctx.stroke(); } }
     // 標示
     const mark = (text, x, y, tx, ty, align) => { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); label(text, tx + (align === 'left' ? 6 : -6), ty, { align, size: 12.5 }); };
-    mark(T('頭，黏在石頭上', 'Head, glued to the rock'), -20 * g, -10, -150, 50, 'right');
+    mark(T('頭，黏在石頭上', 'Head, glued to the rock'), -20 * g, -10, -150, cw < 360 ? Math.min(50, (ch - 36 - cam.oy) / cam.s) : 50, 'right'); // 很窄（iPhone SE）：不要壓到下面的說明字
     mark(T('殼', 'Shell'), B - 14, -36 * g, 176, -58, 'left');
     mark(T('殼門', 'Door'), -(A - 2), -H - 8, -138, -H - 40, 'right');
     if (feed.e > 0.5) mark(T('腳（蔓足），共 6 對', 'Legs (cirri), 6 pairs'), ox + 52 * g, oy - 78 * g, 158, Math.max(-338, -250 * g), 'left');

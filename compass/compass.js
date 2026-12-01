@@ -458,10 +458,10 @@
     if (tg.stage === 'fail' && tg.result === 'snap') { const b = s.balls[s.culprit]; if (b.kind === 'iron') ironBall(b.x + 10, b.y + 8, M.BALL_R); else magBall(b.x + 10, b.y + 8, M.BALL_R, b.pole); }
     drawParts();
     // 文字
-    label(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${tg.lv + 1} 關：`, `Level ${tg.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, narrow() ? 0 : 30, narrow() ? -H - 64 : -H - 34, { size: 15 });
+    label(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${tg.lv + 1} 關：`, `Level ${tg.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, narrow() ? 0 : 30, cw < 360 ? (13 - cam.oy) / cam.s : narrow() ? -H - 64 : -H - 34, { size: cw < 360 ? 13.5 : 15 }); // 很窄（iPhone SE）：標題和下面那行拉開
     const t = s.t, tries = T(`第 ${tg.tries} 次`, `Try ${tg.tries}`);
-    if (lv.time) { const left = Math.max(0, lv.time - t); label(`⏱️ ${Math.ceil(left)}  ·  ${tries}`, -W + 2, -H - 34, { size: 15, align: 'left', color: left < 15 ? '#ff8a7a' : '#fff3d6' }); }
-    else label(`⏱️ ${t.toFixed(1)}  ·  ${tries}`, -W + 2, -H - 34, { size: 13.5, align: 'left', color: '#fff3d6' });
+    if (lv.time) { const left = Math.max(0, lv.time - t); label(`⏱️ ${Math.ceil(left)}  ·  ${tries}`, -W + 2, cw < 360 ? (31 - cam.oy) / cam.s : -H - 34, { size: cw < 360 ? 13 : 15, align: 'left', color: left < 15 ? '#ff8a7a' : '#fff3d6' }); }
+    else label(`⏱️ ${t.toFixed(1)}  ·  ${tries}`, -W + 2, cw < 360 ? (31 - cam.oy) / cam.s : -H - 34, { size: cw < 360 ? 12 : 13.5, align: 'left', color: '#fff3d6' });
     if (tg.stage === 'play' && !mag.down && !tg.demo) label(T('👆 按住畫面放下磁鐵', '👆 Press to put the magnet down'), 0, H - 16, { size: 14, color: '#fff3d6' });
     if (tg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🧲 開始」', 'Press “🧲 Start”'), 0, 0, { size: 20, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (tg.flipT > 0 && lv.kind !== 'train') label(T(`翻面：${poleName(mag.pole)} 極朝下`, `Flipped: ${poleName(mag.pole)} down`), mag.x, mag.y - 44, { size: 14, color: mag.pole > 0 ? '#ffb4a8' : '#b4d0ff' });

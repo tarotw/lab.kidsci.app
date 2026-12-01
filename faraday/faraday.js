@@ -181,6 +181,8 @@
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
   // 兩個玩法的座標都是往下為正
   const VIEW = { gen: { x0: -330, x1: 330, y0: -300, y1: 200 }, crane: { x0: -336, x1: 336, y0: -300, y1: 112 } };
+  // 很窄（iPhone SE）：發電的畫面往上縮，磁鐵和線圈才不會被下面的電量表蓋住
+  const viewFor = (t) => (t === 'gen' && cw < 360 ? { ...VIEW.gen, y1: 330 } : VIEW[t]);
   const view = { ...VIEW.gen };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
@@ -194,7 +196,7 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
-    Object.assign(view, VIEW[tab]); fit();
+    Object.assign(view, viewFor(tab)); fit();
   }
   function world() { const j = shake > 0 ? 6 * Math.min(1, shake * 3) : 0; ctx.setTransform(dpr * cam.s, 0, 0, dpr * cam.s, dpr * (cam.ox + rnd(-j, j)), dpr * (cam.oy + rnd(-j, j))); }
   function screen() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -1013,7 +1015,7 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
-      const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
+      const target = viewFor(tab), k = reduce ? 1 : 1 - Math.exp(-dt * 6);
       for (const key of ['x0', 'x1', 'y0', 'y1']) view[key] += (target[key] - view[key]) * k;
       fit(); shake = Math.max(0, shake - dt);
       world();

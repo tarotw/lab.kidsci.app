@@ -469,7 +469,8 @@
     // 標示
     const hint = !f.started;
     const atm = Math.round(M.pressureAtm(M.DEPTH) / 10) * 10, a1 = T(`深度 ${M.DEPTH.toLocaleString()} 公尺 · 水溫約 ${M.TEMP[0]}–${M.TEMP[1]}°C`, `${M.DEPTH.toLocaleString()} m deep · about ${M.TEMP[0]}–${M.TEMP[1]} °C`), a2 = T(`水壓約海面 ${atm} 倍 · 陽光照不到`, `Pressure about ${atm}× the surface · no sunlight`);
-    if (cw < 760) { label(a1, 40, -286, { size: 12, color: '#bcd3ea' }); label(a2, 40, -286 + 17 / cam.s, { size: 12, color: '#bcd3ea' }); }
+    if (cw < 360) { const rx = (238 - cam.ox) / cam.s; label(a1, rx, -286, { size: 11, color: '#bcd3ea', align: 'right' }); label(a2, rx, -286 + 16 / cam.s, { size: 11, color: '#bcd3ea', align: 'right' }); } // 很窄（iPhone SE）：靠右對齊在喇叭按鈕左邊
+    else if (cw < 760) { label(a1, 40, -286, { size: 12, color: '#bcd3ea' }); label(a2, 40, -286 + 17 / cam.s, { size: 12, color: '#bcd3ea' }); }
     else label(`${a1} · ${a2}`, 30, -284, { size: 12.5, color: '#bcd3ea' });
     if (!f.done) label(T('嘴巴前面', 'In front of the mouth'), Z.x, Z.y + Z.r + 14, { size: 12, color: '#fff3d6' });
     if (hint || f.noteT > 3 && f.note === 'bact') label(T('釣竿（背鰭變的）', 'Fishing rod (a changed fin spine)'), BASE.x + 30, BASE.y - 40, { size: 12, color: '#e9d7f0', align: 'left' });

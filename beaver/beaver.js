@@ -364,7 +364,10 @@
     waterSound(); updateDam();
   }
   const damBody = () => { const u = dam.bu, wy = ly(dam.level), deep = dam.level > 0.9; return { x: mix(TREE.x + 38, DAMX - 88, u), y: mix(TREE.y, deep ? wy : BED, u) - Math.sin(u * Math.PI) * 26, swim: u > 0.55 && deep, flip: u < 0.5 }; };
-  function trayPos() { const y = ch - 40, cx = cw / 2 - (cw < 480 ? 52 : 0); return { stick: { x: cx - 42, y, r: 30 }, mud: { x: cx + 42, y, r: 30 } }; }
+  function trayPos() {
+    if (cw < 360) { const y = ch - 32, cx = cw / 2 - 60; return { stick: { x: cx - 40, y, r: 24 }, mud: { x: cx + 40, y, r: 24 } }; }   // 很窄（iPhone SE）：小一點、低一點，不要蓋住「入口露在外面」
+    const y = ch - 40, cx = cw / 2 - (cw < 480 ? 52 : 0); return { stick: { x: cx - 42, y, r: 30 }, mud: { x: cx + 42, y, r: 30 } };
+  }
   function icon(kind, x, y, k) {
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
     if (kind === 'stick') { ctx.rotate(-0.3); ctx.fillStyle = '#b98447'; ctx.beginPath(); ctx.roundRect(-20, -5.5, 40, 11, 5.5); ctx.fill(); ctx.fillStyle = '#e9c58c'; ctx.beginPath(); ctx.ellipse(18, 0, 3.4, 5, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#7a5226'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-13, -1); ctx.lineTo(4, -1); ctx.stroke(); }
@@ -485,7 +488,7 @@
     }
     // 標示
     label(T('工寮（河狸的家）', "Lodge (the beaver's home)"), Lg.x, Lg.top - 16, { size: 12.5 });
-    label(hid ? T('✓ 入口藏在水面下', '✓ Door hidden under water') : T('🚪 入口露在外面', '🚪 Door is showing'), Lg.x - Lg.hw + 26, 132, { size: 12.5, color: hid ? '#b9ffd2' : '#ffe08a' });
+    label(hid ? T('✓ 入口藏在水面下', '✓ Door hidden under water') : T('🚪 入口露在外面', '🚪 Door is showing'), Lg.x - Lg.hw + 26, cw < 360 ? Math.min(132, (ch - 78 - cam.oy) / cam.s) : 132, { size: 12.5, color: hid ? '#b9ffd2' : '#ffe08a' }); // 很窄（iPhone SE）：放在下面兩個材料圈的上方
     if (!d.done && !hid) label(T('水位要高過這條線', 'Water must rise above this line'), 62, ly(M.DOOR) - 13, { size: 12, color: '#ffe08a' });
     if (d.cells.some((c) => c)) label(T('水壩', 'Dam'), DAMX, BED + 16, { size: 12.5 });
     if (d.storm === 'on') label(T(`⛈️ 大雨！還有 ${Math.max(0, Math.ceil(M.STORM.seconds - d.stormT))} 秒`, `⛈️ Storm! ${Math.max(0, Math.ceil(M.STORM.seconds - d.stormT))} s left`), 0, -196, { size: 15, color: '#ffe08a' });

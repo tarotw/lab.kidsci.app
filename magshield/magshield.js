@@ -120,6 +120,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, drag = null;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { shield: { x0: -235, x1: 235, y0: -215, y1: 215 }, spin: { x0: -240, x1: 240, y0: -222, y1: 222 } };
   const view = { ...VIEW.shield };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -134,6 +135,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -404,10 +406,21 @@
     }
     // 標示
     const v = vis();
-    label(T('太陽風 ➜', 'Solar wind ➜'), v.l + 62, wy(Math.min(ch * 0.33, 128)), { size: 12.5, color: '#ffe3a0' });
+    label(T('太陽風 ➜', 'Solar wind ➜'), v.l + 62, wy(narrow ? 110 : Math.min(ch * 0.33, 128)), { size: 12.5, color: '#ffe3a0' }); // 窄螢幕：放低一點，讓開左上角「北極的夜空」
     if (has && !leaking) { const [lx, ly] = mpPoint(1.15, -1); label(T('隱形斗篷（磁場）', 'Invisible shield (magnetic field)'), lx + 58, Math.max(ly + 12, wy(54)), { size: 12.5, color: '#bfe6ff' }); }
-    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(E.x + 6, E.y + cr * 0.6); ctx.lineTo(E.x + 22, E.y + R + 26); ctx.stroke();
-    label(T('地心發電機：滾燙的鐵水', 'The dynamo: churning liquid iron'), E.x + 26, E.y + R + 36, { size: 12, color: '#ffd9a0' });
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.3; ctx.beginPath();
+    if (narrow) {   // 窄螢幕：寫在地球左下，不要和下面「火星」那行疊在一起
+      ctx.moveTo(E.x - 6, E.y + cr * 0.6); ctx.lineTo(E.x - R - 2, E.y + R * 0.7); ctx.stroke();
+      const dyn = T('地心發電機：滾燙的鐵水', 'The dynamo: churning liquid iron'), cut = dyn.search(/[：:]/);
+      ctx.font = `700 11px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif`;
+      if (ctx.measureText(dyn).width > sx(E.x - R - 6) - 8 && cut > 0) {   // 放不下（英文）：分兩行
+        label(dyn.slice(0, cut + 1), E.x - R - 6, E.y + R * 0.7 - 7 / cam.s, { size: 11, color: '#ffd9a0', align: 'right' });
+        label(dyn.slice(cut + 1).trim(), E.x - R - 6, E.y + R * 0.7 + 7 / cam.s, { size: 11, color: '#ffd9a0', align: 'right' });
+      } else label(dyn, E.x - R - 6, E.y + R * 0.7, { size: 11, color: '#ffd9a0', align: 'right' });
+    } else {
+      ctx.moveTo(E.x + 6, E.y + cr * 0.6); ctx.lineTo(E.x + 22, E.y + R + 26); ctx.stroke();
+      label(T('地心發電機：滾燙的鐵水', 'The dynamo: churning liquid iron'), E.x + 26, E.y + R + 36, { size: 12, color: '#ffd9a0' });
+    }
     if (sh.glow > 0.25) label(T('極光', 'Aurora'), E.x + R * 0.95 + 14, E.y - R * 1.02, { size: 12, color: '#a8ffc8' });
     drawSky(); drawMars();
     const mid = (cw + (cw < 480 ? 114 : 142) - 54) / 2 + 2;

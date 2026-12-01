@@ -277,7 +277,7 @@
     drawFx();
     if (belt.stage === 'dodge' || belt.stage === 'myth') {
       ship(belt.shipX, SHIP_Y, 1.25, belt.started && belt.stage === 'dodge' ? 1 : 0.3, (belt.aimX - belt.shipX) * 0.004);
-      if (belt.stage === 'dodge' && belt.started) label(T(`電影裡的小行星帶：閃開石頭！ ${Math.max(0, Math.ceil(M.DODGE_TIME - belt.t))}`, `Movie asteroid belt: dodge! ${Math.max(0, Math.ceil(M.DODGE_TIME - belt.t))}`), 0, -196, { size: 15, color: '#ffe9a8' });
+      if (belt.stage === 'dodge' && belt.started) label(T(`電影裡的小行星帶：閃開石頭！ ${Math.max(0, Math.ceil(M.DODGE_TIME - belt.t))}`, `Movie asteroid belt: dodge! ${Math.max(0, Math.ceil(M.DODGE_TIME - belt.t))}`), cw < 360 ? (10 - cam.ox) / cam.s : 0, -196, { size: cw < 360 ? 12.5 : 15, color: '#ffe9a8', align: cw < 360 ? 'left' : 'center' }); // 很窄（iPhone SE）：靠左，讓開喇叭按鈕
       else if (belt.stage === 'myth') label(T('🎬 電影版的小行星帶', '🎬 The movie version'), 0, -196, { size: 15, color: '#ffe9a8' });
       if (!belt.started) { const t = (time * 0.8) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', belt.shipX + mix(-70, 70, (Math.sin(time * 1.6) + 1) / 2), SHIP_Y + 48); ctx.globalAlpha = 1; }
     } else {

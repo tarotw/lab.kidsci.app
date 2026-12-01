@@ -323,7 +323,7 @@
     for (const k of labeled) label(fmt1(k.s), k.x, k.y - 15, { size: 11.5, color: salColor(k.s) });
     if (rd.target && rd.stage === 'play') { const [tx, ty] = rd.target; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, ty, 10 + Math.sin(time * 6) * 2, 0, 7); ctx.stroke(); }
     if (win) { for (const mo of m.mouths) { const [mx, my] = M.mouthAt(m, mo); label(T('🏞️ 溪水出海口', '🏞️ Stream mouth'), mx, my - 22, { size: 13.5, color: '#e9fbff' }); } for (const x of m.dry) label(T('乾掉的溪', 'Dried-up stream'), x, M.coastY(m, x) - 22, { size: 12.5, color: '#f3dfb4' }); }
-    if (!rd.moved && rd.flicks === 0 && rd.stage === 'play') { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', h.x + 10, h.y + 50 - t * 14); ctx.globalAlpha = 1; label(T('點海蛇的頭：吐舌頭', 'Tap its head to flick the tongue'), h.x, h.y + 82, { size: 13 }); }
+    if (!rd.moved && rd.flicks === 0 && rd.stage === 'play') { const t = (time * 0.9) % 1; ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '40px system-ui'; ctx.textAlign = 'center'; ctx.fillText('👆', h.x + 10, h.y + 50 - t * 14); ctx.globalAlpha = 1; label(T('點海蛇的頭：吐舌頭', 'Tap its head to flick the tongue'), h.x, cw < 360 ? Math.min(h.y + 82, (ch - 34 - cam.oy) / cam.s) : h.y + 82, { size: 13 }); } // 很窄（iPhone SE）：不要壓到下面的說明字
     label(`${MAPTXT[rd.map].ico} ${L(MAPTXT[rd.map].name)}`, -500, -312, { size: 14, align: 'left', color: '#fff3d6' });
   }
 

@@ -379,7 +379,16 @@
     if (drv.phase === 'replay') label(T('📷 照片傳回來了！', '📷 The pictures are back!'), 300, MAP_Y + 18, { size: 14, color: '#ffe3a0' });
     if (drv.phase === 'stuck') label(T('卡住了！', 'Stuck!'), cx(drv.shown.x), cy(drv.shown.y) - 40, { size: 20, color: '#ffb199' });
     label(L(TARGET[l.target].name), cx(rk.x), cy(rk.y) - 36, { size: 12, color: '#fff3d6' });
-    if (drv.phase === 'plan' && !drv.prog.length && !drv.everSent) label(T('👇 用右邊（手機在下面）的按鈕排指令', '👇 Plan commands with the buttons beside (or below) the map'), 300, MAP_Y + MAP_H - 18, { size: 12.5, color: '#fff' });
+    if (drv.phase === 'plan' && !drv.prog.length && !drv.everSent) {
+      const tip = T('👇 用右邊（手機在下面）的按鈕排指令', '👇 Plan commands with the buttons beside (or below) the map');
+      ctx.font = `700 12.5px ${FONT}`;
+      const sp = tip.indexOf(' ', tip.length / 2);
+      if (ctx.measureText(tip).width > cw - 16 && sp > 0) {   // 畫布太窄（英文、iPhone SE）放不下：拆成兩行
+        const lh = 15 / cam.s;
+        label(tip.slice(0, sp), 300, MAP_Y + MAP_H - 18 - lh, { size: 12.5, color: '#fff' });
+        label(tip.slice(sp + 1), 300, MAP_Y + MAP_H - 18, { size: 12.5, color: '#fff' });
+      } else label(tip, 300, MAP_Y + MAP_H - 18, { size: 12.5, color: '#fff' });
+    }
     if (drv.phase === 'done') drawPhoto(l.target);
   }
   /** 過關時傳回來的特寫照片 */

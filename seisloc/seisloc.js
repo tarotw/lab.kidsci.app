@@ -177,9 +177,10 @@
   /** 世界座標的標籤（範本的 label()）。 */
   function label(str, x, y, opt = {}) { screen(); text(str, sx(x), sy(y), opt); world(); }
   function tipText(str, small) {
-    ctx.font = font(small ? 14 : 16); const w = ctx.measureText(str).width + 24;
-    ctx.fillStyle = 'rgba(8,14,26,.92)'; rr(cw / 2 - w / 2, ch - 44, w, 32, 14); ctx.fill();
-    ctx.globalAlpha = 0.7 + 0.3 * Math.sin(time * 6); text(str, cw / 2, ch - 28, { size: small ? 14 : 16, color: '#ffc58a', outline: null }); ctx.globalAlpha = 1;
+    const tiny = cw < 360, size = tiny ? 12.5 : small ? 14 : 16, y = tiny ? ch - 62 : ch - 28;   // 很窄（iPhone SE）：往上移，不要蓋住下面的說明字和比例尺
+    ctx.font = font(size); const w = ctx.measureText(str).width + 24;
+    ctx.fillStyle = 'rgba(8,14,26,.92)'; rr(cw / 2 - w / 2, y - 16, w, 32, 14); ctx.fill();
+    ctx.globalAlpha = 0.7 + 0.3 * Math.sin(time * 6); text(str, cw / 2, y, { size, color: '#ffc58a', outline: null }); ctx.globalAlpha = 1;
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function floatText(str, x, y) {
@@ -598,7 +599,7 @@
     if (g.stage === 'play' && q.started && !q.alarm) {
       const need = q.need.map((id) => M.town(lv, id)).sort((a, b) => M.dist(a, q.src) - M.dist(b, q.src))[0];
       if (need) {
-        const frac = clamp(tl(q) / M.tS(M.dist(need, q.src)), 0, 1), w = Math.min(320, cw - 40), x0 = cw / 2 - w / 2, y0 = 46;
+        const frac = clamp(tl(q) / M.tS(M.dist(need, q.src)), 0, 1), w = Math.min(320, cw - 40), x0 = cw / 2 - w / 2, y0 = cw < 360 ? 60 : 46; // 很窄：往下一點，上面的「S 波 →」才不會壓到關卡列
         ctx.fillStyle = 'rgba(7,14,28,.72)'; rr(x0 - 8, y0 - 4, w + 16, 28, 10); ctx.fill();
         ctx.fillStyle = '#2a1416'; rr(x0 + 22, y0 + 7, w - 52, 8, 4); ctx.fill();
         const grad = ctx.createLinearGradient(x0 + 22, 0, x0 + w - 30, 0); grad.addColorStop(0, '#ffb45c'); grad.addColorStop(1, '#ff4d3d');

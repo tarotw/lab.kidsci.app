@@ -218,6 +218,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { time: { x0: -300, x1: 300, y0: -230, y1: 250 }, lab: { x0: -300, x1: 300, y0: -236, y1: 206 } };
   const view = { ...VIEW.time };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -230,6 +231,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -866,7 +868,12 @@
   function drawBar() {
     const lv = lvNow(), y = BAR.y, h = BAR.h;
     ctx.fillStyle = 'rgba(10,18,32,.9)'; ctx.beginPath(); ctx.roundRect(BAR.x0 - 10, y - 20, BAR.x1 - BAR.x0 + 20, h + 34, 10); ctx.fill();
-    for (const p of M.PERIODS) { const a = barX(Math.min(p.from, M.ROAD)), b = barX(p.to); ctx.fillStyle = PCOL[p.id]; ctx.fillRect(a, y, b - a, h); label(p.id === 'ceno' ? T('恐龍以後', 'After dinos') : L(PERIOD[p.id].name), (a + b) / 2, y + h / 2, { size: 11, color: '#fff' }); }
+    for (const p of M.PERIODS) {
+      const a = barX(Math.min(p.from, M.ROAD)), b = barX(p.to); ctx.fillStyle = PCOL[p.id]; ctx.fillRect(a, y, b - a, h);
+      // 窄螢幕：字小一點；「恐龍以後」靠左，不要躲到右上角的喇叭按鈕下面
+      const edge = narrow && p.id === 'ceno';
+      label(p.id === 'ceno' ? T('恐龍以後', 'After dinos') : L(PERIOD[p.id].name), edge ? a + 3 : (a + b) / 2, y + h / 2, { size: narrow ? 9.5 : 11, color: '#fff', align: edge ? 'left' : 'center' });
+    }
     for (const id of new Set([...cg.aboard.filter(showStop), ...cg.home.map((h2) => h2[0])])) {
       const done = cg.home.some((h2) => h2[0] === id), [o, yy] = done ? [cg.home.find((h2) => h2[0] === id)[1] + 0.8, cg.home.find((h2) => h2[0] === id)[1] - 0.8] : M.windowOf(id, lv.tol);
       ctx.fillStyle = done ? '#9fe3b4' : '#ffd36b'; ctx.fillRect(barX(o), y - 5, Math.max(3, barX(yy) - barX(o)), 4);
@@ -897,7 +904,7 @@
       const k = s.fuel / lv.fuel;
       ctx.fillStyle = k > 0.25 ? '#94dfe1' : k > 0.1 ? '#ffc34d' : '#ff6b5a'; ctx.fillRect(x1, y + 22, w1 * k, 16);
       const tight = w1 * (lv.stars[0] - lv.stars[1]) < 40;
-      lv.stars.forEach((t, i) => { line(x1 + w1 * t, y + 18, x1 + w1 * t, y + 42, 1.5, 'rgba(255,255,255,.7)'); label(i ? '★★' : '★★★', x1 + w1 * t + (i && tight ? -3 : 3), y + 49, { size: 10, color: '#f4c26f', align: i && tight ? 'right' : 'left' }); });
+      lv.stars.forEach((t, i) => { line(x1 + w1 * t, y + 18, x1 + w1 * t, y + 42, 1.5, 'rgba(255,255,255,.7)'); label(i ? '★★' : '★★★', x1 + w1 * t + (i && tight ? -3 : 3), y + (narrow ? 45 : 49), { size: narrow ? 9 : 10, color: '#f4c26f', align: i && tight ? 'right' : 'left' }); });
       label(`⚡ ${T('時光燃料', 'Time fuel')} ${Math.ceil(s.fuel)}`, x1, y + 8, { size: 13, color: '#cfe9f1', align: 'left' });
     }
   }

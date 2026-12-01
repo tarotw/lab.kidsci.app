@@ -874,7 +874,7 @@
     if (esc.stage === 'play' && !esc.demo && !(inp && inp.hold) && esc.hintAt && ((!esc.touched && s.t < 7) || hints[esc.lv])) {
       const x = esc.hintAt.x * KM1, y = dY(s.df + esc.hintAt.s), k = (time * 1.2) % 1;
       ctx.strokeStyle = `rgba(255,224,138,${1 - k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 12 + k * 30, 0, 7); ctx.stroke();
-      label(T('👆 按住這裡', '👆 Hold here'), x, y + 50, { size: 13.5, color: '#ffe08a' });
+      label(T('👆 按住這裡', '👆 Hold here'), x, cw < 360 ? y - 50 : y + 50, { size: 13.5, color: '#ffe08a' }); // 很窄（iPhone SE）：寫在圈的上面，不要壓到「岩漿庫」和壓力表
     }
   }
   function drawEnd1() {
@@ -963,7 +963,7 @@
       label(T('泡泡變大', 'Bubble grows'), P1 + 14, dY(2.7), { align: 'left', size: small, color: '#f4c26f', weight: 600 });
       for (const km of [2, 1, 0.4]) label(`×${Math.round(M.growth(km))}`, P1 + 14, dY(km), { align: 'left', size: small + 1, color: '#ffe08a', weight: 800 });
       label('×970', P1 + 14, V1 - 10, { align: 'left', size: small + 1, color: '#ffe08a', weight: 900 });
-      label(T('岩漿庫', 'Magma chamber'), 0, dY(M.MAX_DEPTH) + 30, { size: 12.5, color: '#4a1608', weight: 800, outline: 'rgba(255,236,170,.55)' });
+      label(T('岩漿庫', 'Magma chamber'), 0, cw < 360 ? Math.min(dY(M.MAX_DEPTH) + 30, wy(ch - 36)) : dY(M.MAX_DEPTH) + 30, { size: 12.5, color: '#4a1608', weight: 800, outline: 'rgba(255,236,170,.55)' });
     }
     label(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${esc.lv + 1} 關：`, `Level ${esc.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, 0, wy(18), { size: cw < 460 ? 13.5 : 15 });
     if (esc.stage === 'play') {
@@ -971,7 +971,7 @@
       label(left > 0.01 ? T(`岩漿到火山口：還有 ${left >= 1 ? `${left.toFixed(1)} 公里` : `${Math.round(left * 10) * 100} 公尺`}`, `Magma to the vent: ${left >= 1 ? `${left.toFixed(1)} km` : `${Math.round(left * 10) * 100} m`} to go`) : '', 0, wy(lv.evac ? 104 : 38), { size: 12.5, color: '#ffd9a8' });
     } else if (esc.stage === 'ready') {
       const k = 0.5 + 0.5 * Math.sin(time * 4);
-      label(T('按「🫧 開始」', 'Press “🫧 Start”'), 0, dY(2.5), { size: cw < 460 ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` });
+      label(T('按「🫧 開始」', 'Press “🫧 Start”'), cw < 360 ? wx(131) : 0, dY(2.5), { size: cw < 360 ? 14 : cw < 460 ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` });
     } else if (esc.stage === 'win' && esc.endT > 0.6) {
       label('★'.repeat(esc.stars) + '☆'.repeat(3 - esc.stars), 0, wy(46), { size: 26, color: '#ffd34d', weight: 900 });
     }

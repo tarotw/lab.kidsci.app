@@ -184,6 +184,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, flash = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const view = { ...VT };
   let cam = { s: 1, ox: 0, oy: 0 };
   const pr = (i) => trk.prints.find((p) => p.i === i);
@@ -216,6 +217,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
@@ -659,9 +661,15 @@
     for (const m of trk.marks) { printAt(lv.maker, m.x, m.y, dl, m.side, 0.95); label('✗', m.x, m.y, { size: 18, color: '#ff8a7a' }); }
     for (const p of trk.puffs) { ctx.strokeStyle = `rgba(240,226,200,${1 - p.t})`; ctx.lineWidth = 3 / cam.s; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * (1 + p.t), p.r * 0.8 * (1 + p.t), 0, 0, 7); ctx.stroke(); }
     if (zoom) {
-      const f = trk.focus, s = M.SHOE * trk.ppm, zx = f.x - Math.max(1.35 * Lp, 0.5 * Lp + s * 0.9), zy = f.y - Math.max(0.75 * Lp, s * 0.9);
+      const f = trk.focus, s = M.SHOE * trk.ppm, zx = f.x - Math.max(1.35 * Lp, 0.5 * Lp + s * 0.9);
+      let zy = f.y - Math.max(0.75 * Lp, s * 0.9);
+      if (narrow) zy = Math.max(zy, wy(70) + s * 0.32);   // 窄螢幕：鞋印不要躲到上面的潮水計時條下面
       shoeAt(zx, zy, s);
-      label(T('小朋友的鞋印 20 公分', 'A child’s shoe print, 20 cm'), zx, zy - s * 0.3 - 16 / cam.s, { size: 12, color: '#fff3d6' });
+      if (narrow) {   // 窄螢幕：字分兩行寫在鞋印下面，不要壓到恐龍腳印
+        const [l1, l2] = T('小朋友的鞋印|20 公分', 'A child’s shoe print,|20 cm').split('|');
+        label(l1, zx, zy + s * 0.32 + 12 / cam.s, { size: 11, color: '#fff3d6' });
+        label(l2, zx, zy + s * 0.32 + 26 / cam.s, { size: 11, color: '#fff3d6' });
+      } else label(T('小朋友的鞋印 20 公分', 'A child’s shoe print, 20 cm'), zx, zy - s * 0.3 - 16 / cam.s, { size: 12, color: '#fff3d6' });
       if (st === 'foot') for (const q of footTargets()) { screen(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.fillStyle = 'rgba(20,30,40,.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx(q.x), sy(q.y), 6 + Math.sin(time * 4) * 1.2, 0, 7); ctx.fill(); ctx.stroke(); world(); }
       if (st === 'footok') { const hip = M.hipHeight(lv.foot); label(T(`腳印 ${Math.round(lv.foot * 100)} 公分 × 4 ＝ 腿高 ${num(hip)} 公尺`, `Print ${Math.round(lv.foot * 100)} cm × 4 = legs ${num(hip)} m`), f.x, f.y - 1.25 * Lp, { size: 15, color: '#ffe58a' }); }
       if (st === 'who' && lv.cross) { const k = Math.sin(time * 5) * 4; label('⬇', f.x, f.y - Lp * 0.9 - (14 + k) / cam.s, { size: 30, color: '#ffd23f' }); }
@@ -730,7 +738,7 @@
   function trackHud() {
     const lv = trk.L, st = trk.stage, info = LEVEL_TEXT[lv.id];
     label(`${info.ico} ${T(`第 ${trk.lv + 1} 關：`, `Level ${trk.lv + 1}: `)}${L(info.name)}`, wx(cw / 2), wy(20), { size: 15 });
-    if (st === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🌊 出發！」開始', 'Press “🌊 Go!” to start'), wx(cw / 2), wy(ch * 0.78), { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (st === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🌊 出發！」開始', 'Press “🌊 Go!” to start'), wx(narrow ? cw / 2 - 16 : cw / 2), wy(ch * 0.78), { size: narrow ? 16 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     screen();
     if (MEASURE.includes(st) || (st === 'fail' && trk.result === 'tide')) {
       // 潮水計時條：黃旗之前量好拿一顆星

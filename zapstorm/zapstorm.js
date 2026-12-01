@@ -171,6 +171,7 @@
 
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, flash = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { zap: { x0: -480, x1: 420, y0: -262, y1: 252 }, storm: { x0: -400, x1: 400, y0: -335, y1: 285 } };
   const view = { ...VIEW.zap };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -184,6 +185,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -641,18 +643,20 @@
       const k = Math.sin(time * 6), y = lv.rub.y - lv.rub.ry - 26;
       ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lv.rub.x - 50 + k * 8, y); ctx.lineTo(lv.rub.x + 50 + k * 8, y); ctx.stroke();
       for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(lv.rub.x + d * 50 + k * 8, y); ctx.lineTo(lv.rub.x + d * 40 + k * 8, y - 8); ctx.moveTo(lv.rub.x + d * 50 + k * 8, y); ctx.lineTo(lv.rub.x + d * 40 + k * 8, y + 8); ctx.stroke(); }
-      label(lv.id === 'amber' ? T('在貓毛上來回摩擦', 'Rub back and forth on the fur') : T('在頭髮上來回摩擦', 'Rub back and forth on the hair'), lv.rub.x + 70, y - 22, { size: 15, color: '#fff3d6' });
+      // 窄螢幕（iPhone SE）：字縮小、壓到標題下面那行之下，不要疊在任務說明上
+      const ny = narrow ? Math.max(y - 22, wy(44)) : y - 22;
+      label(lv.id === 'amber' ? T('在貓毛上來回摩擦', 'Rub back and forth on the fur') : T('在頭髮上來回摩擦', 'Rub back and forth on the hair'), lv.rub.x + 70, ny, { size: narrow ? 12 : 15, color: '#fff3d6' });
     }
     // 上面的文字
-    label(`${ZLV[lv.id].ico} ${T(`第 ${z.lv + 1} 關：`, `Level ${z.lv + 1}: `)}${L(ZLV[lv.id].name)}`, 0, wy(18), { size: 15 });
-    label(`${L(ZLV[lv.id].goal)} · ⏱ ${Math.ceil(s.left)}${T(' 秒', ' s')}`, 0, wy(38), { size: 12.5, color: s.left < 6 && z.stage === 'play' ? '#ff9b8a' : '#ffe2b8' });
-    if (z.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「⚡ 開始！」', 'Press “⚡ Start!”'), 100, -110, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    label(`${ZLV[lv.id].ico} ${T(`第 ${z.lv + 1} 關：`, `Level ${z.lv + 1}: `)}${L(ZLV[lv.id].name)}`, 0, wy(narrow ? 12 : 18), { size: narrow ? 13 : 15 });
+    label(`${L(ZLV[lv.id].goal)} · ⏱ ${Math.ceil(s.left)}${T(' 秒', ' s')}`, 0, wy(narrow ? 28 : 38), { size: narrow ? 11 : 12.5, color: s.left < 6 && z.stage === 'play' ? '#ff9b8a' : '#ffe2b8' });
+    if (z.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「⚡ 開始！」', 'Press “⚡ Start!”'), 100, narrow ? Math.max(-110, wy(66)) : -110, { size: narrow ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (z.stage === 'play' && z.noteT > 0 && z.note === 'wet') label(T('💦 濕掉了！電被水帶走了', '💦 Wet! The water took the charge'), s.x, s.y - 60, { size: 14, color: '#e6f6ff' });
     zGauge();
   }
   function zGauge() {
     screen();
-    const lv = zlv(), s = z.s, h = clamp(ch * 0.4, 90, 220), x0 = 8, y0 = 54, w = cw < 520 ? 44 : 58;
+    const lv = zlv(), s = z.s, h = narrow ? clamp(ch * 0.32, 50, 90) : clamp(ch * 0.4, 90, 220), x0 = 8, y0 = narrow ? 50 : 54, w = cw < 520 ? 44 : 58;
     ctx.fillStyle = 'rgba(7,14,28,.75)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h + 56, 12); ctx.fill();
     const by = y0 + 28, bw = cw < 520 ? 18 : 24, bx = x0 + (w - bw) / 2, Y = (q) => by + h - (q / 100) * h;
     ctx.fillStyle = '#0b1626'; ctx.fillRect(bx, by, bw, h);

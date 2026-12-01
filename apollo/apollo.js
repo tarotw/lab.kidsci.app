@@ -135,6 +135,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { launch: { x0: -260, x1: 260, y0: -420, y1: 80 }, moon: { x0: -300, x1: 300, y0: -250, y1: 190 } };
   const view = { ...VIEW.launch };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -148,6 +149,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit(); placeSpots(true);
   }
@@ -462,8 +464,10 @@
     // 標示：每一節的名字
     if (R.phase === 'pad' || R.phase === 'count') {
       let y = R.bottom; const names = [T('第一節', 'Stage 1'), T('第二節', 'Stage 2'), T('第三節', 'Stage 3'), '', T('登月小艇（藏在裡面）', 'Lunar module (inside)'), T('服務艙', 'Service module'), T('指揮艙', 'Command module'), T('逃生塔', 'Escape tower')];
-      let ly = 1e9; stackParts().forEach((p, i) => { const mid = y - p.h / 2; y -= p.h; if (!names[i]) return; ly = Math.min(mid, ly - 17); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.w / 2 + 4, mid); ctx.lineTo(62, ly); ctx.lineTo(70, ly); ctx.stroke(); label(names[i], 76, ly, { align: 'left', size: 12.5 }); });
-      label(T('農神 5 號：111 公尺，比 30 層樓還高', 'Saturn V: 111 m, taller than 30 storeys'), 0, -400, { size: 14, color: '#fff3d6' });
+      let ly = 1e9; const gap = narrow ? Math.max(17, 13 / cam.s) : 17; // 窄螢幕：名字之間至少隔 13 點，不要疊在一起
+      stackParts().forEach((p, i) => { const mid = y - p.h / 2; y -= p.h; if (!names[i]) return; ly = Math.min(mid, ly - gap); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.w / 2 + 4, mid); ctx.lineTo(62, ly); ctx.lineTo(70, ly); ctx.stroke(); label(names[i], 76, ly, { align: 'left', size: narrow ? 11 : 12.5 }); });
+      if (narrow) label(T('農神 5 號：111 公尺，比 30 層樓還高', 'Saturn V: 111 m, taller than 30 storeys'), (10 - cam.ox) / cam.s, -400, { size: 12, color: '#fff3d6', align: 'left' }); // 窄螢幕：靠左，讓開右上角的喇叭按鈕
+      else label(T('農神 5 號：111 公尺，比 30 層樓還高', 'Saturn V: 111 m, taller than 30 storeys'), 0, -400, { size: 14, color: '#fff3d6' });
     }
     // 燃料表
     if (R.phase === 'climb' && R.stage < 2) {
@@ -478,10 +482,10 @@
       label(L(STAGE_NAME[R.stage]), gx, gtop - 22, { size: 12.5 });
       if (ready && Math.sin(time * 14) > -0.3) label(T('✂️ 現在分離！', '✂️ Separate now!'), 0, -380, { size: 22, color: '#4ade80' });
       if (lateBad) label(T('引擎熄火，背著空殼越飛越慢！', 'Engines out, dragging an empty shell!'), 0, -380, { size: 16, color: '#ff8a7a' });
-      if (R.stage === 0 && f > 0.1) label(T('🔥 每秒燒掉約 15 噸燃料', '🔥 About 15 tons of fuel a second'), 160, -315, { size: 13, color: '#fff3d6' });
+      if (R.stage === 0 && f > 0.1) label(T('🔥 每秒燒掉約 15 噸燃料', '🔥 About 15 tons of fuel a second'), narrow ? (cw - 8 - cam.ox) / cam.s : 160, narrow ? (84 - cam.oy) / cam.s : -315, { size: narrow ? 11 : 13, color: '#fff3d6', align: narrow ? 'right' : 'center' });
     }
     if (R.phase === 'climb' && R.stage === 2) label(T('第三節自動點火：衝進地球軌道', 'Stage 3 fires by itself: into Earth orbit'), 0, -380, { size: 15, color: '#cfe8ff' });
-    if (R.phase === 'climb' || R.phase === 'fail') label(`T+ ${clockText(R.clock)} · ${fmt(R.alt)} ${T('公里高', 'km up')}`, 160, -340, { size: 13, color: '#e6f0fa' });
+    if (R.phase === 'climb' || R.phase === 'fail') label(`T+ ${clockText(R.clock)} · ${fmt(R.alt)} ${T('公里高', 'km up')}`, narrow ? (cw - 8 - cam.ox) / cam.s : 160, narrow ? (67 - cam.oy) / cam.s : -340, { size: narrow ? 11.5 : 13, color: '#e6f0fa', align: narrow ? 'right' : 'center' }); // 窄螢幕：放到喇叭按鈕下面
     if (R.phase === 'fail') { screen(); ctx.fillStyle = 'rgba(120,20,20,.25)'; ctx.fillRect(0, 0, cw, ch); world(); }
   }
   const clockText = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;

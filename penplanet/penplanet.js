@@ -166,6 +166,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const view = { x0: -260, x1: 260, y0: -260, y1: 260 };
   let cam = { s: 1, ox: 0, oy: 0 };
   const K = 5.25;            // 一個天文單位在畫面上多長
@@ -207,10 +208,12 @@
     cam = { s, ox: cw / 2 - (view.x0 + w / 2) * s, oy: ch / 2 - (view.y0 + h / 2) * s };
   }
   const sx = (x) => cam.ox + x * cam.s, sy = (y) => cam.oy + y * cam.s;
+  const wy = (py) => (py - cam.oy) / cam.s;
   function resize() {
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
@@ -576,7 +579,7 @@
     label(T('太陽', 'Sun'), 0, 23, { size: 12, color: '#ffe7a8' });
     { const [lx, ly] = at(s.p, s.r + 4.4); label(T('神祕行星', 'Mystery planet'), lx, ly, { size: 12.5, color: '#d9ccff' }); }
     if (tg.demo && st === 'fly') label(T('👀 隊長示範中', '👀 Captain’s demo'), 0, -K * 12, { size: 14, color: '#ffe6a6' });
-    if (st === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始」', 'Press “🚀 Start”'), 0, -K * 13, { size: 17, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (st === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始」', 'Press “🚀 Start”'), 0, narrow ? Math.max(-K * 13, wy(100)) : -K * 13, { size: narrow ? 15 : 17, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     trackHud();
   }
   /** 畫面上方：年份、進度、天王星偏多少的表 */
@@ -585,11 +588,13 @@
     const lv = lvNow(), s = tg.s, w = clamp(cw - 130, 180, 330), x0 = (cw - w) / 2, top = 10;
     ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(x0 - 10, top, w + 20, 66, 12); ctx.fill();
     const prog = clamp((s.t - lv.t0) / (lv.t1 - lv.t0), 0, 1);
-    hud(`${Math.floor(s.t)}${T(' 年', '')}`, x0 + 2, top + 15, { size: 17, align: 'left', color: '#fff3d6', weight: 900 });
-    hud(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${tg.lv + 1} 關`, `Level ${tg.lv + 1}`)}`, x0 + w - 2, top + 15, { size: 13, align: 'right', color: '#d9ccff' });
-    ctx.fillStyle = '#16233a'; ctx.fillRect(x0 + 74, top + 12, w - 160, 6);
-    ctx.fillStyle = '#ffd35a'; ctx.fillRect(x0 + 74, top + 12, (w - 160) * prog, 6);
-    for (const [a, b] of lv.gaps) { const f0 = (a - lv.t0) / (lv.t1 - lv.t0), f1 = (b - lv.t0) / (lv.t1 - lv.t0); ctx.fillStyle = 'rgba(200,210,228,.55)'; ctx.fillRect(x0 + 74 + (w - 160) * f0, top + 9, (w - 160) * (f1 - f0), 12); }
+    // 窄螢幕：年份和關卡字小一點，中間的進度條才不會被擠掉
+    const px0 = x0 + (narrow ? 62 : 74), pw = w - (narrow ? 122 : 160);
+    hud(`${Math.floor(s.t)}${T(' 年', '')}`, x0 + 2, top + 15, { size: narrow ? 14 : 17, align: 'left', color: '#fff3d6', weight: 900 });
+    hud(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${tg.lv + 1} 關`, `Level ${tg.lv + 1}`)}`, x0 + w - 2, top + 15, { size: narrow ? 11.5 : 13, align: 'right', color: '#d9ccff' });
+    ctx.fillStyle = '#16233a'; ctx.fillRect(px0, top + 12, pw, 6);
+    ctx.fillStyle = '#ffd35a'; ctx.fillRect(px0, top + 12, pw * prog, 6);
+    for (const [a, b] of lv.gaps) { const f0 = (a - lv.t0) / (lv.t1 - lv.t0), f1 = (b - lv.t0) / (lv.t1 - lv.t0); ctx.fillStyle = 'rgba(200,210,228,.55)'; ctx.fillRect(px0 + pw * f0, top + 9, pw * (f1 - f0), 12); }
     // 偏多少：中間是紅點，兩邊紅色是失敗
     const my = top + 44, mw = w - 96, mx0 = x0 + 48, dev = clamp(s.dev / lv.fail, -1.15, 1.15);
     ctx.fillStyle = '#0b1626'; ctx.fillRect(mx0, my - 7, mw, 14);

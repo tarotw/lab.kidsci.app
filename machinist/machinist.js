@@ -755,7 +755,7 @@
       const moved = s.p * M.loadDist(lv, s.set);
       const what = lv.kind === 'lever' ? T('石頭升高', 'Rock rose') : lv.kind === 'ramp' ? T('箱子升高', 'Crate rose') : T('船移動', 'Ship moved');
       const up = lv.kind === 'ramp' ? s.p * lv.lift : moved;
-      label(T(`✋ 手走了 ${fmt(s.hand, 2)} 公尺　${what} ${fmt(up, 2)} 公尺`, `✋ Hands moved ${fmt(s.hand, 2)} m · ${what} ${fmt(up, 2)} m`), mid, wy(ch - 36), { size: cw < 440 ? 11.5 : 13, color: '#fff3d6' });
+      label(T(`✋ 手走了 ${fmt(s.hand, 2)} 公尺　${what} ${fmt(up, 2)} 公尺`, `✋ Hands moved ${fmt(s.hand, 2)} m · ${what} ${fmt(up, 2)} m`), mid, wy(cw < 360 ? 59 : ch - 36), { size: cw < 360 ? 10.5 : cw < 440 ? 11.5 : 13, color: '#fff3d6' }); // 很窄（iPhone SE）：移到上面，不要壓到槓桿下面的長度
     }
     if (lv.kind === 'bike') {
       const g = s.g, gx = cw - 14, gy = ch - 22;

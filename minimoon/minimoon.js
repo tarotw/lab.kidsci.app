@@ -164,6 +164,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { case: { x0: -320, x1: 320, y0: -215, y1: 215 }, nb: { x0: -330, x1: 330, y0: -252, y1: 252 } };
   const view = { ...VIEW.case };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -177,6 +178,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -623,8 +625,8 @@
     const lv = lvNow();
     if (hg.stage === 'ready') {
       const k = 0.5 + 0.5 * Math.sin(time * 4);
-      label(T('👆 點一下，開始觀測', '👆 Tap to start observing'), 0, 0, { size: 20, color: `rgba(255,243,214,${0.6 + 0.4 * k})` });
-      label(T('找出在兩張照片之間「跳」的光點', 'Find the dot that “jumps” between two photos'), 0, 30, { size: 13.5, color: '#cfe3f1' });
+      label(T('👆 點一下，開始觀測', '👆 Tap to start observing'), 0, 0, { size: narrow ? 17 : 20, color: `rgba(255,243,214,${0.6 + 0.4 * k})` });
+      label(T('找出在兩張照片之間「跳」的光點', 'Find the dot that “jumps” between two photos'), 0, narrow ? Math.max(30, wy(sy(0) + 24)) : 30, { size: narrow ? 12 : 13.5, color: '#cfe3f1' });
     } else if (hg.stage === 'won') {
       const s = Math.min(1, hg.endT * 3), sc = reduce ? 1 : 1 + 0.6 * (1 - s);
       screen(); ctx.save(); ctx.translate(cw / 2, ch * 0.42); ctx.rotate(-0.12); ctx.scale(sc, sc); ctx.globalAlpha = s;

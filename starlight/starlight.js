@@ -198,6 +198,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const VIEW = { glass: { x0: -300, x1: 300, y0: -232, y1: 268 }, time: { x0: -320, x1: 320, y0: -234, y1: 234 } };
   const view = { ...VIEW.glass };
   let cam = { s: 1, ox: 0, oy: 0 };
@@ -210,6 +211,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -614,7 +616,7 @@
     if (s.t < 0 && gm.stage === 'play') {   // 剛到太空：望遠鏡打開太陽能板
       const k = clamp(1 + s.t / 1.8, 0, 1);
       drawScope(0, 20, ease(k), 0);
-      label(T('🛰️ 到太空了！四副眼鏡都看得清楚', '🛰️ In space! All four pairs of glasses work'), 0, -70, { size: 17, color: '#fff3d6' });
+      label(T('🛰️ 到太空了！四副眼鏡都看得清楚', '🛰️ In space! All four pairs of glasses work'), 0, -70, { size: narrow ? 14 : 17, color: '#fff3d6' });
     }
     drawTargets();
     if (gm.stage === 'win' || gm.stage === 'fail') {
@@ -627,8 +629,8 @@
     if (gm.swapT > 0) { screen(); ctx.fillStyle = `rgba(${RGB[gm.band]},${0.28 * gm.swapT})`; ctx.fillRect(0, 0, cw, ch); world(); }
     if (gm.flash > 0) { screen(); ctx.fillStyle = `rgba(255,255,255,${0.55 * gm.flash})`; ctx.fillRect(0, 0, cw, ch); world(); }
     hud();
-    if (gm.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🔭 開始觀測」', 'Press “🔭 Start”'), 0, -60, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); label(T('先換換看四副眼鏡！', 'Try on the four pairs of glasses first!'), 0, -34, { size: 13.5, color: '#cfe3f1' }); }
-    if (gm.stage === 'fail') { const k = clamp(gm.endT * 3, 0, 1); label(T('💔 機會用完了！', '💔 Out of chances!'), 0, -40, { size: 30 * (0.6 + 0.4 * k), color: '#ffd0c8' }); label(T('看隊長說的原因，再試一次！', 'Read why, then try again!'), 0, -6, { size: 14, color: '#cfe3f1' }); }
+    if (gm.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🔭 開始觀測」', 'Press “🔭 Start”'), 0, -60, { size: narrow ? 16 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); label(T('先換換看四副眼鏡！', 'Try on the four pairs of glasses first!'), 0, narrow ? wy(sy(-60) + 22) : -34, { size: narrow ? 12.5 : 13.5, color: '#cfe3f1' }); }
+    if (gm.stage === 'fail') { const k = clamp(gm.endT * 3, 0, 1); label(T('💔 機會用完了！', '💔 Out of chances!'), 0, -40, { size: 30 * (0.6 + 0.4 * k), color: '#ffd0c8' }); label(T('看隊長說的原因，再試一次！', 'Read why, then try again!'), 0, narrow ? wy(sy(-40) + 26) : -6, { size: narrow ? 13 : 14, color: '#cfe3f1' }); }
     if (gm.stage === 'win' && !gm.demo) { label(starStr(gm.starsNow), 0, -40, { size: 38, color: '#ffd75a' }); }
     if (gm.stage === 'win' && lv.id === 'webb') label(T('2022 年 7 月 11 日・韋伯的第一張深空照片', '11 July 2022 · Webb’s first deep field'), 0, 150, { size: 15, color: '#fff3b0' });
   }

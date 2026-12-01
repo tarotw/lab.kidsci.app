@@ -238,6 +238,7 @@
 
   // ---------- 畫布、鏡頭 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, moving = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   const view = { x0: -430, x1: 430, y0: -280, y1: 330 };
   let cam = { s: 1, ox: 0, oy: 0 };
   const sliding = () => (tab === 'quest' ? (q.s.motion === 'slide') : state.motion === 'slide');
@@ -252,6 +253,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, viewTarget()); fit();
   }
@@ -846,7 +848,8 @@
         drawRain(s, lv);
         const y = CT - lv.target * HPX;
         ctx.setLineDash([10, 8]); ctx.strokeStyle = 'rgba(255,170,80,.95)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-430, y); ctx.lineTo(430, y); ctx.stroke(); ctx.setLineDash([]);
-        label(lv.id === 'taiwan' ? T('🎯 玉山 3,952 公尺', '🎯 Yushan 3,952 m') : T('🎯 3,000 公尺', '🎯 3,000 m'), -170, y - 13, { size: 13, color: '#ffd9a8' });
+        // 窄螢幕：目標的字移到右邊、虛線下面，不要壓到上面「還剩幾年」
+        label(lv.id === 'taiwan' ? T('🎯 玉山 3,952 公尺', '🎯 Yushan 3,952 m') : T('🎯 3,000 公尺', '🎯 3,000 m'), narrow ? 430 : -170, narrow ? y + 16 : y - 13, { size: narrow ? 12 : 13, color: '#ffd9a8' });
       }
     }
     if (lv.hearts) homes.slice(0, 3).forEach(([x, y], i) => villager(x + 13 * big, y, i));
@@ -868,7 +871,7 @@
     const bw = Math.min(300, cw * 0.5), bx = cw / 2 - bw / 2, by = 35, left = clamp(1 - s.t / lv.time, 0, 1);
     rr(bx, by, bw, 11, 6); ctx.fillStyle = 'rgba(8,14,26,.75)'; ctx.fill();
     if (left > 0) { rr(bx + 1.5, by + 1.5, (bw - 3) * left, 8, 4); ctx.fillStyle = left > 0.35 ? '#6dde8a' : left > 0.2 ? '#ffc46b' : '#ff6a4d'; ctx.fill(); }
-    text(lv.myr ? T(`⏳ 還剩 ${(left * lv.myr).toFixed(1)} 百萬年`, `⏳ ${(left * lv.myr).toFixed(1)} million years left`) : T(`⏳ 還剩 ${Math.ceil(left * lv.time)} 秒`, `⏳ ${Math.ceil(left * lv.time)} s left`), cw / 2, 57, { size: 12, weight: 700, color: '#e6f2ff' });
+    text(lv.myr ? T(`⏳ 還剩 ${(left * lv.myr).toFixed(1)} 百萬年`, `⏳ ${(left * lv.myr).toFixed(1)} million years left`) : T(`⏳ 還剩 ${Math.ceil(left * lv.time)} 秒`, `⏳ ${Math.ceil(left * lv.time)} s left`), cw / 2, 57, { size: narrow ? 11 : 12, weight: 700, color: '#e6f2ff' });
     // 村子還有幾間房子
     if (lv.hearts) {
       rr(cw / 2 - 52, ch - 44, 104, 34, 17); ctx.fillStyle = 'rgba(8,14,26,.72)'; ctx.fill();
@@ -880,7 +883,7 @@
       }
     }
     // 左邊：任務的進度
-    const gh = clamp(ch * (small ? 0.3 : 0.36), 70, 190), gx = 12, gy = 76, gw = 38;
+    const gh = narrow ? clamp(ch * 0.24, 56, 190) : clamp(ch * (small ? 0.3 : 0.36), 70, 190), gx = 12, gy = narrow ? 66 : 76, gw = 38; // 窄螢幕：表矮一點，下面的數字才不會壓到「大陸板塊」
     rr(gx, gy, gw, gh, 10); ctx.fillStyle = 'rgba(8,14,26,.66)'; ctx.fill();
     const fillBar = (f, col) => { const h = (gh - 6) * clamp(f, 0, 1); rr(gx + 3, gy + gh - 3 - h, gw - 6, h, 7); ctx.fillStyle = col; ctx.fill(); };
     if (lv.goal === 'height') {
@@ -930,7 +933,7 @@
     // 剛開始還沒按：手指提示
     if (q.stage === 'play' && !q.demo && !s.push && (s.t < 3 || (lv.goal === 'height' && s.h > 200))) {
       ctx.globalAlpha = 0.6 + 0.4 * Math.sin(time * 8);
-      text(T('👆 按住！', '👆 Hold!'), cw / 2, ch - (lv.hearts ? 66 : 30), { size: 18, color: '#ffc58a' });
+      text(T('👆 按住！', '👆 Hold!'), cw / 2, ch - (lv.hearts ? 66 : narrow ? 46 : 30), { size: 18, color: '#ffc58a' });
       ctx.globalAlpha = 1;
     }
     // 結束

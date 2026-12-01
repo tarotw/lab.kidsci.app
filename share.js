@@ -16,6 +16,9 @@
     '@media (max-width:380px){.topbar{gap:6px;padding-left:8px;padding-right:8px}.topbar .brand img{width:74px;height:30px}' +
     '.topbar .gamepill{font-size:11.5px;padding:3px 8px;margin-left:2px}.topbar .switch button{min-width:38px;min-height:38px;font-size:13px;padding:0 4px}' +
     '.topbar .' + ID + '{padding:0 8px;margin-right:2px;min-height:36px}}' +
+    /* 英文的「🎮 Experiment game」比較長：手機上讓它斷成兩行 */
+    '@media (max-width:520px){html[lang^=en] .topbar .gamepill{white-space:normal;line-height:1.1;max-width:104px;text-align:center}}' +
+    '@media (max-width:380px){html[lang^=en] .topbar .gamepill{font-size:10.5px;max-width:84px;padding:3px 7px}html[lang^=en] .topbar .brand img{width:64px;height:26px}}' +
     '#' + ID + '-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;' +
     'background:#102033;color:#fff;border:1px solid #3b5876;font:600 14px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;box-shadow:0 6px 20px #0009}';
   var style = document.createElement('style');

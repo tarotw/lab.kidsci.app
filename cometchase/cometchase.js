@@ -293,7 +293,7 @@
     ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(0, 0, px(sr), 0, TAU); ctx.fill();
     label(T('太陽', 'Sun'), 0, px(sr * 1.6 + 9), { size: 12.5, color: '#ffe7a8' });
     label(T('近日點', 'Closest'), M.PERI, px(-14), { size: 11, color: '#c9d6e2', align: 'left' });
-    label(T('遠日點', 'Farthest'), -M.APHE, px(-14), { size: 11, color: '#c9d6e2' });
+    label(T('遠日點', 'Farthest'), -M.APHE, px(cw < 360 ? 14 : -14), { size: 11, color: '#c9d6e2' }); // 很窄（iPhone SE）：寫在下面，讓開左上角放大鏡的說明
     label(T('冰開始冒氣', 'Ice starts to fizz'), -M.WAKE * 0.62, M.WAKE * 0.62, { size: 11, color: '#ffd9a0' });
     // 彗星：塵埃尾 → 離子尾 → 彗髮 → 彗核
     const hl = (id) => (orb.partT > 0 && orb.part === id ? 0.5 + 0.5 * Math.sin(time * 10) : 0);
@@ -328,7 +328,7 @@
     if (g.act > 0.25 && !tm.parts.includes('dust')) { const [x, y] = g.dustPts[24]; label(T('塵埃尾', 'Dust tail'), x, y, { size: 12, color: '#ffe7b0' }); }
     if (g.act < 0.05) label('67P', g.cx, g.cy + px(18), { size: 12, color: '#e0e6ee' });
     if (!orb.touched) { const t = (time * 0.9) % 1; screen(); ctx.globalAlpha = Math.sin(t * Math.PI); ctx.font = '34px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👆', sx(g.cx) + 10, sy(g.cy) + 30 - t * 12); ctx.globalAlpha = 1; world(); }
-    labelS(T(`離太陽：地球距離的 ${M.dist(orb.u).toFixed(1)} 倍`, `Distance from the Sun: ${M.dist(orb.u).toFixed(1)} × Earth's`), cw / 2 + 30, 18, { size: 13.5 });
+    labelS(T(`離太陽：地球距離的 ${M.dist(orb.u).toFixed(1)} 倍`, `Distance from the Sun: ${M.dist(orb.u).toFixed(1)} × Earth's`), cw < 360 ? 238 : cw / 2 + 30, cw < 360 ? 15 : 18, { size: cw < 360 ? 12 : 13.5, align: cw < 360 ? 'right' : 'center' }); // 很窄：靠右對齊在喇叭按鈕左邊
     drawInset(g);
   }
 

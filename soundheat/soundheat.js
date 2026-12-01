@@ -644,7 +644,8 @@
       if (sg.moveT !== null && sg.t - sg.moveT < delay + 0.2) label(T('小精靈接力中……', 'Sprites relaying…'), 0, 100, { size: 13, color: '#fff3d6' });
       if (sg.idle > 0.9 && !sg.auto) hand(SPK_X + 70, 140, 0.55 + 0.45 * Math.sin(time * 4));
     }
-    if (sg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); hand(SPK_X + 70, 140, 0.8); label(T('按「開始」，再左右拖動喇叭', 'Press Start, then drag the speaker'), 0, 168, { size: 15, color: `rgba(255,243,214,${0.6 + 0.4 * k})` }); }
+    if (sg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); hand(SPK_X + 70, 140, 0.8); label(T('按「開始」，再左右拖動喇叭', 'Press Start, then drag the speaker'), cw < 360 ? (96 - cam.ox) / cam.s : 0, cw < 360 ? 164 : 168, { size: cw < 360 ? 13 : 15, align: cw < 360 ? 'left' : 'center', // 很窄（iPhone SE）：寫在箭頭右邊，不要疊在箭頭和下面的說明字上
+       color: `rgba(255,243,214,${0.6 + 0.4 * k})` }); }
     label(T('喇叭', 'Speaker'), SPK_X - 34, 92, { size: 12, color: '#fff3d6' });
     label(T('空氣小精靈', 'Air sprites'), -20, 92, { size: 12, color: '#cfeaff' });
     hud();

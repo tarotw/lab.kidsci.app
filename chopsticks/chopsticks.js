@@ -148,6 +148,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRoar(); });
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0;
+  let narrow = false; // 畫布很窄（iPhone SE 320 寬）時，畫布上的字縮小、換位置
   // 畫面座標往下是正的；火箭的高度 y 往上是正的，所以畫的時候用 -y
   const VIEW = { catch: { x0: -300, x1: 300, y0: -478, y1: 250 }, cost: { x0: -500, x1: 500, y0: -300, y1: 330 } };
   const view = { ...VIEW.catch };
@@ -162,6 +163,7 @@
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = Math.max(1, r.width); ch = Math.max(1, r.height);
+    narrow = cw < 360;
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     Object.assign(view, VIEW[tab]); fit();
   }
@@ -453,32 +455,35 @@
     label(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${cg.lv + 1} 關：`, `Level ${cg.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, 0, wy(18), { size: 15 });
     label(T(`試飛第 ${cg.tries} 次`, `Test flight ${cg.tries}`), 0, wy(38), { size: 12.5, color: '#ffd9a8' });
     label(T('筷子', 'Chopsticks'), -100, 62, { size: 12.5, color: '#fff3d6' });
-    label(T('發射塔', 'Launch tower'), TOWER_X + 23, -360 + 8, { size: 12, color: '#d7dde6' });
+    label(T('發射塔', 'Launch tower'), TOWER_X + 23, narrow ? -352 + 10 / cam.s : -360 + 8, { size: narrow ? 11 : 12, color: '#d7dde6' }); // 窄螢幕：小一點、低一點，不要碰到「試飛第 N 次」
     if (lv.wind) label(lv.wind > 0 ? T('💨 側風 →', '💨 Wind →') : T('← 側風 💨', '← Wind 💨'), -170, -300, { size: 13, color: '#dff3ff' });
-    if (cg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始降落」', 'Press “🚀 Start”'), -40, -120, { size: 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (cg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🚀 開始降落」', 'Press “🚀 Start”'), narrow ? 12 : -40, -120, { size: narrow ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (cg.stage === 'fly' && lv.kind === 'ship' && s.up < 0.98 && s.up > 0) label(T('翻身中……', 'Flipping…'), s.x, -s.y - 90, { size: 14, color: '#ffd9a8' });
     gauges();
   }
   function gauges() {
     screen();
-    const lv = lvNow(), s = cg.s, h = clamp(ch * 0.36, 96, 210), x0 = 10, y0 = 52, w = 88;
+    const lv = lvNow(), s = cg.s, h = clamp(ch * 0.36, 96, 210), x0 = 10, y0 = 52, w = narrow ? 70 : 88;
+    const b1 = narrow ? 10 : 12, b2 = narrow ? 44 : 54, bw = narrow ? 16 : 22; // 兩支表的位置（窄螢幕縮窄）
     ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h + 52, 12); ctx.fill();
-    const v = Math.abs(s.vy), vmax = 80, by = y0 + 26, bw = 22;
+    const v = Math.abs(s.vy), vmax = 80, by = y0 + 26;
     // 速度表
-    ctx.fillStyle = '#0b1626'; ctx.fillRect(x0 + 12, by, bw, h);
-    ctx.fillStyle = 'rgba(80,220,120,.35)'; ctx.fillRect(x0 + 12, by + h - (M.CATCH_V / vmax) * h, bw, (M.CATCH_V / vmax) * h);
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(x0 + b1, by, bw, h);
+    ctx.fillStyle = 'rgba(80,220,120,.35)'; ctx.fillRect(x0 + b1, by + h - (M.CATCH_V / vmax) * h, bw, (M.CATCH_V / vmax) * h);
     const vf = Math.min(1, v / vmax);
     ctx.fillStyle = v <= M.CATCH_V ? '#5be28a' : v <= 30 ? '#ffc34d' : '#ff6b5a';
-    ctx.fillRect(x0 + 12, by + h - vf * h, bw, vf * h);
+    ctx.fillRect(x0 + b1, by + h - vf * h, bw, vf * h);
     // 燃料表
     const ff = s.fuel / lv.fuel;
-    ctx.fillStyle = '#0b1626'; ctx.fillRect(x0 + 54, by, bw, h);
-    ctx.fillStyle = ff > 0.3 ? '#94dfe1' : '#ff6b5a'; ctx.fillRect(x0 + 54, by + h - ff * h, bw, ff * h);
-    ctx.font = "800 15px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = v <= M.CATCH_V ? '#7dffa6' : '#fff'; ctx.fillText(`${Math.round(v)}${s.vy < -0.5 ? '↓' : s.vy > 0.5 ? '↑' : ''}`, x0 + 23, y0 + 13);
-    ctx.fillStyle = '#cfe9f1'; ctx.fillText(`${Math.ceil(s.fuel)}`, x0 + 65, y0 + 13);
+    ctx.fillStyle = '#0b1626'; ctx.fillRect(x0 + b2, by, bw, h);
+    ctx.fillStyle = ff > 0.3 ? '#94dfe1' : '#ff6b5a'; ctx.fillRect(x0 + b2, by + h - ff * h, bw, ff * h);
+    ctx.font = `800 ${narrow ? 13 : 15}px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const c1 = x0 + b1 + bw / 2, c2 = x0 + b2 + bw / 2;
+    ctx.fillStyle = v <= M.CATCH_V ? '#7dffa6' : '#fff'; ctx.fillText(`${Math.round(v)}${s.vy < -0.5 ? '↓' : s.vy > 0.5 ? '↑' : ''}`, c1, y0 + 13);
+    ctx.fillStyle = '#cfe9f1'; ctx.fillText(`${Math.ceil(s.fuel)}`, c2, y0 + 13);
     ctx.font = "700 12px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif"; ctx.fillStyle = '#c6d3e0';
-    ctx.fillText(T('速度', 'Speed'), x0 + 23, by + h + 14); ctx.fillText(T('燃料', 'Fuel'), x0 + 65, by + h + 14);
+    if (narrow) ctx.font = "700 11px system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif";
+    ctx.fillText(T('速度', 'Speed'), c1, by + h + 14); ctx.fillText(T('燃料', 'Fuel'), c2, by + h + 14);
     world();
   }
 
