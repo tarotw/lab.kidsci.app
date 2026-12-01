@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I14",
+    "title": [
+      "能量變身大接力",
+      "The great energy relay"
+    ],
+    "question": [
+      "彈簧、滾動的球、電、光、聲音……能量一直變身，卻從來不會不見。那為什麼接力越長，最後能用的能量越少？蓄好能量、抓準時機接力，看看熱都跑到哪裡去了！",
+      "A spring, a rolling ball, electricity, light, sound… energy keeps changing form but never disappears. So why is there less energy to use at the end of a longer relay? Store the energy, relay it on time and find out where the heat goes!"
+    ],
+    "href": "../energyswap/",
+    "topic": "physics",
+    "icon": "🔋"
+  },
+  {
     "id": "I12",
     "title": [
       "電力小精靈大冒險",
