@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I16",
+    "title": [
+      "甩出去！轉圈圈和月亮的拔河",
+      "Let go! Spinning, the Moon and the tides"
+    ],
+    "question": [
+      "繩子拉著小球轉圈圈，一放手，球會往外飛，還是直直往前跑？抓準時機把球甩進目標！再當潮汐指揮家：拖著月亮繞地球，讓海水鼓起來，幫漁船出港、找大潮的螃蟹！",
+      "A rope swings a ball round and round. Let go, and does it fly outwards or run straight on? Time it and sling the ball into the target! Then become the tide conductor: drag the Moon around the Earth, make the sea bulge, float the fishing boat and find the spring-tide crabs!"
+    ],
+    "href": "../tidespin/",
+    "topic": "physics",
+    "icon": "🌀"
+  },
+  {
     "id": "I14",
     "title": [
       "能量變身大接力",

@@ -50,6 +50,7 @@ const PREP = {
   faraday: async (p) => { await p.evaluate(() => window.__faraday.play(2, 30)); await p.waitForTimeout(3000); },
   powertrip: async (p) => { await p.evaluate(() => window.__powertrip.play(2)); await p.waitForTimeout(14000); },
   energyswap: async (p) => { await p.evaluate(() => window.__energyswap.play(1, { charge: 95 })); await p.waitForTimeout(3600); },
+  tidespin: async (p) => { await p.evaluate(() => window.__tidespin.play(0)); await p.waitForFunction(() => window.__tidespin.sg.stage === 'fly'); await p.waitForTimeout(350); },
   gasrise: async (p) => { await p.evaluate(() => { const g = window.__gasrise; g.play(2); g.speed = 4; }); await p.waitForTimeout(6000); await p.evaluate(() => { window.__gasrise.speed = 1; }); await p.waitForTimeout(800); },
   'solar-system': async (p) => { await p.waitForTimeout(5000); },   // 等 3D 和貼圖載入
   plates: async (p) => { await p.evaluate(() => window.__plates.play(4)); await p.waitForTimeout(9500); },
