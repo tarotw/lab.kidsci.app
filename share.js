@@ -1,0 +1,86 @@
+/* 分享按鈕：每個實驗遊戲頁都有（tools/share_inject.py 會把這支程式加進每一頁）。
+ * - 有上方工具列（.topbar）的頁面：按鈕放在語言切換的左邊；頁面重畫（切換語言）後會自動補回來。
+ * - 沒有工具列的頁面：右下角一顆小按鈕。
+ * - 被宇宙島用框架嵌進去的時候不顯示（宇宙島的視窗上方已經有分享按鈕）。
+ * 按下去：手機用系統的分享選單（LINE、Facebook……）；電腦複製連結並提示。 */
+(function () {
+  if (window.top !== window.self) return;
+  var ID = 'kidsci-share';
+  var css = '.' + ID + '{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #3b5876;' +
+    'background:#14263a;color:#fff;font:700 14px/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer;white-space:nowrap;flex:none}' +
+    '.' + ID + ':hover{background:#1f3a55}.' + ID + ':focus-visible{outline:3px solid #ffc46b;outline-offset:2px}' +
+    '.' + ID + '.float{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9999;box-shadow:0 4px 14px #0008}' +
+    '.topbar .' + ID + '{margin-left:auto;margin-right:8px}' +
+    '@media (max-width:520px){.topbar .' + ID + ' .t{display:none}.topbar .' + ID + '{padding:0 10px;margin-right:4px}}' +
+    '#' + ID + '-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;' +
+    'background:#102033;color:#fff;border:1px solid #3b5876;font:600 14px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;box-shadow:0 6px 20px #0009}';
+  var style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  function en() { return /^en/i.test(document.documentElement.lang || ''); }
+  function url() {
+    var c = document.querySelector('link[rel="canonical"]');
+    return (c && c.href) || (location.origin + location.pathname);
+  }
+  function toast(msg) {
+    var t = document.getElementById(ID + '-toast');
+    if (!t) { t = document.createElement('div'); t.id = ID + '-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.remove(); }, 3200);
+  }
+  function copy(link) {
+    var done = function () { toast(en() ? 'Link copied. Paste it into LINE or Facebook!' : '連結已複製！貼到 LINE 或 Facebook 就能分享'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt(en() ? 'Copy this link:' : '複製這個連結：', link); });
+    } else {
+      window.prompt(en() ? 'Copy this link:' : '複製這個連結：', link);
+    }
+  }
+  function share() {
+    var link = url();
+    var title = document.title;
+    if (navigator.share) {
+      navigator.share({ title: title, text: title, url: link }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') copy(link);
+      });
+    } else {
+      copy(link);
+    }
+  }
+  function label(b) {
+    b.innerHTML = '🔗<span class="t">' + (en() ? 'Share' : '分享') + '</span>';
+    b.setAttribute('aria-label', en() ? 'Share this game' : '分享這個實驗遊戲');
+  }
+  function make() {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = ID;
+    b.addEventListener('click', share);
+    label(b);
+    return b;
+  }
+  function place() {
+    var bar = document.querySelector('.topbar');
+    var old = document.querySelector('.' + ID);
+    if (bar) {
+      if (old && bar.contains(old)) { label(old); return; }
+      if (old) old.remove();
+      var last = bar.lastElementChild;
+      bar.insertBefore(make(), last || null);
+    } else if (!old && document.readyState === 'complete') {
+      var f = make();
+      f.classList.add('float');
+      document.body.appendChild(f);
+    }
+  }
+  var queued = false;
+  new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; place(); });
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'] });
+  if (document.readyState === 'complete') place();
+  else window.addEventListener('load', function () { setTimeout(place, 300); });
+})();

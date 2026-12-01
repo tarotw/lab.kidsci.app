@@ -52,4 +52,4 @@ if not any(l["slug"] == slug for l in L):
 print(f"已登記 {slug}（{C['id']}）：首頁 {n} 個實驗、目錄 {len(arr)} 個、集數 {episodes}")
 
 # 重建 sitemap.xml／robots.txt
-import subprocess as _sp; _sp.run(["python3", "tools/build_sitemap.py"], check=True); _sp.run(["python3", "tools/seo_about.py"], check=True)
+import subprocess as _sp; _sp.run(["python3", "tools/build_sitemap.py"], check=True); _sp.run(["python3", "tools/seo_about.py"], check=True); _sp.run(["python3", "tools/share_inject.py"], check=True)
