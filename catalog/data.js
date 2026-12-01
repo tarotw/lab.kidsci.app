@@ -182,6 +182,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I17",
+    "title": [
+      "原子積木工廠",
+      "The atom block factory"
+    ],
+    "question": [
+      "多抓一個質子，碳就會變成氮！左右拖動原子，接住質子、中子和電子，照訂單做出氫、氦、碳和你身體裡最多的氧；再把新住客放進週期表的宿舍房間！",
+      "Catch one proton too many and carbon turns into nitrogen! Drag the atom left and right to catch protons, neutrons and electrons, make hydrogen, helium, carbon and the oxygen your body has most of, then move the newcomers into their rooms in the periodic table dormitory!"
+    ],
+    "href": "../atomlab/",
+    "topic": "physics",
+    "icon": "⚛️"
+  },
+  {
     "id": "I13",
     "title": [
       "簡單機械大力士",
