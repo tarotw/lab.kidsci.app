@@ -51,6 +51,11 @@
 6. 到宇宙島的 `data/labs.json` 加上 `{id, slug, title, question, topic, url, episodes}`，照那邊的 CLAUDE.md 重建、推送、看 Actions。
 7. 推完看 GitHub Pages 的部署（`pages build and deployment`）有沒有成功。
 
+## 搜尋引擎與 AI 搜尋（SEO／GEO，2026-12-02）
+- `tools/seo_about.py`：每個實驗頁最下面的「關於這個實驗遊戲」＋「給大人」（config.js 的 limit）＋「資料來源」，並把 head 的 LearningResource JSON-LD 補上 @id、出版者、`isBasedOn`（宇宙島單集頁 `#episode`）。mkindex／register／sync 會自動跑。
+- `llms.txt`：給 AI 搜尋看的網站說明，`tools/build_llms.py` 產生，`build_sitemap.py` 會自動呼叫。
+- IndexNow：根目錄的 `<32 位十六進位>.txt` 是金鑰（不要刪、不要改名）；推到 main 後 `.github/workflows/indexnow.yml` 會把改到的頁面送給 Bing（ChatGPT 搜尋、Copilot 用 Bing 的索引）。整份重送：Actions → 通知 Bing… → Run workflow 勾 all。
+
 ## 注意
 - 資料來源連結要確認真的存在、內容相符；簡化的地方寫在「給大人」區塊。
 - `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase、angler、sawfish、seasnake、chopsticks、minimoon、starlight、kingcrab、apollo、titanoboa、orbitlife、dinotime），動手前先確認。

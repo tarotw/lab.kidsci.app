@@ -4,7 +4,10 @@
 也沒有任何連結，Google 很難判斷這頁在講什麼，也找不到別的實驗。這裡補上：
   - 這個實驗的問題和說明（取自 config.js，和遊戲裡的文字一致）
   - 「先聽這一集」：連到宇宙島的單集頁 play.kidsci.app/ep/<代碼>/
+  - 給大人：這個模型簡化了什麼（config.js 的 limit）、資料來源（sources／extraSources／moreSources）
   - 同主題的其他實驗遊戲（每頁 6 個，依目錄順序輪流，讓每個實驗都被連到）
+另外把 <head> 裡 LearningResource 的 JSON-LD 補上 @id、出版者（科學好好聽）、所屬網站、
+根據的單集（宇宙島單集頁的 #episode）、適合年齡，讓搜尋引擎和 AI 搜尋知道「這個遊戲＝哪一集的延伸」。
   - 回到實驗遊戲首頁、目錄、宇宙島
 
 集數對應和標題取自宇宙島的 data/labs.json、data/catalog.json：
@@ -23,6 +26,10 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = "https://play.kidsci.app/"
 APPLE = "https://podcasts.apple.com/tw/podcast/id1812447277"
+SITE = "https://lab.kidsci.app/"
+ORG = {"@type": "Organization", "@id": "https://xn--5usa33m461dd8g.app/#organization", "name": "科學好好聽",
+       "url": "https://xn--5usa33m461dd8g.app/", "logo": "https://play.kidsci.app/assets/logo-square.jpg",
+       "sameAs": [APPLE, "https://open.spotify.com/show/1eyISRdcgDTwZqIqrP1qKv", PLAY, SITE]}
 START, END = "<!--seo-about:start-->", "<!--seo-about:end-->"
 TOPICS = {"space": "太空", "animal": "動物", "physics": "物理", "earth": "地球", "biology": "生物", "digital": "數位科技", "math": "數學"}
 STYLE = (".kidsci-about{max-width:760px;margin:32px auto 24px;padding:18px 20px;border-radius:16px;background:#0b1422;color:#dfe7f2;"
@@ -64,6 +71,47 @@ def clean(title):
     return re.sub(r"^[〈\s]+|[〉\s]+$", "", title)
 
 
+def sources(cfg):
+    out = []
+    for key in ("sources", "extraSources", "moreSources"):
+        for item in cfg.get(key) or []:
+            if isinstance(item, dict):
+                url, name = item.get("url"), item.get("title") or item.get("name")
+            elif isinstance(item, (list, tuple)) and item:
+                url, name = item[0], (item[1] if len(item) > 1 else item[0])
+            else:
+                continue
+            if isinstance(url, str) and url.startswith("http") and url not in [u for u, _ in out]:
+                out.append((url, zh(name) if isinstance(name, list) else str(name)))
+    return out[:8]
+
+
+def patch_ld(s, slug, lab, cfg, eps):
+    """把 head 裡的 LearningResource 補完整（重跑會得到一樣的結果）。"""
+    def fix(m):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            return m.group(0)
+        if d.get("@type") != "LearningResource":
+            return m.group(0)
+        url = f"{SITE}{slug}/"
+        d.update({"@id": url + "#game", "url": url, "publisher": ORG, "creator": {"@id": ORG["@id"]},
+                  "isPartOf": {"@type": "WebSite", "@id": SITE + "#site", "name": "科學好好聽 實驗遊戲", "url": SITE},
+                  "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "4–12 歲兒童與家長"},
+                  "typicalAgeRange": "4-12", "isAccessibleForFree": True})
+        if cfg.get("question"):
+            d["teaches"] = zh(cfg["question"])
+        if eps:
+            d["isBasedOn"] = [{"@type": "PodcastEpisode", "@id": f"{PLAY}ep/{c}/#episode", "url": f"{PLAY}ep/{c}/", "name": clean(t)} for c, t in eps]
+        else:
+            d.pop("isBasedOn", None)
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+    head, sep, body = s.partition("</head>")
+    head = re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, head, flags=re.S)
+    return head + sep + body
+
+
 def block(lab, cfg, eps, related):
     title = zh(cfg.get("title")) or lab["title"]
     question = zh(cfg.get("question")) or lab.get("question") or ""
@@ -85,6 +133,13 @@ def block(lab, cfg, eps, related):
             url = pod.get("url") or ""
             url = url if url.startswith("http") and url.rstrip("/") != PLAY.rstrip("/") else APPLE
             parts.append(f'<h3>🎧 搭配節目</h3><p><a href="{e(url)}" rel="noopener">《科學好好聽》{e(clean(name))}</a></p>')
+    limit = zh(cfg.get("limit"))
+    if isinstance(limit, str) and limit.strip():
+        parts.append(f"<h3>🧑‍🏫 給大人：這個遊戲簡化了什麼</h3><p>{e(limit.strip())}</p>")
+    src = sources(cfg)
+    if src:
+        parts.append("<h3>📚 資料來源</h3><ul>" + "".join(
+            f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for u, n in src) + "</ul>")
     if related:
         parts.append(f"<h3>🎮 更多{e(TOPICS.get(lab.get('topic'), ''))}實驗遊戲</h3><ul>" + "".join(
             f'<li><a href="/{e(r["slug"])}/">{e(r["title"])}</a>：{e(r.get("question") or "")}</li>' for r in related) + "</ul>")
@@ -112,7 +167,15 @@ def main(only):
         i = next((n for n, x in enumerate(by_topic[lab.get("topic")]) if x["slug"] == slug), 0)
         related = (same[i:] + same[:i])[:6]
         eps = [(c, titles[c]) for c in lab.get("episodes") or [] if c in titles]
-        new = block(lab, config(slug), eps, related)
+        cfg = config(slug)
+        new = block(lab, cfg, eps, related)
+        s = patch_ld(s, slug, lab, cfg, eps)
+        if '"LearningResource"' not in s.partition("</head>")[0]:  # 舊頁面沒有：放一份在說明區塊裡
+            ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": zh(cfg.get("title")) or lab["title"],
+                  "description": zh(cfg.get("question")) or lab.get("question") or "", "inLanguage": "zh-Hant",
+                  "learningResourceType": "Interactive simulation"}
+            tag = patch_ld('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script></head>", slug, lab, cfg, eps)
+            new = new.replace(END, tag.replace("</head>", "") + END)
         if START in s:
             s = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda m: new, s, flags=re.S)
         else:

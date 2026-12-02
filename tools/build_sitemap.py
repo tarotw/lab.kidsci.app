@@ -3,7 +3,7 @@
 列進去的：首頁、目錄，以及每個有 index.html 的第一層資料夾（每個實驗一個）。
 不列的：deployment/、tools/、轉址頁（meta refresh）、標了 noindex 的頁面。
 lastmod 用 git 裡那個資料夾最後一次提交的日期；還沒提交的用今天。
-register.py／sync.py 會自動呼叫它。
+register.py／sync.py 會自動呼叫它；它也會順便跑 build_llms.py 更新 llms.txt。
 """
 import datetime, pathlib, re, subprocess
 
@@ -36,6 +36,7 @@ def main():
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /deployment/\nDisallow: /tools/\n\nSitemap: " + SITE + "sitemap.xml\n", encoding="utf-8")
     print(f"sitemap.xml：{len(rows)} 個網址（首頁、目錄、{len(rows) - 2} 個實驗）")
+    subprocess.run(["python3", str(ROOT / "tools" / "build_llms.py")], check=True)  # AI 搜尋用的 llms.txt
 
 
 if __name__ == "__main__":

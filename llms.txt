@@ -1,0 +1,213 @@
+# 科學好好聽 實驗遊戲（KidSci Lab）
+
+> 給 4 到 12 歲孩子的免費科學實驗遊戲，共 179 個，網址 https://lab.kidsci.app/。每個遊戲都搭配兒童科普 Podcast《科學好好聽》的一集：先聽故事，再動手玩，科學原理就是遊戲規則。不用下載、不用登入，手機和電腦的瀏覽器都能玩，有中文和英文。
+
+- 製作：《科學好好聽》（台灣的繁體中文兒童科普 Podcast，Apple Podcasts、Spotify 都能收聽）
+- 每個實驗頁最下面有「給大人」：說明這個模型簡化了什麼，以及查證用的資料來源
+- 姊妹網站：科學好好聽-宇宙島 https://play.kidsci.app/（每一集故事的 3D 互動地圖與單集介紹）
+- 全部實驗的目錄：https://lab.kidsci.app/catalog/
+
+## 太空（23 個）
+
+- [太陽系探索](https://lab.kidsci.app/solar-system/)：走近行星與衛星，觀察大小、自轉與公轉。 搭配節目：《太陽系衝鋒號(上)：勇闖內行星的冰火世界》https://play.kidsci.app/ep/105/、《太陽系衝鋒號(下)：氣體巨人的奇幻國度》https://play.kidsci.app/ep/106/
+- [牛頓大砲](https://lab.kidsci.app/newton/)：改變速度，看落地、繞地球與逃逸的差別。 搭配節目：《蘋果砸出的宇宙秘密！牛頓奇蹟年與萬有引力的誕生》https://play.kidsci.app/ep/c25/
+- [帕克探日實驗室](https://lab.kidsci.app/parker/)：試日心軌道、金星助推與隔熱盾的陰影。 搭配節目：《勇闖太陽煉獄的極速飛船：帕克太陽探測器與「觸摸恆星」的工程奇蹟》https://play.kidsci.app/ep/c30/
+- [四季不是離太陽遠近](https://lab.kidsci.app/seasons/)：日地距離相同，南北兩邊為什麼不是一起過夏天？
+- [月相的三點觀察台](https://lab.kidsci.app/moonview/)：月球都只亮半邊，為什麼我們看到的亮面會改變？ 搭配節目：《月亮變變變！為什麼月亮會變臉？》https://play.kidsci.app/ep/112/
+- [水星的三比二節拍](https://lab.kidsci.app/mercbeat/)：繞太陽兩圈，為什麼才過一個水星太陽日？ 搭配節目：《水星與金星：冰火煉獄與酸雨女王》https://play.kidsci.app/ep/107/
+- [換顆星球，質量會變嗎？](https://lab.kidsci.app/masslab/)：同一個包包，月球上的公斤與牛頓會怎麼變？ 搭配節目：《宇宙級吸吸功大師：揭開「重力」的隱形絲線》https://play.kidsci.app/ep/71/
+- [給火星發訊息要多久？](https://lab.kidsci.app/marsmsg/)：先把火星移近，發訊息；再移遠，等回覆會差多少？ 搭配節目：《星空藏寶圖：從巨石陣到哈伯望遠鏡的天文奇幻旅程》https://play.kidsci.app/ep/115/
+- [讓小行星提前一點點轉彎](https://lab.kidsci.app/nudgelab/)：同樣每秒加1公尺，早推和晚推差在哪裡？
+- [橢圓軌道的等面積節拍](https://lab.kidsci.app/areabeat/)：近太陽跑快一點，相同時間真的掃過相同面積嗎？
+- [極光的磁力線旅程](https://lab.kidsci.app/aurorlab/)：粒子轉著彎，為什麼天空會發光？ 搭配節目：《太陽的壞脾氣：雀斑、噴嚏與極光之舞》https://play.kidsci.app/ep/104/
+- [🎮 月亮變臉秀：永遠看不到的背面](https://lab.kidsci.app/moonface/)：月亮為什麼一下圓、一下彎？我們為什麼永遠看不到月亮的背面？讓月亮一邊繞地球一邊轉、守住背面，再到天文台把月亮拖到對的月相，就知道了！ 搭配節目：《好奇號登月！月亮的身世、變臉秀和離家出走的秘密》https://play.kidsci.app/ep/hs2/、《月亮變變變！為什麼月亮會變臉？》https://play.kidsci.app/ep/112/、《月球肚子裡藏著大火球？揭開月球的身世之謎！》https://play.kidsci.app/ep/111/
+- [🎮 遙控毅力號：火星上的豹紋石頭](https://lab.kidsci.app/marsrover/)：訊號從地球飛到火星要好幾分鐘，沒辦法用搖桿開車！先排好一串指令再送出，帶毅力號找到豹紋石頭；再到火星上大喊、看夕陽，聽聽看、看看哪裡和地球不一樣。 搭配節目：《好奇號登火星！生鏽的紅色星球、豹紋石頭和機器人探險隊》https://play.kidsci.app/ep/hs6/、《地球 vs 火星：藍色水球與紅色沙漠的超級PK》https://play.kidsci.app/ep/108/
+- [🎮 最熱的行星是誰？](https://lab.kidsci.app/hotplanet/)：水星離太陽最近，為什麼最熱的卻是金星？開探測車沿著水星的黃昏線冒險，跑太前面會烤焦、太後面會結冰；再到四百六十多度的金星，當金星 13 號搶時間拍照；最後幫小博在飆車的雲底下找回著陸器！ 搭配節目：《好奇號闖水星！最近卻最難到的小不點，和它藏起來的冰與鑽石》https://play.kidsci.app/ep/hs4/、《好奇號探金星！地球的雙胞胎，竟然是會飆車的火山女王》https://play.kidsci.app/ep/hs5/、《水星與金星：冰火煉獄與酸雨女王》https://play.kidsci.app/ep/107/
+- [🎮 陽光擠出迷宮：太陽大廚的火熱廚房](https://lab.kidsci.app/sunmaze/)：太陽中心做出來的光，要在太陽裡擠多久才出得來？帶一顆光子闖出彈來彈去的迷宮，再拿太陽望遠鏡看看大廚的米粒粥、雀斑和頭髮！ 搭配節目：《好奇號直擊太陽！宇宙大廚的火熱廚房和壞脾氣》https://play.kidsci.app/ep/hs3/、《宇宙大廚師：太陽的火熱廚房冒險》https://play.kidsci.app/ep/103/、《太陽的壞脾氣：雀斑、噴嚏與極光之舞》https://play.kidsci.app/ep/104/
+- [🎮 閃不到的小行星帶，排隊跑步的土星環](https://lab.kidsci.app/ringrace/)：開好奇號穿過小行星帶，要怎麼左閃右躲？大紅斑放得下地球嗎？土星環的冰塊，誰先跑完一圈？ 搭配節目：《好奇號闖木星！窗外空空的小行星帶，和一片鬆餅大紅斑》https://play.kidsci.app/ep/hs7/、《好奇號訪土星！會下雨的呼拉圈，降落甲烷湖邊的泰坦》https://play.kidsci.app/ep/hs8/、《木星 vs 土星：太陽系的胖嘟嘟兄弟》https://play.kidsci.app/ep/109/
+- [🎮 用筆尖找行星](https://lab.kidsci.app/penplanet/)：天王星走得一下快、一下慢，好像有看不見的東西在拉它。用紙和筆算出神祕行星在哪裡、用望遠鏡找到它，再找出冥王星和卡戎一起轉圈的平衡點！ 搭配節目：《好奇號拜訪天王星！躺著走路，還偷偷放熱的藍色怪咖》https://play.kidsci.app/ep/hs9/、《好奇號直達海王星！用筆尖發現的行星，和倒退走的崔頓》https://play.kidsci.app/ep/hs10/、《好奇號最後一站冥王星！大愛心、親一下就抓住，然後回家》https://play.kidsci.app/ep/hs11/、《天王星 vs 海王星：躺平哥與暴風弟的冰凍對決》https://play.kidsci.app/ep/110/
+- [🎮 追彗星！兩條尾巴和橡皮鴨](https://lab.kidsci.app/cometchase/)：彗星靠近太陽會長出兩條方向不同的尾巴，有時候尾巴還跑在前面！再到像橡皮鴨的 67P 彗星上跳一跳：要多輕才不會飛進太空？ 搭配節目：《好奇號特別任務：追彗星！》https://play.kidsci.app/ep/hs12/
+- [🎮 用筷子夾火箭](https://lab.kidsci.app/chopsticks/)：火箭從天上掉回來，發射塔要用一雙巨大的「筷子」把它夾在半空中！點火減速、對準、夾！再算算看：火箭用一次就丟和回收再飛，哪一個省？ 搭配節目：《用筷子夾住太空船！星艦 Starship 第一次從太空回家被「接住」》https://play.kidsci.app/ep/c37/
+- [🎮 星光偵探：看見看不見的宇宙](https://lab.kidsci.app/starlight/)：宇宙裡有眼睛看不見的光，而且每一道星光都是從過去寄來的信。戴上四副宇宙眼鏡找出藏起來的東西，再用北斗七星找北極星、打開星星的時光膠囊！ 搭配節目：《隱形的光芒：用神奇的太空望遠鏡，看見「看不見」的宇宙》https://play.kidsci.app/ep/116/、《穿越光年的對話：從哥白尼到哈伯，揭開宇宙的「時光膠囊」》https://play.kidsci.app/ep/119/、《宇宙透視眼：從「W」女王到不可見光的彩色秘密》https://play.kidsci.app/ep/120/
+- [🎮 迷你月亮偵探：石頭還是火箭殼？](https://lab.kidsci.app/minimoon/)：地球偷偷多了一顆迷你月亮！它是真的小石頭，還是被陽光推著走的空火箭殼？當一次太空偵探，再看它被地球抓住、繞圈圈、說再見。 搭配節目：《地球偷偷多了一顆月亮！迷你月亮十二月就要說再見》https://play.kidsci.app/ep/c39/
+- [🎮 登月大冒險：阿波羅 11 號](https://lab.kidsci.app/apollo/)：比 30 層樓還高的火箭分成三節，要在對的時候一節一節丟掉，才飛得到月球！到了月球，氧氣有限，你要先做哪些任務，還能平安回家？ 搭配節目：《登月大冒險：阿波羅 11 號、史上最強火箭與人類的一大步》https://play.kidsci.app/ep/117/、《登月全紀錄：40 萬公里的太空芭蕾與月球上的 382 公斤寶藏》https://play.kidsci.app/ep/118/
+- [🎮 太空站過一天，衛星住幾樓？](https://lab.kidsci.app/orbitlife/)：在太空站裡，移動、喝水、洗頭、上廁所和睡覺全都不一樣！先幫太空人過完一天，再把衛星送到對的高度，最後幫太空站閃開太空垃圾！ 搭配節目：《太空軌道生活指南：星圖座標、無重力挑戰與神奇人造衛星》https://play.kidsci.app/ep/114/、《太空先鋒部隊：機器人探險家與最強火箭的祕密地圖》https://play.kidsci.app/ep/113/
+
+## 地球（11 個）
+
+- [🎮 地震偵探：找出震央](https://lab.kidsci.app/seisloc/)：地震發生了，可是震央在哪裡？看三個測站收到的 P 波和 S 波，畫三個圈圈把它找出來！
+- [🎮 推一推板塊，山就長出來](https://lab.kidsci.app/plates/)：地球表面是一塊塊會動的大拼圖。把兩塊板塊推擠、拉開、擦肩而過，看看會長出高山、火山、海溝還是大裂谷！ 搭配節目：《好奇號發射！從太空看我們的藍色彈珠——地球》https://play.kidsci.app/ep/hs1/
+- [🎮 火山為什麼會爆炸？](https://lab.kidsci.app/gasrise/)：岩漿裡的小泡泡，怎麼把一座山炸開？拉拉泡泡、調一鍋岩漿，自己噴一次！ 搭配節目：《地球也會長青春痘？火山三兄弟來了！》https://play.kidsci.app/ep/126/、《潛入火山肚子裡！大碗公湖與噴水鬧鐘》https://play.kidsci.app/ep/127/
+- [一滴水的循環賬本](https://lab.kidsci.app/waterlog/)：水離開海洋後，一定只走同一條回家的路嗎？
+- [河流搬沙與堆沙](https://lab.kidsci.app/sandgrid/)：水慢下來，正在搬的沙會去哪裡？
+- [颱風路徑的幾股推力](https://lab.kidsci.app/tracklab/)：颱風自己在轉，它的中心就一定往同一方向走嗎？
+- [洋流帶著熱量走](https://lab.kidsci.app/heatflow/)：暖水換了位置，熱量消失了嗎？
+- [聖嬰的海洋蹺蹺板](https://lab.kidsci.app/ensolab/)：信風變弱，東邊的冷水還能把海面降溫嗎？ 搭配節目：《地球的氣候大怒神！聖嬰與反聖嬰現象的科學奧秘》https://play.kidsci.app/ep/c17/
+- [🎮 地球的隱形斗篷](https://lab.kidsci.app/magshield/)：太陽不停吹出帶電的粒子，地球靠肚子裡的發電機撐開一件看不見的斗篷。攪動地心、撐過三次太陽風暴，再用手指把地球轉扁！ 搭配節目：《地球有超能力？隱形斗篷與變形身材的秘密！》https://play.kidsci.app/ep/122/、《好奇號發射！從太空看我們的藍色彈珠——地球》https://play.kidsci.app/ep/hs1/、《太陽的壞脾氣：雀斑、噴嚏與極光之舞》https://play.kidsci.app/ep/104/
+- [🎮 地球的五件空氣衣](https://lab.kidsci.app/atmos/)：地球穿了五件看不見的空氣衣！開著高空氣球往上飛，躲開雷雨雲和客機，別讓氣球脹破；再丟石頭試試看：哪一件是「流星終結者」？ 搭配節目：《地球穿了五件衣服？「空氣衣」與流星終結者！》https://play.kidsci.app/ep/124/、《好奇號發射！從太空看我們的藍色彈珠——地球》https://play.kidsci.app/ep/hs1/
+- [🎮 地心探險記：切開洋蔥地球](https://lab.kidsci.app/earthcore/)：地球像洋蔥一樣一層一層的，可是人類最深的洞只鑽了大約 12 公里。開想像的鑽地船衝到地心，再用地震波幫神祕星球照 CT！ 搭配節目：《地心探險記！洋蔥地球的內心戲》https://play.kidsci.app/ep/123/、《地球小時候是個大火球？揭開地球的成長相簿！》https://play.kidsci.app/ep/121/
+
+## 物理（24 個）
+
+- [台北 101：金球怎麼幫忙？](https://lab.kidsci.app/taipei-101/)：在相同風與地震下，比較大樓、人物與水杯。
+- [光的彩虹實驗室](https://lab.kidsci.app/rainbow/)：換光源與元件，立即觀察折射、反射與色散。 搭配節目：《光影魔術師：揭開光線折射與反射的驚奇秘密！》https://play.kidsci.app/ep/81/、《泡泡彩虹與雷射英雄：光影精靈的捉迷藏大賽！》https://play.kidsci.app/ep/82/、《公車急煞、彩虹密碼與火箭升空！牛頓三大運動定律與光的魔法》https://play.kidsci.app/ep/c26/
+- [槓桿的力與距離](https://lab.kidsci.app/lever/)：比較同一個重物：手更省力時，要走更長的路嗎？
+- [阿基米德的排水秤](https://lab.kidsci.app/buoy/)：同樣一公升的物體，為什麼有的浮、有的沉？ 搭配節目：《泡澡泡出靈感的瘋狂發明家（上）：阿基米德與「Eureka!」的皇冠密碼與浮力傳奇》https://play.kidsci.app/ep/c21/
+- [液壓千斤頂的能量帳](https://lab.kidsci.app/hydjack/)：省下力氣時，手是不是要走更遠？ 搭配節目：《大力士的秘密武器：滑輪與液壓的神奇力量》https://play.kidsci.app/ep/66/
+- [翼形與攻角的小風洞](https://lab.kidsci.app/windlab/)：把機翼抬得更高，升力就一直變大嗎？ 搭配節目：《飛天英雄大揭密：為什麼飛機能在天上飛？》https://play.kidsci.app/ep/73/
+- [移動聲源的多普勒波圈](https://lab.kidsci.app/doppler/)：聲源不改音高，為什麼聽到的波峰間隔會改變？ 搭配節目：《聲音變變變：救護車的變音術與樂器的唱歌方法》https://play.kidsci.app/ep/86/
+- [熱傳遞三種路徑](https://lab.kidsci.app/heatpath/)：拆橋、抽走氣體、隔開輻射，哪條路還能傳熱？ 搭配節目：《熱能大冒險：熱與溫度的神祕差別》https://play.kidsci.app/ep/88/
+- [物質狀態與能量台階](https://lab.kidsci.app/phase/)：溫度沒上升，移入的能量去哪裡了？ 搭配節目：《物質變身大探險：從硬邦邦到亮晶晶的四種樣子》https://play.kidsci.app/ep/57/
+- [串並聯燈泡與電流路線](https://lab.kidsci.app/circuit/)：斷開一盞燈旁的開關，其他燈會怎樣？ 搭配節目：《電的魔法探險：電子小精靈的奇幻跑道》https://play.kidsci.app/ep/89/
+- [Roadster 超跑動力實驗室](https://lab.kidsci.app/tesla-roaster/)：輪胎、吸地風扇與馬達，改一個零件，看車子的反應。 搭配節目：《貼地飛行的太空火箭：特斯拉第二代 Roadster 的慣性與抓地力黑科技》https://play.kidsci.app/ep/c33/
+- [阿基米德實驗室](https://lab.kidsci.app/archi/)：把皇冠放進水裡，再用槓桿試試力臂與平衡。 搭配節目：《泡澡泡出靈感的瘋狂發明家（上）：阿基米德與「Eureka!」的皇冠密碼與浮力傳奇》https://play.kidsci.app/ep/c21/
+- [🎮 靜電英雄：氣球和閃電](https://lab.kidsci.app/zapstorm/)：用頭髮摩擦氣球，它就能吸起紙片、讓水流轉彎、把另一顆氣球推開！電荷要剛剛好：太少吸不動，太多會「啪」一聲跳火花。雲裡的電越積越多就變成閃電，你能用避雷針保護小鎮嗎？ 搭配節目：《靜電英雄與閃電：大自然的電力派對》https://play.kidsci.app/ep/90/
+- [🎮 磁鐵的隱形手](https://lab.kidsci.app/compass/)：磁鐵不用碰到東西，就能吸、也能推！拖著磁鐵、翻面換 N 極和 S 極，把鐵珠和磁鐵球送回家、讓磁浮列車衝上時速 500 公里，再自己做一個會找北方的指南針。 搭配節目：《隱形的吸引力法則：解開磁鐵與地球磁場的驚人謎團》https://play.kidsci.app/ep/64/、《誰在指揮指南針？看不見的磁力魔法》https://play.kidsci.app/ep/69/
+- [🎮 法拉第的發電魔術](https://lab.kidsci.app/faraday/)：把磁鐵在線圈裡推進、拉出，燈泡就亮了！搖得越快、線圈越多圈，電就越多，可是太大力會燒斷保險絲。再讓電變成磁鐵，開一台想吸就吸、想放就放的廢鐵起重機！ 搭配節目：《誰把電變出來了？法拉第與電磁鐵的魔術秀》https://play.kidsci.app/ep/70/
+- [🎮 電力小精靈大冒險](https://lab.kidsci.app/powertrip/)：按下開關燈就亮，電是從哪裡來的？當一次電網調度員，讓發電跟上全城的用電；再帶電力小精靈從發電廠升壓、降壓，平安回到你家！ 搭配節目：《電力小精靈的大冒險：電力從哪裡來？》https://play.kidsci.app/ep/91/、《電力小精靈的變裝派對：電是怎麼進到你家的？》https://play.kidsci.app/ep/92/
+- [🎮 能量變身大接力](https://lab.kidsci.app/energyswap/)：彈簧、滾動的球、電、光、聲音……能量一直變身，卻從來不會不見。那為什麼接力越長，最後能用的能量越少？蓄好能量、抓準時機接力，看看熱都跑到哪裡去了！ 搭配節目：《變身大師：無所不在的能量世界》https://play.kidsci.app/ep/75/、《從火堆到發電廠：能量的超級變變變！》https://play.kidsci.app/ep/76/
+- [🎮 甩出去！轉圈圈和月亮的拔河](https://lab.kidsci.app/tidespin/)：繩子拉著小球轉圈圈，一放手，球會往外飛，還是直直往前跑？抓準時機把球甩進目標！再當潮汐指揮家：拖著月亮繞地球，讓海水鼓起來，幫漁船出港、找大潮的螃蟹！ 搭配節目：《月亮在對你拉勾勾？潮汐與引力的神祕律動》https://play.kidsci.app/ep/72/、《轉圈圈的魔法：向心力與離心力的隱形拔河！》https://play.kidsci.app/ep/c14/
+- [🎮 聲音和熱的小精靈](https://lab.kidsci.app/soundheat/)：空氣裡的小精靈推推擠擠，把聲音一路傳進耳朵；東西變熱，就是裡面的小精靈跳得更快！用手指搖動喇叭叫醒小熊、震碎冰杯、數秒算雷有多遠，再當熱的魔法師，用手心融化金屬。 搭配節目：《聲音小精靈的接力賽：推進擠擠的振動遊戲！》https://play.kidsci.app/ep/85/、《熱的魔法師：小精靈的能量派對》https://play.kidsci.app/ep/87/
+- [🎮 簡單機械大力士](https://lab.kidsci.app/machinist/)：你只有 30 公斤的力氣，卻要翹起大石頭、把西瓜推上卡車、騎車爬陡坡，還要像阿基米德一樣拉動大船！槓桿、斜坡、齒輪和滑輪怎麼讓你變大力士？省了力，又要付出什麼？ 搭配節目：《隱形魔法師大顯身手：尋找生活中看不見的角色——「力」》https://play.kidsci.app/ep/63/、《生活中的小小超級英雄：解密「簡單機械」的力量》https://play.kidsci.app/ep/65/
+- [🎮 原子積木工廠](https://lab.kidsci.app/atomlab/)：多抓一個質子，碳就會變成氮！左右拖動原子，接住質子、中子和電子，照訂單做出氫、氦、碳和你身體裡最多的氧；再把新住客放進週期表的宿舍房間！ 搭配節目：《宇宙超級積木：元素週期表的使用說明書》https://play.kidsci.app/ep/58/、《萬物的小積木與宇宙隱形大力士》https://play.kidsci.app/ep/53/、《超神祕的微觀世界：原子積木與空空的足球場》https://play.kidsci.app/ep/55/
+- [🎮 煙火師的化學密碼](https://lab.kidsci.app/fireworks/)：觀眾要紅色、紫色，還是綠加藍？把對的金屬「星火球」裝進煙火彈、按住點引信，在炸開區按「炸開！」。再當變身偵探：這是換衣服，還是變成別人？ 搭配節目：《繽紛閃耀的夜空舞會：解開煙火顏色的化學密碼》https://play.kidsci.app/ep/59/、《物質的變身遊戲：認識物理與化學變化的魔法》https://play.kidsci.app/ep/54/
+- [🎮 材料英雄鍛造坊](https://lab.kidsci.app/matforge/)：同樣是碳原子，排成千層蛋糕是鉛筆芯，排成堅固城堡就是鑽石！動手排原子、敲金箔、做擋風玻璃，再當慢遊行偵探，快轉時間拍下瀝青滴落的那一瞬間。 搭配節目：《閃亮亮的寶石秘密：碳的變身術與黃金的軟Q功夫》https://play.kidsci.app/ep/61/、《神奇的材料英雄：從陶瓷碗到奈米機器人》https://play.kidsci.app/ep/60/、《看不見的慢遊行：瀝青、玻璃與冰川的流動謎團》https://play.kidsci.app/ep/62/
+- [🎮 原子能量屋和甜甜圈跑道](https://lab.kidsci.app/reactor/)：一顆小小的中子撞上鈾原子，竟然能點亮整座城市！拖動控制棒，讓連鎖反應不多也不少；再到地底 27 公里的甜甜圈跑道，讓質子正面對撞，找出希格斯粒子！ 搭配節目：《原子小積木的變身秀：核能是怎麼發電的？》https://play.kidsci.app/ep/93/、《地心深處的超級跑道：大型強子對撞機 (LHC) 的微觀冒險》https://play.kidsci.app/ep/56/
+
+## 動物（112 個）
+
+- [獵豹的釘鞋](https://lab.kidsci.app/claw/)：爪子伸出去，就一定抓得住嗎？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
+- [雪豹的雪地靴](https://lab.kidsci.app/snowpaw/)：腳掌變大，雪地上的壓力怎麼變？ 搭配節目：《雪山之鬼：雪豹的極限生存黑科技與驚人基因秘密》https://play.kidsci.app/ep/233/
+- [蝙蝠回聲測距](https://lab.kidsci.app/batecho/)：聲音飛出去又回來，要花多久？ 搭配節目：《夜空中的「重金屬」搖滾巨星：你以為你懂蝙蝠嗎？》https://play.kidsci.app/ep/205/
+- [巨嘴鳥的散熱器](https://lab.kidsci.app/toucan/)：讓血流到大嘴巴，熱會去哪裡？ 搭配節目：《為什麼巨嘴鳥的嘴巴那麼大？原來是自帶超級空調！》https://play.kidsci.app/ep/225/
+- [螳螂蝦的彈簧拳](https://lab.kidsci.app/shrimp/)：慢慢存能量，怎麼快速出拳？ 搭配節目：《海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺》https://play.kidsci.app/ep/244/
+- [蜘蛛絲材料實驗室](https://lab.kidsci.app/silklab/)：很難拉斷，就一定最能接住小球嗎？
+- [🎮 河狸的水壩和祕密小屋](https://lab.kidsci.app/beaver/)：河狸為什麼要蓋水壩？幫牠咬樹、堵住小溪，把家門藏到水面下，再蓋一間大野狼進不來的小屋！
+- [雲豹相機調查](https://lab.kidsci.app/camtrap/)：沒拍到，就代表森林裡沒有嗎？
+- [大象腳掌緩衝墊](https://lab.kidsci.app/footpad/)：腳墊越軟，就一定越能緩衝嗎？ 搭配節目：《陸地巨獸的溫柔與智慧：揭開非洲象的演化奇蹟》https://play.kidsci.app/ep/217/
+- [藍鯨的磷蝦能量帳](https://lab.kidsci.app/krill/)：一大口水，真的每次都划算嗎？ 搭配節目：《藍色巨獸與深海輓歌：解密地球終極生命體的生與死》https://play.kidsci.app/ep/203/
+- [鱷魚的兩道進光控制](https://lab.kidsci.app/croceye/)：瞳孔和保護膜，怎麼改變進光量？ 搭配節目：《重裝甲戰士：鱷魚的一億年不敗神話》https://play.kidsci.app/ep/190/
+- [螳螂蝦的偏振訊息](https://lab.kidsci.app/poleye/)：顏色相同，光的振動方向也相同嗎？ 搭配節目：《海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺》https://play.kidsci.app/ep/244/
+- [企鵝腳的逆流熱交換](https://lab.kidsci.app/pengheat/)：兩條血管反向流，能把熱帶回去嗎？ 搭配節目：《穿著燕尾服的戰術大師：企鵝的生存黑科技與暗黑兵法》https://play.kidsci.app/ep/228/
+- [北極狐的空氣保溫層](https://lab.kidsci.app/foxfur/)：毛皮保暖，是自己發熱嗎？ 搭配節目：《哺乳動物（下）：生存大師的裝備庫與感官世界》https://play.kidsci.app/ep/195/
+- [穿山甲的重疊鱗片](https://lab.kidsci.app/scales/)：保護得密密的，還能彎嗎？ 搭配節目：《森林裡的寂寞騎士：解密「穿山甲」的隱形盔甲與身世之謎》https://play.kidsci.app/ep/197/
+- [糞金龜的星空指南針](https://lab.kidsci.app/dungnav/)：遮住天空，直走會變難嗎？ 搭配節目：《閃耀的黃金活寶石：仰望星空的滾糞蟲》https://play.kidsci.app/ep/246/
+- [小丑魚與海葵的交換](https://lab.kidsci.app/reefpair/)：合作的好處和成本，兩邊都一樣嗎？ 搭配節目：《海洋中的毒堡壘與隱形斗篷：揭開小丑魚與海葵的終極生存密碼》https://play.kidsci.app/ep/255/
+- [青蛙的器官與棲地](https://lab.kidsci.app/froglife/)：換了身體，住哪裡、吃什麼也要換嗎？
+- [帝王蝶的生命補給站](https://lab.kidsci.app/monarch/)：有花蜜，毛毛蟲就有東西吃了嗎？
+- [獵豹急轉彎](https://lab.kidsci.app/turnlab/)：同一個彎道，為什麼放慢就能轉過去？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
+- [獵豹尾巴反向旋轉](https://lab.kidsci.app/tailspin/)：尾巴轉了，身體和整體重心會怎麼動？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
+- [馬腿的回收彈簧](https://lab.kidsci.app/hoofspr/)：彈回來的能量，和一開始存的一樣多嗎？ 搭配節目：《馬蹄下的秘密：從生物力學奇蹟到複製重生》https://play.kidsci.app/ep/s33/
+- [馬腳的配重實驗](https://lab.kidsci.app/legmass/)：同樣重的配重，放在腳端會更難擺嗎？ 搭配節目：《用中指跑贏時間：馬兒橫跨五千萬年的逆天改命》https://play.kidsci.app/ep/s32/
+- [飛鼠滑翔：高度換距離](https://lab.kidsci.app/glide/)：多一點起飛高度，能滑到更遠的樹嗎？ 搭配節目：《夜空中的滑翔翼！飛鼠的粉紅螢光與空氣動力學秘密》https://play.kidsci.app/ep/227/
+- [袋鼠的六跳能量帳](https://lab.kidsci.app/hopbank/)：不補能量，下一跳會跟上一跳一樣高嗎？ 搭配節目：《演化論的肌肉與魔法：解密「袋鼠」不可思議的生存工藝》https://play.kidsci.app/ep/208/
+- [袋鼠尾巴：第五個支點](https://lab.kidsci.app/tailfoot/)：尾巴接地與抬起，受力有什麼不同？ 搭配節目：《演化論的肌肉與魔法：解密「袋鼠」不可思議的生存工藝》https://play.kidsci.app/ep/208/
+- [雪豹走窄岩：找重心](https://lab.kidsci.app/rockbal/)：身體偏出去，用尾巴能把重心帶回來嗎？ 搭配節目：《雪山之鬼：雪豹的極限生存黑科技與驚人基因秘密》https://play.kidsci.app/ep/233/
+- [鴕鳥快跑：兩腳的節奏](https://lab.kidsci.app/stridel/)：一步走更遠，或每秒多走幾步，速度會怎麼變？ 搭配節目：《鴕鳥逆襲：披著羽毛的迅猛龍與防疫救星》https://play.kidsci.app/ep/223/
+- [魚尾任務：直游與轉彎](https://lab.kidsci.app/fintask/)：同一條尾巴，在兩種任務都最好嗎？ 搭配節目：《水中超跑：鯊魚的皮膚其實是飛機跑道？》https://play.kidsci.app/ep/182/
+- [鯊魚的三種垂直力](https://lab.kidsci.app/sharkup/)：停游之後，浮力也會消失嗎？ 搭配節目：《水中超跑：鯊魚的皮膚其實是飛機跑道？》https://play.kidsci.app/ep/182/
+- [盾鱗靈感：細槽的尺度](https://lab.kidsci.app/riblets/)：粗糙面，在任何方向與速度都減阻嗎？ 搭配節目：《深藍戰慄：大白鯊的量子感測器與隱形戰機皮膚》https://play.kidsci.app/ep/184/
+- [仿魟鰭的離床挑戰](https://lab.kidsci.app/rayfin/)：貼近底部，一定會多一股向上的力嗎？ 搭配節目：《揭開海洋幽靈的面紗：在海床上飛翔的「魟(hóng)魚」戰士》https://play.kidsci.app/ep/250/
+- [海蛇尾巴的推水帳](https://lab.kidsci.app/seapadd/)：尾巴擺得更快，肌肉供能就不用增加嗎？ 搭配節目：《海蛇的藍色華爾茲：船槳尾巴、跨物種獵殺聯盟與「假頭」騙術大揭密》https://play.kidsci.app/ep/257/
+- [海豹鬍鬚的水流足跡](https://lab.kidsci.app/whisker/)：魚已離開，還能從水流找到舊路線嗎？ 搭配節目：《哺乳動物（下）：生存大師的裝備庫與感官世界》https://play.kidsci.app/ep/195/
+- [深潛鯨魚的氧氣預算](https://lab.kidsci.app/diveoxy/)：留在深處前，要替上浮留下多少氧？ 搭配節目：《海洋中的獨角獸：獨角鯨的長牙機密與心跳悖論》https://play.kidsci.app/ep/199/
+- [鯨魚聲音：距離與噪聲](https://lab.kidsci.app/whalsnd/)：聲音還在，為什麼更難分辨？ 搭配節目：《藍色巨獸與深海輓歌：解密地球終極生命體的生與死》https://play.kidsci.app/ep/203/
+- [抹香鯨節奏：五段間隔](https://lab.kidsci.app/codalab/)：兩段節奏很像，就知道牠們說什麼嗎？ 搭配節目：《深海巨獸的溫柔秘密：聽懂抹香鯨的悄悄話》https://play.kidsci.app/ep/204/
+- [巨骨舌魚的兩條補氧路](https://lab.kidsci.app/airfish/)：水裡有氧，為什麼還要浮出來呼吸？
+- [🎮 鯨鯊的大嘴和星空密碼](https://lab.kidsci.app/filter/)：世界上最大的魚怎麼吃東西？科學家又怎麼認出每一隻？張開大嘴濾海水，再用斑點破解牠的星空密碼！
+- [蝙蝠與蛾：回聲被打亂](https://lab.kidsci.app/mothjam/)：聽到一聲響，就一定是自己的回聲嗎？ 搭配節目：《夜空中的「重金屬」搖滾巨星：你以為你懂蝙蝠嗎？》https://play.kidsci.app/ep/205/
+- [鴨嘴獸：閉眼找食物](https://lab.kidsci.app/platbill/)：看不見，嘴巴還能收到什麼線索？ 搭配節目：《鴨嘴獸：演化史上最不可思議的拼裝奇蹟》https://play.kidsci.app/ep/196/
+- [鯊魚鼻子的電場線索](https://lab.kidsci.app/sharkel/)：轉動電源，鼻子的正負訊號會改變嗎？ 搭配節目：《深藍戰慄：大白鯊的量子感測器與隱形戰機皮膚》https://play.kidsci.app/ep/184/
+- [蛇的分叉舌：左右聞聞看](https://lab.kidsci.app/forktong/)：左邊氣味多一點，示例蛇會怎麼走？ 搭配節目：《鋼鐵防護衣！揭開爬行動物的身體奧祕》https://play.kidsci.app/ep/189/
+- [響尾蛇：熱訊號](https://lab.kidsci.app/pitheat/)：關燈後，暖老鼠還有線索嗎？ 搭配節目：《沙漠晝夜的生存狂歡與不喝水的奇蹟》https://play.kidsci.app/ep/236/
+- [指猴：敲敲木頭](https://lab.kidsci.app/tapwood/)：哪一段敲起來不一樣？ 搭配節目：《暗夜精靈的魔指傳說：指猴的敲擊回聲定位與第六根手指之謎》https://play.kidsci.app/ep/234/
+- [奇異鳥：喙尖探探看](https://lab.kidsci.app/kiwitip/)：看不到地下，還能找到線索嗎？ 搭配節目：《最不像鳥的鳥！奇異鳥的生存黑科技與巨蛋之謎》https://play.kidsci.app/ep/226/
+- [昆蟲複眼：拍細還是拍快？](https://lab.kidsci.app/eyegrid/)：小眼變多，就能補回沒拍到的動作嗎？
+- [候鳥羅盤：線索一起看](https://lab.kidsci.app/birdnav/)：關掉磁場，另外的線索還能指路嗎？ 搭配節目：《動物的神奇第六感：誰是導航王與超強記憶大師？》https://play.kidsci.app/ep/219/
+- [大象搧耳：熱往哪裡走？](https://lab.kidsci.app/earfan/)：搧得更快，一定能帶走更多熱嗎？ 搭配節目：《陸地巨獸的溫柔與智慧：揭開非洲象的演化奇蹟》https://play.kidsci.app/ep/217/
+- [傑克兔大耳：散熱也有代價](https://lab.kidsci.app/hareear/)：耳朵大一點，冷暖環境都更好嗎？ 搭配節目：《沙漠裡的綠色巨人：索諾蘭的生存奇蹟》https://play.kidsci.app/ep/235/
+- [企鵝抱團：換誰站外面？](https://lab.kidsci.app/huddle/)：換個位置，能把散掉的熱變回來嗎？ 搭配節目：《穿著燕尾服的戰術大師：企鵝的生存黑科技與暗黑兵法》https://play.kidsci.app/ep/228/
+- [冬眠的電量條：還要留力氣醒來](https://lab.kidsci.app/hibern/)：慢慢用能量，醒來那天還夠嗎？ 搭配節目：《哺乳動物（下）：生存大師的裝備庫與感官世界》https://play.kidsci.app/ep/195/
+- [樹懶的一天：時間與能量](https://lab.kidsci.app/slothday/)：多走幾小時，兩本帳會怎麼變？ 搭配節目：《從巨獸到隱士：樹懶的節能生存奇蹟與史前冒險》https://play.kidsci.app/ep/198/
+- [無尾熊葉子餐：三本小帳](https://lab.kidsci.app/leafmeal/)：能量多的葉子，其他帳也更好嗎？ 搭配節目：《無尾熊：演化史上的「極簡主義者」，還是深藏不露的生存大師？》https://play.kidsci.app/ep/207/
+- [牛的四隔間工廠](https://lab.kidsci.app/rumen/)：關掉微生物，纖維裡的營養去哪裡？
+- [麝雉的食物工廠](https://lab.kidsci.app/crop/)：發酵囊變大，就沒有代價嗎？ 搭配節目：《披著羽毛的乳牛：揭開亞馬遜「臭臭鳥」麝雉的恐龍身世之謎》https://play.kidsci.app/ep/213/
+- [沙漠袋鼠鼠的水帳](https://lab.kidsci.app/waterbal/)：不喝水時，水收入從哪裡來？ 搭配節目：《沙漠晝夜的生存狂歡與不喝水的奇蹟》https://play.kidsci.app/ep/236/
+- [螳螂蝦的空化泡](https://lab.kidsci.app/cavibub/)：槌速相同，水壓更高還會起泡嗎？ 搭配節目：《海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺》https://play.kidsci.app/ep/244/
+- [螳螂蝦的旋轉纖維層](https://lab.kidsci.app/twistply/)：同樣點數，轉向最多就一定最好嗎？ 搭配節目：《海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺》https://play.kidsci.app/ep/244/
+- [巨骨舌魚：硬鱗與韌纖維](https://lab.kidsci.app/scalearm/)：只有硬，能一直擋住牙齒嗎？
+- [蜘蛛網是振動訊息網](https://lab.kidsci.app/webpulse/)：碰到哪裡？蜘蛛附近能收到什麼？
+- [惡魔鐵甲蟲：接縫也是結構](https://lab.kidsci.app/shellock/)：拼圖形的接縫，為什麼不能直接拉開？
+- [巨嘴鳥的輕量夾層喙](https://lab.kidsci.app/beakcore/)：外殼裡放一個多孔內芯，重量和彎曲會怎樣？ 搭配節目：《為什麼巨嘴鳥的嘴巴那麼大？原來是自帶超級空調！》https://play.kidsci.app/ep/225/
+- [變色龍的結構色調音盤](https://lab.kidsci.app/chamcol/)：晶體間距一樣，換照明還會看到一樣的顏色嗎？ 搭配節目：《鋼鐵防護衣！揭開爬行動物的身體奧祕》https://play.kidsci.app/ep/189/
+- [蝴蝶翅膀的角度變色](https://lab.kidsci.app/wingcol/)：翅片不換材料，只轉一個角度，反射峰會去哪裡？ 搭配節目：《雲端上的空中城市：探索亞馬遜樹冠層》https://play.kidsci.app/ep/238/
+- [深海紅色隱身：顏色需要光](https://lab.kidsci.app/deepred/)：同一個紅物體，在深處照紅燈還會很暗嗎？
+- [蜘蛛網的幾何工作台](https://lab.kidsci.app/webgeom/)：同樣大的網，多繞幾圈會多用多少絲？
+- [白蟻丘的通風實驗室](https://lab.kidsci.app/mound/)：風不大，丘內的氣流怎麼轉向？ 搭配節目：《草原上的微型摩天樓：解密非洲白蟻丘的「呼吸」奇蹟》https://play.kidsci.app/ep/247/
+- [織巢鳥的纖維編織課](https://lab.kidsci.app/weavelab/)：把草葉交錯固定，就能分散拉力嗎？
+- [糞金龜的養分搬運站](https://lab.kidsci.app/dungflow/)：糞不見了，裡面的氮去了哪裡？ 搭配節目：《閃耀的黃金活寶石：仰望星空的滾糞蟲》https://play.kidsci.app/ep/246/
+- [切葉蟻的真菌農場](https://lab.kidsci.app/antfarm/)：只搬葉，食物就會一直增加嗎？ 搭配節目：《雨林裡的生存遊戲：潛入亞馬遜的神祕水陸世界》https://play.kidsci.app/ep/237/
+- [蝦虎魚與槍蝦：一起比較安全？](https://lab.kidsci.app/roompair/)：斷開觸角，誰會晚點躲？ 搭配節目：《動物界的微觀社會學：誰是最佳室友與超級奶爸？》https://play.kidsci.app/ep/220/
+- [小丑魚的條紋分類工作台](https://lab.kidsci.app/fishsort/)：同樣三條白紋，就一定是同一種？ 搭配節目：《海洋中的毒堡壘與隱形斗篷：揭開小丑魚與海葵的終極生存密碼》https://play.kidsci.app/ep/255/
+- [蝗蟲的接觸累積工作台](https://lab.kidsci.app/locust/)：擠在一起，會立刻全部變群居嗎？ 搭配節目：《從「孤僻宅男」到「瘋狂暴徒」：蝗蟲變身真相與科技圍剿戰》https://play.kidsci.app/ep/248/
+- [蜜蜂的搖擺舞解碼器](https://lab.kidsci.app/waggle/)：舞角和搖多久，能告訴同伴花在哪裡？ 搭配節目：《動物的神奇第六感：誰是導航王與超強記憶大師？》https://play.kidsci.app/ep/219/
+- [林蛙結冰保護：冰在哪裡？](https://lab.kidsci.app/icecell/)：先看細胞外的冰，再看看裡面的水。
+- [兩棲動物的皮膚呼吸站](https://lab.kidsci.app/skinoxy/)：改兩側的氧，箭頭會往哪裡走？
+- [蠑螈再生的步驟排序](https://lab.kidsci.app/regrow/)：先放「蓋住傷口」，再看看下一張卡需要誰幫忙。 搭配節目：《水中「不老頑童」的奇幻魔法：美西螈的超強肢體再生與基因解密》https://play.kidsci.app/ep/c19/
+- [水熊蟲的休眠不是無敵](https://lab.kidsci.app/tunlab/)：先按逐步，看慢慢變乾與復水後的等待。 搭配節目：《微米世界的極限生存大師：水熊蟲的「假死」超能力與抗輻射的最新科學奧秘》https://play.kidsci.app/ep/c18/
+- [外骨骼的長大關卡](https://lab.kidsci.app/molt/)：先分配食物，再走回合，看幼蟹如何換大殼。
+- [口孵魚：保護與進食的兩難](https://lab.kidsci.app/brood/)：先看幼魚，再分配護幼和覓食；看看媽媽的資源帳。 搭配節目：《嘴巴裡的育嬰房：莫三比克口孵魚的生存奇蹟》https://play.kidsci.app/ep/s44/
+- [箭毒蛙送蝌蚪：小水池的選擇](https://lab.kidsci.app/tadpool/)：先選水池、送一隻，再走一天；水夠不夠，路遠不遠？ 搭配節目：《雨林裡的超級外送員：草莓箭毒蛙媽媽的「愛心便當」大冒險！》https://play.kidsci.app/ep/s41/
+- [狼蛛媽媽的背包：照顧也要付成本](https://lab.kidsci.app/wolfcare/)：多背幾隻小蜘蛛，媽媽與孩子的帳會怎麼變？ 搭配節目：《密集恐懼症的終極保母：狼蛛(láng zhū)媽媽的超級育兒術》https://play.kidsci.app/ep/s46/
+- [負子蟾的育幼空間](https://lab.kidsci.app/pipaback/)：小小背包裡，空間和媽媽的投入夠嗎？ 搭配節目：《枯葉大師與最強背上育兒！揭開負子蟾的超狂生存秀》https://play.kidsci.app/ep/s43/
+- [蟻蛛餵奶？營養來源追蹤](https://lab.kidsci.app/milkpath/)：小蜘蛛的營養點，從哪裡來？ 搭配節目：《偽裝大師的超級母乳：大蟻蛛的哺乳奇觀》https://play.kidsci.app/ep/s42/
+- [海洋食物網的能量預算](https://lab.kidsci.app/foodweb/)：切斷一條路，食物能量去哪裡？
+- [帝王蝶接力遷徙](https://lab.kidsci.app/migrate/)：同一隻蝶，會飛完全年的來回嗎？
+- [候鳥與食物高峰](https://lab.kidsci.app/birdtime/)：鳥到了，毛毛蟲也正多嗎？ 搭配節目：《鳥類的生活史：從巨蛋奇觀到萬里長征》https://play.kidsci.app/ep/192/
+- [海鸚的夜航燈光圖](https://lab.kidsci.app/puflight/)：關掉港口燈，路徑會往哪裡變？
+- [犀鳥的種子運送地圖](https://lab.kidsci.app/seedride/)：離開果樹的種子，落到了哪裡？ 搭配節目：《雨林中的重裝轟炸機：大犀鳥的雙嘴之謎與愛情監獄》https://play.kidsci.app/ep/224/
+- [櫻花鉤吻鮭的溪流通行證](https://lab.kidsci.app/fishpass/)：換一段設施，鮭魚能到更上游嗎？
+- [🎮 鯨鯊偵探：牠是誰？游去哪？](https://lab.kidsci.app/spotid/)：潛下水，在鯨鯊游走前拍下牠左邊鰓後面的「身分證」斑點，轉一轉對上資料庫，認出牠是誰；再把牠出現過的地方連起來，看牠游了多遠！
+- [斑馬條紋與虻的降落](https://lab.kidsci.app/flyland/)：同一批示例虻，換個花紋會停下來嗎？ 搭配節目：《狂野草原謎團！斑馬為什麼不能像馬一樣被我們騎？》https://play.kidsci.app/ep/253/
+- [河麂的濕地拼圖](https://lab.kidsci.app/wetgrid/)：同樣18格濕地，放在哪裡也有差嗎？
+- [渡渡鳥島：一起看三種壓力](https://lab.kidsci.app/dodoisl/)：大鳥還在，小鳥卻變少，下一年會怎樣？
+- [海牛與海藻林的連鎖效應](https://lab.kidsci.app/kelpweb/)：海獺少了，海牛也會立刻變少嗎？
+- [獵豹的脊椎與步幅](https://lab.kidsci.app/backrun/)：背部會彎，腳印一定更遠嗎？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
+- [食人魚的下顎槓桿](https://lab.kidsci.app/jawbite/)：同樣拉一下，哪個咬點更有力？
+- [食人魚換牙：保持一排工具](https://lab.kidsci.app/toothrow/)：一次換一顆，還是整側一起換？
+- [章魚的分散控制中心](https://lab.kidsci.app/octomsg/)：每次都問中央，還是讓腕就地處理？
+- [翻車魚的深潛與回溫](https://lab.kidsci.app/sunwarm/)：同樣的深潛時間，大魚和小魚一樣快變冷嗎？ 搭配節目：《海洋中的呆萌巨獸：翻車魚的奇特構造、日光浴之謎與驚人的跨赤道旅行》https://play.kidsci.app/ep/c20/
+- [鮭魚與水中氧](https://lab.kidsci.app/oxyflow/)：水變暖，氧供給和需求會一起變嗎？
+- [長頸鹿低頭的壓力](https://lab.kidsci.app/headpres/)：頭比心臟低時，液柱壓差往哪邊變？ 搭配節目：《演化的摩天大樓：長頸鹿 (Giraffe) 的生理奇蹟與未解之謎》https://play.kidsci.app/ep/211/
+- [袋熊的方形便便](https://lab.kidsci.app/wombcube/)：圓形腸道裡，軟硬不同的管壁能怎樣改變形狀？ 搭配節目：《澳洲荒野的「戰鬥推土機」：揭開袋熊（Wombat）方塊便便與鋼鐵屁屁的生物學奧秘》https://play.kidsci.app/ep/210/
+- [🎮 倒立吃飯的藤壺](https://lab.kidsci.app/barnacle/)：牠用頭黏在石頭上、用腳撈東西吃，而且一輩子只能選一次家。先幫藤壺吃飽，再替寶寶挑一個最好的家！ 搭配節目：《倒立吃飯的海邊小火山：藤壺的驚奇一生》https://play.kidsci.app/ep/c65/
+- [🎮 恐龍腳印偵探](https://lab.kidsci.app/dinotrack/)：泥地上一串大腳印：牠的腿有多高？是用走的還是用跑的？拿尺量一量就知道，再看看恐龍骨頭要過幾關才能變成化石！ 搭配節目：《化石偵探營：時光機啟動！恐龍高速公路和琥珀裡的羽毛》https://play.kidsci.app/ep/hd1/
+- [🎮 口渴的海蛇找淡水](https://lab.kidsci.app/seasnake/)：住在海裡的海蛇其實不喝海水！牠要怎麼在一大片鹹鹹的海裡，找到一口能喝的淡水？ 搭配節目：《尋水特種部隊：黃唇青斑海蛇的解渴大作戰！》https://play.kidsci.app/ep/258/
+- [🎮 鯊魚劍不是鯊魚！拿著鋸子的魟魚](https://lab.kidsci.app/sawfish/)：廟會的鯊魚劍，其實是誰的鼻子？先把鯊魚和魟魚分清楚，再當一隻鋸鰩，用會感應電的鋸子在混濁的河口找晚餐！
+- [🎮 深海釣魚高手鮟鱇魚](https://lab.kidsci.app/angler/)：在一片漆黑的深海裡，牠頭上提著細菌點亮的小燈籠釣魚。燈要多亮才剛剛好？小不點爸爸又要怎麼在黑暗中找到巨人媽媽？
+- [🎮 帝王蟹偵探：假螃蟹與消失的雪蟹](https://lab.kidsci.app/kingcrab/)：帝王蟹只看得到 8 隻腳，肚子還歪一邊——牠真的是螃蟹嗎？當偵探找線索、幫牠脫殼長大，再到白令海查出上百億隻雪蟹去哪裡了！ 搭配節目：《深海霸主帝王蟹(上)：披著鎧甲的「假螃蟹」》https://play.kidsci.app/ep/c35/、《深海霸主帝王蟹(下)：與死神共舞的白令海捕蟹人》https://play.kidsci.app/ep/c36/
+- [🎮 泰坦巨蟒：比公車還長的化石溫度計](https://lab.kidsci.app/titanoboa/)：六千萬年前有一條比公車還長的蛇。科學家只拿到幾節脊椎骨，怎麼知道牠有多長，還算出那時候的熱帶有多熱？ 搭配節目：《穿越六千萬年的綠色夢魘：解密「泰坦巨蟒」的絞殺神力》https://play.kidsci.app/ep/s63/
+- [🎮 好奇號時光機：恐龍時代大冒險](https://lab.kidsci.app/dinotime/)：開著好奇號時光機，把每一集的明星準時送回牠的年代：開太快會煞不住，停錯年代乘客會迷路！暴龍離劍龍比較近，還是離我們比較近？再到實驗室試試空氣骨頭、棘龍之謎和魚龍生寶寶！ 搭配節目：《隱形泡泡出動！兩億三千萬年前，恐龍還不是老大》https://play.kidsci.app/ep/hd2/、《差點被腕龍踩扁！骨頭裡有空氣的長脖子和梁龍甩尾之謎》https://play.kidsci.app/ep/hd3/、《劍龍大戰異龍：骨板之謎、尾刺留下的洞和化石翅膀裡的蟲鳴》https://play.kidsci.app/ep/hd4/、《長羽毛的恐龍森林：始祖鳥的小島、火山邊的羽王龍和四隻翅膀的小盜龍》https://play.kidsci.app/ep/hd5/、《地球史上最危險的河：棘龍是潛水高手，還是超大鷺鷥？》https://play.kidsci.app/ep/hd6/、《海怪出沒注意：魚龍在海裡生小魚龍，滄龍咬住好奇號！》https://play.kidsci.app/ep/hd7/、《跟風神翼龍一起飛：穿過雷雨，被長嘴戳泡泡！》https://play.kidsci.app/ep/hd8/
+
+## 生物（4 個）
+
+- [光合作用的資源瓶頸](https://lab.kidsci.app/leaflim/)：只加亮燈，葉片就一定做更多糖嗎？
+- [樹的水柱為什麼會斷？](https://lab.kidsci.app/xylem/)：葉子拉水，氣泡會怎樣改變水路？
+- [種子發芽的條件實驗](https://lab.kidsci.app/seedlab/)：水夠了，沒有氧也會發芽嗎？一次改一項，跟對照比看看。
+- [仙人掌的用水時間表](https://lab.kidsci.app/camday/)：晚上收碳，白天用碳：同一天的兩種時間表，誰失水較多？ 搭配節目：《沙漠裡的綠色巨人：索諾蘭的生存奇蹟》https://play.kidsci.app/ep/235/
+
+## 數位科技（4 個）
+
+- [用二進位給動物發訊息](https://lab.kidsci.app/bitmail/)：翻四個開關、送出動物卡：一個檢查位能抓到哪些錯誤？
+- [教機器分類：規則還是例子？](https://lab.kidsci.app/classify/)：學習卡全對，為什麼沒學過的魚卡仍可能分錯？
+- [一條訊息如何穿過網路？](https://lab.kidsci.app/netmsg/)：封包先後到達不同，訊息還能拼回來嗎？
+- [科學新聞的證據階梯](https://lab.kidsci.app/evsteps/)：沒有找到證據，和找到反例，是同一件事嗎？ 搭配節目：《數位防禦術：如何不被 AI 牽著鼻子走？》https://play.kidsci.app/ep/s31/
+
+## 數學（1 個）
+
+- [乘法小花園](https://lab.kidsci.app/mathquiz/)：練習 2–9 的乘法，找到自己的作答節奏。
+
+## Optional
+
+- [網站地圖](https://lab.kidsci.app/sitemap.xml)
+- [宇宙島的 llms.txt](https://play.kidsci.app/llms.txt)
