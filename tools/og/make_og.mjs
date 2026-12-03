@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  cmbecho: async (p) => { await p.evaluate(() => window.__cmbecho.play(3)); await p.waitForTimeout(6500); },
+  lightday: async (p) => { await p.click('#go'); await p.waitForSelector('.cmd.open', { timeout: 15000 }); await p.click('.cmd[data-cmd=hello]'); await p.waitForTimeout(1500); },
+  blackhole: async (p) => { await p.evaluate(() => window.__blackhole.play(3)); await p.waitForTimeout(10500); },
+  laserstar: async (p) => { await p.evaluate(() => window.__laserstar.play(3)); await p.waitForTimeout(14000); },
   brainlink: async (p) => { await p.evaluate(() => window.__brainlink.play(3)); await p.waitForFunction(() => window.__brainlink.st.blocks >= 2 && window.__brainlink.st.sig, null, { timeout: 30000 }); await p.waitForTimeout(300); },
   momhero: async (p) => { await p.evaluate(() => window.__momhero.play(2)); await p.waitForTimeout(12000); },
   musclepull: async (p) => { await p.evaluate(() => window.__musclepull.play(3)); await p.waitForTimeout(9000); },

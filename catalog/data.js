@@ -1,5 +1,61 @@
 window.CATALOG=[
   {
+    "id": "K22",
+    "title": [
+      "雜音偵探：大霹靂的回音",
+      "Hiss detective: the echo of the Big Bang"
+    ],
+    "question": [
+      "1964 年，巨大的號角天線裡有一個怎麼清都清不掉的沙沙聲！趕走鴿子、刷掉鴿子大便、避開太陽，再證明它不是從地球來的，你就會聽到宇宙誕生時留下的回音。再把電磁波大家族派去做對的工作！",
+      "In 1964 a giant horn antenna picked up a hiss that would not go away! Chase off the pigeons, scrub away their droppings, steer clear of the Sun and prove the hiss is not coming from Earth, and you will hear the echo left over from the birth of the universe. Then send each member of the electromagnetic wave family to the right job!"
+    ],
+    "href": "../cmbecho/",
+    "topic": "space",
+    "icon": "📡"
+  },
+  {
+    "id": "K24",
+    "title": [
+      "一光日外的修理工",
+      "The repair crew one light-day away"
+    ],
+    "question": [
+      "航海家 1 號遠到連光都要走一整天！跟它說一句話，要等兩天才有回音。你要怎麼從那麼遠的地方幫它省電、喚醒推進器、把程式搬家？再當新視野號，抓準時機拍下冥王星的心！",
+      "Voyager 1 is so far away that even light takes a whole day to get there! Say one thing to it and you wait two days for the answer. How do you save its power, wake its thrusters and move its code from that far away? Then fly New Horizons and time your shots to capture Pluto's heart!"
+    ],
+    "href": "../lightday/",
+    "topic": "space",
+    "icon": "🛰️"
+  },
+  {
+    "id": "K21",
+    "title": [
+      "黑洞大逃脫",
+      "The great black hole escape"
+    ],
+    "question": [
+      "要飛多快才逃得出地球、白矮星、中子星和黑洞？抓準時機點火，用彈弓效應逃出重力井，小心別被拉成麵條！再當黑洞偵探，從 X 射線和星星的軌道，找出看不見的黑洞。",
+      "How fast must you fly to escape Earth, a white dwarf, a neutron star and a black hole? Fire at just the right moment, use the slingshot to climb out of the gravity well and try not to get stretched into spaghetti! Then become a black hole detective and find invisible black holes from X-rays and the orbits of stars."
+    ],
+    "href": "../blackhole/",
+    "topic": "space",
+    "icon": "🕳️"
+  },
+  {
+    "id": "K23",
+    "title": [
+      "雷射假星星：幫望遠鏡戴眼鏡",
+      "Laser star: glasses for a giant telescope"
+    ],
+    "question": [
+      "星星一直眨眼，是因為空氣把星光推來推去！用會變形的鏡子把星星拉回來、發射雷射點一顆假星星，再讓四座大望遠鏡的光在地下隧道合體！",
+      "Stars twinkle because the air keeps pushing their light around! Pull the star back with a bendy mirror, fire a laser to make a fake star, then join the light of four giant telescopes in an underground tunnel!"
+    ],
+    "href": "../laserstar/",
+    "topic": "space",
+    "icon": "🔭"
+  },
+  {
     "id": "K20",
     "title": [
       "太空站過一天，衛星住幾樓？",
