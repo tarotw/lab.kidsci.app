@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  canopyhunt: async (p) => { await p.evaluate(() => window.__canopyhunt.play(2)); await p.waitForTimeout(3200); },
+  wingshape: async (p) => { await p.evaluate(() => { const w = window.__wingshape; w.selectLevel(0); w.play(0); }); await p.waitForTimeout(6500); },
+  hoverbird: async (p) => { await p.evaluate(() => window.__hoverbird.play(3)); await p.waitForTimeout(9000); },
+  skypirate: async (p) => { await p.evaluate(() => window.__skypirate.play(0)); await p.waitForTimeout(9000); },
   hyenaclan: async (p) => { await p.evaluate(() => window.__hyenaclan.play(4)); await p.waitForTimeout(21000); },
   sentinel: async (p) => { await p.evaluate(() => { localStorage.setItem('kidsci-sentinel-levels', '[3,3,0,0,0]'); }); await p.reload(); await p.waitForTimeout(400); await p.evaluate(() => { window.__sentinel.selectLevel(2); window.__sentinel.play(2); }); await p.waitForTimeout(4600); },
   gnutrek: async (p) => { await p.evaluate(() => { const g = window.__gnutrek; g.dbg.speed = 3; g.play(4); }); await p.waitForFunction(() => window.__gnutrek.cg.s.phase === 'cross', null, { timeout: 40000 }); await p.evaluate(() => { window.__gnutrek.dbg.speed = 1; }); await p.waitForTimeout(900); },

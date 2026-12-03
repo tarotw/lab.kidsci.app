@@ -420,6 +420,62 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B35",
+    "title": [
+      "樹冠刺客角鵰：雨林怪咖大調查",
+      "Canopy assassin: the harpy eagle and rainforest oddballs"
+    ],
+    "question": [
+      "雨林的樹葉這麼密，看不到獵物怎麼打獵？當一隻角鵰：停下來豎起「大餅臉」聽聲音、在樹枝間急轉、把樹懶從樹上拔起來，再回巢撕成小條餵寶寶！還要幫眼鏡猴、水豚、霍加狓用牠們的怪本領過關。",
+      "How do you hunt when the leaves are too thick to see your prey? Be a harpy eagle: stop and raise your “dish face” to listen, twist between branches, pull a sloth off its branch and tear the meat into strips for your chick! Then help a tarsier, a capybara and an okapi win with their odd superpowers."
+    ],
+    "href": "../canopyhunt/",
+    "topic": "animal",
+    "icon": "🦅"
+  },
+  {
+    "id": "B32",
+    "title": [
+      "翅膀王牌飛行員",
+      "Wing ace pilots"
+    ],
+    "question": [
+      "信天翁、老鷹、雉雞、雨燕的翅膀長得都不一樣，飛法也不一樣！輪流當這幾種鳥完成飛行任務，再親手造一隻飛得起來的鳥。",
+      "Albatrosses, eagles, pheasants and swifts all have different wings, and they all fly differently! Take turns flying as each bird, then build a bird that can really fly."
+    ],
+    "href": "../wingshape/",
+    "topic": "animal",
+    "icon": "🪽"
+  },
+  {
+    "id": "B34",
+    "title": [
+      "天空海盜軍艦鳥和森林 DJ 琴鳥",
+      "Sky pirate frigatebird and forest DJ lyrebird"
+    ],
+    "question": [
+      "軍艦鳥是海鳥，羽毛卻不防水、也不會潛水，牠怎麼在海上吃飯、睡覺？當一隻軍艦鳥去空中搶魚、邊飛邊打盹，再幫琴鳥記住森林的聲音、表演給母鳥聽！",
+      "The frigatebird is a seabird with feathers that aren’t waterproof, and it can’t dive. So how does it eat and sleep at sea? Rob fish in mid-air and nap on the wing as a frigatebird, then help a lyrebird remember the forest’s sounds and perform for a female!"
+    ],
+    "href": "../skypirate/",
+    "topic": "animal",
+    "icon": "🐦"
+  },
+  {
+    "id": "B33",
+    "title": [
+      "當一天蜂鳥",
+      "Be a hummingbird for a day"
+    ],
+    "question": [
+      "蜂鳥能停在空中吸花蜜，可是能量燒得超快！記住哪朵花補好了、趕走來搶的蜂鳥，天黑前存夠能量再「蟄伏」過夜。再用蜂鳥的眼睛，找出人眼看不出來的顏色！",
+      "Hummingbirds can hover in mid-air to sip nectar, but they burn energy incredibly fast! Remember which flowers have refilled, chase off rivals, store enough energy before dark and then go into “torpor” for the night. Then use hummingbird eyes to find colours that human eyes cannot tell apart!"
+    ],
+    "href": "../hoverbird/",
+    "topic": "animal",
+    "icon": "🐦"
+  },
+  {
     "id": "B29",
     "title": [
       "斑點鬣狗家族：長跑追獵和螞蟻保鑣樹",
