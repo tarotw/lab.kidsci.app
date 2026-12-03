@@ -5,6 +5,10 @@
 import html, json, os, re
 
 FEATURED = [
+    ("sentinel", "EP.218・202"),
+    ("hyenaclan", "EP.245・239・240"),
+    ("gnutrek", "EP.252"),
+    ("pythonrhino", "EP.249・251"),
     ("glowsquid", "C.12"),
     ("oldshark", "EP.200"),
     ("orcawave", "EP.231"),

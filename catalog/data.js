@@ -420,6 +420,62 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B29",
+    "title": [
+      "斑點鬣狗家族：長跑追獵和螞蟻保鑣樹",
+      "The spotted hyena clan: long chases and the ant-guarded tree"
+    ],
+    "question": [
+      "鬣狗不是只會撿剩菜的壞蛋！帶著斑點鬣狗家族穩穩長跑，追到角馬累了再咬；叫來夠多的同伴把獅子趕走，照女王家族的順序吃飯，連骨頭都咬碎。再當一棵哨刺金合歡，派螞蟻軍團趕走長頸鹿和大象，撐過乾季！",
+      "Hyenas are not just sneaky leftover-stealers! Lead a spotted hyena clan on a steady long-distance chase and bite only when the wildebeest is worn out; whoop for enough friends to drive lions off a kill, eat in the queen's family order and crunch up the bones. Then become a whistling-thorn acacia and send your ant army against giraffes and elephants to survive the dry season!"
+    ],
+    "href": "../hyenaclan/",
+    "topic": "animal",
+    "icon": "🐾"
+  },
+  {
+    "id": "B31",
+    "title": [
+      "熱感應岩蟒和近視犀牛",
+      "The heat-seeing python and the short-sighted rhino"
+    ],
+    "question": [
+      "漆黑的夜裡，岩蟒怎麼找到獵物？看不清楚的犀牛，又怎麼知道有人來了？當一條岩蟒去狩獵、護蛋，再當一頭犀牛聽小鳥報信！",
+      "How does a rock python find prey in pitch darkness? And how does a short-sighted rhino know someone is coming? Hunt and guard eggs as a python, then listen for the birds as a rhino!"
+    ],
+    "href": "../pythonrhino/",
+    "topic": "animal",
+    "icon": "🐍"
+  },
+  {
+    "id": "B30",
+    "title": [
+      "牛羚大遷徙",
+      "The great wildebeest trek"
+    ],
+    "question": [
+      "一百多萬頭牛羚跟著雨走，還要渡過滿是鱷魚的馬拉河！你能帶牛羚找到新草、躲開獅子、大家一起衝過河嗎？再看看牠們怎麼當莽原的除草機，擋住野火。",
+      "More than a million wildebeest follow the rain and must cross the crocodile-filled Mara River! Can you lead the herd to fresh grass, dodge the lions and charge across together? Then see how they mow the savanna and hold back wildfires."
+    ],
+    "href": "../gnutrek/",
+    "topic": "animal",
+    "icon": "🐃"
+  },
+  {
+    "id": "B28",
+    "title": [
+      "狐獴哨兵",
+      "Meerkat on guard"
+    ],
+    "question": [
+      "站在高高的地方幫家族看著！老鷹從天上來、胡狼和蜜獾從地上來、蛇躲在草裡，每一種都要發不同的警報叫聲。叫錯會出事，亂叫大家就不信你了。再幫「平頭哥」史托菲疊東西越獄！",
+      "Stand up high and keep watch for your family! Eagles come from the sky, jackals and honey badgers come over the ground and snakes hide in the grass, and each needs a different alarm call. The wrong call means trouble, and false alarms mean nobody believes you. Then help Stoffel the honey badger stack things up and escape!"
+    ],
+    "href": "../sentinel/",
+    "topic": "animal",
+    "icon": "👀"
+  },
+  {
     "id": "B25",
     "title": [
       "400 歲的慢動作鯊魚",
