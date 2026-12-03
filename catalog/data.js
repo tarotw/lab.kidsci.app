@@ -420,6 +420,62 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B25",
+    "title": [
+      "400 歲的慢動作鯊魚",
+      "The 400-year-old slow-motion shark"
+    ],
+    "question": [
+      "格陵蘭鯊游得跟小寶寶爬一樣慢，怎麼抓得到海豹？又怎麼知道牠可能快 400 歲了？先當一次偷襲的鯊魚，再從牠的眼睛裡找出年紀！",
+      "A Greenland shark swims about as slowly as a baby crawls, so how does it catch seals? And how do we know it may be nearly 400 years old? Sneak up as the shark, then find its age hidden in its eye!"
+    ],
+    "href": "../oldshark/",
+    "topic": "animal",
+    "icon": "🦈"
+  },
+  {
+    "id": "B27",
+    "title": [
+      "珊瑚礁守護隊",
+      "Coral reef guardians"
+    ],
+    "question": [
+      "小小的珊瑚蟲怎麼蓋出從太空都看得到的大堡礁？把珊瑚種在陽光照得到的地方、派釉彩蠟膜蝦夫妻翻倒棘冠海星、撐過海洋熱浪，再當一次會吐胃、會斷臂重生的藍指海星！",
+      "How did tiny coral polyps build a Great Barrier Reef you can see from space? Plant coral where the sunlight reaches, send a harlequin shrimp couple to flip crown-of-thorns starfish, survive a marine heatwave, then become a blue sea star that pushes out its stomach and regrows lost arms!"
+    ],
+    "href": "../reefguard/",
+    "topic": "animal",
+    "icon": "🪸"
+  },
+  {
+    "id": "B26",
+    "title": [
+      "虎鯨浪花戰術",
+      "The orca wave attack"
+    ],
+    "question": [
+      "南極的虎鯨會好幾隻並排衝向浮冰，一起拍尾巴掀起大浪，把海豹沖下冰！跟著節拍指揮虎鯨小隊：為什麼一定要「一起」拍，浪才會變大？再當鯊魚灣的海豚媽媽，用聲納看穿沙子、戴海綿找魚。",
+      "In Antarctica, orcas line up side by side, charge at an ice floe and beat their tails together to make a big wave that washes the seal off! Lead the orca pod in time with the beat: why must they beat “together” to make the wave bigger? Then be a Shark Bay dolphin mum, seeing through sand with sonar and hunting with a sponge."
+    ],
+    "href": "../orcawave/",
+    "topic": "animal",
+    "icon": "🐋"
+  },
+  {
+    "id": "B24",
+    "title": [
+      "深海巨眼大魷魚",
+      "Giant eyes in the deep"
+    ],
+    "question": [
+      "漆黑的深海裡，巨烏賊和大王酸漿魷用足球大的眼睛看遠方的光暈、躲開抹香鯨，再用吸盤或鉤爪抓滑溜溜的魚。換你當深海巨怪，再當科學家用電子水母把牠請到鏡頭前！",
+      "In the pitch-black deep, giant and colossal squid use football-sized eyes to spot a distant glow and escape sperm whales, then grab slippery fish with suckers or hooks. Be a deep-sea giant, then be a scientist and lure one to the camera with an electronic jellyfish!"
+    ],
+    "href": "../glowsquid/",
+    "topic": "animal",
+    "icon": "🦑"
+  },
+  {
     "id": "B22",
     "title": [
       "當一隻雷克斯暴龍：埋伏狩獵和恐龍末日",

@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  oldshark: async (p) => { await p.evaluate(() => window.__oldshark.play(3)); await p.waitForTimeout(9000); },
+  glowsquid: async (p) => { await p.evaluate(() => { const g = window.__glowsquid; g.hg.lv = 4; g.resetDive(); g.startDive(); g.hg.auto = true; }); await p.waitForTimeout(4000); },
+  orcawave: async (p) => { await p.evaluate(() => window.__orcawave.play(4)); await p.waitForTimeout(4300); },
+  reefguard: async (p) => { await p.evaluate(() => { const X = window.__reefguard; X.speed = 3; X.play(3); }); await p.waitForTimeout(4500); await p.evaluate(() => { window.__reefguard.speed = 1; }); await p.waitForTimeout(500); },
   fossilbury: async (p) => { await p.evaluate(() => { const F = window.__fossilbury; F.cleared.push(0, 1, 2, 3); F.play(4, 1); }); await p.waitForTimeout(13500); },
   dinoclan: async (p) => { await p.evaluate(() => { const D = window.__dinoclan; D.cleared[0] = 3; D.selectLevel(1); D.start(); }); await p.waitForTimeout(3500); },
   seamonster: async (p) => { await p.evaluate(() => window.__seamonster.play(1)); await p.waitForTimeout(2500); },

@@ -5,6 +5,10 @@
 import html, json, os, re
 
 FEATURED = [
+    ("glowsquid", "C.12"),
+    ("oldshark", "EP.200"),
+    ("orcawave", "EP.231"),
+    ("reefguard", "EP.241・242・254・256"),
     ("fossilbury", "EP.150"),
     ("dinoclan", "EP.151・152"),
     ("rexhunt", "EP.153・154・155"),
