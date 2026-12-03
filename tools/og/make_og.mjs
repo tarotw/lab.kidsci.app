@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  fossilbury: async (p) => { await p.evaluate(() => { const F = window.__fossilbury; F.cleared.push(0, 1, 2, 3); F.play(4, 1); }); await p.waitForTimeout(13500); },
+  dinoclan: async (p) => { await p.evaluate(() => { const D = window.__dinoclan; D.cleared[0] = 3; D.selectLevel(1); D.start(); }); await p.waitForTimeout(3500); },
+  seamonster: async (p) => { await p.evaluate(() => window.__seamonster.play(1)); await p.waitForTimeout(2500); },
+  rexhunt: async (p) => { await p.evaluate(() => window.__rexhunt.play(1)); await p.waitForTimeout(2500); },
   beaver: async (p) => { await p.evaluate(() => { const d = window.__beaver.dam; Object.assign(d, { started: true, cells: [2, 2, 2, 1, 0], sticks: 2, armed: true, level: 3.88, bgo: 1 }); d.stars[0] = true; }); await p.waitForTimeout(1500); },
   atmos: async (p) => { await p.evaluate(() => { window.__atmos.selectLevel(0); window.__atmos.play(1); }); await p.waitForFunction(() => window.__atmos.bg.s.t > 11, null, { timeout: 60000 }); await p.waitForTimeout(300); },
   magshield: async (p) => { await p.evaluate(() => window.__magshield.start(1)); await p.waitForTimeout(11500); await p.evaluate(() => { window.__magshield.sh.power = 1; }); await p.waitForTimeout(1200); },

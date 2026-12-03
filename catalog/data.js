@@ -420,6 +420,48 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B22",
+    "title": [
+      "當一隻雷克斯暴龍：埋伏狩獵和恐龍末日",
+      "Be a T. rex: ambush hunting and the end of the dinosaurs"
+    ],
+    "question": [
+      "暴龍跑不快，要怎麼抓到埃德蒙頓龍和三角龍？用超強的鼻子、耳朵和眼睛，躲在下風處、靠近再撲咬！再當恐龍末日偵探：小行星撞擊以後，誰撐得過又冷又暗的冬天？",
+      "T. rex couldn't run fast, so how did it catch Edmontosaurus and Triceratops? Use its super nose, ears and eyes, stay downwind, creep close and then lunge! Then become a dinosaur doom detective: after the asteroid struck, who could last through the cold, dark winter?"
+    ],
+    "href": "../rexhunt/",
+    "topic": "animal",
+    "icon": "🦖"
+  },
+  {
+    "id": "B23",
+    "title": [
+      "史前海洋霸主：滄龍、巨齒鯊、梅爾維爾鯨",
+      "Kings of the prehistoric sea: mosasaur, megalodon and Livyatan"
+    ],
+    "question": [
+      "輪流當三隻史前海怪去獵食！滄龍要上去換氣、溫血的巨齒鯊餓得特別快、梅爾維爾鯨在黑暗中用聲納找獵物——牠們的身體就是遊戲規則。誰能撐到最後？",
+      "Take turns as three prehistoric sea monsters and go hunting! The mosasaur must come up for air, the warm-bodied megalodon gets hungry extra fast and Livyatan finds prey in the dark with sonar. Their bodies are the rules of the game. Who can last to the end?"
+    ],
+    "href": "../seamonster/",
+    "topic": "animal",
+    "icon": "🦈"
+  },
+  {
+    "id": "B21",
+    "title": [
+      "恐龍家族分隊：看骨盆認恐龍",
+      "Dino family sort: read the hips"
+    ],
+    "question": [
+      "恐龍分成兩大家族，祕密藏在骨盆裡！看恥骨和腳，把動物送進蜥臀目、鳥臀目或「不是恐龍」的門——小心，鳥和翼龍都是陷阱！再把盤古大陸拉開，找出暴龍和南方巨獸龍。",
+      "Dinosaurs come in two great families, and the secret is in the hips! Read the pubic bone and the legs, and send each animal through the lizard-hipped, bird-hipped or “not a dinosaur” door. Watch out: birds and pterosaurs are traps! Then pull Pangaea apart and find T. rex and Giganotosaurus."
+    ],
+    "href": "../dinoclan/",
+    "topic": "animal",
+    "icon": "🦴"
+  },
+  {
     "id": "B20",
     "title": [
       "好奇號時光機：恐龍時代大冒險",
@@ -2098,6 +2140,20 @@ window.CATALOG=[
     "href": "../circuit/",
     "topic": "physics",
     "icon": "💡"
+  },
+  {
+    "id": "J12",
+    "title": [
+      "快埋成化石！岩層裡的生命之書",
+      "Bury it fast! The book of life in the rocks"
+    ],
+    "question": [
+      "生物死掉以後，要很快被泥沙蓋住才會變成化石！趁牠們爛掉、被吃掉之前，把牠們拖進最上面那層新的泥巴裡，看岩層一頁一頁疊成生命之書。再翻開一面懸崖，找出哪一層比較老！",
+      "When a living thing dies, it must be covered by mud quickly to become a fossil! Drag each one into the fresh mud on top before it rots or gets eaten, and watch the rock layers stack up like pages in the book of life. Then open up a cliff and work out which layer is older!"
+    ],
+    "href": "../fossilbury/",
+    "topic": "earth",
+    "icon": "🦴"
   },
   {
     "id": "J10",
