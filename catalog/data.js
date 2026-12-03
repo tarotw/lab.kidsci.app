@@ -2590,6 +2590,62 @@ window.CATALOG=[
     "icon": "🌌"
   },
   {
+    "id": "L11",
+    "title": [
+      "大腦接線員：幫記憶找到路",
+      "Brain switchboard: help memories find their way"
+    ],
+    "question": [
+      "看到蛋糕，為什麼會想起生日派對？把訊號從「看到」一站一站送到「想起來」，常走的路會變成高速公路！斑塊和糾結擋路時，你還找得到路嗎？再教一個小小 AI 分水果，看看線斷了它會怎麼亂講！",
+      "Why does seeing a cake make you remember a birthday party? Pass a signal, stop by stop, from “see” to “remember”, and the paths you use become highways! Can you still find a way when plaques and tangles block the road? Then teach a tiny AI to sort fruit and see how it makes things up when a wire breaks!"
+    ],
+    "href": "../brainlink/",
+    "topic": "biology",
+    "icon": "🧠"
+  },
+  {
+    "id": "L12",
+    "title": [
+      "媽媽是超級英雄",
+      "Mom is a superhero"
+    ],
+    "question": [
+      "懷孕九個月，媽媽肚子裡的胃和腸子要一直大搬家！幫寶寶長大、也幫媽媽撐下去；再當一天新手爸媽，看看 24 小時照顧寶寶有多忙。",
+      "For nine months, the stomach and intestines inside Mom have to keep moving out of the way! Help the baby grow and help Mom hang in there, then be a new parent for a day and see how busy 24 hours of baby care is."
+    ],
+    "href": "../momhero/",
+    "topic": "biology",
+    "icon": "🦸‍♀️"
+  },
+  {
+    "id": "L10",
+    "title": [
+      "肌肉只會拉！",
+      "Muscles only pull!"
+    ],
+    "question": [
+      "肌肉不會推，只會拉！用成對的二頭肌和三頭肌把果汁送到嘴邊、輕輕放下雞蛋，靠阿基里斯腱像彈弓一樣彈過跨欄；再拉臉上的肌肉，做出真心的笑和狗狗眼！",
+      "Muscles cannot push, they only pull! Use the biceps and triceps as a team to bring juice to your mouth and set an egg down gently, bounce over hurdles with your slingshot-like Achilles tendon, then pull face muscles to make a real smile and puppy-dog eyes!"
+    ],
+    "href": "../musclepull/",
+    "topic": "biology",
+    "icon": "💪"
+  },
+  {
+    "id": "L09",
+    "title": [
+      "細胞工廠大亨",
+      "Cell factory tycoon"
+    ],
+    "question": [
+      "你身上幾十兆個細胞，每一個都是奈米工廠！接訂單、照生產線把蛋白質送出去，還要顧好粒線體的電、把垃圾交給溶體回收。肚子餓沒有糖的時候，工廠要怎麼撐下去？",
+      "Each of the tens of trillions of cells in your body is a nano-factory! Take orders, send proteins down the production line, keep the mitochondria powered and give rubbish to the lysosome. When you are hungry and no sugar comes in, how can the factory keep going?"
+    ],
+    "href": "../cellfactory/",
+    "topic": "biology",
+    "icon": "🏭"
+  },
+  {
     "id": "L01",
     "title": [
       "光合作用的資源瓶頸",
