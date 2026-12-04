@@ -504,6 +504,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B38",
+    "title": [
+      "大貓熊竹子大胃王",
+      "Panda bamboo champion"
+    ],
+    "question": [
+      "大貓熊明明長著肉食動物的腸胃，只吃竹子要怎麼活下去？用第六根「手指」偽拇指抓準時機夾竹子，一直吃一直吃，春天搶竹筍、冬天去新鮮馬糞上打滾、暴風雪縮成一團省電！再到雪地和樹蔭裡找出黑白偽裝的大貓熊，看看寶寶有多小。",
+      "Giant pandas have the gut of a meat-eater, so how do they survive on bamboo alone? Time your grab with the sixth “finger”, the pseudo-thumb, and keep eating and eating: grab shoots in spring, roll in fresh horse manure in winter and curl up to save energy in a blizzard! Then spot black-and-white pandas hiding in snow and shade, and find out how tiny a newborn cub is."
+    ],
+    "href": "../pandathumb/",
+    "topic": "animal",
+    "icon": "🐼"
+  },
+  {
     "id": "B39",
     "title": [
       "臭鼬警告大作戰",
