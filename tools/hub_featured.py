@@ -5,6 +5,12 @@
 import html, json, os, re
 
 FEATURED = [
+    ("foxjump", "C.15"),
+    ("skunkspray", "EP.201"),
+    ("laetoli", "SP.34"),
+    ("knapfire", "SP.35"),
+    ("neanderkin", "SP.36・37"),
+    ("bronzeage", "SP.38"),
     ("aiplay", "SP.28・27"),
     ("wordmagic", "SP.29・30"),
     ("robocar", "C.6"),
