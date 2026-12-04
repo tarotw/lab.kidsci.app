@@ -532,7 +532,7 @@
       const b0 = mx + 28, b1 = mx + mw - 28; ctx.strokeStyle = '#7b5030'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(b0, my); ctx.lineTo(b1, my); ctx.stroke();
       const f = sn.st === 'in' || sn.st === 'flee' ? clamp(sn.d / M.NEST_D, 0, 1) : 0;
       if (s.sol) ctx.fillText('🛡️', mix(b0, b1, clamp(s.sol.d / M.NEST_D, 0, 1)), my);
-      ctx.fillText('🐍', mix(b0, b1, f) - (sn.st === 'come' ? 10 : 0), my - 1);
+      ctx.fillText('🐍', mix(b0, b1, f), my - 1);
     }
     // 下面中間：警告
     let warn = '', col = '#fff3d6';
