@@ -20,6 +20,7 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  molerat: async (p) => { await p.evaluate(() => window.__molerat.play(3)); await p.waitForTimeout(9000); },
   pandathumb: async (p) => { await p.evaluate(() => window.__pandathumb.play(4)); await p.waitForTimeout(12000); },
   foxjump: async (p) => { await p.evaluate(() => { document.querySelector('.tabs')?.scrollIntoView(); window.__foxjump.play(4); }); await p.waitForTimeout(12000); },
   skunkspray: async (p) => { await p.evaluate(() => window.__skunkspray.play(2)); await p.waitForFunction(() => window.__skunkspray.cg.s.lastSpray?.mode === 'mist', null, { timeout: 30000 }); await p.waitForTimeout(250); },

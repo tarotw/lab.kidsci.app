@@ -504,6 +504,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B37",
+    "title": [
+      "裸鼴鼠地底王國",
+      "The Naked Mole-Rat’s Underground Kingdom"
+    ],
+    "question": [
+      "裸鼴鼠像一根粉紅色的熱狗，卻是地底下的超級英雄！用門牙挖隧道、大家接力把土踢出去，找到塊莖吃一半留一半；深處沒有氧氣就開「果糖模式」，蛇鑽進來就派兵鼠擋住。再到王國的大門，聽啾啾聲分辨誰會說自己家的方言。",
+      "The naked mole-rat looks like a pink hot dog, but it is an underground superhero! Dig tunnels with your front teeth, pass the soil back and kick it out, and eat half of each tuber so it can grow back. Deep down with no oxygen, switch on “fructose mode”, and when a snake slips in, send a soldier. Then guard the kingdom’s gate and use the chirps to tell who speaks your home dialect."
+    ],
+    "href": "../molerat/",
+    "topic": "animal",
+    "icon": "🐀"
+  },
+  {
     "id": "B38",
     "title": [
       "大貓熊竹子大胃王",

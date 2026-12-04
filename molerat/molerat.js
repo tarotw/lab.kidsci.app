@@ -669,7 +669,7 @@
     const lv = lvNow(), s = cg.s;
     if (cg.stage === 'ready') return L(READY[lv.id]) + (cg.fails ? '' : '');
     if (cg.stage === 'win') return cg.demo ? T('看到了嗎？<b>往塊莖挖、土滿了就踢、吃到綠色就放開</b>。<b>換你試試看！</b>', 'See? <b>Dig towards the tuber, kick when the soil fills, let go in the green.</b> <b>Your turn!</b>') : L(WIN[lv.id]);
-    if (cg.stage === 'fail') return `${L(FAIL[s.end])}${T('', ' ')}${L(FIX[s.end])}${cg.fresh === 'pain' ? T('別難過，裸鼴鼠可是不怕痛的！你拿到一張<b>紀錄卡</b>。', ' Cheer up: naked mole-rats hardly feel some kinds of pain! You got a <b>record card</b>.') : ''}`;
+    if (cg.stage === 'fail') return `${L(FAIL[s.end])}${T('', ' ')}${L(FIX[s.end])}${cg.fresh === 'pain' ? T('別難過，裸鼴鼠對某些痛也不太怕呢！你拿到一張<b>紀錄卡</b>。', ' Cheer up: naked mole-rats hardly feel some kinds of pain! You got a <b>record card</b>.') : ''}`;
     if (cg.demo) return T('看隊長示範：<b>往塊莖挖、土滿了就踢、吃到綠色就放開</b>。', 'Watch the Captain: <b>dig towards the tuber, kick when the soil fills, let go in the green</b>.');
     const snakeIn = s.snakes.some((n) => n.st === 'in'), snakeNear = s.snakes.some((n) => n.st === 'sniff' || n.st === 'come');
     if (snakeIn && !s.sol) return T('<b>蛇鑽進來了！快按 🛡️ 派兵鼠！</b>', '<b>A snake got in! Press 🛡️ Send a soldier!</b>');
