@@ -504,6 +504,62 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B37",
+    "title": [
+      "裸鼴鼠地底王國",
+      "The Naked Mole-Rat’s Underground Kingdom"
+    ],
+    "question": [
+      "裸鼴鼠像一根粉紅色的熱狗，卻是地底下的超級英雄！用門牙挖隧道、大家接力把土踢出去，找到塊莖吃一半留一半；深處沒有氧氣就開「果糖模式」，蛇鑽進來就派兵鼠擋住。再到王國的大門，聽啾啾聲分辨誰會說自己家的方言。",
+      "The naked mole-rat looks like a pink hot dog, but it is an underground superhero! Dig tunnels with your front teeth, pass the soil back and kick it out, and eat half of each tuber so it can grow back. Deep down with no oxygen, switch on “fructose mode”, and when a snake slips in, send a soldier. Then guard the kingdom’s gate and use the chirps to tell who speaks your home dialect."
+    ],
+    "href": "../molerat/",
+    "topic": "animal",
+    "icon": "🐀"
+  },
+  {
+    "id": "B38",
+    "title": [
+      "大貓熊竹子大胃王",
+      "Panda bamboo champion"
+    ],
+    "question": [
+      "大貓熊明明長著肉食動物的腸胃，只吃竹子要怎麼活下去？用第六根「手指」偽拇指抓準時機夾竹子，一直吃一直吃，春天搶竹筍、冬天去新鮮馬糞上打滾、暴風雪縮成一團省電！再到雪地和樹蔭裡找出黑白偽裝的大貓熊，看看寶寶有多小。",
+      "Giant pandas have the gut of a meat-eater, so how do they survive on bamboo alone? Time your grab with the sixth “finger”, the pseudo-thumb, and keep eating and eating: grab shoots in spring, roll in fresh horse manure in winter and curl up to save energy in a blizzard! Then spot black-and-white pandas hiding in snow and shade, and find out how tiny a newborn cub is."
+    ],
+    "href": "../pandathumb/",
+    "topic": "animal",
+    "icon": "🐼"
+  },
+  {
+    "id": "B39",
+    "title": [
+      "臭鼬警告大作戰",
+      "Skunk: warn first, spray last!"
+    ],
+    "question": [
+      "臭鼬的臭液很珍貴，噴完要好幾天才補滿！當一隻臭鼬：跺腳、豎尾巴、假衝刺、倒立，先警告；真的不走才轉身噴，還要小心風向和不怕臭的大鵰鴞。再到除臭化學實驗室，幫被噴到的小狗洗澡：番茄汁、清水、還是雙氧水配方？",
+      "A skunk's spray is precious and takes days to refill! Be a skunk: stamp, raise your tail, fake a charge and do a handstand to warn first, and only spray when the enemy will not leave. Watch the wind, and the great horned owl that does not mind the smell. Then visit the de-stink chemistry lab to bathe a sprayed puppy: tomato juice, plain water or the peroxide recipe?"
+    ],
+    "href": "../skunkspray/",
+    "topic": "animal",
+    "icon": "🦨"
+  },
+  {
+    "id": "B36",
+    "title": [
+      "狐狸雪地跳",
+      "Fox Snow Pounce"
+    ],
+    "question": [
+      "雪下的老鼠看不見，紅狐怎麼一跳就撲中？用耳朵聽聲音、轉向東北方，讓地球磁場幫忙量距離，跳高高、頭朝下撲進雪裡！再當 60 年的狐狸農場主人，每一代只挑最溫順的狐狸，看看耳朵和尾巴會變成什麼樣子。",
+      "You cannot see a mouse under the snow, so how does a red fox catch it in one leap? Listen for the squeaks, turn to the north-east and let the Earth’s magnetic field help judge the distance, then jump high and dive head-first into the snow! Then run a fox farm for 60 years, choose only the tamest foxes in every generation, and see what happens to their ears and tails."
+    ],
+    "href": "../foxjump/",
+    "topic": "animal",
+    "icon": "🦊"
+  },
+  {
     "id": "B35",
     "title": [
       "樹冠刺客角鵰：雨林怪咖大調查",
