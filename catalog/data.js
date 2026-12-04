@@ -238,6 +238,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I22",
+    "title": [
+      "青銅商船大冒險",
+      "Bronze Merchant Ship Adventure"
+    ],
+    "question": [
+      "純銅太軟，加多少錫才能變成又硬又不會碎的青銅？錫好稀少，要開船到遠方去載，貨太重船會沉！當青銅匠拉風箱、倒進模子，用失蠟法鑄小銅牛，再重現 3300 年前烏魯布倫號那一趟。最後當金屬偵探，找出圖坦卡門那把從天上掉下來的刀。",
+      "Pure copper is too soft, so how much tin turns it into bronze that is hard but not brittle? Tin is rare, so you must sail far to fetch it, and an overloaded ship sinks! Work the bellows, pour the moulds, cast a lost-wax ox and relive the Uluburun voyage of 3,300 years ago. Then turn metal detective and find Tutankhamun’s dagger that fell from the sky."
+    ],
+    "href": "../bronzeage/",
+    "topic": "physics",
+    "icon": "⚒️"
+  },
+  {
     "id": "I21",
     "title": [
       "攀上台北 101",
@@ -2658,6 +2672,48 @@ window.CATALOG=[
     "href": "../aurorlab/",
     "topic": "space",
     "icon": "🌌"
+  },
+  {
+    "id": "L18",
+    "title": [
+      "尼安德塔家族的冬天",
+      "A Neanderthal Family’s Winter"
+    ],
+    "question": [
+      "冰河時期的冬天，尼安德塔人怎麼活下去？敲骨頭吃骨髓、採植物、趁退潮撿貝類、顧好營火，還要照顧受傷的夥伴：他不能打獵，卻讓整個家族更強！再當 DNA 幽靈偵探，找出住在我們身體裡的遠古親戚。",
+      "How did Neanderthals survive an Ice Age winter? Crack bones for marrow, gather plants, collect shellfish at low tide, keep the fire going, and look after an injured friend who cannot hunt but makes the whole family stronger! Then become a DNA ghost detective and find the ancient relatives living in our bodies."
+    ],
+    "href": "../neanderkin/",
+    "topic": "biology",
+    "icon": "🦴"
+  },
+  {
+    "id": "L17",
+    "title": [
+      "敲出手斧，辦第一場 BBQ",
+      "Knap a Handaxe, Host the First BBQ"
+    ],
+    "question": [
+      "一顆鵝卵石怎麼變成史前的萬用瑞士刀？石錘要敲在角度小於 90 度的邊、力氣要剛好，兩面輪流打出對稱的水滴形手斧！再顧好營火把食物烤熟，看看熟食怎麼讓嚼的時間變短，省下能量給大腦。",
+      "How does a pebble become a prehistoric Swiss Army knife? Strike an edge sharper than 90 degrees with just the right force, and work both faces into a symmetrical teardrop handaxe! Then keep a campfire going, cook dinner and see how cooked food cuts chewing time and saves energy for the brain."
+    ],
+    "href": "../knapfire/",
+    "topic": "biology",
+    "icon": "🪨"
+  },
+  {
+    "id": "L16",
+    "title": [
+      "站起來走過火山灰",
+      "Walk tall across the volcanic ash"
+    ],
+    "question": [
+      "三百多萬年前，我們的老祖宗為什麼要冒險「站起來」用兩隻腳走路？左腳、右腳抓好節奏，空出雙手搬果子、站高看見草裡的獅子、少曬一點太陽，最後走過 366 萬年前雷托利的火山灰，留下會變成化石的腳印！",
+      "More than three million years ago, why did our ancestors take the gamble of standing up to walk on two legs? Find the rhythm, left foot, right foot: free your hands to carry fruit, stand tall to spot the lion in the grass and keep out of the sun, then cross the volcanic ash of Laetoli 3.66 million years ago and leave footprints that will turn into fossils!"
+    ],
+    "href": "../laetoli/",
+    "topic": "biology",
+    "icon": "👣"
   },
   {
     "id": "L11",

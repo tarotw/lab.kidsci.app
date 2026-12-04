@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  laetoli: async (p) => { await p.evaluate(() => window.__laetoli.play(4)); await p.waitForTimeout(13000); },
+  knapfire: async (p) => { await p.evaluate(() => window.__knapfire.play(3)); await p.waitForTimeout(12000); },
+  neanderkin: async (p) => { await p.evaluate(() => window.__neanderkin.play(4)); await p.waitForTimeout(12000); },
+  bronzeage: async (p) => { await p.evaluate(() => window.__bronzeage.play(1)); await p.waitForTimeout(2500); },
   robocar: async (p) => { await p.evaluate(() => window.__robocar.play(2)); await p.waitForFunction(() => window.__robocar.dg.s.S > 150, null, { timeout: 40000 }); await p.evaluate(() => { const r = window.__robocar; r.dg.lockView = true; r.setView('radar'); }); await p.waitForTimeout(400); },
   aiplay: async (p) => { await p.evaluate(() => localStorage.setItem('kidsci-aiplay-levels', '[0,1,2]')); await p.reload(); await p.waitForFunction(() => window.__aiplay); await p.evaluate(() => window.__aiplay.startGame()); await p.waitForTimeout(4200); },
   climb101: async (p) => { await p.evaluate(() => window.__climb101.play(4)); await p.waitForTimeout(16000); },
