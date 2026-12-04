@@ -5,6 +5,10 @@
 import html, json, os, re
 
 FEATURED = [
+    ("aiplay", "SP.28・27"),
+    ("wordmagic", "SP.29・30"),
+    ("robocar", "C.6"),
+    ("climb101", "C.10・11"),
     ("blackhole", "SP.25"),
     ("cmbecho", "EP.77"),
     ("laserstar", "EP.84・83"),

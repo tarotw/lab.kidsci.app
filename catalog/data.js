@@ -238,6 +238,20 @@ window.CATALOG=[
     "icon": "☀️"
   },
   {
+    "id": "I21",
+    "title": [
+      "攀上台北 101",
+      "Climb Taipei 101"
+    ],
+    "question": [
+      "台北 101 的玻璃牆又光滑、又往外傾，攀岩家要怎麼抓得住？抹止滑粉、用指尖扣小點、在凹角左右撐、在平台休息，綁好安全繩一段一段爬上去！再到大腦的害怕警報站，學會讓警報變小，分清楚「風險」和「後果」。",
+      "The glass walls of Taipei 101 are slippery and lean outwards, so how does a climber hang on? Chalk up, pinch tiny edges, stem in the corners and rest on the ledges, climbing section by section on a safety rope! Then visit the brain’s fear alarm station, learn to quiet the alarm and tell “risk” from “consequence”."
+    ],
+    "href": "../climb101/",
+    "topic": "physics",
+    "icon": "🧗"
+  },
+  {
     "id": "I20",
     "title": [
       "原子能量屋和甜甜圈跑道",
@@ -2756,6 +2770,48 @@ window.CATALOG=[
     "href": "../camday/",
     "topic": "biology",
     "icon": "🌵"
+  },
+  {
+    "id": "L15",
+    "title": [
+      "當自駕車的大腦",
+      "Be the brain of a self-driving car"
+    ],
+    "question": [
+      "晚上、大霧、下大雨，沒有人開的車子要怎麼「看」路？戴上攝影機、雷達、光達三副眼鏡，煞車、換車道、停下來讓行人！再讓紅綠燈和車子講悄悄話，排出一路綠燈的「綠波」。",
+      "At night, in thick fog or in heavy rain, how does a car with no driver “see” the road? Put on three pairs of goggles (camera, radar and lidar), then brake, change lanes and stop for people! Then let traffic lights and cars whisper to each other and make a “green wave” of green lights all the way."
+    ],
+    "href": "../robocar/",
+    "topic": "digital",
+    "icon": "🚗"
+  },
+  {
+    "id": "L13",
+    "title": [
+      "打敗電腦大魔王：從深藍到 AlphaGo",
+      "Beat the computer boss: from Deep Blue to AlphaGo"
+    ],
+    "question": [
+      "電腦下棋為什麼這麼強？和越算越深的機器人下圈圈叉叉，看它的搜尋樹一枝一枝長出來；再用骨頭教一隻 AI 小狗自己走回家！",
+      "Why are computers so good at games? Play noughts and crosses against robots that look further and further ahead and watch their search trees grow branch by branch, then use bones to teach an AI puppy to find its own way home!"
+    ],
+    "href": "../aiplay/",
+    "topic": "digital",
+    "icon": "🤖"
+  },
+  {
+    "id": "L14",
+    "title": [
+      "AI 魔法棒：接龍機和雜訊畫家",
+      "The AI magic wand: the word-chain robot and the noise painter"
+    ],
+    "question": [
+      "會聊天的 AI 其實是超級接龍高手：一個詞一個詞，猜下一個最可能的詞。可是「聽起來最像」不一定是真的！幫接龍機翻書查證、別被抓到胡說八道；再念對咒語，把一整片雜訊變成你要的圖！",
+      "A chatbot is really a super word-chain player: word by word, it guesses the most likely next word. But “sounds most likely” is not always true! Help the robot check its books so it is not caught talking nonsense, then say the right spell to turn a screen full of noise into the picture you want!"
+    ],
+    "href": "../wordmagic/",
+    "topic": "digital",
+    "icon": "🪄"
   },
   {
     "id": "L05",
