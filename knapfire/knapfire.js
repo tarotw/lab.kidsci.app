@@ -871,7 +871,7 @@
     const log = s.eaten.slice(-4);
     if (log.length) {
       screen();
-      const lw = narrow ? 112 : 150, lx = cw - lw - 8, ly = 46, lh = 22 + log.length * 17;
+      const lw = narrow ? 112 : 150, lx = cw - lw - 8, ly = narrow ? 104 : 46, lh = 22 + log.length * 17;
       ctx.fillStyle = 'rgba(7,14,28,.78)'; rr(lx, ly, lw, lh, 12); ctx.fill();
       ctx.font = `700 ${narrow ? 10 : 11}px ${FONT}`; ctx.fillStyle = '#c6d3e0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(T('嚼了幾秒', 'Seconds chewing'), lx + 8, ly + 11);

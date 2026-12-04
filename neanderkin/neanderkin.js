@@ -225,7 +225,7 @@
   const lvNow = () => M.level(cg.lv);
   // 位置（畫布寬高的比例）
   const POS = {
-    fire: [0.16, 0.76], wood: [0.055, 0.9], nandy: [0.31, 0.75], nandyIn: [0.24, 0.6], kid: [0.25, 0.92],
+    fire: [0.16, 0.76], wood: [0.055, 0.9], nandy: [0.31, 0.75], nandyIn: [0.24, 0.6], kid: [0.075, 0.7],
     anvil: [0.49, 0.86], hunter: [0.415, 0.78], meter: [0.585, 0.6, 0.94], tree: [0.905, 0.62],
   };
   const P = (k) => [POS[k][0] * cw, POS[k][1] * ch];
