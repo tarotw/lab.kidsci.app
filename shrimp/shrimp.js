@@ -605,8 +605,8 @@
     // 線
     const line = (x, c, ico) => { if (x > 1) return; const yy = by + h - x * h; ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(bx - 4, yy); ctx.lineTo(bx + bw + 4, yy); ctx.stroke(); stext(ico, bx + bw + (narrow ? 13 : 16), yy, { size: narrow ? 12 : 14 }); };
     const showBub = lv.id === 'turban' || lv.id === 'armor' || lv.id === 'lab' || pg.lv > 2;
-    if (showBub) line(bubX, '#6fd3ff', '🫧');
-    line(need, '#ff8a3d', '🐚');
+    if (showBub && Math.abs(bubX - need) < 0.03) { line(need, '#ff8a3d', '🫧'); const yy = by + h - need * h; ctx.strokeStyle = '#6fd3ff'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(bx - 4, yy); ctx.lineTo(bx + bw + 4, yy); ctx.stroke(); ctx.setLineDash([]); }
+    else { if (showBub) line(bubX, '#6fd3ff', '🫧'); line(need, '#ff8a3d', '🐚'); }
     stext(`${Math.round(M.speed(xNow))}`, x0 + w / 2, y0 + 12, { size: narrow ? 15 : 17, weight: 800, color: xNow >= need ? '#7dffa6' : '#fff' });
     stext(T('公尺/秒', 'm/s'), x0 + w / 2, y0 + 25, { size: 10, color: '#c6d3e0', weight: 600 });
     stext(T('蓄力', 'Charge'), x0 + w / 2, by + h + 14, { size: narrow ? 11 : 12, color: '#c6d3e0' });

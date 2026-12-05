@@ -212,8 +212,8 @@
     if (night < 0.5) { // 陽光
       for (const r of RAYS) { const x = r.x + Math.sin(time * r.s) * 30; ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(x - r.w / 2, -400); ctx.lineTo(x + r.w / 2, -400); ctx.lineTo(x + r.w * 1.6, M.FLOOR); ctx.lineTo(x - r.w * 0.4, M.FLOOR); ctx.fill(); }
     } else { // 月亮
-      ctx.fillStyle = 'rgba(255,250,220,.9)'; ctx.beginPath(); ctx.arc(-230, -165, 16, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(255,250,220,.08)'; ctx.beginPath(); ctx.arc(-230, -165, 40, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,250,220,.9)'; ctx.beginPath(); ctx.arc(230, -150, 16, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,250,220,.08)'; ctx.beginPath(); ctx.arc(230, -150, 40, 0, 7); ctx.fill();
     }
     // 遠方的珊瑚
     for (const [x, h, col] of CORALS) { ctx.fillStyle = night > 0.5 ? '#16243c' : col; ctx.globalAlpha = night > 0.5 ? 1 : 0.55; for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.ellipse(x + k * 12, M.FLOOR - h * (k ? 0.6 : 1) / 2, 7, h * (k ? 0.6 : 1) / 2, k * 0.3, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
@@ -372,7 +372,7 @@
       else if (e === 'cloak') { ding(); for (let i = 0; i < 16; i++) puff(s.x + rnd(-30, 30), s.y + rnd(-20, 20), rnd(-20, 20), rnd(-40, -10), 'glow', rnd(4, 8), rnd(0.6, 1.2)); floatText(T('🛡️ 隱形斗篷完成！', '🛡️ Cloak complete!'), s.x, s.y - 50, true); }
       else if (e === 'warn') { whoosh(); }
       else if (e === 'strike') { tone('sawtooth', 120, 60, 0.4, 0.08); }
-      else if (e === 'dodge') { zap(true); sparks(P.x + P.side * -60, P.y, 12); cg.slow = 0.6; floatText(T('大魚被螫到：哎喲！', 'The big fish: OUCH!'), P.x, P.y - 50); floatText(T(`躲過了 ${s.dodges} 次`, `Dodged ${s.dodges}`), s.x, s.y - 40); }
+      else if (e === 'dodge') { zap(true); sparks(P.x + P.side * -60, P.y, 12); cg.slow = 0.6; floatText(T('大魚被螫到：哎喲！', 'The big fish: OUCH!'), P.x, P.y - 50); floatText(T(`躲過了 ${s.dodges} 次`, `Dodged ${s.dodges}`), s.x, s.y + 70); }
       else if (e === 'chase') { pop(700, 0.14); setTimeout(() => pop(500, 0.1), 80); floatText(T('走開！', 'Shoo!'), s.x, s.y - 40); vib(25); }
       else if (e === 'nibble') { if (Math.random() < 0.5) { burst('bandpass', 1800, 1200, 0.05, 0.05, 0, 3); const f = s.flies.find((q) => q.phase === 'eat'); if (f) puff(f.x, f.y, rnd(-20, 20), rnd(-20, 0), 'bit', 2.5, 0.8, '255,190,220'); } }
       else if (e === 'eat') { bubble(); pop(900, 0.08); floatText('+', s.x, s.y - 30); }
@@ -452,10 +452,10 @@
     if (lv.id === 'guard') rows.push(['🦋', T('趕走', 'Chased'), s.chased / lv.need, '#ffd94d', `${s.chased}/${lv.need}`]);
     if (lv.id === 'mom') rows.push(['🦐', T('長大', 'Grow'), s.size / 100, '#9fe3b4', `${Math.round(s.size)}`]);
     if (lv.night) { rows.push(['🫧', T('氧氣', 'Oxygen'), s.o2 / 100, s.o2 < 30 ? '#ff6b5a' : '#94dfe1', `${Math.round(s.o2)}`]); rows.push(['🌅', T('天亮', 'Dawn'), s.t / lv.night, '#ffc46b', `${Math.max(0, Math.ceil(lv.night - s.t))}s`]); }
-    const rh = narrow ? 19 : 22, w = narrow ? 126 : 196, x0 = 8, y0 = 8, h = rows.length * rh + 8;
+    const rh = narrow ? 19 : 22, w = narrow ? 126 : lang ? 214 : 196, x0 = 8, y0 = 8, h = rows.length * rh + 8;
     ctx.fillStyle = 'rgba(4,14,30,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 10); ctx.fill();
     ctx.textBaseline = 'middle';
-    const bx = x0 + (narrow ? 24 : 70), bw = w - (bx - x0) - (narrow ? 36 : 42);
+    const bx = x0 + (narrow ? 24 : lang ? 88 : 70), bw = w - (bx - x0) - (narrow ? 36 : 42);
     rows.forEach(([ico, name, frac, col, val], k) => {
       const y = y0 + 4 + k * rh + rh / 2;
       ctx.font = `${narrow ? 12 : 14}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText(ico, x0 + 5, y);

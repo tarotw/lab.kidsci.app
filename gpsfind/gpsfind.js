@@ -207,8 +207,10 @@
     const box = $('#float'); if (!box) return;
     const el = document.createElement('span');
     el.textContent = text; if (big) el.className = 'big';
-    el.style.left = `${clamp(sx(x), 90, cw - 90)}px`; el.style.top = `${clamp(sy(y), 70, ch - 50)}px`;
-    box.append(el); setTimeout(() => el.remove(), 1600);
+    el.style.top = `${clamp(sy(y), 70, ch - 50)}px`;
+    box.append(el);
+    const w = el.offsetWidth || 160; el.style.left = `${clamp(sx(x), w / 2 + 8, Math.max(w / 2 + 8, cw - w / 2 - 8))}px`;
+    setTimeout(() => el.remove(), 1600);
   }
   function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
@@ -682,7 +684,7 @@
     emoji('☀️', 300, -300, 34); label(T('陽光', 'Sunlight'), 300, -270, { size: 11, color: '#ffe08a' });
     // 同步軌道
     ctx.setLineDash([6, 8]); ctx.strokeStyle = '#7fd6ff55'; ctx.lineWidth = 1.5 / cam.s; ctx.beginPath(); ctx.arc(0, 0, G_R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    label(T('同步軌道 35,786 公里高', 'Geostationary orbit, 35,786 km up'), 0, -G_R - 16, { size: narrow ? 11 : 12, color: '#9fd8ff' });
+    label(T('同步軌道 35,786 公里高', 'Geostationary orbit, 35,786 km up'), -205, 228, { size: narrow ? 11 : 12, color: '#9fd8ff' });
     // 衛星看得到的範圍（地球表面的一段弧）
     M.GEO.forEach((q, i) => {
       const a = ang(q.lon), sel = cm.seg && cm.seg.sat === q.id, w = M.VIEW_DEG * Math.PI / 180;

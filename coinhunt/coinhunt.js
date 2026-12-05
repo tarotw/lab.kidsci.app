@@ -750,7 +750,7 @@
       ctx.beginPath(); ctx.moveTo(mxi, y + yi); ctx.lineTo(fx, y + yAtFlat); ctx.stroke();
       if (hit) { ctx.beginPath(); ctx.moveTo(fx, y + yAtFlat); ctx.lineTo(fx + yAtFlat * 0.3, y - r - 20); ctx.stroke(); }
     }
-    if (isFinite(f) && f < 2000) { const px = mx - f; ctx.fillStyle = st === 'ok' ? '#7be495' : '#ffe27a'; ctx.beginPath(); ctx.arc(px, y, 6, 0, 7); ctx.fill(); if (px > front - 40) label(T('焦點', 'focus'), px, y + r + 40, { size: 12, color: st === 'ok' ? '#bff5cf' : '#ffe27a' }); }
+    if (isFinite(f) && f < 2000) { const px = mx - f; ctx.fillStyle = st === 'ok' ? '#7be495' : '#ffe27a'; ctx.beginPath(); ctx.arc(px, y, 6, 0, 7); ctx.fill(); if (px > front - 40) label(T('焦點', 'focus'), px, y + r + 8 + 10 / cam.s, { size: 12, color: st === 'ok' ? '#bff5cf' : '#ffe27a' }); }
     // 平面副鏡（45 度）
     ctx.strokeStyle = '#d6efff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(fx - 18, y + 18); ctx.lineTo(fx + 18, y - 18); ctx.stroke();
     // 主鏡：磨過的凹面（深度畫得很誇張）
@@ -760,7 +760,7 @@
     // 磨鏡的手（提示可以來回拖）
     if (sc.stage === 'mirror' && st !== 'ok') { const t = Math.sin(time * 4); ctx.globalAlpha = 0.85; emoji('✋', mx + 60, y + t * 40, 40); ctx.globalAlpha = 1; label(T('↕ 來回磨', '↕ Rub to grind'), mx + 60, y + r + 50, { size: narrow ? 12 : 14, color: '#ffe27a' }); }
     label(T('🪞 金屬凹面鏡', '🪞 Metal mirror'), mx - 20, y - r - 44, { size: narrow ? 12 : 14 });
-    label(T(`焦距 ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} 公分（目標 15）`, `Focal length ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} cm (aim: 15)`), -60, y + r + 74, { size: narrow ? 13 : 15, color: st === 'ok' ? '#bff5cf' : st === 'over' ? '#ffb4a8' : '#fff3d6' });
+    label(T(`焦距 ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} 公分（目標 15）`, `Focal length ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} cm (aim: 15)`), -60, y + r + 8 + 32 / cam.s, { size: narrow ? 13 : 15, color: st === 'ok' ? '#bff5cf' : st === 'over' ? '#ffb4a8' : '#fff3d6' });
     emoji('⭐', -VW / 2 + 34, y - r - 30 + Math.sin(time) * 4, 30);
   }
   function drawScope() {
@@ -780,18 +780,19 @@
   }
 
   // ---------- 版面 ----------
+  const whyFake = (c) => `${T('那是', 'It was a')} <b>${lang ? L(castName(c)).toLowerCase() : L(castName(c))}</b>${T('：', ': ')}${L(TYPE_TEXT[c.type].why)}`;
   function mintTalk() {
     const lv = lvNow(), s = cg.s;
     if (cg.stage === 'ready') return L(READY[lv.id]);
     if (cg.stage === 'win') return cg.demo ? T('看到了嗎？<b>一項不對就沒收，該做的檢查都過了才放行。</b>換你！', 'See? <b>If any check fails, seize it; pass it only when every check you need is fine.</b> Your turn!') : L(CLEAR[lv.id]);
     if (cg.stage === 'fail') {
       const m = cg.lastMsg, base = m ? L(FAIL[m.reason]) : '';
-      const why = m ? (m.reason === 'wrong' ? L(REAL_FIX) : `${T('那是', 'It was a')} <b>${L(castName(m.coin))}</b>：${L(TYPE_TEXT[m.coin.type].why)}`) : '';
+      const why = m ? (m.reason === 'wrong' ? L(REAL_FIX) : whyFake(m.coin)) : '';
       return `${base} ${why}${cg.fresh === 'clippers' ? T(' 你拿到一張<b>收集卡</b>：剪幣狂潮！', ' You got a <b>card</b>: the clipping craze!') : ''}`;
     }
     if (cg.demo) return T('看隊長示範：<b>先做最快、最有用的檢查，有一項不對就沒收。</b>', 'Watch the Captain: <b>do the quickest, most useful checks first, and seize the coin if any check fails.</b>');
     const m = cg.lastMsg;
-    if (m && m.fresh) return `${L(FAIL[m.reason])} ${m.reason === 'wrong' ? L(REAL_FIX) : `${T('那是', 'It was a')} <b>${L(castName(m.coin))}</b>：${L(TYPE_TEXT[m.coin.type].why)}`}`;
+    if (m && m.fresh) return `${L(FAIL[m.reason])} ${m.reason === 'wrong' ? L(REAL_FIX) : whyFake(m.coin)}`;
     if (s.gap > 0) return T('下一枚來了……', 'Here comes the next coin…');
     const c = M.coinNow(s);
     if (s.busy) return s.busy.tool === 'tank' ? T('撲通！看水位停在哪裡……', 'Splash! Watch where the water stops…') : s.busy.tool === 'scale' ? T('看指針……', 'Watch the needle…') : s.busy.tool === 'edge' ? T('放大看邊緣……', 'Zooming in on the edge…') : T('仔細聽……', 'Listen carefully…');
