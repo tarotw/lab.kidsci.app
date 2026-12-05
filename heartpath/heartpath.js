@@ -275,7 +275,7 @@
     if (res === 'top') {
       cg.stage = 'top'; cg.stars = M.stars(s, cg.lv);
       confetti(tx, ty - 20); ding(); setTimeout(() => ding(), 240); setTimeout(() => pop(1560, 0.1), 480); vibe([40, 40, 80]);
-      floatText(lvNow().heart ? T('✓ 右心房！', '✓ Right atrium!') : T('過關！', 'Made it!'), true);
+      if (!lvNow().heart) floatText(T('過關！', 'Made it!'), true);
       if (!cg.demo) {
         cg.newBest = cg.stars > (best[cg.lv] || 0);
         if (cg.newBest) { best[cg.lv] = cg.stars; save('kidsci-heartpath-stars', best); }
