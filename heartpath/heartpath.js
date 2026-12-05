@@ -807,10 +807,10 @@
     screen();
     text(T('🟣 氧氣少的血（其實是暗紅色）  🔴 氧氣多的血', '🟣 Low-oxygen blood (really dark red)  🔴 Oxygen-rich blood'), cw / 2, ch - 12, { size: narrow ? 10 : 11.5, color: '#d8cfe6' });
     text(T('面對面看：他的右邊在你的左邊', 'Facing you: their right is on your left'), cw / 2, ch - 29, { size: narrow ? 10 : 11.5, color: '#bfb3d6' });
-    const title = hr.round === 1 ? T('第 1 圈：帶小紅血球繞全身', 'Lap 1: take the red blood cell round the body') : hr.round === 2 ? T(`第 2 圈：${M.FAST} 秒內繞完`, `Lap 2: finish within ${M.FAST} s`) : hr.done ? T('🏅 心臟導航員', '🏅 Heart navigator') : T('第 3 關：答答看', 'Part 3: quiz');
+    const cnt = hr.round < 3 ? ` · ${hr.hops}/6` : '';
+    const title = hr.round === 1 ? T('第 1 圈：帶小紅血球繞全身', cw < 600 ? 'Lap 1: round the body' : 'Lap 1: take the red blood cell round the body') + cnt : hr.round === 2 ? T(`第 2 圈：${M.FAST} 秒內繞完`, `Lap 2: within ${M.FAST} s`) + cnt : hr.done ? T('🏅 心臟導航員', '🏅 Heart navigator') : T('第 3 關：答答看', 'Part 3: quiz');
     text(title, cw / 2, 16, { size: narrow ? 13 : 15 });
     if (hr.round === 2) text(hr.t0 === null ? T('⏱ 點第一站開始計時', '⏱ The clock starts at your first tap') : `⏱ ${Math.min(hr.clock, 99).toFixed(1)} / ${M.FAST} ${T('秒', 's')}`, cw / 2, 38, { size: narrow ? 14 : 16, color: hr.clock > M.FAST - 4 ? '#ff9b8a' : '#ffd34d' });
-    if (hr.round < 3) text(`${hr.hops} / 6`, 14, 16, { size: 13, align: 'left', color: '#fff3d6' });
     if (hr.fastFail) { screen(); ctx.fillStyle = 'rgba(16,10,24,.55)'; ctx.fillRect(0, 0, cw, ch); text('🥱', cw / 2, ch * 0.42, { size: 54, outline: 'rgba(0,0,0,0)' }); text(T('太慢了！身體在等氧氣，好想睡……', 'Too slow! The body is waiting for oxygen and getting sleepy…'), cw / 2, ch * 0.58, { size: narrow ? 13 : 16, color: '#fff3d6' }); }
     drawParts();
   }
