@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lab.kidsci.app/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://lab.kidsci.app/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
   <url><loc>https://lab.kidsci.app/aiplay/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/airfish/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/angler/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -12,6 +12,7 @@
   <url><loc>https://lab.kidsci.app/atomlab/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/aurorlab/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/backrun/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/baobab/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/barnacle/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/batecho/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/beakcore/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -24,10 +25,11 @@
   <url><loc>https://lab.kidsci.app/bronzeage/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/brood/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/buoy/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/caecilian/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/camday/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/camtrap/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/canopyhunt/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lab.kidsci.app/catalog/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://lab.kidsci.app/catalog/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
   <url><loc>https://lab.kidsci.app/cavibub/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/cellfactory/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/chamcol/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -71,6 +73,7 @@
   <url><loc>https://lab.kidsci.app/foxfur/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/foxjump/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/froglife/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/gararmor/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/gasrise/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/glide/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/glowsquid/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -104,6 +107,7 @@
   <url><loc>https://lab.kidsci.app/locust/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/machinist/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/magshield/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/mammalboom/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/marsmsg/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/marsrover/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/masslab/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -150,9 +154,11 @@
   <url><loc>https://lab.kidsci.app/reefguard/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/reefpair/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/regrow/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/reptilesun/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/rexhunt/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/riblets/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/ringrace/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lab.kidsci.app/roadrunner/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/robocar/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/rockbal/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://lab.kidsci.app/roompair/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>

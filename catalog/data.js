@@ -504,6 +504,76 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B41",
+    "title": [
+      "蚓螈媽媽的地底育嬰房",
+      "The caecilian mum's underground nursery"
+    ],
+    "question": [
+      "蚓螈長得像大蚯蚓，其實是沒有腳的兩棲類。牠的寶寶用特別的牙齒刮媽媽皮膚最外面那層營養皮來吃，還會「喀喀」叫討奶！幫媽媽照顧一窩寶寶：輪流吃、別讓寶寶餓昏、趕走溜進來的蛇，再當地底偵探，分出蚓螈、蚯蚓和蛇。",
+      "A caecilian looks like a giant earthworm, but it is really an amphibian with no legs. Its babies use special teeth to scrape off and eat the nutritious outer layer of their mother's skin, and they even click to beg for milk! Help a mum care for her brood: take turns, keep every baby fed and keep out sneaky snakes. Then become an underground detective and tell caecilians, earthworms and snakes apart."
+    ],
+    "href": "../caecilian/",
+    "topic": "animal",
+    "icon": "🍼"
+  },
+  {
+    "id": "B44",
+    "title": [
+      "哺乳動物大爆發",
+      "The Great Mammal Boom"
+    ],
+    "question": [
+      "哺乳動物的祖先小小的，在恐龍腳下求生存：晚上才出來、找蟲吃、躲進洞。6,600 萬年前小行星撞擊、恐龍消失以後，牠們的後代怎麼變成飛上天的蝙蝠、回到海裡的鯨？為什麼有的哺乳動物會下蛋、有的有育兒袋？",
+      "The first mammals were tiny and lived under the dinosaurs’ feet: out only at night, hunting bugs, hiding in burrows. After the asteroid struck 66 million years ago and the dinosaurs vanished, how did their descendants become bats in the sky and whales in the sea? And why do some mammals lay eggs while others have pouches?"
+    ],
+    "href": "../mammalboom/",
+    "topic": "animal",
+    "icon": "🐿️"
+  },
+  {
+    "id": "B43",
+    "title": [
+      "曬太陽的蜥蜴",
+      "The sunbathing lizard"
+    ],
+    "question": [
+      "爬行動物不是「冷血」，是「外溫動物」：體溫靠太陽和陰影調整。當一隻沙漠蜥蜴過一天，在太陽、石頭、樹叢和洞之間走來走去，讓體溫剛剛好，才抓得到蟲、躲得過老鷹！再到家族大點名，把蛇、蜥蜴、龜、鱷魚、楔齒蜥和鳥放到家族樹上。",
+      "Reptiles are not really “cold-blooded”: they are ectotherms, warming up in the sun and cooling down in the shade. Spend a day as a desert lizard, moving between sun, rocks, bushes and burrows to keep your body just warm enough to catch bugs and escape the hawk! Then hold a family roll call and put snakes, lizards, turtles, crocodiles, the tuatara and birds on the family tree."
+    ],
+    "href": "../reptilesun/",
+    "topic": "animal",
+    "icon": "🦎"
+  },
+  {
+    "id": "B42",
+    "title": [
+      "鱷雀鱔河底埋伏",
+      "Alligator gar river ambush"
+    ],
+    "question": [
+      "鱷雀鱔怎麼抓魚、在缺氧的死水裡怎麼呼吸、披著什麼樣的盔甲？當一條鱷雀鱔，像枯木一樣不動埋伏、抓時機側甩頭咬，氧氣快用完就游上水面用魚鰾吸空氣，用硬鱗擋住短吻鱷，再趁洪水到淹水的草地產卵！最後坐上 DNA 時光機，看看為什麼分家一億年的雀鱔還能生寶寶。",
+      "How does an alligator gar catch fish, breathe in still water with little oxygen, and what armour does it wear? Be an alligator gar: lie still like a log, snap sideways at just the right moment, swim up to gulp air with your swim bladder when oxygen runs low, let your scales stop an alligator, and spawn on flooded grass! Then ride the DNA time machine to see why gar that split 100 million years ago can still have babies."
+    ],
+    "href": "../gararmor/",
+    "topic": "animal",
+    "icon": "🐟"
+  },
+  {
+    "id": "B40",
+    "title": [
+      "荒漠極速走鵑",
+      "Desert speedster: the roadrunner"
+    ],
+    "question": [
+      "有翅膀卻不愛飛、不喝水、還敢吃響尾蛇的走鵑，怎麼在滾燙的沙漠活下來？當一隻走鵑：按住跑、抓時機跳，早上曬背上的黑皮膚充電，靠食物得到水、用眼睛前面的鹽腺排鹽，跳開響尾蛇的攻擊再啄牠的頭！",
+      "How does the roadrunner, a bird with wings that would rather run, never needs a drink and even eats rattlesnakes, survive the scorching desert? Be one: hold to run and time your jumps, warm the black skin on your back in the morning sun, get water from food, push out salt through the gland in front of your eye, and dodge a rattlesnake’s strike before pecking its head!"
+    ],
+    "href": "../roadrunner/",
+    "topic": "animal",
+    "icon": "🐦"
+  },
+  {
     "id": "B37",
     "title": [
       "裸鼴鼠地底王國",
@@ -2728,6 +2798,20 @@ window.CATALOG=[
     "href": "../aurorlab/",
     "topic": "space",
     "icon": "🌌"
+  },
+  {
+    "id": "L19",
+    "title": [
+      "撐過旱季的猴麵包樹",
+      "The baobab that outlasts the drought"
+    ],
+    "question": [
+      "猴麵包樹（非洲麵包樹）可以活兩千多年，牠怎麼撐過好幾個月不下雨的旱季？雨季把水吸進海綿一樣的樹幹，看土壤夠濕才長葉子，旱季讓葉子掉光省水，補好大象啃掉的樹皮，晚上開花等果蝠來！再開一間猴麵包樹便利商店。",
+      "The African baobab can live for more than two thousand years, so how does it get through months without rain? Soak water into a spongy trunk, grow leaves only when the soil is wet enough, drop them in the dry season, mend the bark elephants strip off and bloom at night for the fruit bats! Then run a baobab convenience store."
+    ],
+    "href": "../baobab/",
+    "topic": "biology",
+    "icon": "🌳"
   },
   {
     "id": "L18",
