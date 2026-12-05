@@ -2,227 +2,109 @@ window.CONFIG={
   "id": "C05",
   "path": "sharkel",
   "status": "complete",
+  "topic": "animal",
+  "icon": "🦈",
   "title": [
-    "鯊魚鼻子的電場線索",
-    "Shark snout: electrical clues"
+    "鯊魚超能力大冒險",
+    "Shark superpower adventure"
   ],
   "question": [
-    "轉動電源，鼻子的正負訊號會改變嗎？",
-    "Do snout voltage signs change when the source turns?"
+    "鯊魚沒有魚鰾，停下來就會沉！按住一直游、用盾鱗皮膚衝過強強的洋流、悄悄滑過去不讓魚的側線發現，最後在黑漆漆的水裡，靠鼻子上的羅倫氏壺腹感覺躲在沙裡的魚發出的微弱電。再到鯊魚身體工作坊，比一比油肝、尾巴和皮膚。",
+    "Sharks have no swim bladder, so they sink when they stop! Keep swimming, race through a strong current on denticle skin, glide in quietly so the fishes’ lateral lines don’t notice, and finally, in pitch-dark water, use the ampullae of Lorenzini on your snout to feel the faint electricity of a fish hidden in the sand. Then visit the shark body lab to compare livers, tails and skins."
   ],
-  "hint": [
-    "先轉電源方向，看鼻部四點讀數；再加噪音，或把電流降到0。最後揭曉來源核對。",
-    "Turn the source and inspect four snout readings. Add noise or reduce current to zero; reveal the source to check."
+  "extras": [
+    "sharkel-model.js",
+    "sharkel.css",
+    "sharkel.js"
   ],
-  "controls": [
-    {
-      "key": "angle",
-      "label": [
-        "電源方向",
-        "Source angle"
-      ],
-      "min": 0,
-      "max": 360,
-      "step": 15,
-      "value": 0,
-      "unit": "°",
-      "options": null
-    },
-    {
-      "key": "current",
-      "label": [
-        "示例電流",
-        "Example current"
-      ],
-      "min": 0,
-      "max": 10,
-      "step": 1,
-      "value": 4,
-      "unit": "µA",
-      "options": null
-    },
-    {
-      "key": "sx",
-      "label": [
-        "電源左右位置",
-        "Source horizontal position"
-      ],
-      "min": 3.5,
-      "max": 8.5,
-      "step": 0.5,
-      "value": 6,
-      "unit": "cm",
-      "options": null
-    },
-    {
-      "key": "sy",
-      "label": [
-        "電源上下位置",
-        "Source vertical position"
-      ],
-      "min": 1,
-      "max": 5,
-      "step": 0.5,
-      "value": 3,
-      "unit": "cm",
-      "options": null
-    },
-    {
-      "key": "noise",
-      "label": [
-        "讀數噪音範圍",
-        "Reading noise bound"
-      ],
-      "min": 0,
-      "max": 0.1,
-      "step": 0.02,
-      "value": 0,
-      "unit": "µV",
-      "options": null
-    },
-    {
-      "key": "reveal",
-      "label": [
-        "視覺線索",
-        "Visual clue"
-      ],
-      "min": 0,
-      "max": 1,
-      "step": 1,
-      "value": 0,
-      "unit": "",
-      "options": [
-        [
-          "藏在沙下",
-          "Hidden in sand"
-        ],
-        [
-          "揭曉來源",
-          "Reveal source"
-        ]
-      ]
-    }
+  "date": "2026-12-05",
+  "description": [
+    "當一條可愛的小鯊魚去獵食：按住畫面，鯊魚就往你的手指游；放開就滑行，可是鯊魚沒有魚鰾，速度不夠胸鰭就沒有升力，會慢慢沉到海膽上。第 2 關在強強的洋流裡和「皮膚磨平的鯊魚」影子比賽，盾鱗讓你游得比較快；第 3 關魚的側線感覺得到尾巴擺動的水波，要先游高、再放開手悄悄滑下去咬；第 4 關重現 1971 年卡爾敏的實驗：比目魚躲在沙裡的洋菜盒，味道被管子帶走，黑漆漆的水裡只能靠羅倫氏壺腹感覺牠的微弱電。四關由簡到難，失敗了隊長說原因。再到鯊魚身體工作坊：比較油肝、沒有油的肝和魚鰾停下來沉多快，讓新月形和扇形尾巴比直線和轉彎，放大看四種皮膚誰最快，答三題鯊魚問答，收集六張鯊魚紀錄卡。",
+    "Be a cute little shark on the hunt: hold the screen and the shark swims towards your finger; let go and it glides, but sharks have no swim bladder, so without enough speed the fins make no lift and it sinks onto the sea urchins. In level 2 you race a sanded-smooth ghost shark through a strong current and your denticles make you faster. In level 3 the fishes’ lateral lines feel the ripples of a beating tail, so swim high, let go and glide down quietly to bite. Level 4 recreates Kalmijn’s 1971 experiment: a flatfish hides in an agar box under the sand, a pipe carries its smell away, and in the dark only the ampullae of Lorenzini can feel its faint electricity. Four levels get harder, and the Captain explains every failure. Then, in the shark body lab, compare how fast an oily liver, a lean liver and a swim bladder sink, race crescent and fan tails on straight and twisty courses, zoom in on four skins to find the fastest, answer three shark questions and collect six shark record cards."
   ],
-  "action": [
-    "感測",
-    "Sense"
-  ],
-  "mission": [
-    "當電流是0，只剩噪音，還能靠電訊號固定指向來源嗎？",
-    "With zero current and only noise, can electrical readings reliably point to the source?"
-  ],
-  "options": [
+  "keywords": "鯊魚,大白鯊,貓鯊,羅倫氏壺腹,羅蘭氏囊,電感覺,電感受,生物電,盾鱗,鯊魚皮,細槽,減阻,油肝,肝臟,魚鰾,浮力,升力,胸鰭,側線,新月形尾鰭,扇形尾鰭,牙齒,卡爾敏,比目魚,保育,鯊魚咬人,shark,great white shark,catshark,ampullae of Lorenzini,electroreception,electric sense,denticles,shark skin,riblets,drag reduction,liver oil,buoyancy,lift,pectoral fins,swim bladder,lateral line,lunate tail,Kalmijn,flatfish,shark conservation,shark bites",
+  "sources": [
     [
-      "不能，沒有來源電場線索",
-      "No: there is no source field clue"
-    ],
-    [
-      "能，鼻子永遠知道位置",
-      "Yes: the snout always knows"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "鯊魚的羅倫氏壺腹能接收微弱電刺激；本頁以四個示例取樣點看電差與局部梯度。電場方向不等於獵物方位；找到來源需要更多位置與線索，不模擬真實神經解碼。",
-    "Ampullae of Lorenzini detect weak electrical stimuli. Four illustrative points show voltages and a local gradient. Field direction is not the same as prey bearing; localization needs more positions and cues. Real neural decoding is not simulated."
-  ],
-  "comparisons": [
-    {
-      "label": [
-        "方向0／180度",
-        "Angle 0 / 180 degrees"
-      ],
-      "key": "angle",
-      "a": 0,
-      "b": 180,
-      "base": {
-        "noise": 0
-      }
-    },
-    {
-      "label": [
-        "同方向，來源近／遠",
-        "Same direction: near / far source"
-      ],
-      "key": "sx",
-      "a": 4,
-      "b": 8,
-      "base": {
-        "sy": 3,
-        "angle": 0,
-        "noise": 0
-      }
-    },
-    {
-      "label": [
-        "噪音0／0.1微伏特",
-        "Noise 0 / 0.1 microvolt"
-      ],
-      "key": "noise",
-      "a": 0,
-      "b": 0.1,
-      "base": {}
-    }
-  ],
-  "limit": [
-    "10×6 cm平面是無限均勻三維導電介質的切面，電位用I/(4πσ)(1/r+−1/r−)，不是薄片二維log勢。σ固定4 S/m、人工電流0–10 µA、兩極相距0.8 cm；半徑ε=0.25 cm平滑近源，數值是教學值、未校準真獵物或鯊魚。鼻部四點B=(1.6,3)、F=(2.4,3)、L=(2,3.4)、R=(2,2.6) cm，各電差相對示例身體點(1.2,3)；不是實際壺腹陣列。各差值加固定種子42、均勻[-noise,+noise] µV獨立讀數噪音，參數相同可重現；不是生物噪音頻譜。1 µV是百萬分之一伏特、1 µA是百萬分之一安培。局部電場近似Ex=−(F−B)/0.8 cm、Ey=−(L−R)/0.8 cm，單位µV/cm；有限差分不是單點真梯度。每軸噪音差界為2noise/0.8，向量界為√2倍；讀數向量長度不超過此界時隱藏方向箭頭。這個確定性界不是統計信心或鯊魚靈敏度。電流0時即使有讀數噪音，也不顯示來源方向或場線；不靠預先知道的來源位置畫寶藏指針。非零箭頭只指取樣局部電場方向，不是獵物指向、辨識率或神經輸出。揭曉只改來源與場線可見性，不改任何讀數。電差柱以±0.5 µV截斷，文字保留完整值；場線方向是正源到負匯的示意，長度不代表強弱，形狀放大。未建模沙水導電界面、氣味、心跳聲納、量子感測或覓食路徑；不能把研究物種結果泛化到所有鯊魚。 超過向量噪音界只排除「取樣向量全由噪音造成」，不能保證精確方向；未超界也不代表真電場不存在。顯示門檻另加10⁻¹²µV/cm浮點容差，非生物敏感度。畫面座標每cm為橫38／縱30SVG單位，箭頭先按該比例換算，再用固定43單位長度，箭頭長度不表示場強；它是取樣向量圖示，不是箭頭所在圖格的精確場值。四點即時讀數沒有傳播時計。原研究物種與行為不能直接推成大白鯊的靈敏度或追蹤路徑。 數字顯示三位小數，但方向門檻用完整值；數字取整後相同仍可能顯示箭頭，此時讀數說明標明四捨五入。",
-    "The 10×6 cm plane is a slice of an infinite homogeneous 3D conducting medium, with potential I/(4πσ)(1/r+−1/r−), not a 2D-sheet log potential. Fixed σ=4 S/m, artificial current 0–10 µA, pole spacing 0.8 cm; ε=0.25 cm smooths near-source singularities. Teaching values are not calibrated prey or shark measurements. Four snout points B=(1.6,3), F=(2.4,3), L=(2,3.4), R=(2,2.6) cm are referenced to an illustrative body point (1.2,3), not actual ampullary arrays. Each voltage difference receives independent seed-42 uniform [-noise,+noise] µV reading noise. Identical settings reproduce readings; this is not a biological noise spectrum. One µV is one millionth of a volt; one µA is one millionth of an ampere. Local field approximation Ex=−(F−B)/0.8 cm, Ey=−(L−R)/0.8 cm in µV/cm uses finite differences, not an exact point gradient. Noise differences have per-axis bound 2noise/0.8 and vector bound √2 times this. Direction arrows are hidden when the measured vector magnitude does not exceed that bound. This deterministic bound is not statistical confidence or shark sensitivity. Zero current hides the field arrow and streamlines even with reading noise; no prey pointer is drawn from known source coordinates. Nonzero arrows show the sampled local field, not prey bearing, recognition accuracy or neural output. Reveal changes source/streamline visibility only, never readings. Voltage bars clip at ±0.5 µV while text retains full values; streamlines illustrate source-to-sink direction, not strength, and shapes are enlarged. Sand/water interfaces, smell, heartbeat sonar, quantum sensing and hunting paths are omitted. Research species results cannot be generalized to all sharks. Exceeding the vector-noise bound rules out a vector caused entirely by noise; precise direction is not guaranteed. Below bound does not prove zero source field. A further1e-12µV/cm floating tolerance is not biological sensitivity. Plot scale is38 horizontal/30 vertical SVG units per cm; the arrow uses those scales, then a fixed43-unit length unrelated to field magnitude. It is an icon of the sampled vector, not the exact field at its plotted origin. Readings sample instantly, without a propagation clock. Study species and behavior do not establish white-shark sensitivity or hunting paths. Numbers display three decimals but the gate uses full values. Rounded-equal numbers can accompany a visible arrow; the metric explicitly flags that rounding."
-  ],
-  "formula": "I=current_microamps*1e-6 A; sigma=4 S/m; separation=0.008 m; epsilon=0.0025 m\nphi=I/(4*pi*sigma)*(1/r_plus_soft−1/r_minus_soft) V\nDeltaV_i=1e6*(phi(P_i)−phi(bodyReference))+Uniform(−noise,+noise) µV, seed42\nPoints B=(1.6,3),F=(2.4,3),L=(2,3.4),R=(2,2.6) cm\nReference=(1.2,3) cm\nEx=−(DeltaV_F−DeltaV_B)/0.8; Ey=−(DeltaV_L−DeltaV_R)/0.8 µV/cm\nVector noise bound=sqrt(2)*2*noise/0.8\nArrow only if current>0 and measured field magnitude>bound+1e-12 microvolts/cm\nCurrent=0 => true voltages=0, no source arrow or streamlines\nAngle+180 degrees => clean voltages reverse signs\nField direction is not prey bearing\nExceeding bound rules out noise alone in the sampled vector; it does not guarantee exact direction.\nBelow bound does not imply the actual source field is zero.\nDisplay arrow maps vector to plot scales: vx=38Ex, vy=−30Ey; displayed length43SVG units, unrelated to field strength.\nInstantaneous sampling, not an arrival delay. Reveal retains readings and saved comparisons.\nGate uses unrounded values; readouts show3 decimals and flag rounded equality.",
-  "source": [
-    "https://pubmed.ncbi.nlm.nih.gov/5114029/",
-    "Kalmijn (1971) · The electric sense of sharks and rays"
-  ],
-  "extraSources": [
-    [
-      "https://www1.pbrc.hawaii.edu/~danh/Neurodiversity/Spring%202010/Session12-ElasmobranchElectroreception%5BTim%5D/Kalmijn%201971.pdf",
-      "Original Kalmijn (1971) paper · university copy"
+      "https://journals.biologists.com/jeb/article/55/2/371/21660/The-Electric-Sense-of-Sharks-and-Rays",
+      "Kalmijn（1971）：小點貓鯊找到躲在沙裡、裝在洋菜盒裡的比目魚；蓋上薄塑膠就不反應；把模仿魚電場的電極埋在沙裡，牠就去咬電極",
+      "Kalmijn (1971): small-spotted catsharks found a flatfish hidden in an agar chamber under the sand, stopped responding when it was covered with thin plastic, and attacked buried electrodes that imitated its field"
     ],
     [
       "https://pubmed.ncbi.nlm.nih.gov/7134985/",
-      "Kalmijn (1982) · Electric field detection"
+      "Kalmijn（1982，Science）：被味道吸引過來的鯊魚，最後去咬會放電的電極，不是去咬味道的來源",
+      "Kalmijn (1982, Science): sharks drawn in by an odour attacked an active electric dipole rather than the odour source"
     ],
     [
-      "https://pubmed.ncbi.nlm.nih.gov/12409487/",
-      "Kajiura & Holland (2002) · Juvenile shark electroreception"
+      "https://journals.biologists.com/jeb/article/215/5/785/11221/The-hydrodynamic-function-of-shark-skin-and-two",
+      "Oeffner & Lauder（2012）：裝在可彎的板子上，真的鯊魚皮比磨平的皮游得快 12.3%",
+      "Oeffner & Lauder (2012): on a flexible foil, real shark skin swam 12.3% faster than the same skin sanded smooth"
     ],
     [
-      "https://galileoandeinstein.phys.virginia.edu/Elec_Mag/16_7420/Stonybrook/EM%20merged.pdf",
-      "Likharev · Classical Electrodynamics §4.3"
+      "https://journals.biologists.com/jeb/article/217/10/1656/13926/Biomimetic-shark-skin-design-fabrication-and",
+      "Wen、Weaver & Lauder（2014）：3D 列印的仿鯊魚皮，在某些擺動方式下游得快 6.6%",
+      "Wen, Weaver & Lauder (2014): 3D-printed biomimetic shark skin swam 6.6% faster under some motion programs"
+    ],
+    [
+      "https://doi.org/10.1088/1748-3190/aad418",
+      "Domel 等人（2018）：最小的盾鱗讓游泳變快，最大的盾鱗反而讓表現變差",
+      "Domel et al. (2018): the smallest denticles increased swimming speed, while the largest reduced performance"
+    ],
+    [
+      "https://engineering.berkeley.edu/news/2024/04/bioinspired-design-reduces-drag-and-noise-production-for-towed-sonar-arrays/",
+      "柏克萊工學院（2024）：學盾鱗的細槽讓水下拖曳管的雜音少了最多 14.3%、阻力少 5.1%",
+      "Berkeley Engineering (2024): denticle-inspired riblets cut noise on an underwater towed array by up to 14.3% and drag by 5.1%"
+    ],
+    [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5698638/",
+      "Gleiss 等人（2017）：比較 32 種鯊魚，身體越大肝臟越大；肝臟的油讓鯊魚比較不會沉",
+      "Gleiss et al. (2017): across 32 shark species, liver size rises steeply with body size, and liver oil sets how buoyant a shark is"
+    ],
+    [
+      "https://journals.biologists.com/jeb/article/225/22/jeb244967/284368/A-tale-of-two-fish-tails-does-a-forked-tail-really",
+      "JEB（2022）：兩種魚尾的故事——叉形尾巴不一定比較省力，還要看柔軟度和擺動方式",
+      "JEB (2022): a tale of two fish tails — a forked tail is not automatically more efficient; flexibility and motion matter"
+    ],
+    [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928922/",
+      "Josberger 等人（2016）：羅倫氏壺腹裡的果凍，是導質子最好的生物材料",
+      "Josberger et al. (2016): the jelly in the ampullae of Lorenzini has the highest proton conductivity found in a biological material"
+    ],
+    [
+      "https://www.whoi.edu/know-your-ocean/did-you-know/how-do-fish-swim-in-schools/",
+      "伍茲霍爾海洋研究所：魚群靠眼睛和側線感覺旁邊的魚，一起游不會撞在一起",
+      "Woods Hole Oceanographic Institution: schooling fish use their eyes and lateral line to keep track of their neighbours"
+    ],
+    [
+      "https://researchonline.jcu.edu.au/72166/",
+      "Dulvy 等人（2021）：1199 種鯊魚、魟魚和銀鮫中，超過三分之一有滅絕危險，主要是過度捕撈",
+      "Dulvy et al. (2021): more than a third of 1,199 species of sharks, rays and chimaeras are threatened with extinction, mainly by overfishing"
+    ],
+    [
+      "https://www.dal.ca/news/2013/03/08/unsustainable--dal-researchers-on-the-global-decline-in-sharks.html",
+      "達爾豪斯大學（2013）：Worm 等人估計，每年大約有一億條鯊魚被捕殺（可能是 6300 萬到 2 億 7300 萬）",
+      "Dalhousie University (2013): Worm et al. estimated that about 100 million sharks are killed each year (likely range 63–273 million)"
+    ],
+    [
+      "https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/",
+      "佛羅里達自然史博物館「國際鯊魚攻擊檔案」：2025 年全世界沒被惹就咬人的鯊魚咬傷 65 次",
+      "Florida Museum, International Shark Attack File: 65 unprovoked shark bites worldwide in 2025"
     ]
   ],
-  "ep": "184",
-  "episodeTitle": "〈EP.184｜深海裡的隱形戰機：大白鯊的「第六感」大冒險！〉",
-  "date": "2026-10-06",
   "podcast": {
-    "verified": true,
-    "url": "https://podcasts.apple.com/tw/podcast/ep-184-%E6%B7%B1%E6%B5%B7%E8%A3%A1%E7%9A%84%E9%9A%B1%E5%BD%A2%E6%88%B0%E6%A9%9F-%E5%A4%A7%E7%99%BD%E9%AF%8A%E7%9A%84-%E7%AC%AC%E5%85%AD%E6%84%9F-%E5%A4%A7%E5%86%92%E9%9A%AA/id1812447277?i=1000708135285&uo=4",
-    "episodeId": "1000708135285",
-    "source": "https://open.firstory.fm/story/cmdpx4cvd00f201xlfi291v91",
-    "duration": "13 分 02 秒",
-    "durationEn": "13 min 02 sec",
-    "durationIso": "PT13M2S",
-    "subscribersOnly": false,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e9/25/64/e925648c-a0d9-333c-08b9-db8b478a5167/mza_8535422499678065396.jpg/500x500bb.webp",
-    "coverAvailable": true,
-    "verifiedOn": "2026-10-06",
-    "coverStatus": "Official Apple Podcasts page artwork viewed in Computer Use and downloaded from its observed currentSrc; JPEG format conversion only.",
-    "coverVerifiedOn": "2026-10-09"
+    "ep": "EP.184",
+    "title": [
+      "深藍戰慄：大白鯊的量子感測器與隱形戰機皮膚",
+      "Deep-blue thrills: the great white’s “quantum sensor” and stealth-jet skin"
+    ],
+    "url": "https://play.kidsci.app/ep/184/",
+    "island": "https://play.kidsci.app/?isle=ocean"
   },
-  "icon": "🦈",
-  "keywords": "鯊魚,羅倫氏壺腹,電感受,電流偶極,局部電差,電位梯度,取樣噪音,導電率,shark,ampullae of Lorenzini,electroreception,current dipole,local voltage,voltage gradient,noise bound,conductivity,科學好好聽,science for kids",
-  "description": [
-    "移動、旋轉人工電流偶極，比較鼻部四點電差和局部估計；調噪音或關電，檢查讀數能否排除純噪音，箭頭不是獵物指針。",
-    "Move and turn an artificial current dipole. Compare four snout voltages and a sampled local estimate; adjust noise or turn current off. The arrow is not prey bearing or a guarantee of precise direction."
+  "formula": [
+    "鯊魚獵食（遊戲的設定，單位是遊戲格和秒，不是公尺）\n往前的速度：每秒加 推力 160（按住游的時候）− 阻力係數 × 速度² − 0.25 × 速度\n阻力係數：盾鱗皮膚 0.002438（一直游最快大約 210）；磨平的光滑皮膚 0.003324（最快大約 185，慢了 12%，照 Oeffner & Lauder 2012 的 12.3%）\n往下沉：速度到 150 以上胸鰭的升力撐得住，不會沉；越慢沉得越快，停下來每秒沉 58 × (1 − (速度÷150)²)\n轉彎：頭最多斜 0.7 弧度，每秒轉 2.4 弧度；放開手會照原來的方向滑行\n第 1 關：碰到海底的海膽或珊瑚就失敗；第 2 關：洋流每秒往回推 90，21 秒內要到終點，光滑皮膚的影子做一模一樣的動作\n第 3 關：水波半徑 ＝ 28 + 280 × 水波大小；尾巴一擺水波大小是 1（半徑 308），滑行只有 0.03–0.08；水波碰到魚，魚就跑掉；鼻子離魚 58 以內才咬得到，咬空也會嚇跑魚\n第 4 關：比目魚的電訊號 ＝ (125 ÷ 距離)³（偶極電場離遠一點就弱很多），訊號 1 以上鼻子才感覺得到；管子只有味道，沒有電；咬錯三次或 55 秒到就失敗\n星星：過關 1 顆；在標準時間內 1 顆（13、19、17、30 秒）；泡泡圈全拿／魚沒緊張過／一口沙都沒咬 1 顆\n\n鯊魚身體工作坊（遊戲的設定）\n密度（舊實驗的教學值）：油 860、肌肉和軟骨 1080、海水 1025 公斤／立方公尺；大油肝＝身體 20% 是油 → 1036；沒有油 → 1080；魚鰾調到和海水一樣 → 1025\n停下來往下沉的速度和「比海水重多少」成正比；浮力一直都在，停下來消失的是胸鰭的升力\n尾巴（示意秒數）：新月形 直線 3.2 秒、轉彎 6.1 秒；扇形 直線 4.7 秒、轉彎 4.1 秒\n皮膚的速度指數（光滑＝100）：小盾鱗順著水流 112；小盾鱗橫著擺 100；好大的鱗 93",
+    "Shark hunt (game settings in game units and seconds, not metres)\nForward speed changes each second by: thrust 160 (while holding to swim) − drag coefficient × speed² − 0.25 × speed\nDrag coefficient: denticle skin 0.002438 (top speed about 210); sanded-smooth skin 0.003324 (top speed about 185, 12% slower, following the 12.3% of Oeffner & Lauder 2012)\nSinking: at speed 150 or more the fins lift enough and there is no sinking; slower means faster sinking: 58 × (1 − (speed ÷ 150)²) per second\nSteering: the head tilts up to 0.7 radians and turns at 2.4 radians a second; letting go glides on in the same direction\nLevel 1: touching the urchins or coral fails. Level 2: the current pushes back 90 a second and the finish must be reached within 21 s; the smooth ghost copies your every move\nLevel 3: ripple radius = 28 + 280 × ripple size; a tail beat makes the size 1 (radius 308), gliding only 0.03–0.08. If the ripples reach the fish, they flee. The snout must be within 58 of the fish to bite, and a missed lunge also scares them\nLevel 4: the flatfish’s signal = (125 ÷ distance)³ (a dipole field fades fast with distance); the snout feels it at 1 or more. The pipe gives smell but no electricity. Three wrong bites or 55 seconds fails\nStars: 1 for clearing; 1 within the target time (13, 19, 17, 30 s); 1 for every bubble ring / never making the fish nervous / never biting sand\n\nShark body lab (game settings)\nDensities (teaching values from the earlier experiment): oil 860, muscle and cartilage 1080, seawater 1025 kg per cubic metre; oily liver = 20% of the body is oil → 1036; no oil → 1080; swim bladder tuned to seawater → 1025\nSinking speed after stopping is proportional to how much heavier than seawater the body is; buoyancy is always there, and what disappears on stopping is the lift from the fins\nTails (illustrative seconds): crescent 3.2 s straight, 6.1 s twisty; fan 4.7 s straight, 4.1 s twisty\nSkin speed index (smooth = 100): small denticles with the flow 112; small denticles sideways 100; huge scales 93"
   ],
-  "defaults": {
-    "angle": 0,
-    "current": 4,
-    "sx": 6,
-    "sy": 3,
-    "noise": 0,
-    "reveal": 0
-  },
-  "formulaZh": "示例電流I＝輸入µA×10⁻⁶ A；σ＝4 S/m\n兩極間距0.008m；平滑ε＝0.0025m\nφ＝I/(4πσ)×(1/r正−1/r負) V；r＝√(到各極距離²+ε²)\n均勻三維介質的二維切面，非薄片log勢\nB(1.6,3)、F(2.4,3)、L(2,3.4)、R(2,2.6)cm；參考點(1.2,3)cm\n各讀數＝10⁶[φ(各點)−φ(參考)]＋均勻噪音µV，種子42\nEx＝−(F−B)/0.8；Ey＝−(L−R)/0.8，單位µV/cm\n取樣訊號長度＝√(Ex²+Ey²)；向量噪音界＝√2×2noise/0.8\n電流>0且長度>界+10⁻¹²µV/cm才顯示局部估計箭頭\n超界只排除純噪音，不保證方向精確；未超界不表示真電場不存在\n顯示箭頭vx＝38Ex、vy＝−30Ey，依座標比例換算後固定43SVG單位；長度不表強度\n電流0：來源電差0，即使有噪音也無來源箭頭或場線\n無噪音下加180°：電差與局部估計反號；噪音存在不保證全部反號\n即時感測無動畫時間；揭曉保留讀數和對照；沒有獵物轉向指令\n門檻用未取整值；讀數三位小數，取整相同仍超界時明示四捨五入",
-  "dateModified": "2026-10-09"
+  "limit": [
+    "這是幫助理解的簡化遊戲。速度、升力、水波、電訊號都是遊戲的數字，不是真的測量值；真的鯊魚有很多種，大小、身體密度、游泳方式都不一樣。大部分鯊魚比海水重一點，靠油肝減輕、靠胸鰭和身體產生升力，但「停下來就會死」不是每一種鯊魚都對：有些鯊魚可以趴在海底休息，大白鯊這類要一直往前游，水才會流過鰓。盾鱗的效果：真鯊魚皮在可彎的板子上快了 12.3%（Oeffner & Lauder 2012），3D 列印的仿鯊魚皮在某些擺動方式下快 6.6%（Wen 等人 2014）；這些是實驗室的機器，不是活鯊魚，裝在硬板子上就沒有變快。節目說盾鱗讓大白鯊像隱形戰機一樣「無聲接近」：學盾鱗的人工細槽確實量到水流雜音變小（2024），但還沒有人直接量過活鯊魚有沒有因此比較安靜，遊戲用「滑行的水波小」來表示。第 3 關的水波是魚的側線感覺到的水流擾動，不是聲音；魚也會用眼睛。節目大綱寫「羅蘭氏囊」，常見的中文名稱是「羅倫氏壺腹」；大綱說鯊魚能「聽到你躲在沙子裡的心跳聲」，其實壺腹感覺的是活的動物身上很微弱的電（來自鰓、呼吸、肌肉和傷口等），不是聲音。標題的「量子感測器」是比喻：研究發現壺腹裡的果凍很會導質子（2016），也有工程師學它做出「量子材料」感測器（2017），但沒有證據說鯊魚用到量子效應。壺腹最敏感大約能感覺每公分十億分之五伏特（5 nV/cm），只在很近的距離有用。第 4 關照 Kalmijn 1971 年的實驗：研究用的是小點貓鯊和魟魚，比目魚藏在沙下的洋菜盒裡；遊戲把「味道被水流帶走」畫成一根管子，實際的裝置細節請看原論文。牙齒「一生換 3 萬顆」是常見的估計（各來源 2 萬到 3 萬以上不等），不是真的數出來的。工作坊的密度、尾巴秒數、皮膚速度指數是遊戲設定的示意，新月形和扇形尾巴的差別也要看身體、柔軟度和其他的鰭。鯊魚很少咬人（2025 年全世界 65 次沒被惹的咬傷），人類每年卻捕殺大約一億條鯊魚（2013 年的估計，範圍很大）；請帶小朋友在水族館看鯊魚，在海邊聽救生員的話，不要去摸或餵野生鯊魚。",
+    "This is a simplified game to build intuition. Speed, lift, ripples and electric signals are game numbers, not real measurements, and real sharks vary a lot in size, density and swimming style. Most sharks are a little denser than seawater, lightened by an oily liver and lifted by their fins and body, but “a shark dies if it stops” is not true of every species: some rest on the sea floor, while white sharks and similar species must keep swimming forward to push water over their gills. Denticles: real shark skin on a flexible foil swam 12.3% faster (Oeffner & Lauder 2012), and 3D-printed biomimetic skin swam 6.6% faster under some motion programs (Wen et al. 2014). These were laboratory machines, not live sharks, and on rigid plates the speed gain disappeared. The episode says denticles let white sharks approach silently like a stealth jet: engineered denticle-like riblets did reduce flow noise (2024), but nobody has directly measured whether live sharks are quieter because of them, so the game simply shows that gliding makes small ripples. The ripples in level 3 stand for water disturbance felt by the fishes’ lateral lines, not sound; fish also use their eyes. The episode outline says sharks can “hear your heartbeat while you hide in the sand”; in fact the ampullae of Lorenzini sense the faint electricity of living animals (from gills, breathing, muscles and wounds), not sound. The “quantum sensor” in the title is a figure of speech: the jelly in the ampullae conducts protons very well (2016), and engineers built a “quantum material” sensor inspired by it (2017), but there is no evidence that sharks use quantum effects. At best the ampullae detect about five billionths of a volt per centimetre (5 nV/cm), useful only at close range. Level 4 follows Kalmijn’s 1971 experiment with small-spotted catsharks and rays, the flatfish in an agar chamber under the sand; the game draws “smell carried away by water” as a pipe, so see the original paper for the real set-up. “30,000 teeth in a lifetime” is a common estimate (sources range from 20,000 to over 30,000), not a real count. The densities, tail times and skin speed indices in the lab are illustrative game settings, and the difference between crescent and fan tails also depends on body, flexibility and other fins. Sharks rarely bite people (65 unprovoked bites worldwide in 2025), while people kill roughly 100 million sharks a year (a 2013 estimate with a wide range). Watch sharks at an aquarium, listen to lifeguards at the beach, and never touch or feed wild sharks."
+  ]
 };
