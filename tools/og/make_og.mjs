@@ -20,6 +20,7 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  caecilian: async (p) => { await p.evaluate(() => window.__caecilian.play(2)); await p.waitForTimeout(14000); },
   roadrunner: async (p) => { await p.evaluate(() => window.__roadrunner.play(3)); await p.waitForTimeout(16000); },
   gararmor: async (p) => { await p.evaluate(() => window.__gararmor.play(2)); await p.waitForTimeout(12000); },
   reptilesun: async (p) => { await p.evaluate(() => window.__reptilesun.play(1)); await p.waitForTimeout(8000); },

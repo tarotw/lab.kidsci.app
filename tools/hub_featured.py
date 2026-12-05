@@ -6,6 +6,7 @@ import html, json, os, re
 
 FEATURED = [
     ("roadrunner", "C.31"),
+    ("caecilian", "SP.45"),
     ("gararmor", "SP.62"),
     ("reptilesun", "EP.188"),
     ("mammalboom", "EP.194"),

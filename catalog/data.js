@@ -504,6 +504,20 @@ window.CATALOG=[
     "icon": "🚀"
   },
   {
+    "id": "B41",
+    "title": [
+      "蚓螈媽媽的地底育嬰房",
+      "The caecilian mum's underground nursery"
+    ],
+    "question": [
+      "蚓螈長得像大蚯蚓，其實是沒有腳的兩棲類。牠的寶寶用特別的牙齒刮媽媽皮膚最外面那層營養皮來吃，還會「喀喀」叫討奶！幫媽媽照顧一窩寶寶：輪流吃、別讓寶寶餓昏、趕走溜進來的蛇，再當地底偵探，分出蚓螈、蚯蚓和蛇。",
+      "A caecilian looks like a giant earthworm, but it is really an amphibian with no legs. Its babies use special teeth to scrape off and eat the nutritious outer layer of their mother's skin, and they even click to beg for milk! Help a mum care for her brood: take turns, keep every baby fed and keep out sneaky snakes. Then become an underground detective and tell caecilians, earthworms and snakes apart."
+    ],
+    "href": "../caecilian/",
+    "topic": "animal",
+    "icon": "🍼"
+  },
+  {
     "id": "B44",
     "title": [
       "哺乳動物大爆發",

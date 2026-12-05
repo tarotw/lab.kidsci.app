@@ -3,7 +3,7 @@ window.CONFIG={
   "path": "caecilian",
   "status": "complete",
   "topic": "animal",
-  "icon": "🤱",
+  "icon": "🍼",
   "title": [
     "蚓螈媽媽的地底育嬰房",
     "The caecilian mum's underground nursery"
