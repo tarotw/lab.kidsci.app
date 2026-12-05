@@ -585,7 +585,7 @@
     const left = Math.max(0, lv.time - s.t);
     label(`🐚 ${s.cracks} / ${lv.need}　⏱ ${Math.ceil(left)} ${T('秒', 's')}`, 0, wy(40), { size: narrow ? 12.5 : 13.5, color: left < 6 && pg.stage === 'play' ? '#ff9a85' : '#ffe2b8' });
     if (A) label(T('🐢 慢動作播放（真的只有幾毫秒）', '🐢 Slow motion (really just a few ms)'), 0, wy(ch - 40), { size: narrow ? 11 : 12, color: '#bfe6ff' });
-    if (pg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「✊ 蓄力」開始', 'Press “✊ Charge” to start'), 40, -120, { size: narrow ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
+    if (pg.stage === 'ready') { const k = 0.5 + 0.5 * Math.sin(time * 4); label(T('按「🦐 開始！」', 'Press “🦐 Start!”'), 40, -120, { size: narrow ? 15 : 18, color: `rgba(255,243,214,${0.55 + 0.45 * k})` }); }
     if (pg.stage === 'play' && !A && holding() && s.x >= M.NEED[pg.lv] && !M.inReach(M.preyX(lv, s.t))) label(T('等牠走進框框…', 'Wait for the zone…'), 186, -40, { size: 13, color: '#bfffd2' });
     if (pg.stage === 'play' && !A && ok && holding()) label(T('放開！', 'Let go!'), 60, -60, { size: narrow ? 20 : 24, color: '#fff3a0' });
     gauges();

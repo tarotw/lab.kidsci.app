@@ -667,7 +667,7 @@
   /** 下面的時間軸：白點是要模仿的，橘點是你點的。 */
   function timeline() {
     const R = round(); if (R.id === 'family') return;
-    const x0 = narrow ? 64 : 90, x1 = cw - 16, y1 = ch - (narrow ? 50 : 58), y2 = ch - (narrow ? 26 : 30);
+    const x0 = narrow ? 64 : 90, x1 = cw - 16, y2 = ch - (narrow ? 34 : 40), y1 = y2 - (narrow ? 22 : 26);
     ctx.fillStyle = 'rgba(5,16,32,.72)'; ctx.beginPath(); ctx.roundRect(6, y1 - 16, cw - 12, y2 - y1 + 32, 12); ctx.fill();
     const want = R.copy, wTimes = M.demoTimes(want), wTot = wTimes[wTimes.length - 1];
     const v = cd.verdict, mine = cd.taps.length ? cd.taps.map((t) => t - cd.taps[0]) : [];
@@ -861,7 +861,7 @@
     if (key === blueKey) return; blueKey = key;
     if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
     const led = $('#ledger');
-    if (led) led.innerHTML = g ? `${T('能量帳', 'Ledger')}：🦐 ${T('收入', 'in')} <b class="in">+${Math.round(g.gain)}</b> − ${T('支出', 'out')} <b class="out">${g.cost}</b> = <b class="${g.net >= 0 ? 'in' : 'out'}">${sgn(Math.round(g.net))}</b> <span>${T(`划算 ${s.good}・虧本 ${s.losers}`, `paid ${s.good} · lost ${s.losers}`)}</span>` : `${T('能量帳', 'Ledger')}：${T(`每吞一口支出 <b class="out">${M.LUNGE_E}</b>，收入看你吞到多少磷蝦。`, `each gulp costs <b class="out">${M.LUNGE_E}</b>; what you gain depends on how much krill you catch.`)}`;
+    if (led) led.innerHTML = g ? `${T('能量帳：', 'Ledger: ')}🦐 ${T('收入', 'in')} <b class="in">+${Math.round(g.gain)}</b> − ${T('支出', 'out')} <b class="out">${g.cost}</b> = <b class="${g.net >= 0 ? 'in' : 'out'}">${sgn(Math.round(g.net))}</b> <span>${T(`划算 ${s.good}・虧本 ${s.losers}`, `paid ${s.good} · lost ${s.losers}`)}</span>` : `${T('能量帳：', 'Ledger: ')}${T(`每吞一口支出 <b class="out">${M.LUNGE_E}</b>，收入看你吞到多少磷蝦。`, `each gulp costs <b class="out">${M.LUNGE_E}</b>; what you gain depends on how much krill you catch.`)}`;
     const f = $('#singfill'); if (f) f.style.width = `${clamp(s.sing / M.SONG_T, 0, 1) * 100}%`;
     $('#up')?.classList.toggle('alert', s.O < 30 && s.y >= M.SURF);
     canvas?.setAttribute('aria-label', T(`海裡的藍鯨。${L(LEVEL_TEXT[lvNow().id].name)}：深度 ${Math.round(s.y)} 公尺，能量 ${Math.round(s.E)}，氧氣 ${Math.round(s.O)}，心跳每分鐘 ${Math.round(s.hr)} 下。`, `A blue whale in the sea. ${L(LEVEL_TEXT[lvNow().id].name)}: depth ${Math.round(s.y)} m, energy ${Math.round(s.E)}, oxygen ${Math.round(s.O)}, heart ${Math.round(s.hr)} beats a minute.`));

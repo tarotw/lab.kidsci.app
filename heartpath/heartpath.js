@@ -166,12 +166,12 @@
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, narrow = false;
   let U = 50, OX = 0, OY = 0, ROT = 0, SHX = 0, SHY = 0;
-  const VIEW = { x0: -500, x1: 500, y0: -320, y1: 320 };   // 心臟四個房間用的虛擬畫面
+  const VIEW = { x0: -370, x1: 370, y0: -315, y1: 325 };   // 心臟四個房間用的虛擬畫面
   let cam2 = { s: 1, ox: 0, oy: 0 };
   function fit() {
     if (tab === 'path') { U = clamp(ch / 8.2, 26, 82); OX = cw / 2; OY = ch * 0.66; ROT = -cg.cam.a - Math.PI / 2; return; }
-    const w = VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
-    cam2 = { s, ox: cw / 2 - (VIEW.x0 + w / 2) * s, oy: ch / 2 - (VIEW.y0 + h / 2) * s };
+    const top = 30, bot = 40, w = VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, (ch - top - bot) / h);
+    cam2 = { s, ox: cw / 2 - (VIEW.x0 + w / 2) * s, oy: top + (ch - top - bot) / 2 - (VIEW.y0 + h / 2) * s };
   }
   function resize() {
     const r = canvas.getBoundingClientRect();
@@ -447,20 +447,20 @@
     // 標示：岔路的名字、分岔口的「順流／逆流」、右心房、右心室
     for (const { f } of forks) {
       const e = M.branchAt(r, f, f.len + 1.2), [ex, ey] = toS(e.x, e.y);
-      if (ex > -40 && ex < cw + 40 && ey > -20 && ey < ch + 20) text(L(BRANCH[f.name]), ex, ey, { size: narrow ? 11 : 12.5, color: '#ffd9df' });
+      if (ex > 20 && ex < cw - 20 && free(ex, ey)) text(L(BRANCH[f.name]), ex, ey, { size: narrow ? 11 : 12.5, color: '#ffd9df' });
       const ahead = f.s - s.s;
       if (cg.stage !== 'fail' && !s.br && ahead > -0.5 && ahead < 4.5) {
         const m = M.branchAt(r, f, 1.2), [mx, my] = toS(m.x, m.y), q = M.at(r, Math.min(r.len, f.s + 1.4)), [qx, qy] = toS(q.x, q.y);
-        text(T('✗ 逆流', '✗ Against'), mx, my, { size: narrow ? 13 : 15, color: '#ff8a8a' });
-        text(T('✓ 順流', '✓ With flow'), qx, qy, { size: narrow ? 13 : 15, color: '#7dffaa' });
+        if (free(mx, my)) text(T('✗ 逆流', '✗ Against'), mx, my, { size: narrow ? 13 : 15, color: '#ff8a8a' });
+        if (free(qx, qy)) text(T('✓ 順流', '✓ With flow'), qx, qy, { size: narrow ? 13 : 15, color: '#7dffaa' });
       }
     }
-    if (cg.lv === 0 || lv.walk) { const [ex, ey] = edge(r, -1.2, 0), [px, py] = toS(ex, ey); if (py < ch + 10) text(T('🩹 手肘：管子從這裡放進去', '🩹 Elbow: the tube goes in here'), px, py, { size: narrow ? 11 : 12.5, color: '#ffe2cc' }); }
+    if (cg.lv === 0 || lv.walk) { const [ex, ey] = edge(r, -1.2, 0), [px, py] = toS(ex, ey); if (free(px, py)) text(T('🩹 手肘：管子從這裡放進去', '🩹 Elbow: the tube goes in here'), px, py, { size: narrow ? 11 : 12.5, color: '#ffe2cc' }); }
     if (lv.heart) {
       const [t0, t1] = r.target, c = M.at(r, (t0 + t1) / 2), [cx, cy] = toS(c.x, c.y);
-      if (cy > 20 && cy < ch) text(T('🎯 右心房', '🎯 Right atrium'), cx, cy - U * 0.2, { size: narrow ? 13 : 15, color: '#c9ffd9' });
+      if (free(cx, cy - U * 0.2)) text(T('🎯 右心房', '🎯 Right atrium'), cx, cy - U * 0.2, { size: narrow ? 13 : 15, color: '#c9ffd9' });
       const v = M.at(r, Math.min(r.len, r.valve + 1.6)), [vx, vy] = toS(v.x, v.y);
-      if (vy > 20 && vy < ch) text(T('⚠️ 右心室：太遠了', '⚠️ Right ventricle: too far'), vx, vy, { size: narrow ? 11 : 12.5, color: '#ffc59a' });
+      if (free(vx, vy)) text(T('⚠️ 右心室：太遠了', '⚠️ Right ventricle: too far'), vx, vy, { size: narrow ? 11 : 12.5, color: '#ffc59a' });
     }
     // 尖端撞到牆：紅色的「！」
     const tp = M.tipPos(r, s), [tx, ty] = toS(tp.x, tp.y);
@@ -521,6 +521,18 @@
     ctx.fillStyle = '#fff8dc'; ctx.strokeStyle = '#6b5530'; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.arc(tp.x, tp.y, M.TIP_R, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(148,223,225,.9)'; ctx.beginPath(); ctx.arc(tp.x - 0.06, tp.y - 0.06, 0.07, 0, 7); ctx.fill();
   }
+  /** 畫面上的資訊框在哪裡（世界裡的字碰到它們就不畫，免得疊在一起）。 */
+  function hudBox() {
+    const w = narrow ? 70 : 92, h = clamp(ch * 0.3, 70, 170), mw = narrow ? 84 : cw < 600 ? 98 : 128, mh = Math.round(mw * 1.12);
+    return { gx: 8, gy: 54, gw: w, gh: h + 54, bar: h, mx: cw - mw - 8, my: 54, mw, mh };
+  }
+  function free(px, py) {
+    const b = hudBox();
+    if (py < 50 || py > ch - 30) return false;
+    if (px < b.gx + b.gw + 40 && py < b.gy + b.gh + 10) return false;
+    if (px > b.mx - 40 && py < b.my + b.mh + 26) return false;
+    return true;
+  }
   /** 左上角：速度和血管壁痛痛值；右上角：X 光小螢幕；右下角：管子放進幾公分。 */
   function hud() {
     screen();
@@ -528,7 +540,7 @@
     text(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${cg.lv + 1} 關：`, `Level ${cg.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, cw / 2, 18, { size: narrow ? 13 : 15 });
     text(cg.demo ? T('👀 隊長示範', '👀 Captain demo') : T(`第 ${cg.tries} 次 · 卡通管子，不是真的`, `Try ${cg.tries} · a cartoon tube, not real`), cw / 2, 38, { size: 12, color: '#fff3d6' });
     screen();
-    const x0 = 8, y0 = 54, w = narrow ? 70 : 92, h = clamp(ch * 0.3, 70, 170), bw = narrow ? 18 : 24, b1 = narrow ? 8 : 12, b2 = narrow ? 40 : 54;
+    const HB = hudBox(), x0 = HB.gx, y0 = HB.gy, w = HB.gw, h = HB.bar, bw = narrow ? 18 : 24, b1 = narrow ? 8 : 12, b2 = narrow ? 40 : 54;
     ctx.fillStyle = 'rgba(20,6,18,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h + 54, 12); ctx.fill();
     const by = y0 + 26;
     ctx.fillStyle = '#12050f'; ctx.fillRect(x0 + b1, by, bw, h); ctx.fillRect(x0 + b2, by, bw, h);
@@ -545,7 +557,7 @@
     ctx.font = `700 ${narrow ? 11 : 12}px ${FONT}`; ctx.fillStyle = '#e8d6e0';
     ctx.fillText(T('速度', 'Speed'), c1, by + h + 14); ctx.fillText(T('血管壁', 'Wall'), c2, by + h + 14);
     // X 光小螢幕
-    const mw = narrow ? 84 : cw < 600 ? 98 : 128, mh = Math.round(mw * 1.12), mx = cw - mw - 8, my = 54;
+    const { mw, mh, mx, my } = HB;
     const canSee = M.canXray(s, cg.lv);
     drawXray(mx, my, mw, mh, canSee ? s : null, false);
     text(canSee ? T('🩻 X 光', '🩻 X-ray') : T('🩻 在 X 光室', '🩻 In X-ray room'), mx + mw / 2, my + mh + 12, { size: narrow ? 11 : 12, color: '#cfe3f1' });
@@ -635,7 +647,7 @@
   /** 最後一關：帶著管子走到 X 光室。 */
   function walkOverlay(p) {
     screen();
-    ctx.fillStyle = 'rgba(16,10,24,.9)'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#100a18'; ctx.fillRect(0, 0, cw, ch);
     const floorY = ch * 0.72;
     ctx.fillStyle = '#3b3550'; ctx.fillRect(0, floorY, cw, ch - floorY);
     ctx.fillStyle = '#2a2540'; for (let i = 0; i < 6; i++) ctx.fillRect(cw * 0.62 + i * cw * 0.06, floorY - i * 10, cw * 0.06 + 1, i * 10 + 1);
@@ -794,7 +806,7 @@
     // 圖例、計時
     screen();
     text(T('🟣 氧氣少的血（其實是暗紅色）  🔴 氧氣多的血', '🟣 Low-oxygen blood (really dark red)  🔴 Oxygen-rich blood'), cw / 2, ch - 12, { size: narrow ? 10 : 11.5, color: '#d8cfe6' });
-    text(T('面對面看：他的右邊在你的左邊', 'Facing you: their right is on your left'), cw / 2, ch - 30, { size: narrow ? 10 : 11.5, color: '#bfb3d6' });
+    text(T('面對面看：他的右邊在你的左邊', 'Facing you: their right is on your left'), cw / 2, ch - 29, { size: narrow ? 10 : 11.5, color: '#bfb3d6' });
     const title = hr.round === 1 ? T('第 1 圈：帶小紅血球繞全身', 'Lap 1: take the red blood cell round the body') : hr.round === 2 ? T(`第 2 圈：${M.FAST} 秒內繞完`, `Lap 2: finish within ${M.FAST} s`) : hr.done ? T('🏅 心臟導航員', '🏅 Heart navigator') : T('第 3 關：答答看', 'Part 3: quiz');
     text(title, cw / 2, 16, { size: narrow ? 13 : 15 });
     if (hr.round === 2) text(hr.t0 === null ? T('⏱ 點第一站開始計時', '⏱ The clock starts at your first tap') : `⏱ ${Math.min(hr.clock, 99).toFixed(1)} / ${M.FAST} ${T('秒', 's')}`, cw / 2, 38, { size: narrow ? 14 : 16, color: hr.clock > M.FAST - 4 ? '#ff9b8a' : '#ffd34d' });
@@ -958,6 +970,7 @@
     tab = next; $('#float').replaceChildren(); parts.length = 0; cg.ptr = null;
     document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     canvas.style.touchAction = tab === 'path' ? 'none' : 'manipulation';
+    $('.stage-note').hidden = tab !== 'path';
     fit(); renderPanel();
     if (matchMedia('(max-width: 860px)').matches) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
@@ -1015,6 +1028,7 @@
     if (open) $('#grown').open = true;
     canvas = $('#scene'); ctx = canvas.getContext('2d'); pathKey = ''; roomsKey = '';
     canvas.style.touchAction = tab === 'path' ? 'none' : 'manipulation';
+    $('.stage-note').hidden = tab !== 'path';
     $('#zh').onclick = () => { if (lang) { lang = 0; render(); } };
     $('#en').onclick = () => { if (!lang) { lang = 1; render(); } };
     document.querySelectorAll('[role=tab]').forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
