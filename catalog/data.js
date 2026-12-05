@@ -1,5 +1,19 @@
 window.CATALOG=[
   {
+    "id": "K25",
+    "title": [
+      "GPS 偵探找小狗",
+      "GPS detective: find the puppy"
+    ],
+    "question": [
+      "GPS 衛星在 2 萬公里高的太空，怎麼知道你在哪裡？聽衛星的「逼」，用時間 × 光速算出距離、畫出圈圈，三個圈圈交在一點就找到走失的小狗！再用通訊衛星接力，把視訊送到地球另一邊。",
+      "GPS satellites are 20,000 km up in space, so how do they know where you are? Listen to each satellite’s beep, turn time × the speed of light into a distance, draw the circles, and where three circles meet you will find the lost puppy! Then relay a video call to the other side of the Earth with communications satellites."
+    ],
+    "href": "../gpsfind/",
+    "topic": "space",
+    "icon": "🛰️"
+  },
+  {
     "id": "K22",
     "title": [
       "雜音偵探：大霹靂的回音",
@@ -236,6 +250,34 @@ window.CATALOG=[
     "href": "../solar-system/",
     "topic": "space",
     "icon": "☀️"
+  },
+  {
+    "id": "I24",
+    "title": [
+      "阿瑞尼斯的鹽水燈泡",
+      "Arrhenius’s salt-water bulb"
+    ],
+    "question": [
+      "鹽倒進水裡就「不見」了？阿瑞尼斯說：鹽會拆成帶電的離子，讓電流通過！倒鹽、攪拌、加水，讓燈泡亮得剛剛好，太多會燒掉；再找出哪一罐是糖、把冰水加熱，最後在 1884 年的教授面前證明給他們看。再到溫度密碼：便當、蟋蟀和 1896 年手算的地球溫度。",
+      "Does salt “vanish” in water? Arrhenius said it splits into charged ions that let electricity through! Pour, stir and add water to make the bulb shine just right, because too much burns it out. Find which jar is sugar, warm up ice-cold water, then prove it to the professors of 1884. Then crack the temperature code: lunchboxes, crickets and Earth worked out by hand in 1896."
+    ],
+    "href": "../svante/",
+    "topic": "physics",
+    "icon": "⚡"
+  },
+  {
+    "id": "I23",
+    "title": [
+      "牛頓抓偽幣",
+      "Newton’s Coin Hunt"
+    ],
+    "question": [
+      "牛頓晚年當上皇家鑄幣廠的督察，要怎麼抓剪邊幣和偽幣集團？用秤量重量、用放大鏡看齒痕、像阿基米德一樣把硬幣放進水裡看排開多少水，分出真假硬幣，把偽幣之王查洛納送上法庭！再磨一面凹面鏡，做出沒有彩色邊的牛頓反射望遠鏡。",
+      "Late in life Newton became Warden of the Royal Mint. How did he catch clippers and counterfeit gangs? Weigh the coins, check the milled edge with a magnifier and, like Archimedes, drop them in water to see how much they push away. Tell real coins from fakes and take the King of Coiners, William Chaloner, to court! Then grind a curved mirror and build Newton’s reflecting telescope, with no coloured fringes."
+    ],
+    "href": "../coinhunt/",
+    "topic": "physics",
+    "icon": "🪙"
   },
   {
     "id": "I22",
@@ -1011,15 +1053,15 @@ window.CATALOG=[
     "id": "E01",
     "title": [
       "螳螂蝦的彈簧拳",
-      "Mantis shrimp spring punch"
+      "The mantis shrimp’s spring punch"
     ],
     "question": [
-      "慢慢存能量，怎麼快速出拳？",
-      "How can stored energy make a fast strike?"
+      "雀尾螳螂蝦怎麼出拳快到讓海水冒泡？當一隻螳螂蝦：按住把手臂裡的彈簧壓緊、卡榫鎖住，放開就出拳敲開螺殼；出拳夠快，空化泡還會打第二下！再戴上螳螂蝦眼鏡，找出只有偏振光才看得到的祕密訊息。",
+      "How does a peacock mantis shrimp punch so fast that the sea bubbles? Be a mantis shrimp: hold to squeeze the spring in your arm and lock the latch, then let go to smash a shell. Strike fast enough and a cavitation bubble hits a second time! Then put on mantis shrimp lenses and find secret messages that only polarised light reveals."
     ],
     "href": "../shrimp/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🦐"
   },
   {
     "id": "E05",
@@ -1078,20 +1120,6 @@ window.CATALOG=[
     "icon": "🐾"
   },
   {
-    "id": "B07",
-    "title": [
-      "藍鯨的磷蝦能量帳",
-      "Blue whale energy ledger"
-    ],
-    "question": [
-      "一大口水，真的每次都划算嗎？",
-      "Is every big gulp worth the energy?"
-    ],
-    "href": "../krill/",
-    "topic": "animal",
-    "icon": "🐾"
-  },
-  {
     "id": "C03",
     "title": [
       "鱷魚的兩道進光控制",
@@ -1104,20 +1132,6 @@ window.CATALOG=[
     "href": "../croceye/",
     "topic": "animal",
     "icon": "🐊"
-  },
-  {
-    "id": "C10",
-    "title": [
-      "螳螂蝦的偏振訊息",
-      "Mantis shrimp polarization"
-    ],
-    "question": [
-      "顏色相同，光的振動方向也相同嗎？",
-      "Same colour: is the vibration direction the same?"
-    ],
-    "href": "../poleye/",
-    "topic": "animal",
-    "icon": "👁️"
   },
   {
     "id": "D04",
@@ -1178,12 +1192,12 @@ window.CATALOG=[
   {
     "id": "F09",
     "title": [
-      "小丑魚與海葵的交換",
-      "Clownfish–anemone exchange"
+      "小丑魚的隱形斗篷",
+      "The clownfish’s invisible cloak"
     ],
     "question": [
-      "合作的好處和成本，兩邊都一樣嗎？",
-      "Does cooperation bring the same gains and costs to both partners?"
+      "海葵的觸手會螫死小魚，小丑魚怎麼住在裡面？當一隻小丑魚：在觸手尖端慢慢碰，做出黏液的隱形斗篷；大魚來了躲進毒堡壘、當保鑣趕走吃海葵的蝴蝶魚、媽媽不見了爸爸變媽媽、夜裡在觸手間搧水。再當條紋偵探：數白紋認出搶地盤的同類、數背鰭的刺分出公子小丑和真小丑。",
+      "Anemone tentacles can sting small fish to death, so how do clownfish live inside them? Be a clownfish: brush the tentacle tips gently to build an invisible mucus cloak, hide in the stinging fortress from big fish, guard the anemone from butterflyfish, turn from dad into mum when mum disappears, and fan the anemone at night. Then be a stripe detective: count white bars to spot rivals and count back-fin spines to tell ocellaris from percula."
     ],
     "href": "../reefpair/",
     "topic": "animal",
@@ -1344,48 +1358,6 @@ window.CATALOG=[
     "icon": "🐦"
   },
   {
-    "id": "B01",
-    "title": [
-      "魚尾任務：直游與轉彎",
-      "Fish-tail task lab"
-    ],
-    "question": [
-      "同一條尾巴，在兩種任務都最好嗎？",
-      "Can one tail be best at both tasks?"
-    ],
-    "href": "../fintask/",
-    "topic": "animal",
-    "icon": "🐟"
-  },
-  {
-    "id": "B02",
-    "title": [
-      "鯊魚的三種垂直力",
-      "Shark vertical-force lab"
-    ],
-    "question": [
-      "停游之後，浮力也會消失嗎？",
-      "Does buoyancy disappear when swimming stops?"
-    ],
-    "href": "../sharkup/",
-    "topic": "animal",
-    "icon": "🦈"
-  },
-  {
-    "id": "B03",
-    "title": [
-      "盾鱗靈感：細槽的尺度",
-      "Shark-inspired riblet scale"
-    ],
-    "question": [
-      "粗糙面，在任何方向與速度都減阻嗎？",
-      "Do rough surfaces reduce drag at every scale and angle?"
-    ],
-    "href": "../riblets/",
-    "topic": "animal",
-    "icon": "🦈"
-  },
-  {
     "id": "B04",
     "title": [
       "仿魟鰭的離床挑戰",
@@ -1444,30 +1416,16 @@ window.CATALOG=[
   {
     "id": "B09",
     "title": [
-      "鯨魚聲音：距離與噪聲",
-      "Whale sound: distance and noise"
+      "藍鯨大口吞・抹香鯨喀答",
+      "Blue whale gulps, sperm whale clicks"
     ],
     "question": [
-      "聲音還在，為什麼更難分辨？",
-      "Why can a sound remain but become harder to distinguish?"
+      "藍鯨一口吞下一大池水，什麼時候才划算？深潛要怎麼省氧氣？大船開過來時，同伴還聽得到你的歌嗎？再學抹香鯨用「喀答」的節奏找到家人！",
+      "A blue whale swallows a whole pool of water in one gulp, so when does it pay off? How does it save oxygen on deep dives? When a big ship goes by, can your friend still hear your song? Then learn to find your family with sperm whale click rhythms!"
     ],
     "href": "../whalsnd/",
     "topic": "animal",
-    "icon": "〰️"
-  },
-  {
-    "id": "B10",
-    "title": [
-      "抹香鯨節奏：五段間隔",
-      "Sperm whale rhythm: five gaps"
-    ],
-    "question": [
-      "兩段節奏很像，就知道牠們說什麼嗎？",
-      "Do matching rhythms tell us what whales mean?"
-    ],
-    "href": "../codalab/",
-    "topic": "animal",
-    "icon": "🎵"
+    "icon": "🐋"
   },
   {
     "id": "B11",
@@ -1528,12 +1486,12 @@ window.CATALOG=[
   {
     "id": "C05",
     "title": [
-      "鯊魚鼻子的電場線索",
-      "Shark snout: electrical clues"
+      "鯊魚超能力大冒險",
+      "Shark superpower adventure"
     ],
     "question": [
-      "轉動電源，鼻子的正負訊號會改變嗎？",
-      "Do snout voltage signs change when the source turns?"
+      "鯊魚沒有魚鰾，停下來就會沉！按住一直游、用盾鱗皮膚衝過強強的洋流、悄悄滑過去不讓魚的側線發現，最後在黑漆漆的水裡，靠鼻子上的羅倫氏壺腹感覺躲在沙裡的魚發出的微弱電。再到鯊魚身體工作坊，比一比油肝、尾巴和皮膚。",
+      "Sharks have no swim bladder, so they sink when they stop! Keep swimming, race through a strong current on denticle skin, glide in quietly so the fishes’ lateral lines don’t notice, and finally, in pitch-dark water, use the ampullae of Lorenzini on your snout to feel the faint electricity of a fish hidden in the sand. Then visit the shark body lab to compare livers, tails and skins."
     ],
     "href": "../sharkel/",
     "topic": "animal",
@@ -1750,34 +1708,6 @@ window.CATALOG=[
     "icon": "🐭"
   },
   {
-    "id": "E02",
-    "title": [
-      "螳螂蝦的空化泡",
-      "Mantis shrimp cavitation"
-    ],
-    "question": [
-      "槌速相同，水壓更高還會起泡嗎？",
-      "At the same strike speed, will higher water pressure allow a bubble?"
-    ],
-    "href": "../cavibub/",
-    "topic": "animal",
-    "icon": "🫧"
-  },
-  {
-    "id": "E03",
-    "title": [
-      "螳螂蝦的旋轉纖維層",
-      "Mantis shrimp: rotating fiber layers"
-    ],
-    "question": [
-      "同樣點數，轉向最多就一定最好嗎？",
-      "With the same budget, is more turning always better?"
-    ],
-    "href": "../twistply/",
-    "topic": "animal",
-    "icon": "🌀"
-  },
-  {
     "id": "E04",
     "title": [
       "巨骨舌魚：硬鱗與韌纖維",
@@ -1958,20 +1888,6 @@ window.CATALOG=[
     "href": "../roompair/",
     "topic": "animal",
     "icon": "🦐"
-  },
-  {
-    "id": "F10",
-    "title": [
-      "小丑魚的條紋分類工作台",
-      "Clownfish classification workbench"
-    ],
-    "question": [
-      "同樣三條白紋，就一定是同一種？",
-      "Do three white bars mean the same species?"
-    ],
-    "href": "../fishsort/",
-    "topic": "animal",
-    "icon": "🐠"
   },
   {
     "id": "F11",
@@ -2798,6 +2714,20 @@ window.CATALOG=[
     "href": "../aurorlab/",
     "topic": "space",
     "icon": "🌌"
+  },
+  {
+    "id": "L20",
+    "title": [
+      "心導管大冒險",
+      "The heart catheter adventure"
+    ],
+    "question": [
+      "1929 年，年輕醫師福斯曼把一根細細的管子從手肘的靜脈一路推進心臟！管子要怎麼轉彎、不戳到血管壁、在分岔路口選對路，最後停在右心房？再帶小紅血球走一圈心臟的四個房間。",
+      "In 1929 a young doctor, Werner Forssmann, pushed a thin tube from a vein at his elbow all the way into his heart! How do you steer it round the bends, keep it off the vein walls, pick the right way at every fork and stop it in the right atrium? Then take a red blood cell round the heart's four rooms."
+    ],
+    "href": "../heartpath/",
+    "topic": "biology",
+    "icon": "🫀"
   },
   {
     "id": "L19",

@@ -20,6 +20,14 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  shrimp: async (p) => { await p.evaluate(() => window.__shrimp.play(4)); await p.waitForFunction(() => { const g = window.__shrimp.pg; return g.s.strikes >= 3 && g.anim && g.anim.t > 0.5 && g.anim.t < 0.6; }, null, { timeout: 20000 }); },
+  sharkel: async (p) => { await p.evaluate(() => window.__sharkel.play(1)); await p.waitForTimeout(10000); },
+  whalsnd: async (p) => { await p.evaluate(() => window.__whalsnd.play(4)); await p.waitForTimeout(12000); },
+  reefpair: async (p) => { await p.evaluate(() => window.__reefpair.play(2)); await p.waitForTimeout(12000); },
+  gpsfind: async (p) => { await p.evaluate(() => { document.querySelector('.stage').scrollIntoView(); window.__gpsfind.play(3); }); await p.waitForTimeout(12000); },
+  coinhunt: async (p) => { await p.evaluate(() => window.__coinhunt.play(4)); await p.waitForTimeout(12000); },
+  svante: async (p) => { await p.evaluate(() => window.__svante.play(4)); await p.waitForTimeout(15000); },
+  heartpath: async (p) => { await p.evaluate(() => window.__heartpath.play(4)); await p.waitForTimeout(12000); },
   caecilian: async (p) => { await p.evaluate(() => window.__caecilian.play(2)); await p.waitForTimeout(14000); },
   roadrunner: async (p) => { await p.evaluate(() => window.__roadrunner.play(3)); await p.waitForTimeout(16000); },
   gararmor: async (p) => { await p.evaluate(() => window.__gararmor.play(2)); await p.waitForTimeout(12000); },
