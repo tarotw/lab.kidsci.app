@@ -150,15 +150,17 @@
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, narrow = false;
   let U = 40, GY = 300;      // 一公尺幾點、地面在畫面哪裡
   const VIEW = { x0: -500, x1: 500, y0: -320, y1: 320 };   // 身體大發現用的虛擬畫面
+  const VIEW_NARROW = { x0: -440, x1: 250, y0: -290, y1: 300 };
   let cam2 = { s: 1, ox: 0, oy: 0 };
   function fit() {
     if (tab === 'run') {
-      const base = clamp(Math.min(ch / 5.4, cw / 12.5), 24, 80);
+      const base = clamp(Math.min(ch / 5.4, cw / (cw < 600 ? 10.5 : 12.5)), 24, 80);
       U = base * rg.cam.z; GY = ch * 0.8;
       return;
     }
-    const w = VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
-    cam2 = { s, ox: cw / 2 - (VIEW.x0 + w / 2) * s, oy: ch / 2 - (VIEW.y0 + h / 2) * s };
+    const V = cw < 600 ? VIEW_NARROW : VIEW;   // 手機：鏡頭靠近一點，走鵑畫大一點
+    const w = V.x1 - V.x0, h = V.y1 - V.y0, s = Math.min(cw / w, ch / h);
+    cam2 = { s, ox: cw / 2 - (V.x0 + w / 2) * s, oy: ch / 2 - (V.y0 + h / 2) * s };
   }
   const px = (x) => (x - rg.cam.x) * U, py = (y) => GY - y * U;   // 世界 → 螢幕
   function resize() {
@@ -186,8 +188,10 @@
     const live = [...box.children], same = live.find((el) => el.dataset.t === t);
     if (same) { same.style.animation = 'none'; void same.offsetWidth; same.style.animation = ''; clearTimeout(same._t); same._t = setTimeout(() => same.remove(), 1500); return; }
     const el = document.createElement('span'); el.dataset.t = t; el.textContent = t; if (big) el.className = 'big';
-    el.style.left = `${clamp(x, 90, cw - 90)}px`; el.style.top = `${clamp(y, 80, ch - 50) + live.length * 34}px`;
-    box.append(el); el._t = setTimeout(() => el.remove(), 1500);
+    el.style.top = `${clamp(y, 80, ch - 50) + live.length * 34}px`;
+    box.append(el); const w = el.offsetWidth || 180;
+    const hw = w * 0.6 + 6; el.style.left = `${clamp(x, hw, Math.max(hw, cw - hw))}px`;   // 放大動畫時也不會超出畫面
+    el._t = setTimeout(() => el.remove(), 1500);
   }
   const fx = (x, y, t, big) => floatText(t, px(x), py(y), big);   // 在世界座標飄字
 
@@ -290,8 +294,8 @@
     rg.slow = Math.max(0, rg.slow - dt);
     // 鏡頭：對決的時候拉近
     const s = rg.s, base = U / rg.cam.z;
-    let tz = 1, tx = s.x - (cw / base) * 0.24;
-    if (s.duel || (rg.stage === 'fail' && s.res === 'bite')) { tz = narrow ? 1.35 : 1.55; const sx = lv.snake.x, right = sx + (lv.snake.mate ? 3.3 : 1.2); tx = (s.x - 1 + right) / 2 - (cw / (base * tz)) / 2; }
+    let tz = 1, tx = s.x - (cw / base) * (narrow ? 0.2 : 0.24);
+    if (s.duel || (rg.stage === 'fail' && s.res === 'bite')) { tz = narrow ? 1.2 : 1.55; const sx = lv.snake.x, right = sx + (lv.snake.mate ? 3.3 : 1.2); tx = (s.x - 1 + right) / 2 - (cw / (base * tz)) / 2; }
     rg.cam.z += (tz - rg.cam.z) * Math.min(1, dt * 3);
     rg.cam.x += (tx - rg.cam.x) * (reduce ? 1 : Math.min(1, dt * (s.duel ? 3 : 8)));
     updateRun();
@@ -374,7 +378,7 @@
       ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x + w * 0.12, top); ctx.lineTo(x + w * 0.5, top); ctx.lineTo(x + w * 0.62, GY); ctx.fill();
     }
     // 中間的巨柱仙人掌（剪影）
-    ctx.fillStyle = mixCol('#5b3a4c', '#9b6a52', k); ctx.globalAlpha = 0.5;
+    ctx.fillStyle = mixCol('#5b3a4c', '#9b6a52', k); ctx.globalAlpha = 0.38;
     for (let i = 0; i < 10; i++) {
       const span = cw * 1.6, x = ((i * span / 10 * 1.37 + par(0.3)) % span + span) % span - cw * 0.2, h = U * (2.2 + (i % 3) * 0.7), w = U * 0.32;
       ctx.beginPath(); ctx.roundRect(x - w / 2, GY - h, w, h, w / 2); ctx.fill();
@@ -628,7 +632,7 @@
       if (d.ph === 'wind' && d.target === 'me' && !d.feint) { const a = 0.6 + 0.4 * Math.sin(time * 30); ctx.strokeStyle = `rgba(255,60,50,${a})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hpx, hpy, U * 0.45, 0, 7); ctx.stroke(); text(T('⚠️ 要咬了！跳！', '⚠️ Strike! Jump!'), hpx, hpy - U * 0.8, { size: narrow ? 17 : 22, color: '#ffd2c8' }); }
       else if (d.ph === 'wind' && (d.feint || d.target === 'mate')) { ctx.strokeStyle = 'rgba(255,200,80,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hpx, hpy, U * 0.42, 0, 7); ctx.stroke(); }
       if (d.ph === 'open') { const a = 0.6 + 0.4 * Math.sin(time * 20); ctx.strokeStyle = `rgba(120,255,140,${a})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hpx, hpy, U * 0.4, 0, 7); ctx.stroke(); text(T('👊 現在！啄！', '👊 Now! Peck!'), hpx, hpy - U * 0.75, { size: narrow ? 17 : 22, color: '#d8ffd9' }); }
-      text(`🐍 ${'●'.repeat(d.hits)}${'○'.repeat(M.SNAKE_HITS - d.hits)}`, cw / 2, narrow ? 40 : 44, { size: narrow ? 15 : 18, color: '#fff3d6' });
+      text(`🐍 ${'●'.repeat(d.hits)}${'○'.repeat(M.SNAKE_HITS - d.hits)}`, narrow ? cw - 46 : cw / 2, narrow ? 132 : 44, { size: narrow ? 15 : 18, color: '#fff3d6' });
     }
     // 提示
     if (rg.stage === 'ready') { const k = 0.55 + 0.45 * Math.sin(time * 4); text(T('按住「🏃 跑」・點「⤴ 跳」', 'Hold “🏃 Run” · tap “⤴ Jump”'), px(s.x + 2.4), py(2.2), { size: narrow ? 15 : 19, color: `rgba(255,243,214,${k})` }); }
@@ -647,7 +651,9 @@
     const rows = [['⚡', T('體力', 'Energy'), s.energy / 100, s.energy > 30 ? '#ffd34d' : '#ff6b5a', `${Math.round(s.energy)}`]];
     if (lv.temp !== undefined) rows.push(['🌡️', T('體溫', 'Body'), clamp((s.temp - 33) / 8, 0, 1), s.temp >= M.T_WARM - 0.3 ? '#ff8a3d' : s.temp >= 37 ? '#ffc34d' : '#7fc6ff', `${s.temp.toFixed(1)}°`]);
     if (lv.water !== undefined) { rows.push(['💧', T('水分', 'Water'), s.water / 100, s.water > 30 ? '#5cc8ff' : '#ff6b5a', `${Math.round(s.water)}`]); rows.push(['🧂', T('鹽分', 'Salt'), s.salt / 100, s.salt > 70 ? '#ff6b5a' : '#f3f0e6', `${Math.round(s.salt)}`]); }
-    const x0 = 8, y0 = 30, rh = narrow ? 19 : 22, bw = narrow ? 58 : 84, lw = narrow ? 52 : 66, w = lw + bw + (narrow ? 36 : 44);
+    ctx.font = `700 ${narrow ? 11 : 12.5}px ${FONT}`;
+    const lw = Math.ceil(Math.max(...rows.map((r) => ctx.measureText(`${r[0]}${r[1]}`).width))) + 10;
+    const x0 = 8, y0 = 30, rh = narrow ? 19 : 22, bw = narrow ? 54 : 84, w = lw + bw + (narrow ? 36 : 44);
     ctx.fillStyle = 'rgba(40,20,10,.55)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, rows.length * rh + 8, 10); ctx.fill();
     rows.forEach(([ico, name, f, col, val], i) => {
       const y = y0 + 4 + i * rh + rh / 2;
@@ -679,24 +685,25 @@
   }
 
   // ---------- 玩法二：走鵑身體大發現 ----------
-  const PART = { back: { x: -40, y: -70, r: 70 }, beak: { x: 255, y: -170, r: 50 }, eye: { x: 165, y: -185, r: 34 }, feet: { x: 10, y: 225, r: 70 }, wing: { x: -30, y: -10, r: 80 }, throat: { x: 150, y: -110, r: 45 } };
+  const BO = { x: -40, y: 210, s: 300 };   // 大走鵑畫在哪裡、放大幾倍
+  const PART = { back: { x: -55, y: -62, r: 50, lab: [-130, -20] }, beak: { x: 150, y: -102, r: 30, lab: [70, 48] }, eye: { x: 95, y: -106, r: 26, lab: [0, -58] }, feet: { x: -40, y: 200, r: 55, lab: [0, 78] }, wing: { x: -110, y: 30, r: 55, lab: [-40, 80] }, throat: { x: 70, y: -48, r: 30, lab: [50, 66] } };
   function drawBody() {
     screen();
     const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#f3b87a'); g.addColorStop(0.62, '#f7d9a6'); g.addColorStop(0.63, '#e2b27e'); g.addColorStop(1, '#c48d5e');
     ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
     world2();
     // 大大的走鵑（用跑步畫面的同一個函式，放大）
-    ctx.save(); ctx.translate(-20, 260); ctx.scale(260, 260);
+    ctx.save(); ctx.translate(BO.x, BO.y); ctx.scale(BO.s, BO.s);
     const doneParts = new Set(M.CARDS.filter((c) => quizDone.includes(c.id)).map((c) => c.part));
     bird(0, 0, { pose: doneParts.has('wing') && Math.sin(time * 2) > 0.6 ? 'fly' : 'stand', sunAmt: doneParts.has('back') ? 1 : 0, phase: 0 });
     ctx.restore();
     // X 腳印
-    if (doneParts.has('feet')) { ctx.strokeStyle = 'rgba(110,60,30,.6)'; ctx.lineWidth = 6; for (const [x, y] of [[-260, 270], [-150, 285], [150, 270], [260, 285]]) { ctx.beginPath(); ctx.moveTo(x - 18, y - 6); ctx.lineTo(x + 18, y + 6); ctx.moveTo(x - 18, y + 6); ctx.lineTo(x + 18, y - 6); ctx.stroke(); } }
+    if (doneParts.has('feet')) { ctx.strokeStyle = 'rgba(110,60,30,.6)'; ctx.lineWidth = 6; for (const [x, y] of [[-300, 250], [-200, 268], [130, 250], [230, 268]]) { ctx.beginPath(); ctx.moveTo(x - 18, y - 6); ctx.lineTo(x + 18, y + 6); ctx.moveTo(x - 18, y + 6); ctx.lineTo(x + 18, y - 6); ctx.stroke(); } }
     // 鹽腺滴下來
-    if (doneParts.has('eye')) { const t = (time * 0.8) % 1; ctx.fillStyle = `rgba(255,255,255,${1 - t})`; ctx.beginPath(); ctx.ellipse(PART.eye.x + 20, PART.eye.y + 20 + t * 60, 7, 10, 0, 0, 7); ctx.fill(); }
+    if (doneParts.has('eye')) { const t = (time * 0.8) % 1; ctx.fillStyle = `rgba(255,255,255,${1 - t})`; ctx.beginPath(); ctx.ellipse(PART.eye.x + 10, PART.eye.y + 18 + t * 60, 6, 9, 0, 0, 7); ctx.fill(); }
     // 太陽
-    if (doneParts.has('back')) { ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(-380, -250, 40, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,190,90,.8)'; ctx.lineWidth = 5; ctx.setLineDash([14, 12]); ctx.lineDashOffset = -time * 40; ctx.beginPath(); ctx.moveTo(-340, -230); ctx.lineTo(-80, -100); ctx.stroke(); ctx.setLineDash([]); }
-    if (doneParts.has('throat')) { const k = (time * 1.2) % 1; ctx.strokeStyle = `rgba(90,50,20,${1 - k})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(PART.beak.x + 40, PART.beak.y, 30 + k * 50, -0.7, 0.7); ctx.stroke(); }
+    if (doneParts.has('back')) { ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(-380, -250, 40, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,190,90,.8)'; ctx.lineWidth = 5; ctx.setLineDash([14, 12]); ctx.lineDashOffset = -time * 40; ctx.beginPath(); ctx.moveTo(-345, -230); ctx.lineTo(PART.back.x - 30, PART.back.y - 30); ctx.stroke(); ctx.setLineDash([]); }
+    if (doneParts.has('throat')) { const k = (time * 1.2) % 1; ctx.strokeStyle = `rgba(90,50,20,${1 - k})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(PART.beak.x + 30, PART.beak.y, 26 + k * 50, -0.7, 0.7); ctx.stroke(); }
     // 亮起來的地方
     for (const c of M.CARDS) {
       const p = PART[c.part], on = doneParts.has(c.part) || qz.glow === c.id, glowing = qz.glow === c.id;
@@ -709,8 +716,8 @@
     screen();
     for (const c of M.CARDS) {
       if (!doneParts.has(c.part) && qz.glow !== c.id) continue;
-      const p = PART[c.part], X = cam2.ox + p.x * cam2.s, Y = cam2.oy + (p.y - p.r - 18) * cam2.s;
-      text(L(CARD_TEXT[c.id].part), X, c.part === 'feet' ? cam2.oy + (p.y + p.r + 10) * cam2.s : Y, { size: narrow ? 11 : 13.5, color: '#fff8e8', outline: 'rgba(90,40,10,.85)' });
+      const p = PART[c.part], X = cam2.ox + (p.x + p.lab[0]) * cam2.s, Y = cam2.oy + (p.y + p.lab[1]) * cam2.s;
+      text(L(CARD_TEXT[c.id].part), X, Y, { size: narrow ? 11 : 13.5, color: '#fff8e8', outline: 'rgba(90,40,10,.85)' });
     }
     text(T(`走鵑身體大發現 ${quizDone.length} / ${M.CARDS.length}`, `Roadrunner body discoveries ${quizDone.length} / ${M.CARDS.length}`), cw / 2, 18, { size: narrow ? 13.5 : 16, outline: 'rgba(90,40,10,.85)' });
   }

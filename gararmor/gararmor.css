@@ -369,6 +369,6 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 @media (prefers-reduced-motion: reduce) { .cta.bite.alert { animation: none; } }
 @media (max-width: 380px) {
   .cta.bite { font-size: 17px; padding-left: 6px; padding-right: 6px; }
-  .tabs button { font-size: 14.5px; gap: 6px; }
+  .tabs button { font-size: 13.5px; gap: 5px; padding: 6px 5px; }
   .tabs button .n { width: 24px; height: 24px; font-size: 13px; }
 }

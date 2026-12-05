@@ -397,3 +397,4 @@ body { background: radial-gradient(ellipse at 15% -10%, #3a2a1c 0, transparent 5
 .rule { margin: 0; padding: 8px 12px; border-radius: 12px; background: #1c1830; border: 1px solid #c9a8ff44; font-size: 13.5px; line-height: 1.5; color: #e4d8fb; }
 .rule b { color: #fff3d6; }
 @media (max-width: 380px) { .clues button, .answers button { font-size: 12px; } .pad .hint { font-size: 13.5px; } .cta.milk { font-size: 15.5px; } }
+@media (max-width: 860px) { .pad.nurse.milk { grid-template-columns: minmax(0, 1fr); } .pad.nurse.milk .hint { display: none; } }

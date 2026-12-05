@@ -6,12 +6,13 @@
   // ---------- 單位：公尺、秒（畫面是示意圖，鳥畫得比較大）；體力、水分、鹽分都是 0–100 的遊戲數字 ----------
   const VMAX = 8.3;          // 跑最快 8.3 公尺／秒＝時速約 30 公里（國家公園管理局：最快每小時 18–20 英里）
   const ACC = 9, DEC = 12;   // 加速、放開減速（公尺／秒²）
-  const G = 18;              // 重力（遊戲設定，比真的大一點，跳起來比較乾脆）
-  const JUMP_V = 7.5;        // 起跳速度：跳最高大約 1.56 公尺
+  const G = 15;              // 重力（遊戲設定，比真的大一點，跳起來比較乾脆）
+  const JUMP_V = 7.5;        // 起跳速度：跳最高大約 1.9 公尺、在空中 1 秒
   const FLAP_A = 26;         // 在空中按住：拍翅膀往上的加速度
   const FLY_MAX = 1.0;       // 每次跳起來最多拍翅膀 1 秒（走鵑飛不遠，只能短短飛一下）
   const FLY_CEIL = 2.8;      // 飛最高
   const HALF = 0.35;         // 鳥身體的半寬（碰撞用）
+  const INSET = 0.1;         // 石頭、仙人掌的邊邊碰到不算（寬容一點）
   // 體溫（°C）：冷的時候跑不快
   const T_COLD = 34, T_WARM = 39.5, T_MAX = 40.5;
   const SUN_RATE = 1.2;      // 背對太陽、張開背上的羽毛，曬黑皮膚：每秒暖 1.2°C
@@ -39,13 +40,13 @@
   // ---------- 關卡 ----------
   const R = (x) => ({ k: 'rock', x, w: 0.7, h: 0.45 });
   const C = (x) => ({ k: 'cactus', x, w: 0.7, h: 0.95 });
-  const B = (x, w = 4.2) => ({ k: 'bush', x, w, h: 1.25 });
+  const B = (x, w = 4.8) => ({ k: 'bush', x, w, h: 1.4 });
   const Lz = (x) => ({ k: 'lizard', x, w: 0.7 });
   const Bg = (x) => ({ k: 'bug', x, w: 0.6, y: 1.35 });
   const LEVELS = [
-    { id: 'run', len: 170, par: 24, items: [R(16), R(28), C(40), Lz(50), C(62), Bg(72), R(80), B(92), Lz(106), C(116), R(124), Bg(132), B(142, 4.5), Lz(158)] },
+    { id: 'run', len: 170, par: 24, items: [R(16), R(28), C(40), Lz(50), C(62), Bg(72), R(80), B(92), Lz(106), C(116), R(124), Bg(132), B(142, 5), Lz(158)] },
     { id: 'sun', len: 150, par: 28, temp: 34, runner: { x: 34, wake: 14, v: 6.2, hole: 140 }, items: [R(58), Bg(70), C(84), R(100), Bg(112), C(126)] },
-    { id: 'water', len: 220, par: 32, water: 60, salt: 0, items: [Lz(14), R(22), Bg(30), Lz(40), C(50), Lz(62), B(74), Bg(86), Lz(96), R(104), C(114), Lz(124), Bg(136), R(146), Lz(158), C(168), Bg(178), Lz(190), R(200), C(208)] },
+    { id: 'water', len: 220, par: 32, water: 60, salt: 0, items: [Lz(14), R(22), Bg(30), Lz(40), C(50), Lz(62), B(74), Bg(90), Lz(97), R(104), C(114), Lz(124), Bg(136), R(146), Lz(158), C(168), Bg(178), Lz(190), R(200), C(208)] },
     { id: 'snake', len: 150, par: 36, snake: { x: 112, wind: [0.75, 0.62, 0.5] }, items: [R(16), Bg(26), C(38), Lz(50), R(62), B(74), Bg(88), Lz(98), C(128), R(138)] },
     { id: 'day', len: 360, par: 72, temp: 34, water: 80, salt: 20,
       coyote: { at: 146, tree: { x: 172, w: 2.2, h: 2.0 } },
@@ -178,7 +179,10 @@
         if (o.k === 'lizard' ? s.y < 0.7 : Math.abs(s.y + 0.55 - o.y) < 0.65) eat(s, o.k, k);
         return;
       }
-      if (s.y >= o.h - 0.05) return;
+      // 灌木叢的兩邊比較矮（圓圓的），中間最高
+      const edge = o.k === 'bush' ? Math.min(1, Math.min(bx1 - o.x, o.x + o.w - bx0) / 0.9) : 1;
+      if (s.y >= o.h * (0.65 + 0.35 * edge) - 0.05) return;
+      if (o.k !== 'bush' && (o.x + INSET > bx1 || o.x + o.w - INSET < bx0)) return;
       if (o.k === 'rock') { if (s.stun <= 0) { s.trips++; s.v *= 0.35; s.stun = 0.35; s.x = Math.max(s.x, o.x + o.w + HALF + 0.02); } return; }
       // 仙人掌、灌木叢：被刺到，彈回去
       s.hits++; s.v = 0; s.vy = Math.min(s.vy, 0); s.x = o.x - HALF - 0.9; s.stun = STUN; s.flyT = FLY_MAX;
@@ -264,7 +268,7 @@
     const ahead = L.items.filter((o) => (o.k === 'rock' || o.k === 'cactus' || o.k === 'bush') && o.x + o.w > s.x - HALF).sort((a, b) => a.x - b.x)[0];
     if (ahead) {
       const d = ahead.x - (s.x + HALF), v = Math.max(2, s.v);
-      const lead = ahead.k === 'rock' ? v * 0.1 + 0.25 : ahead.k === 'cactus' ? v * 0.13 + 0.25 : v * 0.24 + 0.3;
+      const lead = ahead.k === 'bush' ? v * 0.24 + 0.3 : v * 0.25 + 0.3;
       if (d < lead && d > -0.2) inp.jump = true;
     }
     const bug = L.items.find((o, k) => o.k === 'bug' && !s.eaten.includes(k) && o.x > s.x);

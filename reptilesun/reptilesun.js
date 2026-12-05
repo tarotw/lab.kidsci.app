@@ -519,15 +519,15 @@
     // 老鷹
     const hk = s.hawk;
     if (cg.stage === 'fail' && cg.result === 'hawk') {
-      const t = Math.min(1, cg.endT / 0.45), px = X(hk.x), py = mix(ch * 0.12, ly - U * 0.4, t < 1 ? t : Math.max(0, 1 - (cg.endT - 0.45) * 0.8));
+      const t = Math.min(1, cg.endT / 0.45), px = X(hk.x), py = mix(Math.max(ch * 0.24, 96), ly - U * 0.4, t < 1 ? t : Math.max(0, 1 - (cg.endT - 0.45) * 0.8));
       hawkDraw(px + (cg.endT > 0.45 ? (cg.endT - 0.45) * U * 2 : 0), Math.min(py, ly - U * 0.4), U * 0.9, time * 14);
     } else if (hk.phase === 'warn' || hk.phase === 'leave') {
       const left = Math.max(0, (Lv.warn || 3) - hk.t), shx = X(hk.x), k = hk.phase === 'leave' ? Math.max(0, 1 - hk.t / 1.6) : Math.min(1, hk.t / 0.6);
       ctx.fillStyle = `rgba(20,14,10,${0.35 * k})`; ctx.beginPath(); ctx.ellipse(shx, GY + 6, U * 0.9, U * 0.16, 0, 0, 7); ctx.fill();
-      hawkDraw(shx + Math.sin(time * 1.6) * U * 0.6, ch * 0.16 + (hk.phase === 'leave' ? -hk.t * ch * 0.2 : 0), U * 0.7, time * 7);
+      hawkDraw(shx + Math.sin(time * 1.6) * U * 0.6, Math.max(ch * 0.24, 96) + (hk.phase === 'leave' ? -hk.t * ch * 0.25 : 0), U * 0.7, time * 7);
       if (hk.phase === 'warn' && cg.stage === 'play') {
         const safe = M.SHELTER[M.segAt(cg.lv, s.x)];
-        text(safe ? `${SEG[M.segAt(cg.lv, s.x)].ico} ${T('躲好了！', 'Hidden!')}` : T(`🦅 快躲起來！${left.toFixed(1)}`, `🦅 Hide! ${left.toFixed(1)}`), X(s.x), ly - U * 1.4, { size: narrow ? 15 : 18, color: safe ? '#bff5d0' : `rgba(255,${180 + 60 * Math.sin(time * 12)},160,1)` });
+        text(safe ? `${SEG[M.segAt(cg.lv, s.x)].ico} ${T('躲好了！', 'Hidden!')}` : T(`🦅 快躲起來！${left.toFixed(1)}`, `🦅 Hide! ${left.toFixed(1)}`), cw / 2, 64, { size: narrow ? 13 : cw < 520 ? 15 : 18, color: safe ? '#bff5d0' : `rgba(255,${180 + 60 * Math.sin(time * 12)},160,1)` });
         if (!safe) { const tx = M.nearest(cg.lv, s.x, ['bush', 'burrow']); if (tx !== null) { const d = tx > s.x ? 1 : -1; text(d > 0 ? '→ 🌳' : '🌳 ←', X(s.x) + d * U * 1.1, ly - U * 0.55, { size: 15, color: '#ffe08a' }); } }
       }
     }

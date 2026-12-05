@@ -170,10 +170,19 @@
   let cam = { s: 1, ox: 0, oy: 0 };
   // 每一種玩法看到的高度範圍（世界座標）：地面的關卡不用看那麼多天空
   const VIEW_Y = { land: [92, 452], air: [26, 408], water: [0, 452], sort: [0, 460] };
-  function fit() {
+  // 手機很窄：放大一點，鏡頭跟著主角左右移動（看到 450 格寬）
+  let camX = 0;
+  function fit(dt = 0) {
     const [y0, y1] = VIEW_Y[tab === 'survive' ? M.LEVELS[cg.lv].medium : 'sort'], h = y1 - y0;
-    const s = Math.min(cw / M.W, ch / h), spare = ch - h * s;
-    cam = { s, ox: (cw - M.W * s) / 2, oy: (spare > 0 ? Math.max(spare / 2, Math.min(spare, 68)) : 0) - y0 * s };
+    const scroll = tab === 'survive' && cw < 560;
+    const s = scroll ? Math.min(ch / h, cw / 450) : Math.min(cw / M.W, ch / h), spare = ch - h * s;
+    const visW = cw / s;
+    if (scroll && visW < M.W) {
+      const want = clamp(cg.s.x - visW / 2, 0, M.W - visW);
+      camX = dt > 0 && !reduce ? camX + (want - camX) * Math.min(1, dt * 4) : want;
+      camX = clamp(camX, 0, M.W - visW);
+    } else camX = -(cw - M.W * s) / 2 / s;
+    cam = { s, ox: -camX * s, oy: (spare > 0 ? Math.max(spare / 2, Math.min(spare, 68)) : 0) - y0 * s };
   }
   const sx = (x) => cam.ox + x * cam.s, sy = (y) => cam.oy + y * cam.s;
   const wx = (px) => (px - cam.ox) / cam.s, wy = (py) => (py - cam.oy) / cam.s;
@@ -480,6 +489,15 @@
       for (let x = 20; x < M.W; x += 46) { const h = 10 * g + (x % 3) * 2 * g; ctx.beginPath(); ctx.moveTo(x, M.GY); ctx.quadraticCurveTo(x - 6, M.GY - h, x - 2, M.GY - h - 4); ctx.quadraticCurveTo(x + 2, M.GY - h * 0.6, x + 2, M.GY); ctx.fill(); }
     }
   }
+  /** 畫面外的東西：在左右邊緣畫一個小箭頭（手機鏡頭只看得到一部分） */
+  function edgeHints(list, ico) {
+    const l = wx(0), r = wx(cw);
+    for (const it of list) {
+      if (it.x < l - 4) label(`◀${ico}`, l + 20, it.y, { size: 14, color: '#ffe08a' });
+      else if (it.x > r + 4) label(`${ico}▶`, r - 20, it.y, { size: 14, color: '#ffe08a' });
+    }
+  }
+  const it0 = (s) => (s.items.some((it) => it.k === 'baby') ? '🦖' : s.phase === 'winter' ? '🌰' : '🐛');
   function drawLand() {
     const s = cg.s, lv = M.LEVELS[cg.lv];
     // 天空：晚上 → 天亮；撞擊：閃光、熱浪、灰暗的冬天，再慢慢亮
@@ -522,6 +540,8 @@
     if (cg.stage === 'fail') pose = s.result === 'stomp' ? 'flat' : s.result === 'burn' ? 'burnt' : s.result === 'starve' || s.result === 'hungry' ? 'dizzy' : pose;
     const yy = cg.stage === 'fail' && s.result === 'stomp' ? M.GY - 3 : s.y + (pose === 'run' && !s.hidden ? -Math.abs(Math.sin(time * 22)) * 2 : 0);
     drawShrew(s.x, yy, s.face, body, pose, fur);
+    edgeHints(s.items.map((it) => ({ x: it.x, y: M.GY - 34 })), it0(s));
+    if (cg.stage === 'play' && !s.hidden && (lv.id === 'impact' ? s.phase === 'warn' || s.phase === 'heat' || (s.phase === 'night' && s.t > lv.impactT - 2) : s.e >= lv.goalE || s.t > lv.dur - 8)) edgeHints(lv.holes.map((x) => ({ x, y: M.GY + 30 })), '🕳️');
     if (squash) { for (const f of s.foes) drawLeg(f, f.k); label(T('扁！', 'Splat!'), s.x, M.GY - 40, { size: 22, color: '#ffd9a8' }); }
     if (s.hidden && (cg.stage === 'win' || s.sleepT > 0)) label('💤', s.x + 20, s.y - 22, { size: 16 });
     if (cg.stage === 'fail' && s.result === 'day') { label('👁️', clamp(s.x + 90, 40, M.W - 20), M.GY - 120, { size: 44 }); label(T('被看到了！', 'Spotted!'), clamp(s.x + 90, 40, M.W - 20), M.GY - 78, { size: 15, color: '#ffd9a8' }); }
@@ -550,6 +570,7 @@
     // 回聲的聲波
     for (const p of s.pings) { ctx.strokeStyle = `rgba(148,223,225,${0.8 * (1 - p.r / M.PING_R)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.stroke(); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, p.r - 14), 0, 7); ctx.stroke(); }
     for (const m of s.items) drawMoth(m);
+    edgeHints(s.items.filter((m) => m.lit > 0.4), '🦋');
     for (const o of s.foes) drawOwl(o);
     // 蝙蝠身邊一點點亮光（眼睛看得到的範圍）
     const g = ctx.createRadialGradient(s.x, s.y, 4, s.x, s.y, 62); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, 62, 0, 7); ctx.fill();
@@ -574,6 +595,7 @@
     ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.5; ctx.beginPath();
     for (let x = X0(); x <= X1(); x += 10) ctx.lineTo(x, M.SURF + Math.sin(x * 0.05 + time * 2.4) * 2.5); ctx.stroke();
     for (const f of s.items) drawFish(f);
+    edgeHints(s.items, '🐟');
     drawWhale(s, cg.stage === 'fail' && s.result === 'air' ? 'air' : 'swim');
     if (s.breathing && Math.random() < 0.3) puff(s.x + rnd(-3, 3), M.SURF - 4, rnd(-30, 30), rnd(-160, -90), 'spray', rnd(1.5, 3), rnd(0.5, 0.8));
     if (!s.breathing && Math.random() < 0.05) puff(s.x, s.y - 6, 0, -30, 'bubble', rnd(2, 4), 2);
@@ -664,7 +686,7 @@
       if (lv.medium === 'land') cg.tgt = { x: s.x + kx * 120, y: ky > 0 ? M.GY + 40 : ky < 0 ? M.GY - 30 : (cg.tgt ? cg.tgt.y : M.GY - 30) };
       else cg.tgt = { x: s.x + kx * 110, y: s.y + clamp(ky, -1, 1) * 110 };
       if (kx && lv.medium === 'land' && s.hidden && !ky) cg.tgt.y = M.GY - 30;
-    } else if (cg.ptr.has) cg.tgt = { x: wx(cg.ptr.sx), y: wy(cg.ptr.sy) };
+    } else if (cg.ptr.has) cg.tgt = { x: cg.ptr.sx, y: cg.ptr.sy }; // 手指位置（世界座標）
     else if (cg.tgt && lv.medium !== 'land' && cg.keysUsed) { cg.tgt = null; }
     const p = !!cg.wantPing; cg.wantPing = false;
     return { tx: cg.tgt ? cg.tgt.x : null, ty: cg.tgt ? cg.tgt.y : null, ping: p };
@@ -1070,7 +1092,7 @@
         if (cg.stage !== 'play' || cg.demo || cg.auto) return;
         try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ }
         const r = canvas.getBoundingClientRect();
-        Object.assign(cg.ptr, { on: true, has: true, sx: e.clientX - r.left, sy: e.clientY - r.top, down: performance.now(), dx: e.clientX, dy: e.clientY });
+        Object.assign(cg.ptr, { on: true, has: true, sx: wx(e.clientX - r.left), sy: wy(e.clientY - r.top), down: performance.now(), dx: e.clientX, dy: e.clientY });
       } else {
         const r = canvas.getBoundingClientRect(), x = wx(e.clientX - r.left), y = wy(e.clientY - r.top);
         if (so.done || so.fly || !curAnimal()) return;
@@ -1082,7 +1104,7 @@
       const r = canvas.getBoundingClientRect();
       if (tab === 'survive') {
         if (cg.stage !== 'play' || cg.demo || cg.auto) return;
-        if (cg.ptr.on || e.pointerType === 'mouse') { cg.ptr.sx = e.clientX - r.left; cg.ptr.sy = e.clientY - r.top; cg.ptr.has = true; }
+        if (cg.ptr.on || e.pointerType === 'mouse') { cg.ptr.sx = wx(e.clientX - r.left); cg.ptr.sy = wy(e.clientY - r.top); cg.ptr.has = true; }
       } else if (so.drag) { so.drag.x = wx(e.clientX - r.left); so.drag.y = wy(e.clientY - r.top); }
     };
     canvas.onpointerup = canvas.onpointercancel = (e) => {
@@ -1120,7 +1142,7 @@
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
-      fit(); world();
+      fit(dt); world();
       if (tab === 'survive') { stepSurvive(dt); drawSurvive(); } else { stepSort(dt); drawSort(); updateTalk(); }
       screen();
     }

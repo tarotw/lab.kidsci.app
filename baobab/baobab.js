@@ -545,7 +545,7 @@
     // 提示：要點的東西
     if (cg.stage === 'play') {
       const w0 = s.wounds[0];
-      if (w0) { const p = woundPos(w0.slot, W); text(T('按住補樹皮', 'Hold to mend'), sx(p.x + 30), sy(p.y) + 44, { size: narrow ? 12 : 13.5, color: '#ffe48a' }); }
+      if (w0) { const p = woundPos(w0.slot, W); text(T('按住補樹皮', 'Hold to mend'), sx(p.x + 30), Math.min(sy(p.y) + 44, ch - HUD_BOT - 12), { size: narrow ? 12 : 13.5, color: '#ffe48a' }); }
       const night = M.nightAt(lvI, s.t);
       for (const b of s.buds) if (b.st === 'bud' && budPos[b.k]) { const p = budPos[b.k]; text(night ? T('👆 點我開花', '👆 Tap to bloom') : T('🌙 等天黑', '🌙 Wait for dark'), sx(p.x), sy(p.y) + 30 * cam.s + 4, { size: narrow ? 11 : 12.5, color: night ? '#fff3a0' : '#e8e2d0' }); break; }
     }

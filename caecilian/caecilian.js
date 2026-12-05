@@ -131,7 +131,7 @@
 
   // ---------- 畫布 ----------
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, narrow = false;
-  const VIEW = { x0: -300, x1: 300, y0: -360, y1: 300 };
+  const VIEW = { x0: -300, x1: 300, y0: -320, y1: 300 };
   let cam = { s: 1, ox: 0, oy: 0 };
   function fit() {
     const w = VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
@@ -209,8 +209,8 @@
   const at = (a, r) => ({ x: NEST.x + Math.cos(a) * r, y: NEST.y + Math.sin(a) * r });
   const VENT = at(A_TAIL + 7 * DEG, R_IN - 6);
   const HEADP = at(A_HEAD - 4 * DEG, NEST.R);
-  const TUN = { top: -362, end: -128 };
-  const visPos = (v) => { const y = mix(TUN.top + 70, TUN.end, v.prog); return { x: Math.sin(v.prog * 9 + (v.kind === 'snake' ? 1 : 0)) * 12, y }; };
+  const TUN = { top: -322, end: -128, start: -245 };
+  const visPos = (v) => { const y = mix(TUN.start, TUN.end, v.prog); return { x: Math.sin(v.prog * 9 + (v.kind === 'snake' ? 1 : 0)) * 12, y }; };
   const lvNow = () => M.level(ng.lv);
   const babyScale = (b) => 0.78 + 0.4 * clamp(b.grow / lvNow().need, 0, 1);
 
@@ -384,12 +384,12 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
     world();
     // 地表：草
-    ctx.fillStyle = '#4f7a3a'; ctx.fillRect(-900, -420, 1800, 64);
-    ctx.fillStyle = '#6aa04b'; for (let x = -900; x < 900; x += 14) { ctx.beginPath(); ctx.moveTo(x, -356); ctx.lineTo(x + 5, -372 - (Math.abs(Math.sin(x)) * 10)); ctx.lineTo(x + 10, -356); ctx.fill(); }
-    ctx.fillStyle = '#3a2618'; ctx.fillRect(-900, -358, 1800, 6);
+    ctx.fillStyle = '#4f7a3a'; ctx.fillRect(-900, -380, 1800, 64);
+    ctx.fillStyle = '#6aa04b'; for (let x = -900; x < 900; x += 14) { ctx.beginPath(); ctx.moveTo(x, -316); ctx.lineTo(x + 5, -332 - (Math.abs(Math.sin(x)) * 10)); ctx.lineTo(x + 10, -316); ctx.fill(); }
+    ctx.fillStyle = '#3a2618'; ctx.fillRect(-900, -318, 1800, 6);
     for (const p of PEBBLES) { ctx.fillStyle = p.c < 0.5 ? 'rgba(140,105,75,.35)' : 'rgba(90,64,44,.5)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.3, p.r, p.c * 3, 0, 7); ctx.fill(); }
     ctx.strokeStyle = 'rgba(160,120,80,.35)'; ctx.lineCap = 'round';
-    for (const r of ROOTS) { ctx.lineWidth = 4 * r.w; ctx.beginPath(); ctx.moveTo(r.x, -356); ctx.quadraticCurveTo(r.x + 20, -356 + r.len * 0.6, r.x - 10, -356 + r.len); ctx.stroke(); }
+    for (const r of ROOTS) { ctx.lineWidth = 4 * r.w; ctx.beginPath(); ctx.moveTo(r.x, -316); ctx.quadraticCurveTo(r.x + 20, -316 + r.len * 0.6, r.x - 10, -316 + r.len); ctx.stroke(); }
   }
   function nestChamber() {
     // 地道和育嬰房的洞
@@ -574,12 +574,12 @@
   }
   function hud() {
     screen();
-    const s = ng.s, lv = lvNow(), y0 = 8, h = narrow ? 34 : 38, rightEnd = cw - 60;
+    const s = ng.s, lv = lvNow(), y0 = 8, h = narrow ? 32 : 36, rightEnd = cw - 60, stack = cw < 600;   // 畫布窄的時候兩個框疊在左邊，中間的地道才看得到訪客
     // 左邊：媽媽的力氣
-    const lw = clamp(cw * 0.42, 128, 230);
+    const lw = stack ? clamp(cw * 0.4, 118, 160) : clamp(cw * 0.42, 128, 230);
     ctx.fillStyle = 'rgba(14,9,6,.78)'; ctx.beginPath(); ctx.roundRect(8, y0, lw, h, 12); ctx.fill();
     ctx.font = `800 ${narrow ? 11.5 : 13}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f0e6ff';
-    const tl = T('🤱 媽媽', '🤱 Mum'); ctx.fillText(tl, 16, y0 + h / 2);
+    const tl = stack ? '🤱' : T('🤱 媽媽', '🤱 Mum'); ctx.fillText(tl, 16, y0 + h / 2);
     const bx = 16 + ctx.measureText(tl).width + 8, bw = Math.max(30, 8 + lw - bx - 8 - (narrow ? 24 : 30));
     ctx.fillStyle = '#2a1f1a'; ctx.beginPath(); ctx.roundRect(bx, y0 + h / 2 - 6, bw, 12, 6); ctx.fill();
     const e = s.energy / 100; ctx.fillStyle = e > 0.5 ? '#c9a8ff' : e > 0.25 ? '#ffc34d' : '#ff6b5a'; ctx.beginPath(); ctx.roundRect(bx, y0 + h / 2 - 6, Math.max(6, bw * e), 12, 6); ctx.fill();
@@ -587,13 +587,13 @@
     ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(`${Math.round(s.energy)}`, 8 + lw - 8, y0 + h / 2);
     // 右邊：時間（最後一關用週）、長大了幾隻
     const left = Math.max(0, lv.time - s.t), total = s.babies.length, grown = s.babies.filter((b) => b.home && b.grow >= lv.need).length;
-    const tt = lv.weeks ? T(`📅 第 ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks} 週`, `📅 Week ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks}`) : `⏱ ${Math.ceil(left)}${T(' 秒', 's')}`;
+    const tt = lv.weeks && stack ? T(`📅 ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks} 週`, `📅 Wk ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks}`) : lv.weeks ? T(`📅 第 ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks} 週`, `📅 Week ${Math.min(lv.weeks, Math.floor(s.t / lv.time * lv.weeks) + 1)}/${lv.weeks}`) : `⏱ ${Math.ceil(left)}${T(' 秒', 's')}`;
     const gt = `🐣 ${grown}/${total}`;
     ctx.font = `800 ${narrow ? 11.5 : 13}px ${FONT}`;
-    const rw = ctx.measureText(tt).width + ctx.measureText(gt).width + 34, rx = Math.max(8 + lw + 6, rightEnd - rw);
-    ctx.fillStyle = 'rgba(14,9,6,.78)'; ctx.beginPath(); ctx.roundRect(rx, y0, rw, h, 12); ctx.fill();
-    ctx.textAlign = 'left'; ctx.fillStyle = left < 10 && ng.stage === 'play' ? `rgba(255,${150 + 100 * Math.sin(time * 8)},120,1)` : '#fff3d6'; ctx.fillText(tt, rx + 10, y0 + h / 2);
-    ctx.fillStyle = '#d6b8ff'; ctx.fillText(gt, rx + 10 + ctx.measureText(tt).width + 14, y0 + h / 2);
+    const rw = ctx.measureText(tt).width + ctx.measureText(gt).width + 34, rx = stack ? 8 : Math.max(8 + lw + 6, rightEnd - rw), ry = stack ? y0 + h + 5 : y0;
+    ctx.fillStyle = 'rgba(14,9,6,.78)'; ctx.beginPath(); ctx.roundRect(rx, ry, rw, h, 12); ctx.fill();
+    ctx.textAlign = 'left'; ctx.fillStyle = left < 10 && ng.stage === 'play' ? `rgba(255,${150 + 100 * Math.sin(time * 8)},120,1)` : '#fff3d6'; ctx.fillText(tt, rx + 10, ry + h / 2);
+    ctx.fillStyle = '#d6b8ff'; ctx.fillText(gt, rx + 10 + ctx.measureText(tt).width + 14, ry + h / 2);
     world();
   }
   function drawNest() {
@@ -702,8 +702,7 @@
       M.ANIMALS.forEach((a, i) => { label(`${KIND_TEXT[a.kind].ico}`, -225 + i * 90, DET.y - 20, { size: narrow ? 26 : 38 }); label(L(ANIMAL_TEXT[a.id].name).replace(/（.*）|\s*\(.*\)/, ''), -225 + i * 90, DET.y + 30, { size: narrow ? 10 : 12.5, color: '#fff3d6' }); });
       label(T('🔍 地底偵探：六隻都分對了！', '🔍 Detective: all six sorted!'), 0, DET.y - 110, { size: narrow ? 15 : 20, color: '#ffd34d' });
     }
-    label(T(`第 ${Math.min(dt2.q + 1, 6)} / 6 隻 · 牠是誰？`, `Animal ${Math.min(dt2.q + 1, 6)} / 6 · Who is it?`), 0, -300, { size: narrow ? 14 : 17 });
-    label(T('示意圖，沒有照真實比例和顏色', 'Illustration, not to scale'), 0, 270, { size: narrow ? 10.5 : 12, color: '#c6b6a0' });
+    label(T(`第 ${Math.min(dt2.q + 1, 6)} / 6 隻 · 牠是誰？`, `Animal ${Math.min(dt2.q + 1, 6)} / 6 · Who is it?`), 0, -270, { size: narrow ? 14 : 17 });
     drawParts();
   }
   function stepDet(dt) {
@@ -981,6 +980,7 @@
           <section class="stage" aria-label="${T('遊戲畫面', 'Game screen')}">
             <canvas id="scene" role="img" tabindex="0"></canvas>
             <div id="float" aria-hidden="true"></div>
+            <p class="stage-note">${T('示意圖，沒有照真實比例和顏色', 'Illustration, not to scale')}</p>
             <div class="stage-tools"><button type="button" class="round" id="sound" aria-pressed="${audio.on}" aria-label="${T('聲音開關', 'Sound on or off')}">${audio.on ? '🔊' : '🔇'}</button></div>
           </section>
           <aside class="panel" id="panel"></aside>

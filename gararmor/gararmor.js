@@ -581,7 +581,7 @@
     label(T('共同祖先', 'Common ancestor'), wx(sx(tx0)), ym + 38, { size: narrow ? 11 : 13, color: '#cfeee6' });
     label(`⏪ ${L(X.when)}`, tx0 + 120, -268, { size: narrow ? 12 : 14, color: '#ffe27a', align: 'left' });
     label(T('現在', 'Now'), tx1, -268, { size: narrow ? 12 : 14, color: '#cfeee6' });
-    const ax = tx1 + (nar ? 75 : 90), az = nar ? 62 : 54;
+    const ax = tx1 + (nar ? 62 : 90), az = nar ? 62 : 54;
     animal(X.a, ax, yA, az); animal(X.b, ax, yB, az, X.grayB);
     if (p.id === 'mule') { label(T('馬', 'Horse'), ax, yA + 42, { size: 12, color: '#cfeee6' }); label(T('驢', 'Donkey'), ax, yB + 42, { size: 12, color: '#cfeee6' }); }
     if (p.id === 'gar') { label(T('鱷雀鱔', 'Alligator gar'), ax, yA + 34, { size: 12, color: '#cfeee6' }); label(T('長吻雀鱔', 'Longnose gar'), ax, yB + 30, { size: 12, color: '#cfeee6' }); }

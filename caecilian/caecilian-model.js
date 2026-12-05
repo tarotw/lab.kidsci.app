@@ -104,6 +104,7 @@
       n.patches[p] -= bite;
       b.full = Math.min(100, b.full + bite * FULL_PER);
       b.grow += bite * SKIN_GROW;
+      if (b.full >= 100 && !b.big) { b.why = 'full'; b.at = null; }   // 吃飽了就放開
     }
     // 營養皮再長回來（沒有寶寶在吃的那幾片），媽媽要用掉力氣
     for (let p = 0; p < PATCHES; p++) {
