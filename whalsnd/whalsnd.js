@@ -637,7 +637,7 @@
     if (who === 0) return { x: cw * 0.5, y: ch * (narrow ? 0.66 : 0.68), s: 0.8, dir: 1 };
     if (round().id !== 'family') return { x: cw * 0.5, y: ch * 0.3, s: 1.25, dir: -1 };
     const xs = [0.2, 0.5, 0.8];
-    return { x: cw * xs[who - 1], y: ch * (who === 2 ? 0.26 : 0.36), s: narrow ? 0.8 : 1, dir: who === 1 ? 1 : who === 3 ? -1 : 1 };
+    return { x: cw * xs[who - 1], y: ch * (who === 2 ? 0.25 : 0.4), s: cw < 360 ? 0.62 : narrow ? 0.72 : 1, dir: who === 1 ? 1 : who === 3 ? -1 : 1 };
   }
   /** 抹香鯨：大大的方頭。 */
   function spermWhale(x, y, sc, dir, glow, mood = '') {

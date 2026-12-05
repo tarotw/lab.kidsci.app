@@ -98,7 +98,7 @@
   function start(lv) {
     const L = LEVELS[lv];
     const s0 = {
-      t: 0, y: 6, vy: 0, E: L.e0, O: 100, hr: 30, fed: false,
+      t: 0, y: 14, vy: 0, E: L.e0, O: 100, hr: 30, fed: false,
       swarms: [], next: 0, tail: null, lunge: 0, filter: 0, surge: 0,
       gulps: 0, good: 0, losers: 0, last: null,
       sing: 0, snrAcc: 0, songs: 0, masked: 0, breaths: 0, minO: 100,

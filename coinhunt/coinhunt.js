@@ -40,12 +40,13 @@
   };
   const castName = (c) => (c.type === 'cast' && c.kind === 'guinea' ? ['鍍金鉛幣', 'Gilded lead fake'] : TYPE_TEXT[c.type].name);
   const READY = {
-    clip: ['1690 年代，英國的銀幣常被人<b>剪邊</b>：偷偷剪下一圈銀子，硬幣就變輕了。你是牛頓的鑄幣廠助手！把硬幣<b>拖到 ⚖️ 秤上</b>，指針在<b>綠色</b>才是對的重量。真的拖進 <b>💰 國庫</b>，假的丟進 <b>🚔 沒收</b>。', 'In the 1690s, English silver coins were often <b>clipped</b>: people secretly snipped silver off the edge, so the coins got lighter. You are Newton’s assistant at the Mint! <b>Drag the coin onto the ⚖️ scale</b>; only a needle in the <b>green</b> means the right weight. Drag genuine coins into the <b>💰 Treasury</b> and fakes into <b>🚔 Seize</b>.'],
-    edge: ['1696 年牛頓進鑄幣廠，把舊錢全換成邊上有<b>齒痕</b>的新硬幣。壞人學聰明了：只<b>磨掉一點點</b>，秤不出來！把硬幣拖到 <b>🔍 放大鏡</b>看邊：齒痕被磨平就是假的。', 'Newton joined the Mint in 1696, when all the old money was being replaced with new coins with a <b>milled edge</b>. The crooks got clever: they file off <b>just a tiny bit</b>, too little for the scale! Drag the coin to the <b>🔍 magnifier</b>: a smooth edge means a fake.'],
-    water: ['新騙術：<b>銅心鍍銀</b>！重量一樣，齒痕也有。可是銅比銀輕，要一樣重就得做得比較<b>胖</b>。像阿基米德一樣把它放進 <b>💧 水槽</b>：水位超過紅線就是假的！', 'A new trick: <b>silver-plated copper</b>! Same weight, milled edge too. But copper is less dense than silver, so the coin must be <b>fatter</b> to weigh the same. Like Archimedes, drop it in the <b>💧 water tank</b>: if the water rises past the red line, it is a fake!'],
-    rush: ['輸送帶變快了，每一枚只有幾秒鐘！新工具：<b>點一下硬幣敲敲聽</b>，銀幣「叮～」很清脆，錫鉛假幣「咚」悶悶的。挑最快的檢查，不要每一種都做！', 'The belt is faster: only a few seconds per coin! New tool: <b>tap the coin to ring it</b>. Silver goes “ting~”, a tin-and-lead fake goes “thunk”. Pick the quickest checks; you do not have time for all of them!'],
-    chaloner: ['1698 年，牛頓追查<b>偽幣之王威廉·查洛納</b>。他的假<b>基尼金幣</b>和假銀幣混在一起！金幣的標準不一樣，看清楚<b>綠色範圍</b>和<b>水位線</b>。抓到假幣當證據，把他送上法庭！', 'In 1698 Newton was hunting the <b>King of Coiners, William Chaloner</b>. His fake <b>gold guineas</b> are mixed in with fake shillings! Gold coins have a different standard, so watch the <b>green zone</b> and the <b>water line</b>. Seize the fakes as evidence and take him to court!'],
+    clip: ['你是牛頓的鑄幣廠助手！有人把銀幣<b>剪邊</b>偷銀子，硬幣就變輕了。把硬幣<b>拖到 ⚖️ 秤上</b>：指針在<b>綠色</b>就放進 <b>💰 國庫</b>，不是就丟進 <b>🚔 沒收</b>。', 'You are Newton’s assistant at the Mint! Crooks <b>clip</b> silver off coins, which makes them lighter. <b>Drag the coin onto the ⚖️ scale</b>: needle in the <b>green</b>? Into the <b>💰 Treasury</b>. If not, into <b>🚔 Seize</b>.'],
+    edge: ['壞人學聰明了：只<b>磨掉一點點</b>，秤不出來！把硬幣拖到 <b>🔍 放大鏡</b>看邊：<b>齒痕被磨平</b>就是假的。', 'The crooks got clever: they file off <b>just a tiny bit</b>, too little for the scale! Drag the coin to the <b>🔍 magnifier</b>: a <b>smooth edge</b> means a fake.'],
+    water: ['新騙術：<b>銅心鍍銀</b>，重量一樣、齒痕也有，可是比較<b>胖</b>。像阿基米德一樣放進 <b>💧 水槽</b>：水位不在綠色就是假的！', 'A new trick: <b>silver-plated copper</b>. Same weight, milled edge too, but <b>fatter</b>. Like Archimedes, drop it in the <b>💧 water tank</b>: if the water is not in the green, it is fake!'],
+    rush: ['輸送帶變快了！新工具：<b>點一下硬幣敲敲聽</b>，「叮～」清脆是銀，「咚」悶悶的是錫鉛假幣。挑最快的檢查！', 'The belt is faster! New tool: <b>tap the coin to ring it</b>. “Ting~” means silver, a dull “thunk” means a tin-and-lead fake. Pick the quickest checks!'],
+    chaloner: ['1698 年，牛頓追查<b>偽幣之王查洛納</b>！假<b>金幣</b>和假銀幣混在一起，金幣的綠色範圍和水位線不一樣。抓到假幣當證據！', 'It is 1698 and Newton is hunting the <b>King of Coiners, William Chaloner</b>! Fake <b>gold guineas</b> and fake shillings are mixed together, and gold coins have their own green zone and water line. Seize the fakes as evidence!'],
   };
+
   const CLEAR = {
     clip: ['<b>剪邊幣都抓到了！</b>被剪過的硬幣銀子變少，所以比較輕。到 1695 年，英國市面上的銀幣差不多少了快一半的銀子！', '<b>You caught every clipped coin!</b> Clipping removes silver, so the coin gets lighter. By 1695, the silver coins in England had lost nearly half their silver!'],
     edge: ['<b>齒痕立大功！</b>邊上有一圈齒痕，只要被剪、被磨一點點，一眼就看得出來。1696 年開始的<b>大改幣</b>，把舊錢換成這種機器壓的新硬幣。', '<b>The milled edge saves the day!</b> If the rim is clipped or filed even a little, you can see it at once. The <b>Great Recoinage</b> from 1696 swapped the old money for machine-made coins like this.'],
@@ -760,7 +761,7 @@
     // 磨鏡的手（提示可以來回拖）
     if (sc.stage === 'mirror' && st !== 'ok') { const t = Math.sin(time * 4); ctx.globalAlpha = 0.85; emoji('✋', mx + 60, y + t * 40, 40); ctx.globalAlpha = 1; label(T('↕ 來回磨', '↕ Rub to grind'), mx + 60, y + r + 50, { size: narrow ? 12 : 14, color: '#ffe27a' }); }
     label(T('🪞 金屬凹面鏡', '🪞 Metal mirror'), mx - 20, y - r - 44, { size: narrow ? 12 : 14 });
-    label(T(`焦距 ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} 公分（目標 15）`, `Focal length ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} cm (aim: 15)`), -60, y + r + 8 + 32 / cam.s, { size: narrow ? 13 : 15, color: st === 'ok' ? '#bff5cf' : st === 'over' ? '#ffb4a8' : '#fff3d6' });
+    label(T(`焦距 ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} 公分（目標 15）`, `Focal length ${isFinite(f) && f < 5000 ? (f * M.CM_PER_UNIT).toFixed(1) : '∞'} cm (aim: 15)`), -40, L2.portrait ? y - r - 150 : y - r - 26 - 12 / cam.s, { size: narrow ? 13 : 15, color: st === 'ok' ? '#bff5cf' : st === 'over' ? '#ffb4a8' : '#fff3d6' });
     emoji('⭐', -VW / 2 + 34, y - r - 30 + Math.sin(time) * 4, 30);
   }
   function drawScope() {

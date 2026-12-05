@@ -202,7 +202,7 @@
     return w;
   }
   function label(text, x, y, opt) { screen(); stext(text, sx(x), sy(y), opt); world(); }
-  function emoji(ch_, x, y, size) { ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch_, x, y); }
+  function emoji(ch_, x, y, size) { ctx.fillStyle = '#000'; ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch_, x, y); }
   function floatText(text, x, y, big = false) {
     const box = $('#float'); if (!box) return;
     const el = document.createElement('span');
@@ -548,8 +548,9 @@
       ctx.fillStyle = COLORS[k]; ctx.beginPath(); ctx.arc(b.x + r * 0.72, b.y - r * 0.72, 8, 0, 7); ctx.fill();
       ctx.fillStyle = '#10202e'; ctx.font = `800 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.id, b.x + r * 0.72, b.y - r * 0.72 + 0.5);
       const below = b.y < ch / 2, ty = b.y + (below ? r + 12 : -r - 12);
-      if (going) stext(`⏱ ${fmtT(M.travelTime(g.r, k) * clamp(mix(going.d0, going.d1, clamp(going.t / going.dur, 0, 1)) / going.d1, 0, 1))}`, b.x, ty, { size: narrow ? 11 : 12, color: '#fff' });
-      else if (heard) stext(off ? T('🚫 不聽', '🚫 dropped') : `${lv.rel && !g.adj.rel && narrow ? '⏰' : ''}${fmtT(M.travelTime(g.r, k))} ${T('秒', 's')}`, b.x, ty, { size: narrow ? 11 : 12, color: off ? '#aab' : COLORS[k] });
+      const tiny = cw < 360;
+      if (going && !tiny) stext(`⏱ ${fmtT(M.travelTime(g.r, k) * clamp(mix(going.d0, going.d1, clamp(going.t / going.dur, 0, 1)) / going.d1, 0, 1))}`, b.x, ty, { size: narrow ? 11 : 12, color: '#fff' });
+      else if (heard && (!tiny || off)) stext(off ? T('🚫 不聽', '🚫 dropped') : `${lv.rel && !g.adj.rel && narrow ? '⏰' : ''}${fmtT(M.travelTime(g.r, k))} ${T('秒', 's')}`, b.x, ty, { size: narrow ? 11 : 12, color: off ? '#aab' : COLORS[k] });
       else if (want) stext(T('點我', 'Tap'), b.x, ty, { size: 12, color: '#fff' });
       if (lv.rel && heard && !g.adj.rel && !off && !narrow) stext(T(`⏰ 快 ${s.days * M.REL_US} 微秒`, `⏰ ${s.days * M.REL_US} µs fast`), b.x, ty + (below ? 15 : -15), { size: 11, color: '#ffb27a' });
       if (s.bounce && lv.city) stext('🏢', b.x + (b.x < cw / 2 ? r + 10 : -r - 10), b.y, { size: 18, outline: null });
