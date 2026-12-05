@@ -5,6 +5,14 @@
 import html, json, os, re
 
 FEATURED = [
+    ("gpsfind", "EP.79・80"),
+    ("coinhunt", "C.27"),
+    ("svante", "C.23"),
+    ("heartpath", "C.29"),
+    ("shrimp", "EP.244"),
+    ("sharkel", "EP.182・184"),
+    ("whalsnd", "EP.203・204"),
+    ("reefpair", "EP.255"),
     ("roadrunner", "C.31"),
     ("caecilian", "SP.45"),
     ("gararmor", "SP.62"),
