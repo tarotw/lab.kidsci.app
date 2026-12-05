@@ -69,7 +69,7 @@
   };
   const PLACE_TEXT = {
     taiwan: { ico: '🏠', name: ['台灣（你）', 'Taiwan (you)'], off: 48 },
-    tokyo: { ico: '🗼', name: ['東京的阿姨', 'Auntie in Tokyo'], off: 14 },
+    tokyo: { ico: '🗼', name: ['東京的阿姨', 'Auntie in Tokyo'], off: 14, left: true },
     london: { ico: '🎡', name: ['倫敦的表哥', 'Cousin in London'], off: 14 },
     station: { ico: '📡', name: ['地面站', 'Ground station'], off: 64 },
     saopaulo: { ico: '🦜', name: ['巴西的阿公阿嬤', 'Grandparents in Brazil'], off: 24 },
@@ -708,7 +708,7 @@
       ctx.globalAlpha = on ? 1 : 0.4;
       ctx.fillStyle = id === 'taiwan' ? '#ffd166' : '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 4 / Math.max(0.6, cam.s), 0, 7); ctx.fill();
       emoji(P.ico, lp.x, lp.y, 18 / Math.max(0.65, cam.s));
-      if (on) { const tp = placeXY(id, E_R + P.off + 26 / Math.max(0.6, cam.s)), nm = narrow ? L(P.name).replace(/（.*）|\(.*\)/, '') : L(P.name); label(nm, tp.x, tp.y, { size: narrow ? 10.5 : 11.5 }); }
+      if (on) { const tp = P.left ? { x: lp.x - (narrow ? 44 : 50) / Math.max(0.6, cam.s), y: lp.y + 4 } : placeXY(id, E_R + P.off + 26 / Math.max(0.6, cam.s)), nm = narrow ? L(P.name).replace(/（.*）|\(.*\)/, '') : L(P.name); label(nm, tp.x, tp.y, { size: narrow ? 10.5 : 11.5 }); }
       ctx.globalAlpha = 1;
     }
     // 衛星
