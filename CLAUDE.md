@@ -47,7 +47,9 @@
    它們（還有 `mkindex.py`）也會跑 `tools/seo_about.py`：在每個實驗頁最下面寫靜態的「關於這個實驗遊戲」（問題、說明、連到宇宙島單集頁 `play.kidsci.app/ep/<代碼>/`、同主題 6 個實驗、首頁／目錄／宇宙島連結），讓搜尋引擎不用跑 JavaScript 也看得懂、找得到別的實驗。手動改了宇宙島 `labs.json` 或改了 config.js 的標題／問題，就重跑 `python3 tools/seo_about.py`。
    每一頁也會由 `tools/share_inject.py` 加上根目錄的 `share.js`（「🔗 分享」按鈕：放在 `.topbar` 語言切換左邊，沒有工具列就在右下角；在宇宙島框架裡不顯示），新增資料夾後自動處理。
 4. **做分享圖**（上面那一節）。新版（像小遊戲的）實驗要放進首頁的「精選實驗」：在 `tools/hub_featured.py` 的 `FEATURED` 加一行，再跑 `python3 tools/hub_featured.py`。
-5. 用瀏覽器實際玩一輪（桌機和手機寬度、中英文、沒有 console 錯誤）再提交。
+5. 用瀏覽器實際玩一輪（桌機和手機寬度、中英文、沒有 console 錯誤）再提交。**一定要用滑鼠／手指真的按按鈕玩過第 1 關、按「下一關」進到第 2 關，車子／角色真的會動**；只用 `play(i)` 自動玩不算（2026-12-06 自駕車大腦就是這樣漏掉：按過 ◀ 再過關，動畫整個停住，夜晚那關開不動，使用者發現的）。
+   再跑 `NODE_PATH=/opt/node-tools/node_modules node tools/playcheck.cjs <代號…>`（伺服器 8100）：自動玩第 1、2 關時一直把焦點放在按鈕上，抓這類錯誤，要全部 ok。
+   動畫迴圈 `frame()` 要在**一開始**就 `requestAnimationFrame(frame)`，這樣某一格出錯也不會讓整個遊戲停住。
 6. 到宇宙島的 `data/labs.json` 加上 `{id, slug, title, question, topic, url, episodes}`，照那邊的 CLAUDE.md 重建、推送、看 Actions。
 7. 推完看 GitHub Pages 的部署（`pages build and deployment`）有沒有成功。
 
