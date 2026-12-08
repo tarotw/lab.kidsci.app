@@ -20,6 +20,10 @@ const EXTRA = {
 };
 // 拍照前先讓畫面動起來（有 window.__xxx 測試介面的實驗才需要）
 const PREP = {
+  diveoxy: async (p) => { await p.evaluate(() => window.__diveoxy.play(3)); await p.waitForTimeout(15000); },
+  rayfin: async (p) => { await p.evaluate(() => window.__rayfin.play(3)); await p.waitForTimeout(11500); },
+  seapadd: async (p) => { await p.evaluate(() => window.__seapadd.play(2)); await p.waitForTimeout(3300); },
+  sunwarm: async (p) => { await p.evaluate(() => { document.querySelector('.tabs')?.scrollIntoView(); window.__sunwarm.play(2); }); await p.waitForTimeout(12000); },
   shrimp: async (p) => { await p.evaluate(() => window.__shrimp.play(4)); await p.waitForFunction(() => { const g = window.__shrimp.pg; return g.s.strikes >= 3 && g.anim && g.anim.t > 0.5 && g.anim.t < 0.6; }, null, { timeout: 20000 }); },
   sharkel: async (p) => { await p.evaluate(() => window.__sharkel.play(1)); await p.waitForTimeout(10000); },
   whalsnd: async (p) => { await p.evaluate(() => window.__whalsnd.play(4)); await p.waitForTimeout(12000); },

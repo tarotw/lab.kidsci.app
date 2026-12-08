@@ -5,6 +5,10 @@
 import html, json, os, re
 
 FEATURED = [
+    ("diveoxy", "EP.199"),
+    ("rayfin", "EP.250"),
+    ("seapadd", "EP.257"),
+    ("sunwarm", "C.20"),
     ("gpsfind", "EP.79・80"),
     ("coinhunt", "C.27"),
     ("svante", "C.23"),

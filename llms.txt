@@ -112,13 +112,13 @@
 - [袋鼠尾巴：第五個支點](https://lab.kidsci.app/tailfoot/)：尾巴接地與抬起，受力有什麼不同？ 搭配節目：《演化論的肌肉與魔法：解密「袋鼠」不可思議的生存工藝》https://play.kidsci.app/ep/208/
 - [雪豹走窄岩：找重心](https://lab.kidsci.app/rockbal/)：身體偏出去，用尾巴能把重心帶回來嗎？ 搭配節目：《雪山之鬼：雪豹的極限生存黑科技與驚人基因秘密》https://play.kidsci.app/ep/233/
 - [鴕鳥快跑：兩腳的節奏](https://lab.kidsci.app/stridel/)：一步走更遠，或每秒多走幾步，速度會怎麼變？ 搭配節目：《鴕鳥逆襲：披著羽毛的迅猛龍與防疫救星》https://play.kidsci.app/ep/223/
-- [仿魟鰭的離床挑戰](https://lab.kidsci.app/rayfin/)：貼近底部，一定會多一股向上的力嗎？ 搭配節目：《揭開海洋幽靈的面紗：在海床上飛翔的「魟(hóng)魚」戰士》https://play.kidsci.app/ep/250/
-- [海蛇尾巴的推水帳](https://lab.kidsci.app/seapadd/)：尾巴擺得更快，肌肉供能就不用增加嗎？ 搭配節目：《海蛇的藍色華爾茲：船槳尾巴、跨物種獵殺聯盟與「假頭」騙術大揭密》https://play.kidsci.app/ep/257/
+- [🎮 魟魚貼著海床飛](https://lab.kidsci.app/rayfin/)：魟魚在海底慢慢「飛」，可是越靠近海底，鰭越會被往下吸！當一隻魟魚，抬頭幾度把吸力抵消、躲在海底找點心、用力拍翅膀飛過珊瑚礁；再把魟魚翻過來看那張「笑臉」，看骨頭上的馬賽克小骨板怎麼長大，跟著鬼蝠魟潛到 1,246 公尺深。 搭配節目：《揭開海洋幽靈的面紗：在海床上飛翔的「魟(hóng)魚」戰士》https://play.kidsci.app/ep/250/
+- [🎮 海蛇獵殺聯盟](https://lab.kidsci.app/seapadd/)：海蛇的尾巴扁得像船槳，還會跟鰺魚組隊打獵、把尾巴假裝成另一顆頭！當一條黃唇青斑海蛇，鑽岩縫抓鰻魚、從隊友的另一邊把獵物趕出來、擺假頭騙走鯊魚，別忘了浮上去換氣。 搭配節目：《海蛇的藍色華爾茲：船槳尾巴、跨物種獵殺聯盟與「假頭」騙術大揭密》https://play.kidsci.app/ep/257/
 - [海豹鬍鬚的水流足跡](https://lab.kidsci.app/whisker/)：魚已離開，還能從水流找到舊路線嗎？ 搭配節目：《哺乳動物（下）：生存大師的裝備庫與感官世界》https://play.kidsci.app/ep/195/
-- [深潛鯨魚的氧氣預算](https://lab.kidsci.app/diveoxy/)：留在深處前，要替上浮留下多少氧？ 搭配節目：《海洋中的獨角獸：獨角鯨的長牙機密與心跳悖論》https://play.kidsci.app/ep/199/
+- [🎮 獨角鯨的長牙與深潛](https://lab.kidsci.app/diveoxy/)：北極的「獨角獸」頭上那根角，其實是一顆會感覺的牙齒！用長牙敲暈鱈魚、潛到 1500 公尺深海，氧氣要留一份給回程；虎鯨來了、船開過來了，被嚇到時心跳只剩每分鐘 4 下，卻還在拚命游……再到長牙研究室，看看長牙是哪一顆牙、泡進鹹水心跳會不會變！ 搭配節目：《海洋中的獨角獸：獨角鯨的長牙機密與心跳悖論》https://play.kidsci.app/ep/199/
 - [🎮 藍鯨大口吞・抹香鯨喀答](https://lab.kidsci.app/whalsnd/)：藍鯨一口吞下一大池水，什麼時候才划算？深潛要怎麼省氧氣？大船開過來時，同伴還聽得到你的歌嗎？再學抹香鯨用「喀答」的節奏找到家人！ 搭配節目：《藍色巨獸與深海輓歌：解密地球終極生命體的生與死》https://play.kidsci.app/ep/203/、《深海巨獸的溫柔秘密：聽懂抹香鯨的悄悄話》https://play.kidsci.app/ep/204/
 - [巨骨舌魚的兩條補氧路](https://lab.kidsci.app/airfish/)：水裡有氧，為什麼還要浮出來呼吸？
-- [🎮 鯨鯊的大嘴和星空密碼](https://lab.kidsci.app/filter/)：世界上最大的魚怎麼吃東西？科學家又怎麼認出每一隻？張開大嘴濾海水，再用斑點破解牠的星空密碼！
+- [🎮 鯨鯊的大嘴和星空密碼](https://lab.kidsci.app/filter/)：世界上最大的魚怎麼吃東西？科學家又怎麼認出每一隻？張開大嘴濾海水，再用斑點破解牠的星空密碼！ 搭配節目：《繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼》https://play.kidsci.app/ep/260/
 - [蝙蝠與蛾：回聲被打亂](https://lab.kidsci.app/mothjam/)：聽到一聲響，就一定是自己的回聲嗎？ 搭配節目：《夜空中的「重金屬」搖滾巨星：你以為你懂蝙蝠嗎？》https://play.kidsci.app/ep/205/
 - [鴨嘴獸：閉眼找食物](https://lab.kidsci.app/platbill/)：看不見，嘴巴還能收到什麼線索？ 搭配節目：《鴨嘴獸：演化史上最不可思議的拼裝奇蹟》https://play.kidsci.app/ep/196/
 - [🎮 鯊魚超能力大冒險](https://lab.kidsci.app/sharkel/)：鯊魚沒有魚鰾，停下來就會沉！按住一直游、用盾鱗皮膚衝過強強的洋流、悄悄滑過去不讓魚的側線發現，最後在黑漆漆的水裡，靠鼻子上的羅倫氏壺腹感覺躲在沙裡的魚發出的微弱電。再到鯊魚身體工作坊，比一比油肝、尾巴和皮膚。 搭配節目：《深藍戰慄：大白鯊的量子感測器與隱形戰機皮膚》https://play.kidsci.app/ep/184/、《水中超跑：鯊魚的皮膚其實是飛機跑道？》https://play.kidsci.app/ep/182/
@@ -168,7 +168,7 @@
 - [海鸚的夜航燈光圖](https://lab.kidsci.app/puflight/)：關掉港口燈，路徑會往哪裡變？
 - [犀鳥的種子運送地圖](https://lab.kidsci.app/seedride/)：離開果樹的種子，落到了哪裡？ 搭配節目：《雨林中的重裝轟炸機：大犀鳥的雙嘴之謎與愛情監獄》https://play.kidsci.app/ep/224/
 - [櫻花鉤吻鮭的溪流通行證](https://lab.kidsci.app/fishpass/)：換一段設施，鮭魚能到更上游嗎？
-- [🎮 鯨鯊偵探：牠是誰？游去哪？](https://lab.kidsci.app/spotid/)：潛下水，在鯨鯊游走前拍下牠左邊鰓後面的「身分證」斑點，轉一轉對上資料庫，認出牠是誰；再把牠出現過的地方連起來，看牠游了多遠！
+- [🎮 鯨鯊偵探：牠是誰？游去哪？](https://lab.kidsci.app/spotid/)：潛下水，在鯨鯊游走前拍下牠左邊鰓後面的「身分證」斑點，轉一轉對上資料庫，認出牠是誰；再把牠出現過的地方連起來，看牠游了多遠！ 搭配節目：《繁星鯊奇遇記：海洋溫柔巨人的超能力與星空密碼》https://play.kidsci.app/ep/260/
 - [斑馬條紋與虻的降落](https://lab.kidsci.app/flyland/)：同一批示例虻，換個花紋會停下來嗎？ 搭配節目：《狂野草原謎團！斑馬為什麼不能像馬一樣被我們騎？》https://play.kidsci.app/ep/253/
 - [河麂的濕地拼圖](https://lab.kidsci.app/wetgrid/)：同樣18格濕地，放在哪裡也有差嗎？
 - [渡渡鳥島：一起看三種壓力](https://lab.kidsci.app/dodoisl/)：大鳥還在，小鳥卻變少，下一年會怎樣？
@@ -177,7 +177,7 @@
 - [食人魚的下顎槓桿](https://lab.kidsci.app/jawbite/)：同樣拉一下，哪個咬點更有力？
 - [食人魚換牙：保持一排工具](https://lab.kidsci.app/toothrow/)：一次換一顆，還是整側一起換？
 - [章魚的分散控制中心](https://lab.kidsci.app/octomsg/)：每次都問中央，還是讓腕就地處理？
-- [翻車魚的深潛與回溫](https://lab.kidsci.app/sunwarm/)：同樣的深潛時間，大魚和小魚一樣快變冷嗎？ 搭配節目：《海洋中的呆萌巨獸：翻車魚的奇特構造、日光浴之謎與驚人的跨赤道旅行》https://play.kidsci.app/ep/c20/
+- [🎮 翻車魚的深潛與曬太陽](https://lab.kidsci.app/sunwarm/)：翻車魚為什麼要躺在海面曬太陽？當一條翻車魚，潛到冰冷的深海吃水母，冷了就浮上來側躺回溫、讓海鳥啄掉寄生蟲，躲開塑膠袋和流刺網，最後跨過赤道！再到身體大解密：沒有尾巴的舵鰭、大魚小魚誰先變冷、從一粒沙長到 2,744 公斤。 搭配節目：《海洋中的呆萌巨獸：翻車魚的奇特構造、日光浴之謎與驚人的跨赤道旅行》https://play.kidsci.app/ep/c20/
 - [鮭魚與水中氧](https://lab.kidsci.app/oxyflow/)：水變暖，氧供給和需求會一起變嗎？
 - [長頸鹿低頭的壓力](https://lab.kidsci.app/headpres/)：頭比心臟低時，液柱壓差往哪邊變？ 搭配節目：《演化的摩天大樓：長頸鹿 (Giraffe) 的生理奇蹟與未解之謎》https://play.kidsci.app/ep/211/
 - [袋熊的方形便便](https://lab.kidsci.app/wombcube/)：圓形腸道裡，軟硬不同的管壁能怎樣改變形狀？ 搭配節目：《澳洲荒野的「戰鬥推土機」：揭開袋熊（Wombat）方塊便便與鋼鐵屁屁的生物學奧秘》https://play.kidsci.app/ep/210/
