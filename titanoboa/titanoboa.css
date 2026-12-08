@@ -64,6 +64,7 @@ a { color: var(--cyan); }
 .tabs button span.t { text-align: left; line-height: 1.25; }
 .tabs button[aria-selected=true] { border-color: var(--lava); background: linear-gradient(180deg, #2b2330, #1c2233); }
 .tabs button[aria-selected=true] .n { background: var(--lava); color: #2a1206; }
+.tabs button .n.done { background: #8ff7b0; color: #0b2a17; }   /* 這個玩法玩過了（存在 localStorage），重新整理也看得到 */
 .tabs button:hover { transform: translateY(-1px); border-color: #56708a; }
 
 /* ---------- 實驗台 ---------- */

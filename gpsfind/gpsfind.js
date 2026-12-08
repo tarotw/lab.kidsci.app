@@ -1018,6 +1018,7 @@
   });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1025,7 +1026,6 @@
       if (tab === 'gps') { stepGps(dt); drawGps(); } else { stepRelay(dt); drawRelay(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { g.lv = unlockedLevel(); g.r = M.round(g.lv, 0); }
   render();

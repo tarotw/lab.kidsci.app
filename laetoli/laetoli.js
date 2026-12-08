@@ -1200,6 +1200,7 @@
   window.addEventListener('blur', () => { cg.keys = { quad: false }; cg.held = { quad: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1207,7 +1208,6 @@
       else { stepDetect(dt); if (fr.auto) autoDetect(dt); fit(); world(); if (fr.stage === 'detect') drawDetect(); else if (fr.stage === 'measure') drawMeasure(); else if (fr.stage === 'bush' || fr.stage === 'done') drawBush(); updateDetect(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   // 測試和分享圖用：自動把腳印偵探做一遍
   function autoDetect(dt) {

@@ -52,6 +52,13 @@
   let found = [];
   try { found = JSON.parse(localStorage.getItem('kidsci-beaver-endings') || '[]').filter((k) => END[k]); } catch { found = []; }
   let fresh = null;
+  let damDone = false;
+  try { damDone = localStorage.getItem('kidsci-beaver-dam') === '1'; } catch { damDone = false; }
+  /** 分頁上的數字：玩過的玩法變成綠色的 ✓（蓋好水壩、蓋出暖呼呼的家），重新整理也還在。 */
+  function tabMarks() {
+    const done = { dam: damDone, lodge: found.includes('cozy') };
+    document.querySelectorAll('.tabs [role=tab]').forEach((b, i) => { const n = b.querySelector('.n'); if (!n) return; const ok = done[b.dataset.tab]; n.classList.toggle('done', ok); n.textContent = ok ? '✓' : String(i + 1); });
+  }
 
   // ---------- 聲音（可以關）：低頻的「轟」、爆裂聲，加上噴發時持續的隆隆聲 ----------
   const audio = { on: true, ctx: null, out: null, noise: null, roar: null };
@@ -359,7 +366,9 @@
     }
     // 第三顆星：大雨過後，五層都糊好泥巴、池塘蓄滿
     if (d.stars[1] && !d.stars[2] && M.allSealed(d.cells) && d.level >= M.LAYERS - 0.05) {
-      d.stars[2] = true; d.done = true; d.wolf = 0; d.wob.fill(0); ding(); boom(0.22); floatText(T('池塘蓄滿了！', 'The pond is full!'), 0, -50); renderPanel();
+      d.stars[2] = true; d.done = true; d.wolf = 0; d.wob.fill(0); ding(); boom(0.22); floatText(T('池塘蓄滿了！', 'The pond is full!'), 0, -50);
+      damDone = true; try { localStorage.setItem('kidsci-beaver-dam', '1'); } catch { /* 存不了也沒關係 */ }
+      renderPanel(); tabMarks();
     }
     waterSound(); updateDam();
   }
@@ -543,7 +552,7 @@
     const e = lodge.end; lodge.stage = 'result'; lodge.t = 0; lodge.runs++;
     if (!found.includes(e)) { found.push(e); fresh = e; try { localStorage.setItem('kidsci-beaver-endings', JSON.stringify(found)); } catch { /* 存不了也沒關係 */ } }
     if (END[e].ok) { ding(); boom(0.2); } else { tone('sine', 300, 170, 0.45, 0.16); if (!reduce && e !== 'stuffy') shake = 0.35; }
-    floatText(`${END[e].ico} ${L(END[e].name)}`, 20, -120); renderPanel();
+    floatText(`${END[e].ico} ${L(END[e].name)}`, 20, -120); renderPanel(); tabMarks();
   }
   function stepLodge(dt) {
     const g = lodge; if (g.stage === 'build') return;
@@ -872,10 +881,11 @@
       else if (k === 'c' || k === '1') chew(); else if (k === 's' || k === '2') putStick(); else if (k === 'm' || k === '3') putMud();
     };
     new ResizeObserver(resize).observe(canvas);
-    resize(); renderPanel();
+    resize(); renderPanel(); tabMarks();
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會整個停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -884,7 +894,6 @@
       if (tab === 'dam') { stepDam(dt); drawDam(); } else { for (const p of fx) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.rot += p.vr * dt; } fx = fx.filter((p) => p.life > 0); stepLodge(dt); drawLodge(); }
       screen(); placeSpots();
     }
-    requestAnimationFrame(frame);
   }
   render();
   requestAnimationFrame(frame);

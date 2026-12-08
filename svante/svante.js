@@ -1041,6 +1041,7 @@
   window.addEventListener('blur', () => { cg.keys = { pour: -1, stir: false, heat: false }; cg.held = { pour: -1, pourCv: -1, stir: false, heat: false, heatCv: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1048,7 +1049,6 @@
       if (tab === 'bulb') { stepBulb(dt); updateBulb(); drawBulbScene(); } else { stepTemp(dt); updateTemp(); drawTempScene(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { cg.lv = unlockedLevel(); resetBulb(); }
   render();
