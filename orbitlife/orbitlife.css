@@ -251,7 +251,7 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 }
 
 /* ---------- 太空站和衛星實驗多出來的部分 ---------- */
-.stage canvas { cursor: grab; touch-action: none; }
+.stage canvas, .stage #scene { cursor: grab; touch-action: none; }   /* 要贏過上面 #scene 的 pan-y：手機上往上下拉（推牆、拖衛星）才不會變成捲動頁面 */
 .stage canvas:active { cursor: grabbing; }
 .stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
 #banner b { padding-left: 10px; }

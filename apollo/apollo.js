@@ -877,7 +877,7 @@
   function updateLaunch() {
     if (tab !== 'launch' || !$('#m-speed')) return;
     const talk = launchTalk(), act2 = $('#act');
-    const key = `${talk}|${Math.round(R.speed / 50)}|${Math.round(R.clock)}|${Math.round(R.fuel * 100)}|${R.phase}|${R.stage}|${R.gap > 0}|${Math.round(R.s3)}|${R.dockT > 0}|${lang}`;
+    const key = `${talk}|${Math.round(R.speed / 50)}|${Math.round(R.clock)}|${Math.round(R.fuel * 100)}|${R.phase}|${R.stage}|${R.gap > 0}|${Math.round(R.s3)}|${R.dockT > 0}|${!!R.miss}|${lang}`;
     if (key === launchKey) return; launchKey = key;
     if ($('#talk').innerHTML !== talk) $('#talk').innerHTML = talk;
     $('#m-speed').innerHTML = `${fmt(R.speed)}`;
@@ -905,7 +905,7 @@
       if (R.phase === 'pad') t = T('🚀 3、2、1，發射！', '🚀 3, 2, 1, launch!');
       else if (R.phase === 'count') { t = T('倒數中……', 'Counting down…'); dis = true; }
       else if (R.phase === 'climb') { if (R.stage < 2) { t = T('✂️ 分離！', '✂️ Separate!'); dis = R.gap > 0; alert = R.fuel <= M.PERFECT_LEFT && R.gap <= 0; } else { t = T('第三節推進中……', 'Stage 3 burning…'); dis = true; } }
-      else if (R.phase === 'orbit') t = T('🔥 點火，飛向月球！', '🔥 Fire for the Moon!');
+      else if (R.phase === 'orbit') { t = T('🔥 點火，飛向月球！', '🔥 Fire for the Moon!'); dis = !!R.miss; }   // 沒對準的那一段路線還在畫的時候，按了也沒用：先變灰
       else if (R.phase === 'tli') { t = T('飛向月球……', 'Heading for the Moon…'); dis = true; }
       else if (R.phase === 'dock') { t = T('🔄 掉頭，接出登月小艇', '🔄 Turn around, pull out the lander'); dis = R.dockT > 0; }
       else if (R.phase === 'coast') { t = T('飛向月球……', 'Coasting to the Moon…'); dis = true; }

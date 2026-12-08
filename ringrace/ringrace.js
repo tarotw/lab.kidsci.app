@@ -732,7 +732,7 @@
     if (!el) return;
     let timer = null, rep = null;
     const stop = () => { clearTimeout(timer); clearInterval(rep); timer = rep = null; };
-    el.onpointerdown = (e) => { e.preventDefault(); fn(); stop(); timer = setTimeout(() => { rep = setInterval(fn, 110); }, 330); };
+    el.onpointerdown = (e) => { e.preventDefault(); fn(); stop(); timer = setTimeout(() => { rep = setInterval(() => { if (el.isConnected) fn(); else stop(); }, 110); }, 330); }; // 按鈕被重畫掉了就停，不然會一直重複
     el.onpointerup = el.onpointerleave = el.onpointercancel = stop;
     el.onclick = (e) => { if (e.detail === 0) fn(); };
   }

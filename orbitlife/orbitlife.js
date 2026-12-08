@@ -862,11 +862,13 @@
         ${all ? `<button class="cta next" id="junk" type="button">${T('下一關：閃開太空垃圾 →', 'Next level: dodge the space junk →')}</button>` : `
         <div class="sats" role="group" aria-label="${T('五顆衛星', 'Five satellites')}">${M.SATS.map((s) => `<button type="button" id="s-${s.id}" data-sat="${s.id}" aria-pressed="${orb.sel === s.id}" class="${orb.placed[s.id] ? 'done' : ''}" ${orb.placed[s.id] || orb.trial ? 'disabled' : ''}><span class="big">${orb.placed[s.id] ? '✅' : SAT[s.id].ico}</span><span>${L(SAT[s.id].name)}</span></button>`).join('')}</div>
         <div class="rings">${M.ORBITS.map((o) => `<button type="button" id="r-${o.id}" data-ring="${o.id}" ${orb.sel && !orb.trial ? '' : 'disabled'}><b>${L(RING_NAME[o.id])}</b><small>${L(RING_INFO[o.id])}</small></button>`).join('')}</div>`}
+        ${!all && badges.includes('orbits') ? `<button class="ghost" id="skip-junk" type="button">🛡️ ${T('上次放對過了：直接去閃太空垃圾 →', 'Done this before: skip to dodging space junk →')}</button>` : ''}
         <div class="report"><h3>🏢 ${T('衛星住哪一層', 'Who lives on which floor')}</h3>${M.ORBITS.map((o) => `<p><span>${L(RING_NAME[o.id])}</span><b>${M.SATS.filter((s) => orb.placed[s.id] === o.id).map((s) => SAT[s.id].ico).join(' ') || '—'}</b></p>`).join('')}</div>
         ${badgeRow()}`;
       panel.querySelectorAll('[data-sat]').forEach((b) => { b.onclick = () => select(b.dataset.sat); });
       panel.querySelectorAll('[data-ring]').forEach((b) => { b.onclick = () => orb.sel && place(orb.sel, b.dataset.ring); });
       $('#junk')?.addEventListener('click', startJunk);
+      $('#skip-junk')?.addEventListener('click', startJunk);   // 重新整理後衛星要重放；放對過（有徽章）的可以直接玩下一關
     } else {
       const j = orb.junk, done = orb.phase === 'done';
       panel.innerHTML = `
