@@ -351,11 +351,15 @@
     // 獵物
     f.spawnIn -= dt;
     const alive = f.prey.filter((p) => p.state !== 'eaten').length;
-    if (f.spawnIn <= 0 && alive < 6) {
+    const hasBig = f.prey.some((p) => p.id === 'big' && p.state !== 'eaten');
+    // 還沒吃過超大餐、燈開很亮的時候：超大餐比較常來，亮著等 3 秒還沒來就一定來（不用乾等）
+    const wantBig = !f.bigMeal && f.level === 2 && !hasBig;
+    f.bigWait = wantBig ? (f.bigWait || 0) + dt : 0;
+    if (wantBig && f.bigWait > 3 && alive < 6) { spawn('big'); f.bigWait = 0; f.spawnIn = rnd(1.3, 2.4); }
+    else if (f.spawnIn <= 0 && alive < 6) {
       f.spawnIn = rnd(1.3, 2.4);
-      const hasBig = f.prey.some((p) => p.id === 'big' && p.state !== 'eaten');
-      const r = Math.random();
-      spawn(r < 0.38 ? 'shrimp' : r < 0.68 ? 'lantern' : r < 0.84 || hasBig ? 'squid' : 'big');
+      const r = Math.random(), bigAt = wantBig ? 0.7 : 0.84;
+      spawn(r < 0.38 ? 'shrimp' : r < 0.68 ? 'lantern' : r < bigAt || hasBig ? 'squid' : 'big');
     }
     for (const p of f.prey) stepPrey(p, dt, f.level);
     f.prey = f.prey.filter((p) => !p.gone);
@@ -708,6 +712,7 @@
     if (f.glare > M.GLARE_MAX * 0.6) return T('燈一直很亮，遠方的大魚可能會注意到……看「太亮指數」，太高就<b>先關燈一下</b>。', 'The light has been bright for a while, and big fish far away may notice… Watch the glare score and <b>switch off for a moment</b> if it gets high.');
     if (f.prey.some((p) => p.state !== 'eaten' && inZone(p))) return T('現在！獵物就在嘴巴前面，<b>張嘴吞！</b>', 'Now! The prey is right in front of your mouth: <b>gulp!</b>');
     if (!f.bigMeal && f.level === 1 && f.food >= 4) return T('微光很安全，可是<b>超大餐</b>只會被<b>很亮</b>的燈吸引。要不要冒險試試？', 'Dim is safe, but the <b>huge meal</b> only comes to a <b>bright</b> light. Want to take the risk?');
+    if (!f.bigMeal && f.level === 2) return T('燈開很亮了！<b>超大餐</b>正被吸引過來，耐心等一下——也要盯著「太亮指數」，大魚可能也會來。', 'The light is bright! A <b>huge meal</b> is on its way, so wait a moment, but keep an eye on the brightness meter: a big fish may come too.');
     if (f.food >= M.FULL && !f.dodged) return T('肚子飽了！最後一關：把燈開很亮引來大魚，再<b>及時關燈躲起來</b>。', 'Full tummy! Last test: make the light bright to bring a big fish, then <b>switch off in time to hide</b>.');
     if (f.prey.some((p) => p.state === 'lure')) return T('小魚被燈光吸引過來了！慢慢把燈籠拉到<b>嘴巴前面的圈圈</b>裡，再張嘴吞。', 'Fish are coming to the light! Slowly pull the lantern into <b>the circle in front of your mouth</b>, then gulp.');
     return T('燈籠晃一晃、亮一點，好奇的小魚就會游過來。', 'Wiggle the lantern or brighten it, and curious fish will swim over.');
