@@ -707,7 +707,7 @@
     renderPanel();
   }
   function move(dir) {
-    const j = orb.junk; if (tab !== 'orbit' || orb.phase !== 'junk' || !j || j.over || j.won) return;
+    const j = orb.junk; if (tab !== 'orbit' || orb.phase !== 'junk' || !j || j.over || j.lost || j.won) return;
     const n = clamp(j.lane + dir, 0, M.LANES - 1); if (n === j.lane) return;
     ac(); j.lane = n; j.fire = 0.5; burst('lowpass', 700, 200, 0.4, 0.22); updateJunk(true);
   }
@@ -720,11 +720,18 @@
     for (const lane of lanes) j.items.push({ big: true, lane, x: 560, rot: rnd(TAU), spin: rnd(-2, 2), pts: Array.from({ length: 8 }, (_, i) => [i * TAU / 8, rnd(0.6, 1.1)]), done: false });
     j.wave++;
   }
+  // 防護罩撞光了：停下來讓隊長說為什麼，按「再閃一次」才重來
+  function retryJunk() {
+    const j = orb.junk; if (!j) return;
+    ac(); Object.assign(j, { items: j.items.filter((it) => !it.big), dodged: 0, shields: M.SHIELDS, over: 0, lost: false, wave: 0, waveT: 1.4, note: 'again', noteT: 3 });
+    renderPanel();
+  }
   function stepJunk(dt) {
     const j = orb.junk;
     j.y += (LANE_Y[j.lane] - j.y) * Math.min(1, dt * 9); j.fire = Math.max(0, j.fire - dt); j.drift += dt * 160; j.noteT = Math.max(0, j.noteT - dt);
     if (j.won) { for (const it of j.items) { it.x -= (it.big ? 280 : 330) * dt; if (it.big) it.rot += it.spin * dt; } return; }
-    if (j.over) { j.over -= dt; if (j.over <= 0) { const keep = j.items.filter((it) => !it.big); Object.assign(j, { items: keep, dodged: 0, shields: M.SHIELDS, over: 0, wave: 0, waveT: 1.4, note: 'again', noteT: 3 }); renderPanel(); } return; }
+    if (j.lost) return;
+    if (j.over) { j.over -= dt; if (j.over <= 0) { j.over = 0; j.lost = true; renderPanel(); } return; }
     j.waveT -= dt; if (j.waveT <= 0) { spawnWave(j); j.waveT = j.wave % 3 === 0 ? 2.6 : 2.1; }
     j.speckT -= dt; if (j.speckT <= 0) { const lane = Math.floor(rnd(M.LANES)); for (let i = 0; i < 4; i++) j.items.push({ big: false, lane, x: 520 + i * 18, dy: rnd(-14, 14) }); j.speckT = rnd(1.4, 2.4); }
     const near = LANE_Y.reduce((b, y, k) => (Math.abs(y - j.y) < Math.abs(LANE_Y[b] - j.y) ? k : b), 0);
@@ -813,6 +820,7 @@
     if (orb.phase === 'done') return T(`太空站安全了！真的太空站大約<b>一年要閃一次</b>太空垃圾：地面雷達算出危險，太空站就點火把軌道升高一點點。`, `The station is safe! The real station dodges space junk <b>about once a year</b>: radar on the ground spots the danger and the station fires its thrusters to climb a little.`);
     if (orb.phase === 'junk') {
       const j = orb.junk;
+      if (j.lost) return T('防護罩撐不住了！大垃圾<b>一塊接一塊撞上來</b>。雷達的紅圈一出現就<b>早一點按上、下換路</b>，兩塊一起來的時候，找中間空出來的那條路。', 'The shields gave out! Big pieces <b>kept crashing in</b>. As soon as a red radar ring appears, <b>press Up or Down early</b> to change lanes, and when two come at once, take the empty lane.');
       if (j.noteT > 0 && j.note === 'hit') return T('砰！被大垃圾撞到，還<b>撞出更多小碎片</b>。太空垃圾撞來撞去，會越來越多！', 'Crash! A big piece hit us and <b>broke into even more bits</b>. Space junk crashing into space junk makes more and more of it!');
       if (j.noteT > 0 && j.note === 'over') return T('防護罩撐不住了！<b>重來一次</b>，看到雷達警告就早一點換路。', 'The shields gave out! <b>Try again</b>, and change lanes as soon as the radar warns you.');
       if (j.noteT > 0 && j.note === 'speck') return T('叮！很小的碎屑打到<b>防護罩</b>，擋住了。太小的雷達看不到，只能靠防護罩。', 'Ping! A tiny speck hit the <b>shield</b> and was stopped. Bits that small are invisible to radar, so the shield has to do the job.');
@@ -875,6 +883,8 @@
         <div class="talk"><img src="captain.png" alt="${T('科學隊長', 'Science Captain')}" width="54" height="54"><p id="talk" aria-live="polite">${orbitTalk()}</p></div>
         ${done ? `<div class="result"><div class="head"><span class="big">🛡️</span><h3>${T('太空站安全了！', 'The station is safe!')}<small>${T(`閃過 ${M.DODGE_GOAL} 塊大垃圾`, `${M.DODGE_GOAL} big pieces dodged`)}</small></h3></div></div>
           <button class="ghost" id="junk-again" type="button">⟲ ${T('再閃一次', 'Dodge again')}</button><button class="ghost" id="orbit-again" type="button">🛰️ ${T('重新放衛星', 'Place the satellites again')}</button>`
+    : j && j.lost ? `<div class="result"><div class="head"><span class="big">💥</span><h3>${T('防護罩撞光了', 'Shields gone')}<small>${T(`閃過 ${j.dodged} / ${M.DODGE_GOAL} 塊`, `${j.dodged} / ${M.DODGE_GOAL} dodged`)}</small></h3></div></div>
+          <button class="cta" id="junk-retry" type="button">🔧 ${T('再閃一次', 'Dodge again')}</button>`
     : `<div class="pad"><button class="cta" id="up" type="button">⬆️ ${T('往上', 'Up')}</button><button class="cta" id="down" type="button">⬇️ ${T('往下', 'Down')}</button></div>
         <div class="meters"><div class="meter"><span>${T('閃過的大垃圾', 'Big pieces dodged')}</span><b id="m-dodge"></b><span class="bar"><i id="m-dodgebar"></i></span></div>
           <div class="meter"><span>🛡️ ${T('防護罩', 'Shields')}</span><b id="m-shield"></b></div></div>`}
@@ -883,6 +893,7 @@
       $('#up')?.addEventListener('click', () => move(-1));
       $('#down')?.addEventListener('click', () => move(1));
       $('#junk-again')?.addEventListener('click', startJunk);
+      $('#junk-retry')?.addEventListener('click', retryJunk);
       $('#orbit-again')?.addEventListener('click', resetOrbit);
       junkKey = ''; updateJunk(true);
     }
@@ -902,7 +913,7 @@
   }
   function updateJunk(force) {
     const j = orb.junk; if (tab !== 'orbit' || !j || !$('#m-dodge')) return;
-    const key = `${j.dodged}|${j.shields}|${j.note}|${j.noteT > 0}`;
+    const key = `${j.dodged}|${j.shields}|${j.note}|${j.noteT > 0}|${!!j.lost}`;
     if (key === junkKey && !force) return; junkKey = key;
     $('#talk').innerHTML = orbitTalk();
     $('#m-dodge').innerHTML = `${j.dodged} <small>/ ${M.DODGE_GOAL}</small>`;

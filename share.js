@@ -19,6 +19,28 @@
     e.stopImmediatePropagation(); e.preventDefault();
   }, true);
 })();
+/* 記住語言：網址 ?lang=en／?lang=zh 優先（也會記住），不然用上次選的（localStorage kidsci-lang）。
+ * 每個遊戲、目錄都用 #zh／#en 兩顆按鈕切換：一打開就替小朋友按下對的那顆；之後按哪顆就記哪個。
+ * 在宇宙島的框架裡只看網址，不套用記住的語言（宇宙島是中文的）。 */
+(function () {
+  var KEY = 'kidsci-lang', q = (location.search.match(/[?&]lang=(en|zh)/i) || [])[1];
+  var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) { /* 存不了也沒關係 */ } };
+  if (q) { q = q.toLowerCase(); if (window.top === window.self) set(q); }
+  var want = q || (window.top === window.self ? get() : null);
+  addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#en, #zh') : null;
+    if (b && e.isTrusted) set(b.id);
+  }, true);
+  if (want !== 'en') return;
+  var tries = 0;
+  (function apply() {
+    if (/^en/i.test(document.documentElement.lang || '')) return;
+    var b = document.getElementById('en');
+    if (b) b.click();
+    if (tries++ < 30) setTimeout(apply, 100);
+  })();
+})();
 (function () {
   if (window.top !== window.self) return;
   var ID = 'kidsci-share';
@@ -44,7 +66,8 @@
   function en() { return /^en/i.test(document.documentElement.lang || ''); }
   function url() {
     var c = document.querySelector('link[rel="canonical"]');
-    return (c && c.href) || (location.origin + location.pathname);
+    var u = (c && c.href) || (location.origin + location.pathname);
+    return en() ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'lang=en' : u;
   }
   function toast(msg) {
     var t = document.getElementById(ID + '-toast');
