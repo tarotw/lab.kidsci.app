@@ -1115,6 +1115,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEWS[mapName()], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -1125,7 +1126,6 @@
       else { stepRead(dt); drawRead(); drawStripsRead(); placeHandles(); if (rd.stage === 'listen' || rd.stage === 'pick') updateRead(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) g.lv = unlockedLevel();
   resetLevel();
