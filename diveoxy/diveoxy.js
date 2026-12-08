@@ -154,8 +154,9 @@
       cam = { s: U, ox: cw / 2 - cx * U, oy: ch / 2 - cd * U };
       return;
     }
-    const w = VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
-    cam = { s, ox: cw / 2 - (VIEW.x0 + w / 2) * s, oy: ch / 2 - (VIEW.y0 + h / 2) * s };
+    const V = narrow ? { x0: -320, x1: 320, y0: -320, y1: 320 } : VIEW;
+    const w = V.x1 - V.x0, h = V.y1 - V.y0, s = Math.min(cw / w, ch / h);
+    cam = { s, ox: cw / 2 - (V.x0 + w / 2) * s, oy: ch / 2 - (V.y0 + h / 2) * s };
   }
   const sx = (x) => cam.ox + x * cam.s, sy = (y) => cam.oy + y * cam.s;
   const wx = (px) => (px - cam.ox) / cam.s, wy = (py) => (py - cam.oy) / cam.s;
@@ -679,110 +680,110 @@
     ctx.restore();
   }
   function drawLab() {
+    const nv = narrow, F = (n) => Math.round(n * (nv ? 1.65 : 1));   // 手機：虛擬畫面比較窄、字放大
+    const font = (w, n) => { ctx.font = `${w} ${F(n)}px ${FONT}`; };
     // 背景：北極的海
     screen();
     const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#0f3a55'); g.addColorStop(1, '#051425');
     ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
     world();
     ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-480 + i * 190, -320); ctx.lineTo(-420 + i * 190, -320); ctx.lineTo(-330 + i * 190, 320); ctx.lineTo(-390 + i * 190, 320); ctx.fill(); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (lb.stage === 'tooth') {
       if (lb.q === 0) {
-        labHead(-240, 0, 1, { tusk: 1, xray: lb.pick === 'tooth' });
-        ctx.font = `800 40px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe58a';
-        ctx.fillText(lb.pick ? T('🦷 是牙齒！', '🦷 A tooth!') : '❓', 260, -90);
+        const hx = nv ? -250 : -240, hk = nv ? 0.6 : 1;
+        labHead(hx, nv ? -30 : 0, hk, { tusk: 1, xray: lb.pick === 'tooth' });
+        font(800, 40); ctx.fillStyle = '#ffe58a';
+        ctx.fillText(lb.pick ? T('🦷 是牙齒！', '🦷 A tooth!') : '❓', nv ? 150 : 260, nv ? -150 : -90);
         if (lb.pick) { // 牙根在頭骨裡
-          ctx.fillStyle = '#fff2c9'; ctx.beginPath(); ctx.ellipse(-150, -18, 40, 10, 0, 0, 7); ctx.fill();
-          ctx.font = `700 22px ${FONT}`; ctx.fillStyle = '#d4f1ff'; ctx.fillText(T('牙根長在上顎骨裡', 'Its root sits in the upper jaw'), -150, 110);
+          ctx.fillStyle = '#fff2c9'; ctx.beginPath(); ctx.ellipse(hx + 90 * hk, (nv ? -30 : 0) - 18 * hk, 40 * hk, 10 * hk, 0, 0, 7); ctx.fill();
+          font(700, 22); ctx.fillStyle = '#d4f1ff'; ctx.fillText(T('牙根長在上顎骨裡', 'Its root sits in the upper jaw'), nv ? 0 : -150, nv ? 150 : 110);
         }
       } else {
         // 從上面往下看的頭：左右兩顆犬齒
-        ctx.save(); ctx.translate(0, 120);
+        ctx.save(); ctx.translate(0, nv ? 150 : 120);
         ctx.fillStyle = '#9aa6b0'; ctx.beginPath(); ctx.ellipse(0, 0, 150, 190, 0, Math.PI, 0); ctx.lineTo(150, 160); ctx.lineTo(-150, 160); ctx.fill();
         ctx.fillStyle = 'rgba(40,52,64,.5)'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.ellipse(-120 + (i * 47) % 240, -100 + ((i * 29) % 220), 9, 6, 0.3, 0, 7); ctx.fill(); }
         ctx.fillStyle = '#1b2633'; ctx.beginPath(); ctx.arc(-135, -40, 10, 0, 7); ctx.arc(135, -40, 10, 0, 7); ctx.fill();
         const grow = lb.pick === 'left' ? lb.grow : 0;
-        // 犬齒的芽
         ctx.fillStyle = '#fff2c9'; ctx.beginPath(); ctx.ellipse(-38, -150, 12, 22, 0, 0, 7); ctx.ellipse(38, -150, 12, 22, 0, 0, 7); ctx.fill();
         if (grow > 0) {
-          const len = 300 * grow;
+          const len = 270 * grow;
           ctx.fillStyle = '#f3e7c6'; ctx.beginPath(); ctx.moveTo(-50, -160); ctx.lineTo(-40, -160 - len); ctx.lineTo(-36, -160 - len); ctx.lineTo(-26, -160); ctx.fill();
           ctx.strokeStyle = 'rgba(150,125,80,.8)'; ctx.lineWidth = 2.5;
-          for (let t = 8; t < len - 6; t += 18) { const w = 12 * (1 - t / 320), off = (time * 40) % 18; ctx.beginPath(); ctx.moveTo(-38 - w, -160 - t - off * grow * 0); ctx.lineTo(-38 + w, -160 - t - 10); ctx.stroke(); }
-          if (grow >= 1) {
-            ctx.font = `700 24px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe58a';
-            ctx.fillText(T('↺ 左旋的螺旋', '↺ Left-handed spiral'), 150, -360 + 120);
-          }
+          for (let t = 8; t < len - 6; t += 18) { const w = 12 * (1 - t / 300); ctx.beginPath(); ctx.moveTo(-38 - w, -160 - t); ctx.lineTo(-38 + w, -160 - t - 10); ctx.stroke(); }
+          if (grow >= 1) { font(700, 24); ctx.fillStyle = '#ffe58a'; ctx.fillText(T('↺ 左旋的螺旋', '↺ Left-handed spiral'), nv ? 120 : 150, -300); }
         }
-        ctx.font = `800 30px ${FONT}`; ctx.textAlign = 'center';
-        ctx.fillStyle = lb.wrong === 'left' ? '#ff8a7a' : '#d4f1ff'; ctx.fillText(T('左', 'Left'), -95, -150);
-        ctx.fillStyle = lb.wrong === 'right' ? '#ff8a7a' : '#d4f1ff'; ctx.fillText(T('右', 'Right'), 95, -150);
+        font(800, 30);
+        ctx.fillStyle = lb.wrong === 'left' ? '#ff8a7a' : '#d4f1ff'; ctx.fillText(T('左', 'Left'), -100, -150);
+        ctx.fillStyle = lb.wrong === 'right' ? '#ff8a7a' : '#d4f1ff'; ctx.fillText(T('右', 'Right'), 100, -150);
         ctx.restore();
-        ctx.font = `700 20px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(212,241,255,.8)';
-        ctx.fillText(T('從上面往下看獨角鯨的頭（嘴巴朝上）', 'Looking down on the head (mouth at the top)'), 0, 300);
+        font(700, 20); ctx.fillStyle = 'rgba(212,241,255,.85)';
+        wrap(T('從上面往下看獨角鯨的頭（嘴巴朝上）', 'Looking down on the head (mouth at the top)'), 0, nv ? 270 : 295, nv ? 600 : 900, F(24));
       }
     } else if (lb.stage === 'sensor') {
-      // 長牙放大：表面有很多小孔 → 神經 → 大腦；下面兩杯水；右上心跳
-      labHead(-470, -70, 0.7, { tusk: 1 });
       const dipping = lb.dipT > 0, prog = dipping ? clamp((2.6 - lb.dipT) / 1.6, 0, 1) : 0;
-      const tipX = -470 + (120 + 360) * 0.7, tipY = -70 - 4 * 0.7;
+      if (!nv) labHead(-470, -70, 0.7, { tusk: 1 });
       // 杯子
-      const cups = [['fresh', -120, '#7fd0ff', T('淡水', 'Fresh water')], ['salt', 160, '#5fb0a0', T('鹹的海水', 'Salt water')]];
+      const cy = nv ? 40 : 60;
+      const cups = [['fresh', nv ? -150 : -120, '#7fd0ff', T('淡水', 'Fresh water')], ['salt', nv ? 150 : 160, '#5fb0a0', T('鹹的海水', 'Salt water')]];
       for (const [id, x, col, name] of cups) {
         const on = lb.dip === id && dipping;
         ctx.fillStyle = 'rgba(220,240,255,.18)'; ctx.strokeStyle = 'rgba(220,240,255,.7)'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(x - 80, 60); ctx.lineTo(x - 64, 220); ctx.lineTo(x + 64, 220); ctx.lineTo(x + 80, 60); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = col; ctx.globalAlpha = 0.65; ctx.beginPath(); ctx.moveTo(x - 75, 100); ctx.lineTo(x - 64, 216); ctx.lineTo(x + 64, 216); ctx.lineTo(x + 75, 100); ctx.fill(); ctx.globalAlpha = 1;
-        if (id === 'salt') { ctx.fillStyle = '#fff'; for (let i = 0; i < 8; i++) { ctx.fillRect(x - 50 + i * 13, 150 + (i % 3) * 18, 5, 5); } }
-        ctx.font = `800 24px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = lb.tried[id] ? '#ffe58a' : '#d4f1ff';
-        ctx.fillText(`${id === 'salt' ? '🧂' : '💧'} ${name}${lb.tried[id] ? ' ✓' : ''}`, x, 260);
-        if (on) { // 長牙尖端泡進去（畫一根往下的長牙）
-          ctx.fillStyle = '#f3e7c6'; ctx.beginPath(); ctx.moveTo(x - 8, -40); ctx.lineTo(x - 2, 140); ctx.lineTo(x + 2, 140); ctx.lineTo(x + 8, -40); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x - 80, cy); ctx.lineTo(x - 64, cy + 160); ctx.lineTo(x + 64, cy + 160); ctx.lineTo(x + 80, cy); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.globalAlpha = 0.65; ctx.beginPath(); ctx.moveTo(x - 75, cy + 40); ctx.lineTo(x - 64, cy + 156); ctx.lineTo(x + 64, cy + 156); ctx.lineTo(x + 75, cy + 40); ctx.fill(); ctx.globalAlpha = 1;
+        if (id === 'salt') { ctx.fillStyle = '#fff'; for (let i = 0; i < 8; i++) ctx.fillRect(x - 50 + i * 13, cy + 90 + (i % 3) * 18, 5, 5); }
+        font(800, 24); ctx.fillStyle = lb.tried[id] ? '#ffe58a' : '#d4f1ff';
+        ctx.fillText(`${id === 'salt' ? '🧂' : '💧'} ${name}${lb.tried[id] ? ' ✓' : ''}`, x, cy + 200 + (nv ? 10 : 0));
+        if (on) { // 長牙尖端泡進去
+          ctx.fillStyle = '#f3e7c6'; ctx.beginPath(); ctx.moveTo(x - 8, cy - 100); ctx.lineTo(x - 2, cy + 80); ctx.lineTo(x + 2, cy + 80); ctx.lineTo(x + 8, cy - 100); ctx.fill();
+          ctx.strokeStyle = 'rgba(150,125,80,.7)'; ctx.lineWidth = 2; for (let t = cy - 95; t < cy + 70; t += 16) { ctx.beginPath(); ctx.moveTo(x - 7, t); ctx.lineTo(x + 7, t + 8); ctx.stroke(); }
         }
       }
-      // 長牙放大圖（右上）：小管子裡的水和神經訊號
-      const mx = 250, my = -200;
+      // 長牙放大圖：小管子裡的水和神經訊號
+      const mx = nv ? 0 : 250, my = nv ? -250 : -200, mw = nv ? 300 : 210;
       ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.strokeStyle = 'rgba(190,235,255,.6)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(mx - 210, my - 90, 420, 180, 22); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f3e7c6'; ctx.fillRect(mx - 190, my - 40, 380, 80);
-      ctx.fillStyle = '#e8a0a0'; ctx.fillRect(mx - 190, my - 8, 380, 16);   // 中間的牙髓和神經
-      for (let i = 0; i < 14; i++) {
-        const tx = mx - 180 + i * 27;
-        ctx.strokeStyle = 'rgba(120,90,50,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx, my - 40); ctx.lineTo(tx + 4, my - 8); ctx.moveTo(tx, my + 40); ctx.lineTo(tx + 4, my + 8); ctx.stroke();
-        if (dipping && prog > 0.1) { const wy = (my - 40) + 32 * Math.min(1, prog * 1.6); ctx.fillStyle = lb.dip === 'salt' ? '#5fe0c0' : '#7fd0ff'; ctx.beginPath(); ctx.arc(tx + 2, wy, 4, 0, 7); ctx.fill(); }
+      ctx.beginPath(); ctx.roundRect(mx - mw, my - (nv ? 60 : 90), mw * 2, nv ? 130 : 180, 22); ctx.fill(); ctx.stroke();
+      const iw = mw - 20, ih = nv ? 30 : 40;
+      ctx.fillStyle = '#f3e7c6'; ctx.fillRect(mx - iw, my - ih, iw * 2, ih * 2);
+      ctx.fillStyle = '#e8a0a0'; ctx.fillRect(mx - iw, my - 8, iw * 2, 16);   // 中間的牙髓和神經
+      const n = Math.floor(iw * 2 / 27);
+      for (let i = 0; i < n; i++) {
+        const tx = mx - iw + 10 + i * 27;
+        ctx.strokeStyle = 'rgba(120,90,50,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx, my - ih); ctx.lineTo(tx + 4, my - 8); ctx.moveTo(tx, my + ih); ctx.lineTo(tx + 4, my + 8); ctx.stroke();
+        if (dipping && prog > 0.1) { const wy = (my - ih) + (ih - 8) * Math.min(1, prog * 1.6); ctx.fillStyle = lb.dip === 'salt' ? '#5fe0c0' : '#7fd0ff'; ctx.beginPath(); ctx.arc(tx + 2, wy, 4, 0, 7); ctx.fill(); }
       }
-      if (dipping && prog > 0.5) { // 神經訊號往大腦跑
-        const px = mx + 190 - ((time * 300) % 380);
-        ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(px, my, 10, 0, 7); ctx.fill();
-      }
-      ctx.font = `700 18px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#d4f1ff';
-      ctx.fillText(T('放大：長牙上千萬個小管子 → 神經 → 大腦 🧠', 'Zoomed in: millions of tiny tubes → nerve → brain 🧠'), mx, my + 74);
+      if (dipping && prog > 0.5) { const px = mx + iw - ((time * 300) % (iw * 2)); ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(px, my, 10, 0, 7); ctx.fill(); }
+      font(700, 18); ctx.fillStyle = '#d4f1ff';
+      ctx.fillText(nv ? T('長牙的小管子 → 神經 → 🧠', 'Tiny tubes → nerve → 🧠') : T('放大：長牙上千萬個小管子 → 神經 → 大腦 🧠', 'Zoomed in: millions of tiny tubes → nerve → brain 🧠'), mx, my + (nv ? 50 : 70));
       // 心跳
-      ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.beginPath(); ctx.roundRect(-470, 120, 230, 110, 18); ctx.fill();
-      ctx.font = `800 40px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = lb.hrShow > 58 ? '#ff9a8a' : '#c8ffd9';
-      ctx.fillText(`💓 ${lb.hrShow.toFixed(0)}`, -450, 168);
-      ctx.font = `600 18px ${FONT}`; ctx.fillStyle = '#a9bacb'; ctx.fillText(T('每分鐘心跳（平均）', 'Heartbeats a minute (average)'), -450, 210);
-      void tipX; void tipY;
+      const hx = nv ? -150 : -470, hy = nv ? -150 : 120, hw = nv ? 300 : 230;
+      ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.beginPath(); ctx.roundRect(hx, hy, hw, nv ? 110 : 110, 18); ctx.fill();
+      ctx.textAlign = 'left'; font(800, nv ? 30 : 40); ctx.fillStyle = lb.hrShow > 58 ? '#ff9a8a' : '#c8ffd9';
+      ctx.fillText(`💓 ${lb.hrShow.toFixed(0)}`, hx + 20, hy + 40);
+      font(600, nv ? 13 : 18); ctx.fillStyle = '#a9bacb'; ctx.fillText(T('每分鐘心跳（平均）', 'Heartbeats a minute (average)'), hx + 20, hy + 88);
+      ctx.textAlign = 'center';
     } else if (lb.stage === 'myth') {
       const c = M.MYTHS[lb.m], X = MYTH_TEXT[c.id];
-      ctx.fillStyle = '#f6efe2'; ctx.beginPath(); ctx.roundRect(-300, -250, 600, 430, 30); ctx.fill();
-      ctx.font = `120px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(X.ico, 0, -110);
-      ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#1d2433';
-      wrap(L(X.q), 0, 30, 540, 40);
+      ctx.fillStyle = '#f6efe2'; ctx.beginPath(); ctx.roundRect(-300, -270, 600, 470, 30); ctx.fill();
+      font(400, 110); ctx.fillText(X.ico, 0, -140);
+      font(800, 30); ctx.fillStyle = '#1d2433';
+      wrap(L(X.q), 0, 50, 540, F(38));
       if (lb.mPick !== null) {
-        ctx.save(); ctx.translate(170, -170); ctx.rotate(-0.25);
+        ctx.save(); ctx.translate(170, -200); ctx.rotate(-0.25);
         ctx.strokeStyle = c.ans ? '#2f9a5a' : '#c2410c'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-110, -45, 220, 90, 16); ctx.stroke();
-        ctx.font = `900 46px ${FONT}`; ctx.fillStyle = c.ans ? '#2f9a5a' : '#c2410c'; ctx.fillText(c.ans ? T('真的', 'TRUE') : T('傳說', 'MYTH'), 0, 2);
+        ctx.font = `900 ${nv ? 58 : 46}px ${FONT}`; ctx.fillStyle = c.ans ? '#2f9a5a' : '#c2410c'; ctx.fillText(c.ans ? T('真的', 'TRUE') : T('傳說', 'MYTH'), 0, 2);
         ctx.restore();
       }
-      ctx.textBaseline = 'alphabetic';
-      ctx.font = `700 22px ${FONT}`; ctx.fillStyle = '#d4f1ff'; ctx.fillText(T(`第 ${lb.m + 1} / ${M.MYTHS.length} 張`, `Card ${lb.m + 1} / ${M.MYTHS.length}`), 0, 240);
+      font(700, 22); ctx.fillStyle = '#d4f1ff'; ctx.fillText(T(`第 ${lb.m + 1} / ${M.MYTHS.length} 張`, `Card ${lb.m + 1} / ${M.MYTHS.length}`), 0, 250);
     } else {
       // 完成：納魯加鯨
-      labHead(-300, -40, 0.75, { tusk: 1 });
-      ctx.font = `140px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐳', 250, -40);
-      ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#ffe58a'; ctx.fillText(T('+ 白鯨 = 納魯加鯨！', '+ beluga = narluga!'), 230, 90);
-      ctx.textBaseline = 'alphabetic';
+      labHead(nv ? -230 : -300, nv ? -90 : -40, nv ? 0.5 : 0.75, { tusk: 1 });
+      font(400, 120); ctx.fillText('🐳', nv ? 170 : 250, nv ? -90 : -40);
+      font(800, 34); ctx.fillStyle = '#ffe58a';
+      wrap(T('+ 白鯨 = 納魯加鯨！', '+ beluga = narluga!'), nv ? 0 : 230, nv ? 140 : 100, nv ? 600 : 500, F(40));
     }
+    ctx.textBaseline = 'alphabetic';
     drawParts();
   }
   function wrap(str, x, y, maxW, lh) {
@@ -1015,7 +1016,7 @@
         if (dg.stage === 'ready') { startDive(); return; }
         if (dg.stage === 'dive' && !dg.demo && !dg.auto) { ac(); dg.drag = true; dg.target = toWorld(e); try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } }
       } else if (lb.stage === 'sensor') {
-        const p = toWorld(e); if (p.d > 40) labDip(p.x < 20 ? 'fresh' : 'salt');
+        const p = toWorld(e); if (p.d > 30) labDip(p.x < (narrow ? 0 : 20) ? 'fresh' : 'salt');
       }
     };
     canvas.onpointermove = (e) => { if (tab === 'dive' && dg.drag && dg.stage === 'dive') dg.target = toWorld(e); };

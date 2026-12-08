@@ -28,7 +28,7 @@
     { id: 'sand', u: 1.0, len: 2400, rocks: [], nets: [], snacks: [500, 820, 1120, 1450, 1760, 2080], need: 4, shark: false, flap: false },
     { id: 'shark', u: 1.12, len: 3000, rocks: [[1100, 460, 32], [2100, 420, 38]], nets: [], snacks: [450, 800, 1250, 1600, 1900, 2250, 2600], need: 5, shark: true, flap: false },
     { id: 'reef', u: 1.2, len: 4000, rocks: [[1000, 290, 105], [2100, 280, 95], [3200, 300, 115]], nets: [], snacks: [450, 760, 1650, 1800, 2750, 2900, 3850], need: 5, shark: true, flap: true },
-    { id: 'robot', u: 1.32, len: 4600, rocks: [[1500, 290, 112], [3400, 300, 122]], nets: [[700, 360, 62], [2550, 420, 58]], snacks: [420, 880, 1250, 2100, 2250, 2760, 4000, 4200, 4400], need: 7, shark: false, flap: true },
+    { id: 'robot', u: 1.32, len: 4600, rocks: [[1500, 290, 112], [3400, 300, 122]], nets: [[700, 360, 74], [2550, 420, 70]], snacks: [420, 880, 1250, 2100, 2250, 2760, 4000, 4200, 4400], need: 7, shark: false, flap: true },
   ];
   const level = (i) => { const l = LEVELS[i]; if (!l) throw new RangeError('level'); return l; };
   const U0 = 100;   // u = 1 的時候每秒往前 100 格
@@ -198,7 +198,7 @@
     { id: 'romeo', year: '2025' },
     { id: 'rubio', year: '2025' },
     { id: 'manta', year: '' },
-    { id: 'robot', u: 1.32, len: 4600, rocks: [[1500, 290, 112], [3400, 300, 122]], nets: [[700, 360, 62], [2550, 420, 58]], snacks: [420, 880, 1250, 2100, 2250, 2760, 4000, 4200, 4400], need: 7, shark: false, flap: true },
+    { id: 'robot', u: 1.32, len: 4600, rocks: [[1500, 290, 112], [3400, 300, 122]], nets: [[700, 360, 74], [2550, 420, 70]], snacks: [420, 880, 1250, 2100, 2250, 2760, 4000, 4200, 4400], need: 7, shark: false, flap: true },
     { id: 'face', year: '' },
     { id: 'tiles', year: '2024' },
     { id: 'deep', year: '2022' },
