@@ -937,6 +937,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -946,7 +947,6 @@
       if (tab === 'fish') { stepFish(dt); drawFish(); updateFish(); } else { stepMate(dt); drawMate(); updateMate(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   for (let i = 0; i < 3; i++) spawn(['shrimp', 'lantern', 'shrimp'][i], 120 + i * 90, -160 + i * 70, { x: -300, y: -100 + i * 60 });
   render();

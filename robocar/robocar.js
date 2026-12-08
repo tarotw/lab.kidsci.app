@@ -1086,7 +1086,7 @@
       lbKey = ''; renderLightBtns();
     }
     panel.querySelectorAll('[data-rec]').forEach((b) => { b.onclick = () => { dg.showRec = dg.showRec === b.dataset.rec ? null : b.dataset.rec; pop(700, 0.06); renderPanel(); }; });
-    if (focus) (document.getElementById(focus) || (focus.startsWith('v-') && document.querySelector(`[data-view="${focus.slice(2)}"]`)))?.focus({ preventScroll: true });
+    if (focus) (document.getElementById(focus) || (focus.startsWith('v-') ? document.querySelector(`[data-view="${focus.slice(2)}"]`) : null))?.focus({ preventScroll: true });
   }
   function bindHold(el, set) {
     if (!el) return;
@@ -1222,13 +1222,13 @@
   addEventListener('resize', unstick);
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：就算這一格出錯，遊戲也不會整個停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
       if (tab === 'drive') { stepDrive(dt); drawDrive(); } else { stepWave(dt); drawWave(); if (wv.stage === 'run' || isAuto()) updateWaveTalk(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   let waveKey = '';
   function updateWaveTalk() { const t = waveTalk(); if (t !== waveKey && $('#talk')) { waveKey = t; $('#talk').innerHTML = t; } }

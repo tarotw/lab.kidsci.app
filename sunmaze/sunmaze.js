@@ -915,6 +915,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = { rot: 0, ...viewTarget() }, k = reduce ? 1 : 1 - Math.exp(-dt * 5);
@@ -925,7 +926,6 @@
       else { stepSurf(dt); if (sf.stage === 'scan') drawScan(); else if (sf.stage === 'cme' || sf.stage === 'done') drawCme(); else drawDisk(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   render();
   requestAnimationFrame(frame);

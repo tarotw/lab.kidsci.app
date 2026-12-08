@@ -747,12 +747,16 @@
       const [x, y] = toScreen(e);
       if (tab === 'tails') {
         const g = tailGeom(), c = [sx(g.cx), sy(g.cy)], dc = Math.hypot(x - c[0], y - c[1]);
-        if (dc < 30) drag = { kind: 'comet', x, y, moved: false };
-        else if (g.act > 0.08) {
+        let tail = null;
+        if (g.act > 0.08) {
           const di = segDist([x, y], c, [sx(g.ionEnd[0]), sy(g.ionEnd[1])]);
           let dd = Infinity; for (let i = 1; i < g.dustPts.length; i++) dd = Math.min(dd, segDist([x, y], [sx(g.dustPts[i - 1][0]), sy(g.dustPts[i - 1][1])], [sx(g.dustPts[i][0]), sy(g.dustPts[i][1])]) - (0.03 + 0.2 * g.dustPts[i][2]) * g.dust * cam.s * 0.6);
-          if (Math.min(di, dd) < 16) { collect(di <= dd ? 'ion' : 'dust'); return; }
+          if (Math.min(di, dd) < 16) tail = di <= dd ? 'ion' : 'dust';
         }
+        // 手機上尾巴很短，大半落在彗星的抓取範圍裡：點在背對太陽那一邊、離彗核夠遠，放開時算點到尾巴（拖了還是拖彗星）
+        const along = (x - c[0]) * g.ax + (y - c[1]) * g.ay;
+        if (dc < 30) drag = { kind: 'comet', x, y, moved: false, tail: tail && dc >= 12 && along > 8 ? tail : null };
+        else if (tail) { collect(tail); return; }
         if (!drag) { const [wx, wy] = toWorld(e), n = nearestU(wx, wy); if (n.d * cam.s < 34) { drag = { kind: 'comet', x, y, moved: true }; moveTo(n.u); } }
         if (drag) { orb.dragging = true; orb.play = false; try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒抓到也沒關係 */ } updateTails(true); }
       } else if (hop.stage === 'ready') {
@@ -775,7 +779,7 @@
     canvas.onpointerup = canvas.onpointercancel = (e) => {
       if (!drag) return;
       const d = drag; drag = null;
-      if (d.kind === 'comet') { orb.dragging = false; if (!d.moved && e.type === 'pointerup') collect('coma'); updateTails(true); }
+      if (d.kind === 'comet') { orb.dragging = false; if (!d.moved && e.type === 'pointerup') collect(d.tail || 'coma'); updateTails(true); }
       else { hop.charge = false; hop.squat = 0; if (e.type === 'pointerup' && (!d.moved || hop.v > 0.005)) jump(); else updateHop(true); }
     };
     canvas.onkeydown = (e) => {
@@ -794,6 +798,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -802,7 +807,6 @@
       if (tab === 'tails') { stepTails(dt); drawTails(); } else { stepHop(dt); drawHop(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   render();
   requestAnimationFrame(frame);

@@ -967,6 +967,7 @@
 
   let noteKey = '';
   function frame(now) {
+    requestAnimationFrame(frame); // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -980,7 +981,6 @@
       screen();
       const nt = noteText(); if (nt !== noteKey) { noteKey = nt; const n = $('#note'); if (n) n.textContent = nt; canvasLabel(); }
     }
-    requestAnimationFrame(frame);
   }
   photo.iceA = -Math.PI / 2 + 0.9; photo.shipA = -Math.PI / 2;
   render();

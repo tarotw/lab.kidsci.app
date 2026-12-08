@@ -1311,6 +1311,7 @@
   window.addEventListener('blur', () => { if (fg.holding) setHold(false); det.held = false; });
 
   function frame(now) {
+    requestAnimationFrame(frame); // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -1320,7 +1321,6 @@
       if (tab === 'forge') { stepForge(dt); drawForge(); } else { stepDet(dt); drawDet(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (Object.keys(best).length) { fg.lv = unlockedLevel(); }
   render();

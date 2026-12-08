@@ -964,6 +964,7 @@
   document.addEventListener('keydown', (e) => { if (tab === 'hunt' && e.key === ' ' && document.activeElement === document.body) { swing(); e.preventDefault(); } });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -972,7 +973,6 @@
       if (tab === 'sort') { stepSort(dt); drawSort(); } else { stepHunt(dt); drawHunt(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   silt = Array.from({ length: 70 }, () => ({ x: rnd(-440, 440), y: rnd(-310, 310), vx: rnd(-8, 14), vy: rnd(-5, 5), r: rnd(1.2, 3.4) }));
   render();

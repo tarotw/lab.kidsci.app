@@ -90,11 +90,13 @@
   }
   function startRun(i) {
     const lv = level(i);
-    return { k: 0, phase: 0, v: START_V * targetSpeed(lv, 0), x0: 0, misses: 0, hits: 0, perfect: 0, combo: 0, best: 0, t: 0, last: null, landed: [], done: null };
+    return { k: 0, phase: 0, go: false, v: START_V * targetSpeed(lv, 0), x0: 0, misses: 0, hits: 0, perfect: 0, combo: 0, best: 0, t: 0, last: null, landed: [], done: null };
   }
   /** 往前算 dt 秒（真實的秒，裡面會乘上慢動作倍數）。hold：有沒有按住加速。會改動 r，回傳這一步有沒有落地。 */
   function stepRun(r, lv, hold, dt) {
     if (r.done) return null;
+    // 恐龍先站著等：第一次按住才開始走（不然小朋友還在找按鈕，第一步就踩歪了）
+    if (!r.go) { if (!hold) return null; r.go = true; }
     const g = dt * lv.scale, vt = targetSpeed(lv, Math.min(r.k, lastIndex(lv) - 1));
     r.t += dt;
     r.v = Math.min(VMAX * vt, Math.max(VMIN * vt, r.v + (hold ? 1 : -1) * ACC * vt * g));

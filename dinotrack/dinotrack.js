@@ -1361,6 +1361,7 @@
   window.addEventListener('blur', () => { trk.held = { btn: false, cv: false, key: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame); // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), follow = tab === 'track' && (trk.stage === 'run' || ((trk.stage === 'win' || trk.stage === 'fail') && trk.run)), k = reduce ? 1 : 1 - Math.exp(-dt * (follow ? 9 : 6));
@@ -1369,7 +1370,6 @@
       if (tab === 'track') { stepTrack(dt); drawTrack(); } else { stepParts(dt); stepFossil(dt); if (fos.phase === 'brush' || fos.ending === 'found') drawDig(); else drawSection(); drawParts(); }
       screen(); placeKnobs();
     }
-    requestAnimationFrame(frame);
   }
   setupLevel(unlockedLevel());
   fos.order = M.STEPS.map(() => Math.random() < 0.5);

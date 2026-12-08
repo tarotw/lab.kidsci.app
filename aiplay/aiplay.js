@@ -1108,6 +1108,7 @@
   });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1115,7 +1116,6 @@
       if (tab === 'boss') { stepBoss(dt); drawBoss(); } else { stepDog(dt); drawDogScene(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared.length) g.lv = unlockedLevel();
   if (dogCleared.length) d.lv = unlockedDog();
