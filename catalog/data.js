@@ -1360,26 +1360,26 @@ window.CATALOG=[
   {
     "id": "B04",
     "title": [
-      "仿魟鰭的離床挑戰",
-      "Ray-inspired fin clearance"
+      "魟魚貼著海床飛",
+      "Fly a ray along the seabed"
     ],
     "question": [
-      "貼近底部，一定會多一股向上的力嗎？",
-      "Does approaching the bottom always add upward lift?"
+      "魟魚在海底慢慢「飛」，可是越靠近海底，鰭越會被往下吸！當一隻魟魚，抬頭幾度把吸力抵消、躲在海底找點心、用力拍翅膀飛過珊瑚礁；再把魟魚翻過來看那張「笑臉」，看骨頭上的馬賽克小骨板怎麼長大，跟著鬼蝠魟潛到 1,246 公尺深。",
+      "A ray “flies” slowly over the sea floor, but the closer its fins get to the bottom, the more they are sucked down! Become a ray: tilt your nose up a few degrees to cancel the suction, hide near the bottom to find snacks and flap hard to get over the reef. Then turn a ray over to see its “smiling face”, watch the mosaic tiles on its skeleton grow, and follow a manta ray down to 1,246 metres."
     ],
     "href": "../rayfin/",
     "topic": "animal",
-    "icon": "🛸"
+    "icon": "🐟"
   },
   {
     "id": "B05",
     "title": [
-      "海蛇尾巴的推水帳",
-      "Sea-snake paddle power"
+      "海蛇獵殺聯盟",
+      "Sea krait hunting crew"
     ],
     "question": [
-      "尾巴擺得更快，肌肉供能就不用增加嗎？",
-      "Can the tail beat faster without more muscle power?"
+      "海蛇的尾巴扁得像船槳，還會跟鰺魚組隊打獵、把尾巴假裝成另一顆頭！當一條黃唇青斑海蛇，鑽岩縫抓鰻魚、從隊友的另一邊把獵物趕出來、擺假頭騙走鯊魚，別忘了浮上去換氣。",
+      "A sea krait's tail is as flat as a paddle, and it hunts in a team with trevally and can pretend its tail is a second head! Be a yellow-lipped sea krait: search crevices for eels, flush prey out towards your fish teammate, sway a false head to fool the shark, and remember to come up for air."
     ],
     "href": "../seapadd/",
     "topic": "animal",
@@ -1402,16 +1402,16 @@ window.CATALOG=[
   {
     "id": "B08",
     "title": [
-      "深潛鯨魚的氧氣預算",
-      "Whale dive oxygen budget"
+      "獨角鯨的長牙與深潛",
+      "The narwhal’s tusk and deep dive"
     ],
     "question": [
-      "留在深處前，要替上浮留下多少氧？",
-      "How much oxygen must be reserved for the ascent?"
+      "北極的「獨角獸」頭上那根角，其實是一顆會感覺的牙齒！用長牙敲暈鱈魚、潛到 1500 公尺深海，氧氣要留一份給回程；虎鯨來了、船開過來了，被嚇到時心跳只剩每分鐘 4 下，卻還在拚命游……再到長牙研究室，看看長牙是哪一顆牙、泡進鹹水心跳會不會變！",
+      "The horn on the Arctic “unicorn” is really a tooth that can sense! Stun cod with your tusk and dive 1500 metres deep, saving oxygen for the trip back. Then the orcas and a ship arrive: a frightened narwhal’s heart drops to 4 beats a minute while it swims flat out… Then visit the tusk lab to find out which tooth the tusk is and whether salt water changes the heartbeat!"
     ],
     "href": "../diveoxy/",
     "topic": "animal",
-    "icon": "🐋"
+    "icon": "🦄"
   },
   {
     "id": "B09",
@@ -2270,16 +2270,16 @@ window.CATALOG=[
   {
     "id": "X05",
     "title": [
-      "翻車魚的深潛與回溫",
-      "Sunfish: dive and rewarm"
+      "翻車魚的深潛與曬太陽",
+      "Sunfish: deep dives and sunbathing"
     ],
     "question": [
-      "同樣的深潛時間，大魚和小魚一樣快變冷嗎？",
-      "Same dive time: do large and small fish cool equally fast?"
+      "翻車魚為什麼要躺在海面曬太陽？當一條翻車魚，潛到冰冷的深海吃水母，冷了就浮上來側躺回溫、讓海鳥啄掉寄生蟲，躲開塑膠袋和流刺網，最後跨過赤道！再到身體大解密：沒有尾巴的舵鰭、大魚小魚誰先變冷、從一粒沙長到 2,744 公斤。",
+      "Why does an ocean sunfish lie at the surface in the sun? Be a sunfish: dive into the cold deep to eat jellies, float up to warm yourself lying on your side while seabirds peck off parasites, dodge plastic bags and drift nets, and finally swim across the equator! Then crack the body code: a fish with no real tail, which cools faster, a big fish or a small one, and growing from a grain of sand to 2,744 kilograms."
     ],
     "href": "../sunwarm/",
     "topic": "animal",
-    "icon": "🐟"
+    "icon": "🐡"
   },
   {
     "id": "X06",

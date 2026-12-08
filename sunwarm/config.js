@@ -3,7 +3,7 @@ window.CONFIG={
   "path": "sunwarm",
   "status": "complete",
   "topic": "animal",
-  "icon": "🐟",
+  "icon": "🐡",
   "title": [
     "翻車魚的深潛與曬太陽",
     "Sunfish: deep dives and sunbathing"
