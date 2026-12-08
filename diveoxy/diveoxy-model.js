@@ -38,7 +38,7 @@
     { id: 'orca', W: 100, floor: [[0, 6], [14, 9], [22, 36], [100, 44]], goal: 8, k: 2, safeX: 17, orca: [[9, 15], [40, 14]], start: [9, 0.4],
       fish: [['cod', 50, 14, 5, 3.5], ['cod', 80, 22, 5, 3.5]] },
     { id: 'fjord', W: 108, floor: [[0, 40], [20, 95], [50, 110], [108, 105]], goal: 6, k: 1.8, dark: true, start: [12, 0.4],
-      ship: { x0: 150, v: -3.4, R: 42 },
+      ship: { x0: 118, v: -3.2, R: 42 },
       fish: [['cod', 28, 16, 4, 3.5], ['cod', 82, 20, 4, 3.5], ['halibut', 34, 0, 1], ['halibut', 48, 0, 1], ['halibut', 70, 0, 1], ['halibut', 90, 0, 1]] },
   ];
   const PAR = [24, 36, 52, 58, 72];
@@ -117,7 +117,7 @@
     let threat = null, scare = 0;
     if (s.orca && s.orca.on) {
       const od = Math.hypot(s.orca.x - s.x, s.orca.d - s.d);
-      if (od < 32) { scare += 75 * (1 - od / 32); threat = { x: s.orca.x, d: s.orca.d }; }
+      if (od < 40) { scare += 110 * (1 - od / 40); threat = { x: s.orca.x, d: s.orca.d }; }
     }
     if (s.ship) {
       s.ship.x = l.ship.x0 + l.ship.v * s.t;

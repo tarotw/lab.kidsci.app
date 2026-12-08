@@ -452,7 +452,7 @@
       slab(x, l.W + 4);
       ctx.fillStyle = '#bfe1f0'; for (const [a, b] of edges) { ctx.fillRect(a - 0.15, -0.4, 0.3, M.ICE); ctx.fillRect(b - 0.15, -0.4, 0.3, M.ICE); }
       // 冰縫的標示
-      for (const [a, b] of edges) label(T('🫧 冰縫', '🫧 Crack'), (a + b) / 2, -1.2, { size: 13 });
+      for (const [a, b] of edges) label(T('🫧 冰縫', '🫧 Crack'), (a + b) / 2, M.ICE + 1.4, { size: 13 });
     }
     if (l.safeX || l.id === 'cod') {
       const floes = l.safeX ? 7 : 3;
@@ -464,7 +464,7 @@
       if (l.safeX) {
         ctx.fillStyle = 'rgba(160,240,200,.08)'; ctx.fillRect(0, 0, l.safeX, 12);
         ctx.strokeStyle = 'rgba(160,240,200,.5)'; ctx.setLineDash([0.6, 0.5]); ctx.lineWidth = 0.1; ctx.beginPath(); ctx.moveTo(l.safeX, 0); ctx.lineTo(l.safeX, M.floorAt(lv, l.safeX)); ctx.stroke(); ctx.setLineDash([]);
-        label(T('🛟 淺灘浮冰（安全）', '🛟 Icy shallows (safe)'), l.safeX / 2, 3, { size: narrow ? 11 : 13, color: '#bff5d8' });
+        label(T('🛟 淺灘浮冰（安全）', '🛟 Icy shallows (safe)'), l.safeX / 2, 6.5, { size: narrow ? 11 : 13, color: '#bff5d8' });
       }
     }
     // 船和噪音圈
@@ -489,6 +489,8 @@
     screen();
     for (let dd = 0; dd < 200; dd += 10) { const py = sy(dd); if (py < 20 || py > ch - 30 || dd === 0) continue; ctx.fillStyle = 'rgba(200,230,255,.35)'; ctx.fillRect(cw - 14, py, 10, 1.5); text(`${dd * 10} m`, cw - 18, py, { size: 11, align: 'right', color: 'rgba(220,240,255,.75)', weight: 600 }); }
     world();
+    // 海雪（深海慢慢飄下來的小白點）
+    if (yb > 25) { ctx.fillStyle = 'rgba(220,240,255,.35)'; for (let i = 0; i < 70; i++) { const px = ((i * 37.7) % 120) - 6, pd = 20 + ((i * 53.3 + time * 0.6) % 140); if (px > xa && px < xb && pd > ya && pd < yb) { ctx.beginPath(); ctx.arc(px + Math.sin(time * 0.7 + i) * 0.3, pd, 0.07 + (i % 3) * 0.03, 0, 7); ctx.fill(); } } }
     // 魚
     for (const f of s.fish) if (!f.eaten) fishDraw(f);
     // 虎鯨
@@ -521,7 +523,7 @@
     drawParts();
     // 深海很暗：只看得到身邊，加上回聲定位的圈圈
     if (l.dark) {
-      const h = M.headPos(s), dark = clamp((s.d - 20) / 50, 0, 0.93);
+      const h = M.headPos(s), dark = clamp((s.d - (l.id === 'deep' ? 20 : 40)) / 50, 0, 0.92);
       if (dark > 0) {
         screen();
         const rg = ctx.createRadialGradient(sx(h.x), sy(h.d), U * 3, sx(h.x), sy(h.d), U * 11);
@@ -533,6 +535,8 @@
           for (const f of s.fish) { if (f.eaten) continue; const fd = Math.hypot(f.x - r.x, f.d - r.d); if (Math.abs(fd - r.r) < 6 || (fd < r.r && r.r - fd < 14)) { ctx.globalAlpha = clamp(1 - (r.r - fd) / 14, 0, 1) * 0.9; fishDraw(f, 1); ctx.globalAlpha = 1; } }
         }
         if (s.d > 30) label(T('〰 喀答喀答（回聲定位）', '〰 Click click (echolocation)'), h.x, h.d + 3.6, { size: 11, color: 'rgba(170,235,255,.85)' });
+        // 暗的地方也看得到噪音圈的邊
+        if (s.ship) { ctx.strokeStyle = 'rgba(255,110,90,.6)'; ctx.setLineDash([1, 0.8]); ctx.lineWidth = 0.15; ctx.beginPath(); ctx.arc(s.ship.x, 0, l.ship.R, 0, Math.PI); ctx.stroke(); ctx.setLineDash([]); }
       }
     }
     // 氧氣不夠回程時：指向最近的換氣點
@@ -701,9 +705,10 @@
         }
       } else {
         // 從上面往下看的頭：左右兩顆犬齒
-        ctx.save(); ctx.translate(0, nv ? 150 : 120);
-        ctx.fillStyle = '#9aa6b0'; ctx.beginPath(); ctx.ellipse(0, 0, 150, 190, 0, Math.PI, 0); ctx.lineTo(150, 160); ctx.lineTo(-150, 160); ctx.fill();
-        ctx.fillStyle = 'rgba(40,52,64,.5)'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.ellipse(-120 + (i * 47) % 240, -100 + ((i * 29) % 220), 9, 6, 0.3, 0, 7); ctx.fill(); }
+        ctx.save(); ctx.translate(0, nv ? 125 : 120);
+        const hb = nv ? 90 : 160;
+        ctx.fillStyle = '#9aa6b0'; ctx.beginPath(); ctx.ellipse(0, 0, 150, 190, 0, Math.PI, 0); ctx.lineTo(150, hb); ctx.lineTo(-150, hb); ctx.fill();
+        ctx.fillStyle = 'rgba(40,52,64,.5)'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.ellipse(-120 + (i * 47) % 240, -100 + ((i * 29) % (hb + 60)), 9, 6, 0.3, 0, 7); ctx.fill(); }
         ctx.fillStyle = '#1b2633'; ctx.beginPath(); ctx.arc(-135, -40, 10, 0, 7); ctx.arc(135, -40, 10, 0, 7); ctx.fill();
         const grow = lb.pick === 'left' ? lb.grow : 0;
         ctx.fillStyle = '#fff2c9'; ctx.beginPath(); ctx.ellipse(-38, -150, 12, 22, 0, 0, 7); ctx.ellipse(38, -150, 12, 22, 0, 0, 7); ctx.fill();
@@ -719,7 +724,7 @@
         ctx.fillStyle = lb.wrong === 'right' ? '#ff8a7a' : '#d4f1ff'; ctx.fillText(T('右', 'Right'), 100, -150);
         ctx.restore();
         font(700, 20); ctx.fillStyle = 'rgba(212,241,255,.85)';
-        wrap(T('從上面往下看獨角鯨的頭（嘴巴朝上）', 'Looking down on the head (mouth at the top)'), 0, nv ? 270 : 295, nv ? 600 : 900, F(24));
+        wrap(T('從上面往下看獨角鯨的頭（嘴巴朝上）', 'Looking down on the head (mouth at the top)'), 0, nv ? 250 : 295, nv ? 600 : 900, F(24));
       }
     } else if (lb.stage === 'sensor') {
       const dipping = lb.dipT > 0, prog = dipping ? clamp((2.6 - lb.dipT) / 1.6, 0, 1) : 0;
@@ -736,12 +741,13 @@
         font(800, 24); ctx.fillStyle = lb.tried[id] ? '#ffe58a' : '#d4f1ff';
         ctx.fillText(`${id === 'salt' ? '🧂' : '💧'} ${name}${lb.tried[id] ? ' ✓' : ''}`, x, cy + 200 + (nv ? 10 : 0));
         if (on) { // 長牙尖端泡進去
-          ctx.fillStyle = '#f3e7c6'; ctx.beginPath(); ctx.moveTo(x - 8, cy - 100); ctx.lineTo(x - 2, cy + 80); ctx.lineTo(x + 2, cy + 80); ctx.lineTo(x + 8, cy - 100); ctx.fill();
-          ctx.strokeStyle = 'rgba(150,125,80,.7)'; ctx.lineWidth = 2; for (let t = cy - 95; t < cy + 70; t += 16) { ctx.beginPath(); ctx.moveTo(x - 7, t); ctx.lineTo(x + 7, t + 8); ctx.stroke(); }
+          const t0 = nv ? cy - 55 : cy - 100;
+          ctx.fillStyle = '#f3e7c6'; ctx.beginPath(); ctx.moveTo(x - 8, t0); ctx.lineTo(x - 2, cy + 80); ctx.lineTo(x + 2, cy + 80); ctx.lineTo(x + 8, t0); ctx.fill();
+          ctx.strokeStyle = 'rgba(150,125,80,.7)'; ctx.lineWidth = 2; for (let t = t0 + 5; t < cy + 70; t += 16) { ctx.beginPath(); ctx.moveTo(x - 7, t); ctx.lineTo(x + 7, t + 8); ctx.stroke(); }
         }
       }
       // 長牙放大圖：小管子裡的水和神經訊號
-      const mx = nv ? 0 : 250, my = nv ? -250 : -200, mw = nv ? 300 : 210;
+      const mx = nv ? 0 : 250, my = nv ? -248 : -200, mw = nv ? 300 : 210;
       ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.strokeStyle = 'rgba(190,235,255,.6)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(mx - mw, my - (nv ? 60 : 90), mw * 2, nv ? 130 : 180, 22); ctx.fill(); ctx.stroke();
       const iw = mw - 20, ih = nv ? 30 : 40;
@@ -757,11 +763,11 @@
       font(700, 18); ctx.fillStyle = '#d4f1ff';
       ctx.fillText(nv ? T('長牙的小管子 → 神經 → 🧠', 'Tiny tubes → nerve → 🧠') : T('放大：長牙上千萬個小管子 → 神經 → 大腦 🧠', 'Zoomed in: millions of tiny tubes → nerve → brain 🧠'), mx, my + (nv ? 50 : 70));
       // 心跳
-      const hx = nv ? -150 : -470, hy = nv ? -150 : 120, hw = nv ? 300 : 230;
-      ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.beginPath(); ctx.roundRect(hx, hy, hw, nv ? 110 : 110, 18); ctx.fill();
-      ctx.textAlign = 'left'; font(800, nv ? 30 : 40); ctx.fillStyle = lb.hrShow > 58 ? '#ff9a8a' : '#c8ffd9';
-      ctx.fillText(`💓 ${lb.hrShow.toFixed(0)}`, hx + 20, hy + 40);
-      font(600, nv ? 13 : 18); ctx.fillStyle = '#a9bacb'; ctx.fillText(T('每分鐘心跳（平均）', 'Heartbeats a minute (average)'), hx + 20, hy + 88);
+      const hx = nv ? -170 : -470, hy = nv ? -165 : 120, hw = nv ? 340 : 230, hh = nv ? 90 : 110;
+      ctx.fillStyle = 'rgba(5,20,37,.85)'; ctx.beginPath(); ctx.roundRect(hx, hy, hw, hh, 18); ctx.fill();
+      ctx.textAlign = 'left'; font(800, nv ? 26 : 40); ctx.fillStyle = lb.hrShow > 58 ? '#ff9a8a' : '#c8ffd9';
+      ctx.fillText(`💓 ${lb.hrShow.toFixed(0)}`, hx + 18, hy + (nv ? 30 : 40));
+      font(600, nv ? 12 : 18); ctx.fillStyle = '#a9bacb'; ctx.fillText(T('每分鐘心跳（平均）', 'Heartbeats a minute (average)'), hx + 18, hy + (nv ? 70 : 88));
       ctx.textAlign = 'center';
     } else if (lb.stage === 'myth') {
       const c = M.MYTHS[lb.m], X = MYTH_TEXT[c.id];

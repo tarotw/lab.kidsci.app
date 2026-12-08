@@ -536,11 +536,11 @@
         ctx.beginPath(); ctx.roundRect(mx + 30, 43, Math.max(6, (mw - 40) * s.seen), 10, 5); ctx.fill();
       }
     }
-    // 左下：離海底多高（小朋友看得懂的三種狀態）
+    // 點心數下面：離海底多高（小朋友看得懂的幾種狀態）
     if (fg.stage === 'fly') {
       const h = s.y - M.floorAt(lv, s.x);
       const st = h < 14 ? [T('⚠️ 快碰到沙了', '⚠️ Nearly in the sand'), '#ffb3a6'] : h > (lv.shark ? M.SEEN : 200) ? [T('⚠️ 太高了', '⚠️ Too high'), '#ffb3a6'] : h <= M.BAND ? [T('✅ 躲好了', '✅ Hidden'), '#bfffd2'] : [T('有點高', 'A bit high'), '#ffe7a8'];
-      text(st[0], 12, ch - 34, { size: narrow ? 13 : 14, color: st[1], align: 'left' });
+      text(st[0], 12, 78, { size: narrow ? 13 : 14, color: st[1], align: 'left' });
     }
     if (fg.stage === 'ready') {
       const k = 0.5 + 0.5 * Math.sin(time * 4);
@@ -589,7 +589,7 @@
         ctx.fillStyle = '#4a3b33'; ctx.beginPath(); ctx.ellipse(d * R * 0.2, -R * 0.32, R * 0.075, R * 0.05, d * 0.3, 0, 7); ctx.fill();
         ctx.strokeStyle = '#4a3b33'; ctx.lineWidth = R * 0.02; ctx.beginPath(); ctx.moveTo(d * R * 0.13, -R * 0.3); ctx.quadraticCurveTo(d * R * 0.08, -R * 0.2, d * R * 0.1, -R * 0.14); ctx.stroke();
       }
-      glow(0, -R * 0.3, R * 0.33, 'nose');
+      glow(0, -R * 0.31, R * 0.27, 'nose');
       // 嘴巴（笑容）
       ctx.strokeStyle = '#4a3b33'; ctx.lineWidth = R * 0.035;
       ctx.beginPath(); ctx.moveTo(-R * 0.16, -R * 0.06); ctx.quadraticCurveTo(0, R * 0.06 + Math.sin(time * 3) * R * 0.01, R * 0.16, -R * 0.06); ctx.stroke();
@@ -609,9 +609,8 @@
       }
       glow(0, -R * 0.43, R * 0.26, 'eye');
       glow(0, -R * 0.25, R * 0.12, 'spiracle'); faceHits[faceHits.length - 1].r = Math.max(R * 0.14, 22);
-      // 讓噴水孔優先（比較小）
-      faceHits.reverse();
     }
+    faceHits.reverse();   // 後畫的（比較小的：嘴巴、噴水孔）先判斷
     ctx.restore();
     // 標籤
     const tag = (id, x, y) => { if (found(id)) { const F = FACE_TEXT[id]; text(`${L(F.fake) ? `${L(F.fake)} → ` : ''}${L(F.name)}`, x, y, { size: narrow ? 13 : 15, color: '#fff3a8' }); } };
@@ -636,16 +635,17 @@
   function drawTiles() {
     drawLabBg('#24476b', '#101f33');
     const rule = lab.rule || 'prop', s = lab.s;
-    // 左上：一隻魟魚跟著長大
-    const R = Math.min(cw, ch) * 0.07 * s;
-    ctx.save(); ctx.translate(Math.min(cw * 0.16, 90) , ch * 0.2); ctx.fillStyle = '#9a7d52';
+    // 左上角：一隻魟魚跟著長大
+    const R = Math.min(cw, ch) * 0.03 * s, rx = 16 + Math.min(cw, ch) * 0.075, ry = 30 + Math.min(cw, ch) * 0.06;
+    ctx.save(); ctx.translate(rx, ry); ctx.fillStyle = '#9a7d52';
     ctx.beginPath(); ctx.moveTo(0, -R); ctx.lineTo(R * 1.25, 0); ctx.lineTo(0, R * 0.9); ctx.lineTo(-R * 1.25, 0); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#5b4630'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, R * 0.9); ctx.lineTo(0, R * 2); ctx.stroke(); ctx.restore();
-    text(T(`長大 ${s.toFixed(1)} 倍`, `Grown ${s.toFixed(1)}×`), Math.min(cw * 0.16, 90), ch * 0.2 + Math.min(cw, ch) * 0.07 * 2.2 + 18, { size: 13, color: '#ffe48a' });
-    // 骨板：五排，最大長到 2 倍剛好填滿寬度
+    text(T(`× ${s.toFixed(1)}`, `× ${s.toFixed(1)}`), rx, ry + Math.min(cw, ch) * 0.06 * 1.2 + 8, { size: 13, color: '#ffe48a' });
+    // 骨板：五排，最大長到 2 倍剛好放得下
     const { rows, seams } = M.tileLayout(s, rule);
-    const maxW = M.TILE_W * 2, k = Math.min((cw - 40) / maxW, (ch * 0.62) / (5 * 30 * 2)), rowH = 30 * k * s;
-    const ox = (cw - M.TILE_W * s * k) / 2, oy = ch * 0.38 + (5 * 30 * 2 * k - 5 * rowH) / 2 * 0.4;
+    const top = Math.max(72, ry + Math.min(cw, ch) * 0.06 * 1.2 + 22), avail = ch - top - 52;
+    const k = Math.min((cw - 40) / (M.TILE_W * 2), avail / (5 * 30 * 2)), rowH = 30 * k * s;
+    const ox = (cw - M.TILE_W * s * k) / 2, oy = top + (avail - 5 * rowH) / 2;
     // 底下的軟骨
     ctx.fillStyle = '#c6e3f0'; ctx.beginPath(); ctx.roundRect(ox - 4, oy - 4, M.TILE_W * s * k + 8, rows.length * rowH + 8, 10); ctx.fill();
     let si = 0;
@@ -664,9 +664,9 @@
     });
     const tr = M.tileTrouble(s, rule);
     const ok = tr.gaps === 0 && tr.squeeze === 0;
-    text(lab.rule ? (rule === 'prop' ? T('大塊長比較快（等比例）', 'Big tiles grow faster (in proportion)') : T('每塊長一樣多', 'Every tile grows the same amount')) : T('先選一種長法', 'Pick a way to grow first'), cw / 2, 22, { size: 15, color: '#d8f2ff' });
+    text(lab.rule ? (rule === 'prop' ? T('大塊長比較快', 'Big ones grow faster') : T('每塊長一樣多', 'All grow the same')) : T('先選一種長法', 'Pick a way to grow first'), cw / 2, 22, { size: 15, color: '#d8f2ff' });
     text(ok ? T('✅ 沒有裂縫', '✅ No cracks') : T(`❌ 裂縫 ${tr.gaps} 條、擠在一起 ${tr.squeeze} 處`, `❌ ${tr.gaps} cracks, ${tr.squeeze} crowded`), cw / 2, 44, { size: 14, color: ok ? '#bfffd2' : '#ffb3a6' });
-    text(T('一塊一塊的小骨板，包在軟骨外面', 'Tiny tiles covering the cartilage'), cw / 2, ch - 18, { size: 12, color: '#bcd3e6' });
+    text(T('一塊一塊的小骨板，包在軟骨外面', 'Tiny tiles covering the cartilage'), cw / 2, oy + rows.length * rowH + 18, { size: 12, color: '#bcd3e6' });
     drawParts(false);
   }
   function stepTiles(dt) {
@@ -694,7 +694,7 @@
     // 海洋分層
     for (const [d0, d1, zh, en] of [[0, 200, '陽光層', 'Sunlight zone'], [200, 1000, '微光層', 'Twilight zone'], [1000, M.DIVE_MAX, '午夜層', 'Midnight zone']]) {
       ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(0, Y(d1)); ctx.lineTo(cw, Y(d1)); ctx.stroke(); ctx.setLineDash([]);
-      text(lang ? en : zh, cw - 10, (Y(d0) + Y(Math.min(d1, M.DIVE_MAX))) / 2, { size: 12, color: 'rgba(220,240,255,.75)', align: 'right' });
+      text(lang ? en : zh, cw - 10, Y(d0) + 14, { size: 12, color: 'rgba(220,240,255,.75)', align: 'right' });
     }
     // 深海的小亮點
     for (let i = 0; i < 26; i++) { const d = 700 + ((i * 97) % 700), x = ((i * 137) % 100) / 100 * cw; ctx.fillStyle = `rgba(120,255,230,${0.3 + 0.3 * Math.sin(time * 2 + i)})`; ctx.beginPath(); ctx.arc(x, Y(d), 1.6, 0, 7); ctx.fill(); }
