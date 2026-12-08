@@ -941,6 +941,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 8);
@@ -951,7 +952,6 @@
       if (tab === 'drive') { screen(); ctx.fillStyle = '#050b18'; ctx.fillRect(0, 0, cw, ch); world(); drawStrip(); drawMap(); } else drawSound();
       screen();
     }
-    requestAnimationFrame(frame);
   }
   drv.pos = M.start(M.level(0)); drv.shown = pose(drv.pos); drv.trail = [{ x: drv.pos.x, y: drv.pos.y }]; buildTexture();
   render();

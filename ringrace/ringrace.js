@@ -728,11 +728,16 @@
   const missionsHtml = (t) => `<ul class="missions" aria-label="${T('任務', 'Missions')}">${MISSIONS.filter((m) => m.tab === t).map((m) => `<li class="${stars.includes(m.id) ? 'done' : ''}">${m.ico} ${L(m.name)}</li>`).join('')}</ul>`;
   const dexHtml = () => `<div class="dex"><h3>${T('太空護照：蓋到的章', 'Space passport stamps')}<span>${stars.length} / ${MISSIONS.length}</span></h3>
     <div class="row six">${MISSIONS.map((m) => `<div class="${stars.includes(m.id) ? 'got' : 'locked'}${freshStar === m.id ? ' fresh' : ''}"><span class="big">${stars.includes(m.id) ? m.ico : '❔'}</span><span>${L(m.name)}</span></div>`).join('')}</div></div>`;
+  // 按著的按鈕在手指還沒放開時被換掉（過關、失敗、下一步），放開的那一下不要變成按到剛好出現在同一個位置的新按鈕
+  let heldEl = null, swallowT = null;
+  document.addEventListener('pointerup', (e) => { if (heldEl && !heldEl.isConnected) swallowT = { t: performance.now(), x: e.clientX, y: e.clientY }; heldEl = null; }, true);
+  document.addEventListener('pointercancel', () => { heldEl = null; }, true);
+  document.addEventListener('click', (e) => { const s = swallowT; swallowT = null; if (s && performance.now() - s.t < 150 && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 12) { e.preventDefault(); e.stopPropagation(); } }, true);
   function holdButton(el, fn) {
     if (!el) return;
     let timer = null, rep = null;
     const stop = () => { clearTimeout(timer); clearInterval(rep); timer = rep = null; };
-    el.onpointerdown = (e) => { e.preventDefault(); fn(); stop(); timer = setTimeout(() => { rep = setInterval(fn, 110); }, 330); };
+    el.onpointerdown = (e) => { e.preventDefault(); heldEl = el; fn(); stop(); timer = setTimeout(() => { rep = setInterval(() => { if (el.isConnected) fn(); else stop(); }, 110); }, 330); }; // 按鈕被重畫掉了就停，不然會一直重複
     el.onpointerup = el.onpointerleave = el.onpointercancel = stop;
     el.onclick = (e) => { if (e.detail === 0) fn(); };
   }
@@ -776,7 +781,7 @@
       $('#belt-again')?.addEventListener('click', resetBelt);
       $('#snap')?.addEventListener('click', snapAsteroid);
       const b = $('#boost');
-      if (b) { b.onpointerdown = (e) => { e.preventDefault(); setBoost(true); }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => setBoost(false); b.onkeydown = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); setBoost(true); } }; b.onkeyup = () => setBoost(false); }
+      if (b) { b.onpointerdown = (e) => { e.preventDefault(); heldEl = b; setBoost(true); }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => setBoost(false); b.onkeydown = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); setBoost(true); } }; b.onkeyup = () => setBoost(false); }
       holdButton($('#left'), () => { belt.aimX = clamp(belt.aimX - 60, -270, 270); });
       holdButton($('#right'), () => { belt.aimX = clamp(belt.aimX + 60, -270, 270); });
       beltKey = ''; updateBelt(true);
@@ -967,6 +972,7 @@
 
   let noteKey = '';
   function frame(now) {
+    requestAnimationFrame(frame); // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -980,7 +986,6 @@
       screen();
       const nt = noteText(); if (nt !== noteKey) { noteKey = nt; const n = $('#note'); if (n) n.textContent = nt; canvasLabel(); }
     }
-    requestAnimationFrame(frame);
   }
   photo.iceA = -Math.PI / 2 + 0.9; photo.shipA = -Math.PI / 2;
   render();

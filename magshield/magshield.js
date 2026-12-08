@@ -47,6 +47,11 @@
   let found = [], best = 0;
   try { found = JSON.parse(localStorage.getItem('kidsci-magshield-spins') || '[]').filter((k) => SPIN[k]); } catch { found = []; }
   try { best = clamp(Number(localStorage.getItem('kidsci-magshield-best')) || 0, 0, 1); } catch { best = 0; }
+  /** 分頁上的數字：撐過三次太陽風暴、四種轉法都找到，就變成綠色的 ✓（存在 localStorage，重新整理也還在）。 */
+  function tabMarks() {
+    const done = { shield: best > 0, spin: found.length >= M.FINDS.length };
+    document.querySelectorAll('.tabs [role=tab]').forEach((b, i) => { const n = b.querySelector('.n'); if (!n) return; const ok = done[b.dataset.tab]; n.classList.toggle('done', ok); n.textContent = ok ? '✓' : String(i + 1); });
+  }
   const STARS = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(0.8, 2.1), tw: rnd(0.6, 2.4), ph: rnd(6.28), b: rnd(0.5, 1) }));
   // 大陸（很粗略）：經度、緯度、寬、高，單位是度
   const LAND = [[-100, 46, 30, 19], [-88, 20, 10, 9], [-60, -10, 17, 20], [-66, -38, 7, 13], [18, 14, 23, 15], [25, -14, 13, 18], [14, 50, 17, 9], [82, 52, 44, 15], [102, 28, 23, 12], [78, 17, 7, 9], [134, -25, 15, 10], [-40, 72, 11, 7]];
@@ -246,7 +251,7 @@
       else if (ph.phase === 'done') {
         sh.done = true; sh.phase = 'calm'; sh.power = Math.max(sh.power, 0.8);
         if (sh.air > best) { best = sh.air; try { localStorage.setItem('kidsci-magshield-best', String(Math.round(best * 100) / 100)); } catch { /* 存不了也沒關係 */ } }
-        setTimeout(ding, 500); floatText(T('保住大氣了！', 'The air is safe!'), E.x, E.y - 130); renderPanel();
+        setTimeout(ding, 500); floatText(T('保住大氣了！', 'The air is safe!'), E.x, E.y - 130); renderPanel(); tabMarks();
       }
     }
     const storm = storming();
@@ -495,7 +500,7 @@
   function toggleReal() { ac(); sp.real = !sp.real; pop(sp.real ? 700 : 480, 0.09); renderPanel(); }
   function discover(id) {
     sp.last = id; sp.show = id; sp.fresh = null;
-    if (!found.includes(id)) { found.push(id); sp.fresh = id; try { localStorage.setItem('kidsci-magshield-spins', JSON.stringify(found)); } catch { /* 存不了也沒關係 */ } }
+    if (!found.includes(id)) { found.push(id); sp.fresh = id; try { localStorage.setItem('kidsci-magshield-spins', JSON.stringify(found)); } catch { /* 存不了也沒關係 */ } tabMarks(); }
     if (id === 'fly') {
       sp.fly = 3.4; boom(0.6); if (!reduce) shake = 0.6;
       flyers = ['🏠', '🌴', '🐘', '🚗', '🐄', '⛵', '🏠', '🌴'].map((e, i) => { const side = i % 2 ? 1 : -1; return { e, x: G.x + side * G.r * 1.1, y: G.y + rnd(-18, 18), vx: side * rnd(60, 150), vy: rnd(-150, -40), rot: 0, vr: rnd(-4, 4) }; });
@@ -777,10 +782,11 @@
       else if (e.key === 'ArrowLeft') { brake(); e.preventDefault(); }
     };
     new ResizeObserver(resize).observe(canvas);
-    resize(); renderPanel();
+    resize(); renderPanel(); tabMarks();
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會整個停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -789,7 +795,6 @@
       if (tab === 'shield') { stepShield(dt); drawShield(); } else { stepSpin(dt); drawSpin(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   render();
   requestAnimationFrame(frame);

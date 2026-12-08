@@ -318,7 +318,7 @@
     if (!day.at) { say('midair'); return false; }
     const [vx, vy] = M.pushVelocity(dx, dy);
     if (!vx && !vy) return false;
-    ac(); day.vx = vx; day.vy = vy; day.at = null; day.station = null; day.started = true; day.aim = null; day.target = null;
+    ac(); day.leaving = day.station; day.vx = vx; day.vy = vy; day.at = null; day.station = null; day.started = true; day.aim = null; day.target = null;
     whoosh(Math.hypot(vx, vy) / M.PUSH_MAX);
     renderPanel(); return true;
   }
@@ -332,7 +332,7 @@
   }
   function attach(wall, station) {
     const sp = Math.hypot(day.vx, day.vy);
-    day.vx = 0; day.vy = 0; day.at = station ? 'station' : 'wall'; day.wall = wall; day.station = station || null;
+    day.leaving = null; day.vx = 0; day.vy = 0; day.at = station ? 'station' : 'wall'; day.wall = wall; day.station = station || null;
     if (sp > M.BONK_SPEED) { day.bonk = 1; bonk(); floatText(T('咚！', 'Bonk!'), day.x, day.y - 60); if (!reduce) shake = 0.25; say('bonk'); }
     else pop(station ? 700 : 420, 0.1);
     if (station === 'sleep' && !M.canDo('sleep', day.done)) say('locked');
@@ -346,7 +346,11 @@
       const steps = 3;
       for (let i = 0; i < steps && !day.at; i++) {
         day.x += (day.vx * dt) / steps; day.y += (day.vy * dt) / steps;
-        for (const t of M.TASKS) { if (day.target && day.target !== t.id) continue; const [tx, ty] = dock(t.id); if (Math.hypot(tx - day.x, ty - day.y) < 66) { const wall = TASK[t.id].wall; day.x = tx; day.y = ty; attach(wall, t.id); break; } }
+        for (const t of M.TASKS) {
+          if (day.target && day.target !== t.id) continue;
+          const [tx, ty] = dock(t.id), dd = Math.hypot(tx - day.x, ty - day.y);
+          if (t.id === day.leaving) { if (dd > 70) day.leaving = null; continue; }   // 剛推離的任務：先飄遠一點，才不會一推又黏回去
+          if (dd < 66) { const wall = TASK[t.id].wall; day.x = tx; day.y = ty; attach(wall, t.id); break; } }
         if (day.at) break;
         const lim = WX - PAD, limY = WY - PAD;
         let wall = null;
@@ -858,11 +862,13 @@
         ${all ? `<button class="cta next" id="junk" type="button">${T('下一關：閃開太空垃圾 →', 'Next level: dodge the space junk →')}</button>` : `
         <div class="sats" role="group" aria-label="${T('五顆衛星', 'Five satellites')}">${M.SATS.map((s) => `<button type="button" id="s-${s.id}" data-sat="${s.id}" aria-pressed="${orb.sel === s.id}" class="${orb.placed[s.id] ? 'done' : ''}" ${orb.placed[s.id] || orb.trial ? 'disabled' : ''}><span class="big">${orb.placed[s.id] ? '✅' : SAT[s.id].ico}</span><span>${L(SAT[s.id].name)}</span></button>`).join('')}</div>
         <div class="rings">${M.ORBITS.map((o) => `<button type="button" id="r-${o.id}" data-ring="${o.id}" ${orb.sel && !orb.trial ? '' : 'disabled'}><b>${L(RING_NAME[o.id])}</b><small>${L(RING_INFO[o.id])}</small></button>`).join('')}</div>`}
+        ${!all && badges.includes('orbits') ? `<button class="ghost" id="skip-junk" type="button">🛡️ ${T('上次放對過了：直接去閃太空垃圾 →', 'Done this before: skip to dodging space junk →')}</button>` : ''}
         <div class="report"><h3>🏢 ${T('衛星住哪一層', 'Who lives on which floor')}</h3>${M.ORBITS.map((o) => `<p><span>${L(RING_NAME[o.id])}</span><b>${M.SATS.filter((s) => orb.placed[s.id] === o.id).map((s) => SAT[s.id].ico).join(' ') || '—'}</b></p>`).join('')}</div>
         ${badgeRow()}`;
       panel.querySelectorAll('[data-sat]').forEach((b) => { b.onclick = () => select(b.dataset.sat); });
       panel.querySelectorAll('[data-ring]').forEach((b) => { b.onclick = () => orb.sel && place(orb.sel, b.dataset.ring); });
       $('#junk')?.addEventListener('click', startJunk);
+      $('#skip-junk')?.addEventListener('click', startJunk);   // 重新整理後衛星要重放；放對過（有徽章）的可以直接玩下一關
     } else {
       const j = orb.junk, done = orb.phase === 'done';
       panel.innerHTML = `
@@ -1013,6 +1019,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -1023,7 +1030,6 @@
       if (tab === 'day') { stepDay(dt); drawDay(); } else drawOrbit();
       screen();
     }
-    requestAnimationFrame(frame);
   }
   render();
   requestAnimationFrame(frame);

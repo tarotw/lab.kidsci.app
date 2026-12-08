@@ -1122,6 +1122,7 @@
   window.addEventListener('blur', () => { cg.hold = { btn: false, cv: false, key: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1130,7 +1131,6 @@
       stepParts(dt);
       if (tab === 'camp') { stepCamp(dt); drawCamp(dt); } else { stepDna(dt); drawDna(dt); }
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { cg.lv = unlockedLevel(); resetCamp(); }
   render();

@@ -1229,9 +1229,14 @@
     $('#talk').innerHTML = talk;
     $('#hold')?.classList.toggle('on', on);
   }
+  // 按著的按鈕在手指還沒放開時被換掉（過關、失敗、下一步），放開的那一下不要變成按到剛好出現在同一個位置的新按鈕
+  let heldEl = null, swallowT = null;
+  document.addEventListener('pointerup', (e) => { if (heldEl && !heldEl.isConnected) swallowT = { t: performance.now(), x: e.clientX, y: e.clientY }; heldEl = null; }, true);
+  document.addEventListener('pointercancel', () => { heldEl = null; }, true);
+  document.addEventListener('click', (e) => { const s = swallowT; swallowT = null; if (s && performance.now() - s.t < 150 && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 12) { e.preventDefault(); e.stopPropagation(); } }, true);
   function bindHold(el, set) {
     if (!el) return;
-    const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
+    const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); heldEl = el; try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
     const off = () => { set(false); el.classList.remove('down'); };
     el.addEventListener('pointerdown', on);
     el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
@@ -1361,6 +1366,7 @@
   window.addEventListener('blur', () => { trk.held = { btn: false, cv: false, key: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame); // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), follow = tab === 'track' && (trk.stage === 'run' || ((trk.stage === 'win' || trk.stage === 'fail') && trk.run)), k = reduce ? 1 : 1 - Math.exp(-dt * (follow ? 9 : 6));
@@ -1369,7 +1375,6 @@
       if (tab === 'track') { stepTrack(dt); drawTrack(); } else { stepParts(dt); stepFossil(dt); if (fos.phase === 'brush' || fos.ending === 'found') drawDig(); else drawSection(); drawParts(); }
       screen(); placeKnobs();
     }
-    requestAnimationFrame(frame);
   }
   setupLevel(unlockedLevel());
   fos.order = M.STEPS.map(() => Math.random() < 0.5);

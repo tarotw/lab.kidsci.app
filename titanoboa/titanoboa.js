@@ -22,6 +22,11 @@
   let progress = load('kidsci-titanoboa-progress', {}); if (typeof progress !== 'object' || !progress) progress = {};
   let dex = load('kidsci-titanoboa-dex', []); dex = Array.isArray(dex) ? dex.filter((k) => k in M.CREATURES) : [];
   let fresh = null;
+  /** 分頁上的數字：破解過溫度、在沼澤生存成功過，就變成綠色的 ✓（存在 localStorage，重新整理也還在）。 */
+  function tabMarks() {
+    const done = { fossil: !!progress.thermo, swamp: !!progress.swamp };
+    document.querySelectorAll('.tabs [role=tab]').forEach((b, i) => { const n = b.querySelector('.n'); if (!n) return; const ok = done[b.dataset.tab]; n.classList.toggle('done', ok); n.textContent = ok ? '✓' : String(i + 1); });
+  }
   const DEX = {
     fish: { ico: '🐟', name: ['肺魚', 'Lungfish'] },
     croc: { ico: '🐊', name: ['塞雷洪鱷', 'Cerrejonisuchus'] },
@@ -432,7 +437,7 @@
     const v = M.verdict(fo.temp);
     if (!fo.tried.includes(v)) fo.tried.push(v);
     if (v === 'ok') {
-      if (!fo.solved) { fo.solved = true; progress.thermo = true; save('kidsci-titanoboa-progress', progress); ding(); setTimeout(ding, 260); floatText(T('破解！', 'Cracked it!'), 0, -120); boom(0.3); }
+      if (!fo.solved) { fo.solved = true; progress.thermo = true; save('kidsci-titanoboa-progress', progress); tabMarks(); ding(); setTimeout(ding, 260); floatText(T('破解！', 'Cracked it!'), 0, -120); boom(0.3); }
       say(fo, 'ok');
     } else { say(fo, v); tone('sine', v === 'cold' ? 260 : 520, v === 'cold' ? 200 : 420, 0.25, 0.12); }
     renderPanel();
@@ -553,7 +558,7 @@
   function addDex(k) { if (!dex.includes(k)) { dex.push(k); fresh = k; save('kidsci-titanoboa-dex', dex); } }
   function finishSwamp() {
     if (sw.done) return;
-    sw.done = true; progress.swamp = true; save('kidsci-titanoboa-progress', progress); boom(0.35); setTimeout(ding, 300); floatText(T('沼澤生存成功！', 'Swamp survivor!'), 0, -150); renderPanel();
+    sw.done = true; progress.swamp = true; save('kidsci-titanoboa-progress', progress); tabMarks(); boom(0.35); setTimeout(ding, 300); floatText(T('沼澤生存成功！', 'Swamp survivor!'), 0, -150); renderPanel();
   }
   function missionCheck() {
     const m = [sw.landT >= M.GOAL.land, sw.fish >= M.GOAL.fish, sw.croc >= M.GOAL.croc];
@@ -928,17 +933,17 @@
     $('#sound').onclick = () => { if (audio.on) stopRoar(); audio.on = !audio.on; $('#sound').textContent = audio.on ? '🔊' : '🔇'; $('#sound').setAttribute('aria-pressed', audio.on); if (audio.on) pop(600, 0.1); };
     canvas.onpointerdown = onDown; canvas.onpointermove = onMove; canvas.onpointerup = canvas.onpointercancel = onUp; canvas.onkeydown = onKey;
     new ResizeObserver(resize).observe(canvas);
-    resize(); renderPanel();
+    resize(); renderPanel(); tabMarks();
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格就算出錯，遊戲也不會整個停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       fit(); shake = Math.max(0, shake - dt);
       if (tab === 'fossil') { stepFossil(dt); world(); drawFossil(); } else { stepSwamp(dt); world(); drawSwamp(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   initSnake();
   render();

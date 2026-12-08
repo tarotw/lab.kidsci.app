@@ -342,8 +342,14 @@
       sun.onclick = (e) => { if (e.detail === 0) blowFor(1.2); };   // 鍵盤：按一下吹 1.2 秒
       sun.oncontextmenu = (e) => e.preventDefault();
     }
-    $('#start')?.addEventListener('click', () => { fanSeen = true; save('kidsci-minimoon-fan', true); beginNights(); });
-    $('#refan')?.addEventListener('click', resetFan);
+    // 手指按住太陽、空殼一被推走，「開始觀測」就換到手指底下：放開手指時瀏覽器會把這一下當成點了新按鈕，
+    // 小朋友還沒看到結論就開始了。所以只接受「在這顆按鈕上按下去」的點擊（鍵盤的點擊 detail 是 0，也接受）。
+    let armed = false;
+    for (const [sel, fn] of [['#start', () => { fanSeen = true; save('kidsci-minimoon-fan', true); beginNights(); }], ['#refan', resetFan]]) {
+      const el = $(sel); if (!el) continue;
+      el.addEventListener('pointerdown', () => { armed = true; });
+      el.addEventListener('click', (e) => { if (!armed && e.detail !== 0) return; armed = false; fn(); });
+    }
   }
   let caseKey = '';
   function updateCase(force) {
@@ -1009,6 +1015,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -1019,7 +1026,6 @@
       if (tab === 'case') { if (hg.stage === 'fan') stepFan(dt); else stepHunt(dt); drawCase(); } else { stepNb(dt); drawNb(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { hg.lv = unlockedLevel(); }
   makeClouds();

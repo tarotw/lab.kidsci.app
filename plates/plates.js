@@ -1272,6 +1272,7 @@
   window.addEventListener('blur', () => { q.held = { btn: false, cv: false, key: false }; });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排好下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = viewTarget(), k = reduce ? 1 : 1 - Math.exp(-dt * 5);
@@ -1281,7 +1282,6 @@
       if (tab === 'quest') { stepQuest(dt); questScene(); hud(); } else { stepLab(dt); labScene(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { q.lv = unlockedLevel(); q.s = M.start(q.lv); }
   render();

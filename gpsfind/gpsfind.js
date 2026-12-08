@@ -965,6 +965,8 @@
         const p = { x: wx(px), y: wy(py) };
         try { canvas.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ }
         if (g.pin && Math.hypot(sx(g.pin.x) - px, sy(g.pin.y) - py) < 34) { g.drag = { kind: 'pin' }; return; }
+        // 點 ✨（圈圈交在一點的地方）就把 🔍 放上去；不然第 2 關以後這裡剛好在圈圈的邊上，會變成拖圈圈
+        if (g.met && Math.hypot(sx(g.met.x) - px, sy(g.met.y) - py) < 30) { g.pin = { x: g.met.x, y: g.met.y }; g.drag = { kind: 'pin' }; pop(1100, 0.1); sparkle(g.met.x, g.met.y, '#ffffff', 8); vib(12); updateGps(); return; }
         if (lv.clock) {
           let bestK = -1, bd = 18;
           for (const q of curRings()) { const d = Math.abs(Math.hypot(p.x - q.x, p.y - q.y) - q.r) * cam.s; if (d < bd) { bd = d; bestK = q.k; } }
@@ -1018,6 +1020,7 @@
   });
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       shake = Math.max(0, shake - dt);
@@ -1025,7 +1028,6 @@
       if (tab === 'gps') { stepGps(dt); drawGps(); } else { stepRelay(dt); drawRelay(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   if (cleared().length) { g.lv = unlockedLevel(); g.r = M.round(g.lv, 0); }
   render();

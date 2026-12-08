@@ -3,6 +3,22 @@
  * - 沒有工具列的頁面：右下角一顆小按鈕。
  * - 被宇宙島用框架嵌進去的時候不顯示（宇宙島的視窗上方已經有分享按鈕）。
  * 按下去：手機用系統的分享選單（LINE、Facebook……）；電腦複製連結並提示。 */
+/* 全站保護（在宇宙島框架裡也要有）：手指按住一顆按鈕的時候剛好過關或失敗，同一個位置換成新按鈕，
+ * 放開手指那一下會被瀏覽器當成按了新按鈕（例如直接跳過結論、直接開始下一關）。
+ * 按下去的那顆已經不在畫面上、而且這一下不是同一顆（id 不同）就吞掉。鍵盤的按（detail 0）不受影響。 */
+(function () {
+  var down = null, upT = 0;
+  var btn = function (el) { return el && el.closest ? el.closest('button, a, [role="button"]') : null; };
+  addEventListener('pointerdown', function (e) { down = e.target; }, true);
+  addEventListener('pointerup', function () { upT = Date.now(); }, true);
+  addEventListener('click', function (e) {
+    var d = down; down = null;
+    if (!d || d.isConnected || e.detail === 0 || Date.now() - upT > 400) return;
+    var a = btn(d), b = btn(e.target);
+    if (a && b && a.id && a.id === b.id) return;   // 重畫之後還是同一顆按鈕
+    e.stopImmediatePropagation(); e.preventDefault();
+  }, true);
+})();
 (function () {
   if (window.top !== window.self) return;
   var ID = 'kidsci-share';

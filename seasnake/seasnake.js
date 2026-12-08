@@ -239,6 +239,8 @@
     ac(); flick();
     const m = M.map(rd.map), s = M.salinityAt(m, rd.body[0].x, rd.body[0].y);
     if (M.canDrink(s)) return;
+    const [tx, ty] = tipOf(rd);
+    if (M.canDrink(M.salinityAt(m, tx, ty))) { rd.target = [tx, ty]; return; }   // 舌頭前面就夠淡了：往前游一點點再喝，不要呸
     rd.spit = 0.8; rd.note = 'spit'; rd.noteT = 4.5;
     burst('bandpass', 2600, 900, 0.22, 0.2, 0.05, 1.4); tone('square', 300, 150, 0.18, 0.08, 0.05);
     floatText(T('呸！太鹹了', 'Ptooey! Too salty'), rd.body[0].x, rd.body[0].y - 40);
@@ -661,7 +663,7 @@
       if (tab === 'radar') {
         if (rd.stage !== 'play') return;
         const h = rd.body[0];
-        if (Math.hypot(x - h.x, y - h.y) < 30 + 14 / cam.s) { flick(); return; }
+        if (Math.hypot(x - h.x, y - h.y) < 18 + 8 / cam.s) { flick(); return; }   // 只有點在頭上才是吐舌頭；點頭前面一點點的海面也要能游過去
         rd.target = [x, y]; drag = true;
       } else {
         if (ln.stage !== 'play' && ln.stage !== 'full') return;
@@ -684,6 +686,7 @@
   }
 
   function frame(now) {
+    requestAnimationFrame(frame);   // 先排下一格：這一格出錯也不會讓整個遊戲停住
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     if (ctx && cw > 1) {
       const target = VIEW[tab], k = reduce ? 1 : 1 - Math.exp(-dt * 6);
@@ -692,7 +695,6 @@
       if (tab === 'radar') { stepRadar(dt); drawRadar(); } else { stepLens(dt); drawLens(); }
       screen();
     }
-    requestAnimationFrame(frame);
   }
   startMap(M.MAPS.find((m) => !cleared.includes(m.id))?.id || 'rain');
   startLens();
