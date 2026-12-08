@@ -318,7 +318,7 @@
     if (!day.at) { say('midair'); return false; }
     const [vx, vy] = M.pushVelocity(dx, dy);
     if (!vx && !vy) return false;
-    ac(); day.vx = vx; day.vy = vy; day.at = null; day.station = null; day.started = true; day.aim = null; day.target = null;
+    ac(); day.leaving = day.station; day.vx = vx; day.vy = vy; day.at = null; day.station = null; day.started = true; day.aim = null; day.target = null;
     whoosh(Math.hypot(vx, vy) / M.PUSH_MAX);
     renderPanel(); return true;
   }
@@ -332,7 +332,7 @@
   }
   function attach(wall, station) {
     const sp = Math.hypot(day.vx, day.vy);
-    day.vx = 0; day.vy = 0; day.at = station ? 'station' : 'wall'; day.wall = wall; day.station = station || null;
+    day.leaving = null; day.vx = 0; day.vy = 0; day.at = station ? 'station' : 'wall'; day.wall = wall; day.station = station || null;
     if (sp > M.BONK_SPEED) { day.bonk = 1; bonk(); floatText(T('咚！', 'Bonk!'), day.x, day.y - 60); if (!reduce) shake = 0.25; say('bonk'); }
     else pop(station ? 700 : 420, 0.1);
     if (station === 'sleep' && !M.canDo('sleep', day.done)) say('locked');
@@ -346,7 +346,11 @@
       const steps = 3;
       for (let i = 0; i < steps && !day.at; i++) {
         day.x += (day.vx * dt) / steps; day.y += (day.vy * dt) / steps;
-        for (const t of M.TASKS) { if (day.target && day.target !== t.id) continue; const [tx, ty] = dock(t.id); if (Math.hypot(tx - day.x, ty - day.y) < 66) { const wall = TASK[t.id].wall; day.x = tx; day.y = ty; attach(wall, t.id); break; } }
+        for (const t of M.TASKS) {
+          if (day.target && day.target !== t.id) continue;
+          const [tx, ty] = dock(t.id), dd = Math.hypot(tx - day.x, ty - day.y);
+          if (t.id === day.leaving) { if (dd > 70) day.leaving = null; continue; }   // 剛推離的任務：先飄遠一點，才不會一推又黏回去
+          if (dd < 66) { const wall = TASK[t.id].wall; day.x = tx; day.y = ty; attach(wall, t.id); break; } }
         if (day.at) break;
         const lim = WX - PAD, limY = WY - PAD;
         let wall = null;
