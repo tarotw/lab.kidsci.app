@@ -1230,10 +1230,10 @@
     $('#hold')?.classList.toggle('on', on);
   }
   // 按著的按鈕在手指還沒放開時被換掉（過關、失敗、下一步），放開的那一下不要變成按到剛好出現在同一個位置的新按鈕
-  let heldEl = null, swallowT = -1;
-  document.addEventListener('pointerup', () => { if (heldEl && !heldEl.isConnected) swallowT = performance.now(); heldEl = null; }, true);
+  let heldEl = null, swallowT = null;
+  document.addEventListener('pointerup', (e) => { if (heldEl && !heldEl.isConnected) swallowT = { t: performance.now(), x: e.clientX, y: e.clientY }; heldEl = null; }, true);
   document.addEventListener('pointercancel', () => { heldEl = null; }, true);
-  document.addEventListener('click', (e) => { if (performance.now() - swallowT < 500) { swallowT = -1; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('click', (e) => { const s = swallowT; swallowT = null; if (s && performance.now() - s.t < 150 && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 12) { e.preventDefault(); e.stopPropagation(); } }, true);
   function bindHold(el, set) {
     if (!el) return;
     const on = (e) => { if (el.disabled) return; ac(); e.preventDefault(); heldEl = el; try { el.setPointerCapture(e.pointerId); } catch { /* 沒關係 */ } set(true); el.classList.add('down'); };
