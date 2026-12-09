@@ -1,3 +1,19 @@
+/* 全站 GA4（kidsci-lab，G-MM1EMEPSLH）：確保每一個實驗頁與目錄頁都有記錄，不只首頁。 */
+(function () {
+  var ID = 'G-MM1EMEPSLH';
+  if (window.__kidsciLabGA || document.querySelector('script[src*="' + ID + '"]')) return;
+  window.__kidsciLabGA = true;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  document.head.appendChild(s);
+  window.gtag('js', new Date());
+  window.gtag('config', ID);
+})();
 /* 分享按鈕：每個實驗遊戲頁都有（tools/share_inject.py 會把這支程式加進每一頁）。
  * - 有上方工具列（.topbar）的頁面：按鈕放在語言切換的左邊；頁面重畫（切換語言）後會自動補回來。
  * - 沒有工具列的頁面：右下角一顆小按鈕。
