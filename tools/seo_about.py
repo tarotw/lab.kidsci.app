@@ -24,6 +24,7 @@ import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+HOME = "https://xn--5usa33m461dd8g.app/"
 PLAY = "https://play.kidsci.app/"
 APPLE = "https://podcasts.apple.com/tw/podcast/id1812447277"
 SITE = "https://lab.kidsci.app/"
@@ -86,6 +87,32 @@ def sources(cfg):
     return out[:8]
 
 
+def short_desc(text, max_len=145):
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    if len(text) <= max_len:
+        return text
+    cut = text[:max_len]
+    for sep in ("。", "！", "？"):
+        pos = cut.rfind(sep)
+        if pos >= 60:
+            return cut[:pos + 1]
+    return cut.rstrip("，、；： ") + "…"
+
+
+def patch_meta_desc(s, lab, cfg):
+    """meta description 超過 160 字（例如中英整段拼一起）時，精簡為 145 字內的中文精華摘要。"""
+    head, sep, body = s.partition("</head>")
+    m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', head)
+    if not m or len(html.unescape(m.group(1))) <= 160:
+        return s
+    zh_desc = zh(cfg.get("description")) or zh(cfg.get("question")) or lab.get("question") or ""
+    if not zh_desc:
+        return s
+    concise = short_desc(zh_desc, 145)
+    head = head[:m.start()] + f'<meta name="description" content="{e(concise)}"' + head[m.end():]
+    return head + sep + body
+
+
 def patch_ld(s, slug, lab, cfg, eps):
     """把 head 裡的 LearningResource 補完整（重跑會得到一樣的結果）。"""
     def fix(m):
@@ -144,7 +171,8 @@ def block(lab, cfg, eps, related):
         parts.append(f"<h3>🎮 更多{e(TOPICS.get(lab.get('topic'), ''))}實驗遊戲</h3><ul>" + "".join(
             f'<li><a href="/{e(r["slug"])}/">{e(r["title"])}</a>：{e(r.get("question") or "")}</li>' for r in related) + "</ul>")
     parts.append('<nav><a href="/">科學好好聽 實驗遊戲首頁</a> · <a href="/catalog/">全部實驗目錄</a> · '
-                 f'<a href="{PLAY}">科學好好聽-宇宙島（每一集都住在浮空島上）</a></nav></aside>{END}')
+                 f'<a href="{PLAY}">科學好好聽-宇宙島（3D 故事地圖）</a> · '
+                 f'<a href="{HOME}">科學好好聽官網（科普伴讀）</a></nav></aside>{END}')
     return "".join(parts)
 
 
@@ -170,6 +198,7 @@ def main(only):
         cfg = config(slug)
         new = block(lab, cfg, eps, related)
         s = patch_ld(s, slug, lab, cfg, eps)
+        s = patch_meta_desc(s, lab, cfg)
         if '"LearningResource"' not in s.partition("</head>")[0]:  # 舊頁面沒有：放一份在說明區塊裡
             ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": zh(cfg.get("title")) or lab["title"],
                   "description": zh(cfg.get("question")) or lab.get("question") or "", "inLanguage": "zh-Hant",
