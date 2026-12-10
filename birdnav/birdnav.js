@@ -264,7 +264,7 @@
     if (i > unlockedLevel() || fg.stage === 'fly' || !M.LEVELS[i]) return;
     ac(); fg.lv = i; fg.tries = 1; fg.showCard = null; resetFly(); pop(560, 0.1); renderPanel();
   }
-  function scrollToGame() { if (matchMedia('(max-width: 860px)').matches) { const r = $('.tabs').getBoundingClientRect(); if (Math.abs(r.top) > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } }
+  function scrollToGame() { const r = $('.tabs').getBoundingClientRect(), st = $('.stage').getBoundingClientRect(); if (matchMedia('(max-width: 860px)').matches ? Math.abs(r.top) > 4 : st.bottom > innerHeight + 2 && r.top > 4) $('.tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }   // 桌機：畫面下面被切掉時也捲上來
   function startFly(demo = false) {
     if (fg.stage === 'fly') return;
     ac(); if (fg.stage !== 'ready') resetFly();
@@ -501,7 +501,7 @@
       slots.push({ az: c.sunAz, ico: '☀', col: '#ff8a3d', sun: true });
     } else if (c.kind === 'cloud' && c.storm) { ctx.fillStyle = 'rgba(255,240,180,.25)'; ctx.beginPath(); ctx.arc(sunP.x, sunP.y, 14, 0, 7); ctx.fill(); }
     // 🧲 地磁感覺指的北方
-    if (c.mag) {
+    if (c.mag && !c.polaris) {   // 看得到北極星時就不畫 🧲（兩個都在北方，會疊在一起）
       const err = M.magError(l, s), mp = ringPos(err, h, R - 4);
       ctx.fillStyle = c.storm ? `rgba(230,170,255,${0.55 + 0.45 * Math.sin(time * 18)})` : '#e2b8ff';
       ctx.beginPath(); ctx.arc(mp.x, mp.y, 13, 0, 7); ctx.fill();

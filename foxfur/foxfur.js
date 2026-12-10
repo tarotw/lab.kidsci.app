@@ -321,7 +321,7 @@
     if (win) {
       cg.stage = 'win'; cg.stars = M.stars(s, cg.lv);
       if (isFox()) { confetti(s.x + 0.5, -1.2, 1); floatText(T('回到雪窩了！', 'Home in the den!'), s.x, -2, true); }
-      else { confetti(-120, -150, 40); floatText(T('🌸 春天醒來了！', '🌸 Spring wake-up!'), -100, -200, true); }
+      else { confetti(-120, -150, 40); floatText(T('🌸 春天醒來了！', '🌸 Spring wake-up!'), -100, -90, true); }
       fanfare();
       if (!cg.demo) {
         cg.newBest = cg.stars > (best[cg.lv] || 0);
@@ -332,7 +332,7 @@
       cg.stage = 'fail'; cg.result = res; shake = 0.5;
       sadTrombone();
       const msg = { cold: T('🥶 好冷！', '🥶 Brrr!'), hungry: T('🪫 沒能量了', '🪫 Out of energy'), empty: T('🪫 脂肪用光了', '🪫 Out of fat'), nowake: T('😴 醒不來……', '😴 Too weak to wake…'), frozen: T('🧊 結冰了！', '🧊 Frozen!') }[res];
-      if (isFox()) floatText(msg, s.x, -2, true); else floatText(msg, -100, -200, true);
+      if (isFox()) floatText(msg, s.x, -2, true); else floatText(msg, -100, -90, true);
       if (!cg.demo) unlock('fur');
     }
     cg.result = res; renderPanel();
@@ -565,7 +565,7 @@
   /** 下面的進度條。 */
   function progressBar(f, a, b) {
     screen();
-    const x0 = narrow ? cw * 0.3 : cw * 0.36, x1 = cw - 14, y = ch - 16;
+    const x0 = narrow ? Math.max(cw * 0.3, 178) : Math.max(cw * 0.36, 190), x1 = cw - 14, y = ch - 16;
     ctx.fillStyle = 'rgba(7,14,28,.6)'; ctx.beginPath(); ctx.roundRect(x0 - 8, y - 9, x1 - x0 + 16, 18, 9); ctx.fill();
     ctx.fillStyle = '#2a3f55'; ctx.fillRect(x0, y - 2, x1 - x0, 4);
     ctx.fillStyle = '#94dfe1'; ctx.fillRect(x0, y - 2, (x1 - x0) * clamp(f, 0, 1), 4);
@@ -697,7 +697,9 @@
     }
     hibGauges();
   }
-  function thermometer(s, l) {
+  function thermometer(s0, l) {
+    // 春天醒來：體溫慢慢暖回 37 °C
+    const s = cg.stage === 'win' ? { ...s0, Tb: mix(s0.Tb, 37, ease(clamp(cg.endT / 1.6, 0, 1))) } : s0;
     const x = 385, top = tY(40), bot = tY(-16);
     ctx.fillStyle = 'rgba(7,14,28,.75)'; ctx.beginPath(); ctx.roundRect(x - 30, top - 20, 60, bot - top + 60, 22); ctx.fill();
     ctx.fillStyle = '#0b1626'; ctx.fillRect(x - 9, top, 18, bot - top);
@@ -715,7 +717,7 @@
     label(T('體溫', 'Body'), x, bot + 46, { size: narrow ? 10 : 12, color: '#c6d3e0' });
   }
   function calendar(s, l) {
-    const x0 = -250, x1 = 300, y = -205, months = MONTHS[l.id];
+    const x0 = -250, x1 = narrow ? 240 : 290, y = -205, months = MONTHS[l.id];
     ctx.fillStyle = 'rgba(7,14,28,.7)'; ctx.beginPath(); ctx.roundRect(x0 - 14, y - 22, x1 - x0 + 28, 44, 14); ctx.fill();
     ctx.fillStyle = '#2a3f55'; ctx.fillRect(x0, y + 2, x1 - x0, 8);
     const f = clamp(s.day / l.days, 0, 1); ctx.fillStyle = '#94dfe1'; ctx.fillRect(x0, y + 2, (x1 - x0) * f, 8);
@@ -773,7 +775,7 @@
       confetti(end.x, end.y, 40); fanfare(); floatText(T('🐟 追到了！', '🐟 Got it!'), end.x, end.y - 60, true);
       if (S.done >= 3 && !senseDone.seal) { senseDone.seal = true; save('kidsci-foxfur-sense', senseDone); unlock('seal'); }
       renderPanel();
-    } else if (S.t > M.TRAIL_LOST || S.off > OFF_LOST) { S.phase = 'lost'; S.why = S.off > OFF_LOST ? 'off' : 'time'; sadTrombone(); buzz([60, 40, 60]); floatText(T('足跡散掉了……', 'The trail faded…'), 0, -100, true); renderPanel(); }
+    } else if (S.t > M.TRAIL_LOST || S.off > OFF_LOST) { S.phase = 'lost'; S.why = S.off > OFF_LOST ? 'off' : 'time'; sadTrombone(); buzz([60, 40, 60]); floatText(S.why === 'off' ? T('❓ 迷路了！', '❓ Lost!') : T('足跡散掉了……', 'The trail faded…'), 0, -100, true); renderPanel(); }
   }
   function drawSeal() {
     const S = sn.seal, R = M.SEAL_ROUNDS[S.r];
@@ -815,12 +817,22 @@
     slabel(T('海豹的眼睛被蒙住了，只能靠鬍鬚', 'The seal is blindfolded: whiskers only'), cw / 2, 38, { size: 12, color: '#fff3d6' });
     // 鬍鬚訊號
     screen();
-    const x0 = 8, y0 = 54, w = narrow ? 56 : 70, h = clamp(ch * 0.26, 70, 170), bw = narrow ? 22 : 26, bx = x0 + (w - bw) / 2, by = y0 + 26;
-    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h + 54, 12); ctx.fill();
-    ctx.fillStyle = '#0b1626'; ctx.fillRect(bx, by, bw, h);
-    const sf = clamp(S.sig, 0, 1); ctx.fillStyle = sf > 0.4 ? '#ffd34d' : sf > 0.15 ? '#9fe3b4' : '#4d7093'; ctx.fillRect(bx, by + h - sf * h, bw, sf * h);
-    ctx.font = `800 ${narrow ? 12.5 : 14.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(`${Math.round(sf * 100)}`, x0 + w / 2, y0 + 13);
-    ctx.font = `700 ${narrow ? 10.5 : 12}px ${FONT}`; ctx.fillStyle = '#c6d3e0'; ctx.fillText(T('鬍鬚', 'Whisker'), x0 + w / 2, by + h + 14);
+    const sf = clamp(S.sig, 0, 1), sc = sf > 0.4 ? '#ffd34d' : sf > 0.15 ? '#9fe3b4' : '#4d7093';
+    if (narrow) {
+      // 手機：橫的，放在標題下面，不擋住海豹
+      const w = Math.min(200, cw - 120), x0 = (cw - w) / 2, y0 = 50;
+      ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0 - 58, y0, w + 98, 22, 11); ctx.fill();
+      ctx.fillStyle = '#0b1626'; ctx.fillRect(x0, y0 + 7, w, 8); ctx.fillStyle = sc; ctx.fillRect(x0, y0 + 7, w * sf, 8);
+      ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#c6d3e0'; ctx.fillText(T('鬍鬚', 'Whisker'), x0 - 6, y0 + 11);
+      ctx.font = `800 12px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText(`${Math.round(sf * 100)}`, x0 + w + 6, y0 + 11);
+    } else {
+      const x0 = 8, y0 = 54, w = 70, h = clamp(ch * 0.26, 70, 170), bw = 26, bx = x0 + (w - bw) / 2, by = y0 + 26;
+      ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h + 54, 12); ctx.fill();
+      ctx.fillStyle = '#0b1626'; ctx.fillRect(bx, by, bw, h);
+      ctx.fillStyle = sc; ctx.fillRect(bx, by + h - sf * h, bw, sf * h);
+      ctx.font = `800 14.5px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(`${Math.round(sf * 100)}`, x0 + w / 2, y0 + 13);
+      ctx.font = `700 12px ${FONT}`; ctx.fillStyle = '#c6d3e0'; ctx.fillText(T('鬍鬚', 'Whisker'), x0 + w / 2, by + h + 14);
+    }
     if (S.phase === 'track' || S.phase === 'wait') progressBar(1 - clamp((S.t) / M.TRAIL_LOST, 0, 1), '⌛', '');
     world();
   }
@@ -879,8 +891,6 @@
           ctx.restore(); ctx.globalAlpha = 1;
         }
         if (got.includes(e.id)) label(`${EYE_TEXT[e.id].ico} ✓`, e.x, e.y - 34, { size: narrow ? 13 : 16 });
-        const dw = (E.dwell || {})[e.id] || 0;
-        if (dw > 0 && !got.includes(e.id)) { ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(e.x, e.y, 40, -Math.PI / 2, -Math.PI / 2 + (dw / 0.6) * 6.283); ctx.stroke(); }
       }
     }
     if (!uv) { ctx.fillStyle = '#1d2a33'; const p = M.PERSON; ctx.beginPath(); ctx.arc(p.x, p.y - 40, 26, 0, 7); ctx.fill(); ctx.fillRect(p.x - 26, p.y - 14, 52, 120); ctx.fillStyle = '#ffffff22'; ctx.beginPath(); ctx.arc(p.x - 8, p.y - 42, 3, 0, 7); ctx.arc(p.x + 8, p.y - 42, 3, 0, 7); ctx.fill(); }
@@ -897,12 +907,18 @@
     // 發光的東西畫在黑暗上面（眼睛和螢光本來就亮）
     for (const e of list) {
       if (!got.includes(e.id) && Math.hypot(e.x - E.bx, e.y - E.by) >= M.BEAM) continue;
-      if (uv) continue;
+      if (uv) {
+        const a = got.includes(e.id) ? 0.9 : clamp(1 - Math.hypot(e.x - E.bx, e.y - E.by) / M.BEAM, 0, 1);
+        ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = e.col; ctx.shadowBlur = 26; ctx.fillStyle = e.col;
+        ctx.beginPath(); ctx.ellipse(e.x, e.y, 62, 24, 0, 0, 7); ctx.fill(); ctx.restore();
+        label(GLOW_TEXT[e.id].ico, e.x, e.y, { size: narrow ? 22 : 32 });
+        continue;
+      }
       ctx.save(); ctx.shadowColor = e.col; ctx.shadowBlur = 18; ctx.fillStyle = e.col;
       for (const dx of [-14, 14]) { ctx.beginPath(); ctx.ellipse(e.x + dx * e.size, e.y, 6 * e.size, 4.5 * e.size, 0, 0, 7); ctx.fill(); }
       ctx.restore();
     }
-    if (uv) for (const e of M.GLOWS) if (E.glows.includes(e.id) || Math.hypot(e.x - E.bx, e.y - E.by) < M.BEAM) { ctx.save(); ctx.shadowColor = e.col; ctx.shadowBlur = 28; ctx.fillStyle = e.col; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.ellipse(e.x, e.y, 60, 24, 0, 0, 7); ctx.fill(); ctx.restore(); ctx.globalAlpha = 1; }
+    for (const e of list) { const dw = (E.dwell || {})[e.id] || 0; if (dw > 0 && !got.includes(e.id)) { ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(e.x, e.y, uv ? 78 : 40, -Math.PI / 2, -Math.PI / 2 + (dw / 0.6) * 6.283); ctx.stroke(); } }
     label(uv ? '🟣' : '🔦', E.bx + 40, E.by + 40, { size: narrow ? 16 : 22 });
     drawParts();
     slabel(uv ? T(`🟣 紫外光燈：${E.glows.length} / ${M.GLOWS.length}`, `🟣 UV lamp: ${E.glows.length} / ${M.GLOWS.length}`) : T(`🔦 照出發光的眼睛：${E.found.length} / ${M.EYES.length}`, `🔦 Find shining eyes: ${E.found.length} / ${M.EYES.length}`), cw / 2, 18, { size: narrow ? 13 : 15 });
@@ -1102,7 +1118,7 @@
           ${S.phase === 'lost' ? `<button class="cta" id="sealretry" type="button">🔁 ${T('再一次', 'Try again')}</button>` : ''}
           <p class="keys">${T('鍵盤：方向鍵讓海豹游', 'Keyboard: arrow keys to swim')}</p>`;
       } else if (sn.st === 'eyes') {
-        body = `${E.found.length >= M.EYES.length ? eyeSvg() : ''}
+        body = `${E.mode === 'torch' && E.found.length >= M.EYES.length ? eyeSvg() : ''}
           ${E.mode === 'torch' && E.found.length >= M.EYES.length ? `<button class="cta next" id="uvgo" type="button">🟣 ${T('換紫外光燈：去博物館 →', 'Switch to the UV lamp: to the museum →')}</button>` : ''}
           ${E.mode === 'uv' ? `<button class="ghost" id="torch" type="button">🔦 ${T('回到夜裡的樹林', 'Back to the night woods')}</button>` : ''}
           ${E.mode === 'uv' && E.glows.length >= M.GLOWS.length ? `<div class="badge"><span class="big">🦆</span><b>${T('螢光偵探', 'Glow detective')}</b><span>${T('為什麼會發光？還沒有人知道！', 'Why do they glow? Nobody knows yet!')}</span></div>` : ''}
