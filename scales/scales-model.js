@@ -77,6 +77,7 @@
     // 走到下一個蟻窩
     if (s.phase === 'walk' && s.curl <= 0) { s.walkT += dt; if (s.walkT >= WALK_T) { s.phase = 'dig'; s.dig = 0; s.walkT = 0; s.nest++; s.anger = 0; s.wave = null; fillNest(s); ev.push('arrive'); } }
     // 舌頭
+    if (!input.lick && s.out && s.L > 0) s.forceIn = true;   // 一放開，舌頭就整條收回來吞下去
     const canOut = s.phase === 'eat' && s.curl <= 0 && !s.forceIn;
     const L0 = s.L;
     if (input.lick && canOut) { s.L = Math.min(SMAX, s.L + T_OUT * dt); s.out = true; } else { s.L = Math.max(0, s.L - T_IN * dt); s.out = false; }

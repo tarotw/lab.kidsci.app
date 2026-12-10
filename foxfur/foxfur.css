@@ -362,3 +362,41 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 /* 飄出來的字：小一點（常常出現），重要的時候才大 */
 #float span { font-size: clamp(17px, 2.6vw, 24px); }
 #float span.big { font-size: clamp(24px, 5vw, 40px); }
+
+/* ---------- 撐過北極的冬天（foxfur） ---------- */
+.pad.two { grid-template-columns: minmax(0, 1fr) 96px; }
+.cta.hold.curl, .cta.hold.sleep { min-height: 74px; font-size: 19px; }
+.cta.hold.down { transform: translateY(4px); filter: brightness(1.15); box-shadow: 0 2px 0 #1d4a66, 0 0 22px #94dfe1aa; }
+.cta.hold.alert { animation: alertpulse .4s ease-in-out infinite alternate; box-shadow: 0 0 0 3px #ffd34d, 0 0 22px #ffd34d88; }
+.cta.hold.down.alert { animation: none; }
+.cta.eat { min-height: 74px; font-size: 21px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cta.eat:active { transform: translateY(4px); }
+.levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.newbest { color: var(--gold); }
+.stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stations button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 66px; padding: 6px 4px; min-width: 0;
+  border-radius: 14px; border: 2px solid var(--line); background: #0d1828; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.stations button .big { font-size: 24px; line-height: 1.1; }
+.stations button[aria-pressed=true] { border-color: var(--cyan); background: linear-gradient(180deg, #123048, #0f2236); }
+.stations button.got i { position: absolute; top: 3px; right: 6px; font-style: normal; color: #5be28a; font-weight: 900; }
+.teeth { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.teeth button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; padding: 8px 4px; min-width: 0;
+  border-radius: 16px; border: 2px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px; line-height: 1.25;
+}
+.teeth button .big { font-size: 30px; line-height: 1.1; }
+.teeth button small { color: var(--muted); font-size: 11.5px; }
+.teeth button:hover:not(:disabled) { border-color: var(--cyan); }
+.teeth button.right { border-color: #5be28a; background: #133524; }
+.teeth button.wrong { border-color: #ff7a62; background: #3a1a16; animation: nope .35s; }
+.teeth button:disabled:not(.right) { opacity: .5; }
+.eyefig { margin: 0; padding: 8px 10px; border-radius: 14px; background: #0d1828; border: 1px solid var(--line); animation: slidein .3s ease-out; }
+.eyefig svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.eyefig .ray { stroke-dasharray: 8 6; animation: ray 1.2s linear infinite; }
+.eyefig figcaption { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 4px; }
+.eyefig figcaption b { color: var(--gold); }
+@keyframes ray { to { stroke-dashoffset: -28; } }
+@media (max-width: 380px) { .pad.two { grid-template-columns: minmax(0, 1fr) 80px; } .cta.hold.curl, .cta.hold.sleep { font-size: 16.5px; } .stations button, .teeth button { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .cta.hold.alert, .teeth button.wrong, .eyefig .ray { animation: none; } }

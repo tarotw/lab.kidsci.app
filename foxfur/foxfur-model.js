@@ -232,16 +232,16 @@
   const TRAIL_TAU = 14;     // 足跡變弱的時間常數（秒，遊戲的設定）
   const TRAIL_LOST = 38;    // 魚游過超過這麼久，足跡就散掉了
   const SEAL_ROUNDS = [
-    { wait: 0, seed: 1, wig: 70 },
-    { wait: 8, seed: 2, wig: 110 },
-    { wait: 16, seed: 3, wig: 140 },
+    { wait: 0, seed: 1, wig: 130 },
+    { wait: 8, seed: 2, wig: 170 },
+    { wait: 16, seed: 3, wig: 200 },
   ];
   /** 第 r 回合的魚路線：一串點 {x, y, at}（at＝魚游過這個點的時間，0 到 2 秒）。 */
   function fishTrail(r) {
     const R = SEAL_ROUNDS[r], pts = [], n = 60, y0 = [-60, 90, -20][r];
     for (let k = 0; k <= n; k++) {
       const f = k / n, x = -430 + 820 * f;
-      const y = y0 + R.wig * Math.sin(f * Math.PI * (1.5 + r * 0.5) + R.seed) * Math.sin(f * Math.PI) + 40 * Math.sin(f * 9 + R.seed * 2);
+      const y = y0 + R.wig * Math.sin(f * Math.PI * (1.5 + r * 0.5) + R.seed) * Math.min(1, f * 6) + 30 * Math.sin(f * 9 + R.seed * 2);
       pts.push({ x, y: clamp(y, -250, 250), at: f * 2 });
     }
     return pts;

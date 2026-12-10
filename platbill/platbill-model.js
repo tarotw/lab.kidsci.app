@@ -212,7 +212,8 @@
     const covered = best.stone && !best.flipped;
     const reach = covered ? 0.7 : 0.75;
     const sneak = best.kind === 'shrimp' ? d < 2.6 : d < 1.4;
-    const spd = sneak ? VSNEAK : VMAX;
+    const aim = Math.abs(wrapAng(Math.atan2(best.y - s.y, best.x - s.x) - s.a));
+    const spd = aim > 0.5 ? 0.6 : sneak ? VSNEAK : VMAX;   // 要大轉彎時先放慢，才不會一直繞圈圈
     if (d < reach && da < 0.55 && s.cd <= 0) return { bite: true, tx: best.x, ty: best.y, spd };
     // 太近又沒對準（獵物在嘴旁邊或身體下面）：先往前游開，再繞回來
     const dB = dist(s.x, s.y, best.x, best.y), aB = Math.abs(wrapAng(Math.atan2(best.y - s.y, best.x - s.x) - s.a));

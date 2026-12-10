@@ -303,6 +303,7 @@
       }
     } else {
       hg.stage = 'fail'; hg.result = res; shake = 0.5;
+      if (res === 'air') hg.s = { ...s, mode: 'surface' };   // 咕嚕咕嚕衝上水面
       if (res === 'air') { bubbles(s.x, s.y, 40, 1.4); for (let i = 0; i < 3; i++) tone('sine', 500 - i * 80, 120, 0.25, 0.12, i * 0.18); floatText(T('咳咳咳！', 'Cough cough!'), p.x, p.y - 40, true); }
       else { tone('sine', 600, 200, 0.6, 0.14); floatText(lvNow().id === 'night' ? T('🌅 天亮了', '🌅 Sunrise') : T('⏰ 時間到', '⏰ Time up'), p.x, p.y - 40, true); }
       try { if (!reduce && navigator.vibrate) navigator.vibrate([80, 50, 120]); } catch { /* 沒關係 */ }
@@ -441,8 +442,8 @@
     const t = M.tip(s);
     if (surf < 1) {
       const dk = ctx.createRadialGradient(t.x, t.y, 0.6, t.x, t.y, 3.2);
-      const base = 0.55 + 0.25 * night;
-      dk.addColorStop(0, `rgba(2,8,16,${base * 0.35 * (1 - surf)})`); dk.addColorStop(1, `rgba(2,8,16,${base * (1 - surf)})`);
+      const base = 0.42 + 0.2 * night;
+      dk.addColorStop(0, `rgba(2,8,16,${base * 0.2 * (1 - surf)})`); dk.addColorStop(1, `rgba(2,8,16,${base * (1 - surf)})`);
       ctx.fillStyle = dk; ctx.fillRect(0, 0, M.W, M.H);
     }
     // 腦中的畫面：⚡ 電（藍綠色的光）和 〰 水波（白色的圈）
@@ -520,6 +521,8 @@
     const small = cw < 420, fs = small ? 12 : 13.5;
     // 上面的框
     const w1 = small ? Math.min(cw - 70, 230) : 250, x0 = 8, y0 = 8, rowH = small ? 19 : 21;
+    const me = sp(s.x, s.y), behind = (x, y, w, h) => me.x > x - 40 && me.x < x + w + 40 && me.y > y - 30 && me.y < y + h + 30;
+    ctx.globalAlpha = behind(x0, y0, w1, rowH * 2 + 14) ? 0.45 : 1;
     ctx.fillStyle = 'rgba(5,14,26,.78)'; ctx.beginPath(); ctx.roundRect(x0, y0, w1, rowH * 2 + 14, 12); ctx.fill();
     const lowAir = s.air < 10 && hg.stage === 'play';
     text('🫧', x0 + 8, y0 + 7 + rowH / 2, { size: fs + 1, outline: null });
@@ -529,7 +532,7 @@
     // 頰囊
     const ry = y0 + 7 + rowH * 1.5;
     text(T('頰囊', 'Pouch'), x0 + 8, ry, { size: fs - 1, color: '#c6d3e0', outline: null });
-    const px0 = x0 + (lang ? 52 : 44), dot = small ? 6 : 7;
+    const px0 = x0 + (lang ? 60 : 44), dot = small ? 6 : 7;
     for (let i = 0; i < lv.pouch; i++) { ctx.beginPath(); ctx.arc(px0 + i * (dot * 2 + 3), ry, dot, 0, 7); ctx.fillStyle = i < s.pouch ? '#ffb36b' : '#24384d'; ctx.fill(); }
     const full = s.pouch >= lv.pouch && hg.stage === 'play';
     const eatX = px0 + lv.pouch * (dot * 2 + 3) + 6;
@@ -544,14 +547,16 @@
     }
     // 下面的框：嘴巴收到的訊號
     const bh = small ? 44 : 50, by = ch - bh - 8, w2 = small ? Math.min(cw - 16, 250) : 270, bx = 8;
+    ctx.globalAlpha = behind(bx, by, w2, bh) ? 0.45 : 1;
     ctx.fillStyle = 'rgba(5,14,26,.78)'; ctx.beginPath(); ctx.roundRect(bx, by, w2, bh, 12); ctx.fill();
-    const lab = small ? 56 : 66, sbw = w2 - lab - 14;
+    const lab = lang ? (small ? 70 : 78) : (small ? 56 : 66), sbw = w2 - lab - 14;
     const be = M.bar(sn.e), bm = M.bar(sn.m * 0.8);
     text(T('⚡ 電', '⚡ Buzz'), bx + 8, by + bh * 0.3, { size: fs, color: '#9ff6ee', outline: null });
     bar(bx + lab, by + bh * 0.3 - 5, sbw, 10, be, be > 0.75 ? '#c8fff8' : '#4fd9cc');
     text(T('〰 水波', '〰 Ripple'), bx + 8, by + bh * 0.72, { size: fs, color: '#e8eef6', outline: null });
     bar(bx + lab, by + bh * 0.72 - 5, sbw, 10, bm, '#c9d4e2');
     if (be > 0.75 && hg.stage === 'play' && (s.mode === 'dive') && Math.sin(time * 14) > 0) text(T('咬！', 'Bite!'), bx + lab + sbw - 4, by + bh * 0.3, { size: fs + 1, color: '#fff36b', align: 'right' });
+    ctx.globalAlpha = 1;
     world();
   }
 
@@ -674,7 +679,7 @@
   function drawMirScene() {
     const B = PLAT, m = bg.stage === 'mir' ? curMir() : null, id = m?.id, st = bg.step, k = bg.taps;
     if (!id) return;
-    const label = (str, x, y, size = 26, col = '#fff') => { ctx.font = `800 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(4,14,26,.85)'; ctx.strokeText(str, x, y); ctx.fillStyle = col; ctx.fillText(str, x, y); };
+    const label = (str, x, y, size = 26, col = '#fff') => { ctx.font = `800 ${narrow ? Math.round(size * 1.6) : size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(4,14,26,.85)'; ctx.strokeText(str, x, y); ctx.fillStyle = col; ctx.fillText(str, x, y); };
     if (id === 'egg') {
       const ex = B.x - 40, ey = B.y + 165, hatched = st >= 2;
       ctx.fillStyle = '#4a3a2a'; ctx.beginPath(); ctx.ellipse(ex, ey + 30, 110, 26, 0, 0, 7); ctx.fill();
@@ -712,10 +717,10 @@
         label(T('♂ 毒刺', '♂ Venom spur'), -380, -70, 24, '#ffe9a8');
       }
     } else if (id === 'chromo') {
-      const cx = 100, cy = -230, n = 10, lined = st >= 2;
+      const cx = 70, cy = -165, n = 10, lined = st >= 2;
       for (let i = 0; i < n; i++) {
         const t = lined ? Math.min(1, bg.anim * 1.5) : 0;
-        const x0 = -400 + ((i * 173) % 800), y0 = -260 + ((i * 97) % 120);
+        const x0 = -400 + ((i * 173) % 800), y0 = -230 + ((i * 97) % 120);
         const x1 = cx - 270 + i * 60, y1 = cy + (i % 2 ? 18 : -18);
         const x = mix(x0, x1, t), y = mix(y0, y1, t);
         ctx.save(); ctx.translate(x, y); ctx.rotate(mix(i * 0.7, i % 2 ? 0.5 : -0.5, t) + (lined ? 0 : Math.sin(time * 2 + i) * 0.2));
@@ -724,7 +729,7 @@
         ctx.restore();
         if (lined && t >= 1) label(i % 2 ? 'Y' : 'X', x1, y1 + (i % 2 ? 44 : -44), 18, i % 2 ? '#ffb36b' : '#7fd8ff');
       }
-      if (lined) label(T('鴨嘴獸：10 條連成一條鏈　人：2 條', 'Platypus: 10 in a chain　People: 2'), 0, -300, 22, '#ffe9a8');
+      if (lined) label(T('鴨嘴獸：10 條連成一條鏈（人只有 2 條）', 'Platypus: 10 in a chain (people have 2)'), narrow ? -40 : 0, narrow ? -292 : -270, narrow ? 19 : 24, '#ffe9a8');
       if (st === 1) label('👆', 0, -150 + Math.sin(time * 6) * 6, 36);
     } else if (id === 'glow') {
       if (st >= 1) { ctx.fillStyle = 'rgba(150,90,255,.12)'; ctx.beginPath(); ctx.moveTo(420, -300); ctx.lineTo(-300, -120); ctx.lineTo(-300, 200); ctx.closePath(); ctx.fill(); label('🔦', 430, -290, 50); }
@@ -752,14 +757,14 @@
     world();
     if (bg.stage === 'build') {
       const P = curPart();
-      ctx.font = `800 ${narrow ? 30 : 26}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe9a8';
+      ctx.font = `800 ${narrow ? 40 : 26}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe9a8';
       ctx.fillText(T(`拼裝第 ${bg.q + 1} / 4 個部位：${L(PART_TEXT[P.id].slot)}`, `Part ${bg.q + 1} of 4: ${L(PART_TEXT[P.id].slot)}`), 0, -280);
     } else if (bg.stage === 'mir') {
       const m = curMir();
-      ctx.font = `800 ${narrow ? 30 : 26}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = bg.uv ? '#d7c8ff' : '#ffe9a8';
+      ctx.font = `800 ${narrow ? 40 : 26}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = bg.uv ? '#d7c8ff' : '#ffe9a8';
       if (m.id !== 'chromo' || bg.step < 2) ctx.fillText(T(`奇蹟 ${bg.q + 1} / ${MIRS.length}：${L(MIR_TEXT[m.id].name)}`, `Wonder ${bg.q + 1} of ${MIRS.length}: ${L(MIR_TEXT[m.id].name)}`), 0, -280);
     } else {
-      ctx.font = `800 ${narrow ? 32 : 28}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe9a8';
+      ctx.font = `800 ${narrow ? 42 : 28}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe9a8';
       ctx.fillText(T('拼裝完成：鴨嘴獸！', 'Assembled: a platypus!'), 0, -280);
     }
     drawSidePlat();
@@ -812,6 +817,7 @@
   function setFree() {
     const playing = tab === 'hunt' ? hg.stage === 'play' || hg.stage === 'ready' : bg.stage !== 'done';
     $('.lab')?.classList.toggle('free', !playing);
+    $('.lab')?.classList.toggle('buildtab', tab === 'build');
   }
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
@@ -1024,5 +1030,5 @@
   if (cleared().length) { hg.lv = unlockedLevel(); resetHunt(); }
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__platbill = { hg, bg, M, startHunt, retry, demo, bite, surface, selectLevel, setTab, pickPart, pickUse, pickAns, act, nextQ, resetBuild, play(i) { if (hg.stage === 'play') resetHunt(); if (i !== undefined) hg.lv = i; resetHunt(); hg.auto = true; hg.stage = 'ready'; startHunt(); hg.auto = true; renderPanel(); }, get records() { return records; }, get best() { return best; }, get tab() { return tab; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__platbill = { hg, bg, M, toScreen(x, y) { const r = canvas.getBoundingClientRect(); return { x: r.left + sx(x), y: r.top + sy(y) }; }, startHunt, retry, demo, bite, surface, selectLevel, setTab, pickPart, pickUse, pickAns, act, nextQ, resetBuild, play(i) { if (hg.stage === 'play') resetHunt(); if (i !== undefined) hg.lv = i; resetHunt(); hg.auto = true; hg.stage = 'ready'; startHunt(); hg.auto = true; renderPanel(); }, get records() { return records; }, get best() { return best; }, get tab() { return tab; } };
 })();

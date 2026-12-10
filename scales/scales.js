@@ -33,7 +33,7 @@
   };
   const FAIL = {
     dawn: ['<b>天亮了，還沒吃飽！</b>穿山甲晚上出來找東西吃，天亮就要回洞裡睡覺。', '<b>Sunrise, and you are still hungry!</b> Pangolins hunt at night and must be back in their burrow by morning.'],
-    late: ['<b>被咬到尾巴了！</b>狗狗撲過來的時候，你還沒捲好。捲成球要一點點時間。', '<b>Your tail got bitten!</b> The dog lunged before you were rolled up. Rolling into a ball takes a moment.'],
+    late: ['<b>被咬到了！</b>狗狗撲過來的時候，你還沒捲好，軟軟的肚子和臉露在外面。捲成球要一點點時間。', '<b>You got bitten!</b> The dog lunged before you were rolled up, and your soft belly and face were exposed. Rolling into a ball takes a moment.'],
     peek: ['<b>太早打開了！</b>狗狗還在旁邊，一打開就被咬到。', '<b>You opened up too soon!</b> The dog was still there and bit you as soon as you uncurled.'],
     ant: ['<b>被兵蟻咬得受不了！</b>眼睛和鼻子被咬了三次，只好逃走。', '<b>The soldier ants were too much!</b> They bit your eyes and nose three times, so you ran away.'],
   };
@@ -154,7 +154,7 @@
   let canvas, ctx, cw = 0, ch = 0, dpr = 1, time = 0, last = 0, shake = 0, narrow = false;
   const FONT = "system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif";
   const HUD_H = 84;
-  let U = 100, gy = 200, px = 120, entry = { x: 250, y: 200 }, pathPts = [], pathLen = [], pathTotal = 1;
+  let ballC = { x: 0, y: 0 }, U = 100, gy = 200, px = 120, entry = { x: 250, y: 200 }, pathPts = [], pathLen = [], pathTotal = 1;
   // 隧道的形狀（從洞口往下，單位是身體長）
   const TUNNEL = [[0, 0], [0.08, 0.28], [0.42, 0.4], [0.6, 0.7], [0.36, 0.95], [0.7, 1.12], [1.02, 1.02]];
   function resize() {
@@ -176,6 +176,7 @@
     pathPts = TUNNEL.map(([x, y]) => ({ x: entry.x + x * U * sxk, y: gy + y * U }));
     pathLen = [0]; for (let i = 1; i < pathPts.length; i++) pathLen.push(pathLen[i - 1] + Math.hypot(pathPts[i].x - pathPts[i - 1].x, pathPts[i].y - pathPts[i - 1].y));
     pathTotal = pathLen[pathLen.length - 1];
+    ballC = ballCenter(bodyPose(1, 0, 0.55, U, px, gy));
   }
   /** 隧道上的一點：f 是 0（洞口）到 1（最深的螞蟻窩）。 */
   function pathAt(f, dx = 0) {
@@ -367,7 +368,7 @@
     }
     // 近的那邊的腳
     leg(pose, 0.86, true, phase, false); leg(pose, 0.52, false, phase + Math.PI, false);
-    if (opt.hurt) { const p = ptAt(pose, 0.08, 0); ctx.fillStyle = 'rgba(255,60,50,.85)'; ctx.beginPath(); ctx.arc(p.x, p.y, pose.u0 * 0.07, 0, 7); ctx.fill(); }
+    if (opt.hurt) { const p = ptAt(pose, 0.96, -0.2); ctx.fillStyle = 'rgba(255,60,50,.85)'; ctx.beginPath(); ctx.arc(p.x, p.y, pose.u0 * 0.07, 0, 7); ctx.fill(); }
   }
 
   // ---------- 狗狗 ----------
@@ -595,12 +596,12 @@
   }
   function drawDogScene(s, p) {
     const d = s.dog; if (d.ph === 'none') return;
-    const c = ballCenter(p), stopX = c.x + U * 0.62, startX = cw + U * 0.8, size = U * 0.95;
+    const c = ballCenter(p), stopX = ballC.x + U * 0.62, startX = cw + U * 0.8, size = U * 0.95;
     let x = startX, bite = 0, run = time, flip = false;
     if (d.ph === 'come') x = mix(startX, stopX, ease(clamp(d.t / M.DOG_RUN, 0, 1)));
     else if (d.ph === 'bite') { x = stopX + Math.abs(Math.sin(d.t * 5)) * U * 0.08; bite = d.t * 10; run = 0; }
     else if (d.ph === 'leave') { x = mix(stopX, startX, ease(clamp(d.t / M.DOG_LEAVE, 0, 1))); flip = true; }
-    if (cg.stage === 'fail' && (s.res === 'late' || s.res === 'peek')) { x = stopX - U * 0.1; bite = time * 10; run = 0; }
+    if (cg.stage === 'fail' && (s.res === 'late' || s.res === 'peek')) { x = Math.max(stopX, p.snout.x + U * 0.28); bite = time * 10; run = 0; }
     drawDog(x + (flip ? size * 0.8 : 0), gy, size, run, bite, flip);
     if (d.ph === 'come' && cg.stage === 'play') { // 撲咬計時圈：縮到穿山甲身上就撲過來
       const left = M.DOG_RUN - d.t, k = clamp(left / M.DOG_RUN, 0, 1), now = left < M.CURL_IN + 0.4;
@@ -608,10 +609,10 @@
       ctx.strokeStyle = now ? '#ffd34d' : '#ff4a3a'; ctx.lineWidth = now ? 5 : 3; ctx.setLineDash(now ? [] : [8, 6]);
       ctx.beginPath(); ctx.arc(c.x, c.y, rr, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c.x, c.y, U * 0.42, 0, 7); ctx.stroke();
-      if (now && s.curl < 1) text(T('捲！🛡️', 'Roll! 🛡️'), c.x, c.y - U * 0.62, { size: Math.max(18, U * 0.17), color: '#ffe27a' });
+      if (now && s.curl < 1) text(T('捲！🛡️', 'Roll! 🛡️'), c.x, Math.max(HUD_H + 14, c.y - U * 0.62), { size: Math.max(18, U * 0.17), color: '#ffe27a' });
     }
-    if (d.ph === 'bite' && cg.stage === 'play') { const k = clamp(1 - d.t / lvNow().bite, 0, 1); ctx.strokeStyle = '#94dfe1'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(c.x, c.y, U * 0.5, -Math.PI / 2, -Math.PI / 2 + k * 6.283); ctx.stroke(); text(T('按住別放！', 'Keep holding!'), c.x, c.y - U * 0.66, { size: Math.max(14, U * 0.12), color: '#cff6f7' }); }
-    if (d.ph === 'leave' && cg.stage === 'play') text(T('💨 可以打開了', '💨 Safe to open'), c.x, c.y - U * 0.62, { size: Math.max(14, U * 0.12), color: '#bff3c6' });
+    if (d.ph === 'bite' && cg.stage === 'play') { const k = clamp(1 - d.t / lvNow().bite, 0, 1); ctx.strokeStyle = '#94dfe1'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(c.x, c.y, U * 0.5, -Math.PI / 2, -Math.PI / 2 + k * 6.283); ctx.stroke(); text(T('按住別放！', 'Keep holding!'), c.x, Math.max(HUD_H + 14, c.y - U * 0.66), { size: Math.max(14, U * 0.12), color: '#cff6f7' }); }
+    if (d.ph === 'leave' && cg.stage === 'play') text(T('💨 可以打開了', '💨 Safe to open'), c.x, Math.max(HUD_H + 14, c.y - U * 0.62), { size: Math.max(14, U * 0.12), color: '#bff3c6' });
   }
   function hud(s) {
     const lv = lvNow(), pad = 10, h = 30;
@@ -788,7 +789,7 @@
   }
   /** 右上角的放大鏡：一排 5 片鱗片，看重疊、撐開的縫和頂住。 */
   function zoomRow(a, curl, archDeg) {
-    const r = Math.min(cw * 0.2, 86), cx = cw - r - 12, cy = r + 12;
+    const r = Math.min(cw * 0.15, 76), cx = narrow ? cw - r - 12 : r + 14, cy = narrow ? 62 + r : 84 + r + 6;
     ctx.save();
     ctx.fillStyle = 'rgba(8,16,22,.85)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
     ctx.strokeStyle = '#94dfe1'; ctx.lineWidth = 3; ctx.stroke(); ctx.clip();
@@ -805,7 +806,7 @@
     if (!a.covered && curl > 0.6) text(T('露縫', 'Gaps'), cx, cy + r * 0.62, { size: 13, color: '#ff9a8a' });
     if (lab.jam > 0) text(T('頂住', 'Jam'), cx, cy + r * 0.62, { size: 13, color: '#ff9a8a' });
     ctx.restore();
-    text(T('🔍 一排鱗片', '🔍 One row'), cx, cy - r - 2 + 12 + r * 2 + 4, { size: 11, color: '#94dfe1', weight: 700 });
+    text(T('🔍 一排鱗片', '🔍 One row'), cx, cy + r + 12, { size: 11, color: '#94dfe1', weight: 700 });
   }
 
   // ---------- 版面 ----------
@@ -846,7 +847,7 @@
   }
   const starsHtml = (n, of = 3) => Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}">★</i>`).join('');
   function setFree() {
-    const playing = tab === 'forage' ? cg.stage === 'play' || cg.stage === 'ready' : true;
+    const playing = tab === 'forage' ? cg.stage === 'play' || cg.stage === 'ready' : !matchMedia('(max-width: 860px)').matches;
     $('.lab')?.classList.toggle('free', !playing);
   }
   const ovSvg = (o) => { const n = 5, tl = 22, p = tl * (1 - o); let s = ''; for (let i = n - 1; i >= 0; i--) { const x = 4 + i * p; s += `<path d="M${x} 8 q${tl * 0.7} -2 ${tl} 6 q${-tl * 0.5} 5 ${-tl} 4z" fill="${i % 2 ? '#8a6440' : '#a77a4e'}" stroke="#33210f" stroke-width="1"/>`; } return `<svg viewBox="0 0 ${8 + (n - 1) * p + tl} 22" aria-hidden="true">${s}</svg>`; };
@@ -871,7 +872,7 @@
     : cg.lv < M.LEVELS.length - 1 ? `<button class="cta next" id="nextlv" type="button">${T(`下一關：${L(LEVEL_TEXT[M.LEVELS[cg.lv + 1].id].name)} →`, `Next level: ${L(LEVEL_TEXT[M.LEVELS[cg.lv + 1].id].name)} →`)}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>`
       : `<button class="cta next" id="next" type="button">${T('下一步：鱗片盔甲研究室 →', 'Next: the scale armour lab →')}</button><button class="ghost" id="retry" type="button">⟲ ${T('再玩一次', 'Play again')}</button>`}` : ''}
         ${st === 'fail' ? `<button class="cta" id="retry" type="button">🔁 ${T('再一次', 'Try again')}</button>${!cg.demo ? `<button class="ghost wide" id="demo" type="button">👀 ${T('看隊長示範一次', 'Watch the Captain do it')}</button>` : ''}` : ''}
-        <div class="levels" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" class="${best[i] ? 'got' : ''}" aria-pressed="${cg.lv === i}" ${i > top || st === 'play' ? 'disabled' : ''}><span class="big">${i > top ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].short)}</span><small class="stars">${starsHtml(best[i] || 0)}</small></button>`).join('')}</div>
+        <div class="levels" role="group" aria-label="${T('關卡', 'Levels')}">${M.LEVELS.map((l, i) => `<button type="button" data-lv="${i}" class="${best[i] ? 'got' : ''}" aria-pressed="${cg.lv === i}" ${(i > top && i !== cg.lv) || st === 'play' ? 'disabled' : ''}><span class="big">${i > top && i !== cg.lv ? '🔒' : LEVEL_TEXT[l.id].ico}</span><span>${i + 1}. ${L(LEVEL_TEXT[l.id].short)}</span><small class="stars">${starsHtml(best[i] || 0)}</small></button>`).join('')}</div>
         ${dexHtml()}`;
       $('#go')?.addEventListener('click', () => startGame());
       $('#retry')?.addEventListener('click', retry);

@@ -233,7 +233,7 @@
       if (ocean) { if (y < 8 && y > -l.len + 16) blobs.push({ x, y, r: 0.8 + R() * 2.4, kind: 'island' }); continue; }
       if (y < -l.len - 10) continue;
       const u = R(), kind = u < 0.36 ? 'forest' : u < 0.62 ? 'field' : u < 0.74 ? 'lake' : u < 0.88 ? 'mount' : 'town';
-      blobs.push({ x, y, r: kind === 'town' ? 2 + R() * 2.5 : kind === 'lake' ? 2 + R() * 4 : 3 + R() * 6, kind, a: R() * 6.28, s: R() });
+      blobs.push({ x, y, r: kind === 'town' ? 1.6 + R() * 1.8 : kind === 'lake' ? 1.5 + R() * 3 : kind === 'mount' ? 1.8 + R() * 2.4 : 2.2 + R() * 4, kind, a: R() * 6.28, s: R() });
     }
     // 河流：從北邊彎彎曲曲流到目的地的濕地，再流進海
     const river = [];
@@ -325,7 +325,7 @@
       if (key !== fg.lastSky) {
         if (fg.lastSky) {
           const msg = c.storm ? T('⚡ 磁暴！🧲 亂跳了', '⚡ Magnetic storm! 🧲 is jumping') : c.kind === 'sun' ? T('☀️ 天亮了：看太陽', '☀️ Daytime: use the sun') : c.kind === 'night' ? (c.cross ? T('🌌 晚上：找南十字星', '🌌 Night: find the Southern Cross') : T('🌙 晚上：找北極星', '🌙 Night: find the North Star')) : T('☁️ 陰天：用地磁', '☁️ Cloudy: use the magnetic sense');
-          floatText(msg, cw / 2, ch * 0.22, true); pop(700, 0.1);
+          floatText(msg, cw / 2, ch * 0.36, true); pop(700, 0.1);
         }
         fg.lastSky = key;
       }
@@ -340,7 +340,7 @@
   let FC = { cx: 0, cy: 0, U: 8, R: 100 };
   function flyFrame() {
     const U = clamp(Math.min(cw, ch) / 46, 6, 15);
-    FC = { cx: cw / 2, cy: ch * 0.58, U, R: Math.min(cw * 0.42, ch * 0.38) };
+    FC = { cx: cw / 2, cy: ch * 0.55, U, R: Math.min(cw * 0.42, ch * 0.36) };
   }
   function worldXf(bx, by, h) {
     const j = shake > 0 ? 5 * Math.min(1, shake * 3) : 0;
@@ -480,7 +480,7 @@
         if (l.decoy) { const d = pt(DECOY); const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, 16); g.addColorStop(0, '#fff'); g.addColorStop(0.3, '#cfe4ff'); g.addColorStop(1, 'rgba(160,200,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d.x, d.y, 16, 0, 7); ctx.fill(); }
         // 北極星
         ctx.fillStyle = '#fff6d8'; star5(0, 0, 6.5, 2.6); ctx.restore();
-        text(T('北極星', 'North Star'), P.x, P.y + 15, { size: 11, color: '#fff6d8' });
+        if (slotFar(0, h, rb, P)) text(T('北極星', 'North Star'), P.x, P.y + 15, { size: 11, color: '#fff6d8' });
         slots.push({ az: 0, ico: '✦', col: '#ffb45c' });
       } else {
         const cp = CROSS.map((q) => { const p = pt({ r: q.r, a: q.a + Math.PI / 2 }); return p; });
@@ -488,7 +488,7 @@
         ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,190,110,.55)'; ctx.beginPath(); ctx.moveTo(cp[0].x, cp[0].y); ctx.lineTo(0, 0); ctx.stroke(); ctx.setLineDash([]);
         for (const p of cp) { ctx.fillStyle = '#fff6d8'; star5(p.x, p.y, 4.5, 1.8); }
         ctx.restore();
-        text(T('南十字星', 'Southern Cross'), P.x, P.y + 16, { size: 11, color: '#fff6d8' });
+        if (slotFar(180, h, rb, P)) text(T('南十字星', 'Southern Cross'), P.x, P.y + 16, { size: 11, color: '#fff6d8' });
         slots.push({ az: 180, ico: '✚', col: '#ffb45c' });
       }
     }
@@ -518,6 +518,8 @@
       text(lab, sx, ly, { size: 11, color: '#ffd9a8' });
     }
   }
+  /** 星星離它的框框夠遠，才另外寫名字（不然兩個字疊在一起）。 */
+  function slotFar(az, h, rb, P) { const rel = (az - rb) * D2R; return Math.hypot(FC.cx + Math.sin(rel) * FC.R - P.x, FC.cy - Math.cos(rel) * FC.R - P.y) > 46; }
   function star5(x, y, R, r) { ctx.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r : R; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
   /** 主角：一隻往上飛的候鳥（最後一關是長嘴的斑尾鷸）。 */
   function drawBird(s, l) {
@@ -586,8 +588,8 @@
   let BL = null;   // 版面：巢片和地圖的位置
   function beeLayout() {
     const side = cw >= 560;
-    if (side) { const cr = Math.min(ch * 0.4, cw * 0.2); BL = { comb: { x: cw * 0.25, y: ch * 0.52, r: cr }, map: { x: cw * 0.72, y: ch * 0.52, r: Math.min(ch * 0.42, cw * 0.25) } }; }
-    else { const cr = Math.min(ch * 0.2, cw * 0.36); BL = { comb: { x: cw / 2, y: ch * 0.23, r: cr }, map: { x: cw / 2, y: ch * 0.7, r: Math.min(ch * 0.27, cw * 0.44) } }; }
+    if (side) { const cr = Math.min(ch * 0.38, cw * 0.2); BL = { comb: { x: cw * 0.25, y: ch * 0.53, r: cr }, map: { x: cw * 0.7, y: ch * 0.53, r: Math.min(ch * 0.37, cw * 0.21) } }; }
+    else { const cr = Math.min(ch * 0.18, cw * 0.36); BL = { comb: { x: cw / 2, y: cr + 32, r: cr }, map: { x: cw / 2, y: ch * 0.69, r: Math.min(ch * 0.22, cw * 0.38) } }; }
   }
   const MAP_M = 2000;   // 地圖半徑代表 2 公里
   function beeReset(keepHoney = true) {
@@ -658,6 +660,7 @@
     ctx.beginPath(); ctx.arc(0, -6, 3, 0, 7); ctx.fill();
     ctx.restore();
   }
+  const BK = () => clamp(BL.comb.r / 70, 1.1, 2);   // 跳舞那隻蜜蜂畫大一點
   function drawBee() {
     beeLayout(); screen();
     const r = roundNow(), c = BL.comb, m = BL.map;
@@ -696,14 +699,14 @@
     for (let k = 0; k < 5; k++) { const a = k * 1.25 + time * 0.2; beeShape(c.x + Math.cos(a) * c.r * 0.55, c.y + Math.sin(a) * c.r * 0.55, a + Math.PI / 2, 0.8); }
     if (r.mode === 'decode') {
       const t = time - bz.t0, d = dancePos(ang, sec, t);
-      beeShape(d.x, d.y, d.dir, 1.15, d.wag);
+      beeShape(d.x, d.y, d.dir, BK(), d.wag);
       if (d.wag) text(T(`搖擺 ${d.u.toFixed(1)} 秒`, `Waggle ${d.u.toFixed(1)} s`), c.x, c.y - c.r * 0.45, { size: 13, color: '#fff' });
       else text(T(`剛剛搖了 ${sec.toFixed(1)} 秒`, `Last waggle: ${sec.toFixed(1)} s`), c.x, c.y - c.r * 0.45, { size: 12, color: '#e8d6a8' });
       buzz(d.wag && bz.stage === 'play');
     } else {
       const a = ang * D2R, L = c.r * 0.62, f = bz.waggling ? (bz.wagT % 1.6) / 1.6 : 0.5, wob = bz.waggling ? Math.sin(time * 2 * Math.PI * 13) * 4 : 0;
       const dx = Math.sin(a), dy = -Math.cos(a);
-      beeShape(c.x + dx * L * (f - 0.5) + dy * -wob, c.y + dy * L * (f - 0.5) + dx * wob, a, 1.15, bz.waggling);
+      beeShape(c.x + dx * L * (f - 0.5) + Math.cos(a) * wob, c.y + dy * L * (f - 0.5) + Math.sin(a) * wob, a, BK(), bz.waggling);
       text(bz.waggling || bz.set.sec > 0 ? T(`搖擺 ${(bz.waggling ? bz.wagT : bz.set.sec).toFixed(1)} 秒`, `Waggle ${(bz.waggling ? bz.wagT : bz.set.sec).toFixed(1)} s`) : T('拖一拖：轉舞的方向', 'Drag to turn the dance'), c.x, c.y - c.r * 0.45, { size: 13, color: '#fff' });
     }
     // 地圖（北朝上）
@@ -818,8 +821,9 @@
   }
   const starsHtml = (n, of = 3) => Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}">★</i>`).join('');
   function setFree() {
-    const playing = tab === 'fly' ? fg.stage === 'fly' || fg.stage === 'ready' : true;
+    const playing = tab === 'fly' ? fg.stage === 'fly' || fg.stage === 'ready' : false;   // 蜜蜂分頁的畫面比較高，手機上不黏在上面
     $('.lab')?.classList.toggle('free', !playing);
+    $('.lab')?.classList.toggle('bee', tab === 'bee');
   }
   function landLabel() {
     const l = lvNow(), s = fg.s, st = M.stopAt(l);
@@ -1063,5 +1067,5 @@
   world = makeWorld(fg.lv);
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__birdnav = { fg, bz, M, startFly, retry, demo, selectLevel, setTab, beeSend, beeNext, beeAgain, setPin: (b, d) => { bz.pin = { bearing: b, dist: d }; updateBee(); }, play(i) { if (i !== undefined) fg.lv = i; resetFly(); fg.auto = true; startFly(); }, get cards() { return cards; }, get best() { return best; }, get tab() { return tab; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__birdnav = { fg, bz, M, startFly, retry, demo, selectLevel, setTab, beeSend, beeNext, beeAgain, setPin: (b, d) => { bz.pin = { bearing: b, dist: d }; updateBee(); }, play(i) { if (i !== undefined) fg.lv = i; resetFly(); fg.auto = true; startFly(); }, get cards() { return cards; }, get best() { return best; }, get tab() { return tab; }, get BL() { return BL; } };
 })();

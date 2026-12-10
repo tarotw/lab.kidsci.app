@@ -362,3 +362,24 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 /* 飄出來的字：小一點（常常出現），重要的時候才大 */
 #float span { font-size: clamp(17px, 2.6vw, 24px); }
 #float span.big { font-size: clamp(24px, 5vw, 40px); }
+
+/* ---------- 鴨嘴獸多出來的部分 ---------- */
+body { background: radial-gradient(ellipse at 15% -10%, #173f45 0, transparent 55%), radial-gradient(ellipse at 100% 0, #3a2a1c 0, transparent 45%), var(--bg); }
+.stage-note { left: auto; right: 12px; bottom: auto; top: 58px; }
+.pad.two { grid-template-columns: 96px minmax(0, 1fr); }
+.cta.bite { min-height: 72px; font-size: 24px; touch-action: manipulation; }
+.cta.bite:active { transform: translateY(4px) scale(.98); }
+.pad .pm[aria-disabled] { opacity: .55; }
+.quiz .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.quiz .three button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font-weight: 700; font-size: 14px; min-height: 84px; padding: 6px 4px; }
+.quiz .three button .big { font-size: 30px; line-height: 1.1; }
+.quiz legend i { min-width: 26px; }
+.dex .row.recs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dex .recs button { min-height: 84px; }
+@media (max-width: 860px) {
+  .pad.two { grid-template-columns: 84px minmax(0, 1fr); }
+  .cta.bite { min-height: 64px; }
+  .dex .row.recs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) { .quiz .three button { font-size: 12.5px; min-height: 78px; } .pad.two { grid-template-columns: 74px minmax(0, 1fr); } }
+@media (max-width: 860px) { .lab.buildtab #scene { height: clamp(220px, 32vh, 320px); } }

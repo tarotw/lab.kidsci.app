@@ -18,7 +18,7 @@
   // ---------- 文字 ----------
   const LEVEL_TEXT = {
     straight: { ico: '🐭', name: ['看不見的氣味路', 'The invisible scent trail'], short: ['氣味路', 'Trail'] },
-    wiggle: { ico: '〰️', name: ['彎彎曲曲，別被發現', 'Twisty, and stay hidden'], short: ['別被發現', 'Stay hidden'] },
+    wiggle: { ico: '🌀', name: ['彎彎曲曲，別被發現', 'Twisty, and stay hidden'], short: ['別被發現', 'Stay hidden'] },
     fork: { ico: '🔀', name: ['岔路：新的還是舊的？', 'A fork: fresh or old?'], short: ['岔路', 'Fork'] },
     shed: { ico: '🌫️', name: ['快脫皮了，眼睛霧霧的', 'About to shed: cloudy eyes'], short: ['脫皮期', 'Shedding'] },
     strike: { ico: '🌙', name: ['真實事件：響尾蛇咬了就放開', 'True story: the rattlesnake strikes and lets go'], short: ['響尾蛇', 'Rattlesnake'] },
@@ -42,7 +42,7 @@
     spotted: ['改進：<b>不要一下左、一下右</b>。左右差不多就直走，差很多才穩穩地轉。靠近老鼠時更要小心。', 'Fix: <b>do not flip left-right-left</b>. Go straight when the sides match and only turn, smoothly, when they differ a lot. Be extra careful near the mouse.'],
     wrongHole: ['改進：在岔路口比一比，<b>選比較濃、而且越走越濃</b>的那一條。看畫面上的「越來越濃 ↑」。', 'Fix: at the fork, <b>pick the side that is stronger and keeps getting stronger</b>. Watch for “getting stronger ↑”.'],
     wrongMouse: ['改進：只看<b>💜 紫色</b>的數字。灰色是別隻老鼠，就算比較濃也不要跟。', 'Fix: only watch the <b>💜 purple</b> numbers. Grey is another mouse; do not follow it even when it is stronger.'],
-    fade: ['改進：<b>吐快一點、轉準一點</b>，咬完要趕快去追。', 'Fix: <b>flick faster and steer more precisely</b>. After the strike, hurry!'],
+    fade: ['改進：<b>吐快一點、轉準一點</b>。看「越來越淡」就是走反了，掉頭往濃的方向。', 'Fix: <b>flick faster and steer more precisely</b>. “Fainter” means you are going the wrong way: turn back towards the stronger scent.'],
   };
   const CLEAR = {
     straight: ['<b>找到了！</b>蛇的舌頭不是用來「嚐味道」的：它把氣味分子帶回嘴巴，送到上面的<b>犁鼻器</b>聞。', '<b>Found it!</b> A snake’s tongue is not for tasting: it carries scent molecules back into the mouth to the <b>vomeronasal organ</b>.'],
@@ -446,7 +446,7 @@
     screen();
     const s = cg.s, l = lvNow(), lv = LEVEL_TEXT[l.id];
     text(`${lv.ico} ${T(`第 ${cg.lv + 1} 關：`, `Level ${cg.lv + 1}: `)}${L(lv.name)}`, cw / 2, 18, { size: narrow ? (lang ? 11.5 : 13) : 15 });
-    text(cg.demo ? T('👀 隊長示範', '👀 Captain demo') : T(`第 ${cg.tries} 次`, `Try ${cg.tries}`) + `  ⏱ ${s.t.toFixed(1)}${T(' 秒', ' s')}${l.limit ? ` / ${l.limit}` : ''}`, cw / 2, 38, { size: 12, color: '#fff3d6' });
+    text(cg.demo ? T('👀 隊長示範', '👀 Captain demo') : T(`第 ${cg.tries} 次`, `Try ${cg.tries}`) + `  ⏱ ${s.t.toFixed(1)} / ${l.limit || M.LIMIT}${T(' 秒', ' s')}`, cw / 2, 38, { size: 12, color: '#fff3d6' });
     // 左上：氣味線索（多久沒聞到就迷路）、警覺
     const bw = narrow ? 88 : 120, x0 = 8, y0 = 52, boxH = l.alert ? 76 : 44;
     ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(x0, y0, bw + 16, boxH, 12); ctx.fill();
@@ -459,7 +459,7 @@
     }
     // 下方：左右舌尖的讀數
     if (cg.stage === 'play' || cg.stage === 'ready' || cg.stage === 'win' || cg.stage === 'fail') {
-      const r = s.read, W = narrow ? 230 : 280, H = l.id === 'strike' ? 70 : 58, bx = cw / 2 - W / 2, by = ch - H - 30;
+      const r = s.read, W = narrow ? (l.id === 'strike' ? 268 : 230) : (l.id === 'strike' ? 320 : 280), H = l.id === 'strike' ? 70 : 58, bx = cw / 2 - W / 2, by = ch - H - 30;
       ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(bx, by, W, H, 14); ctx.fill();
       const fresh = cg.flickT < 0.25 ? 1 : 0;
       const side = (x, lab, v, o) => {
@@ -556,8 +556,8 @@
   function layoutCham() {
     const wide = cw >= 560;
     return wide
-      ? { wide, cx: cw * 0.32, cy: ch * 0.56, k: Math.min(cw * 0.5, ch * 0.95) / 300, lx: cw * 0.78, ly: ch * 0.36, lr: Math.min(cw * 0.17, ch * 0.24), sx0: cw * 0.58, sx1: cw * 0.97, sy: ch * 0.8 }
-      : { wide, cx: cw * 0.42, cy: ch * 0.55, k: Math.min(cw * 0.78, ch * 0.9) / 300, lx: cw - 62, ly: 108, lr: 50, sx0: 18, sx1: cw - 18, sy: ch - 52 };
+      ? { wide, cx: cw * 0.32, cy: ch * 0.56, k: Math.min(cw * 0.5, ch * 0.95) / 300, lx: cw * 0.78, ly: ch * 0.42, lr: Math.min(cw * 0.17, ch * 0.24), sx0: cw * 0.58, sx1: cw * 0.97, sy: ch * 0.8 }
+      : { wide, cx: cw * 0.42, cy: ch * 0.55, k: Math.min(cw * 0.78, ch * 0.9) / 300, lx: cw - 62, ly: 122, lr: 50, sx0: 18, sx1: cw - 18, sy: ch - 64 };
   }
   function chameleon(x, y, k, col, mood = 'calm', flip = false) {
     ctx.save(); ctx.translate(x, y); ctx.scale(flip ? -k : k, k);
@@ -569,14 +569,14 @@
     ctx.strokeStyle = col; ctx.lineWidth = 12;
     for (const [lx, ph] of [[-35, 0], [40, 1]]) { const sw = mood === 'walk' ? 6 * Math.sin(time * 8 + ph * 3) : 0; ctx.beginPath(); ctx.moveTo(lx, 15); ctx.lineTo(lx + 8 + sw, 46); ctx.lineTo(lx + 2 + sw, 58); ctx.stroke(); }
     // 身體
-    ctx.fillStyle = col; ctx.strokeStyle = 'rgba(20,30,20,.55)'; ctx.lineWidth = 3;
+    ctx.fillStyle = col; ctx.strokeStyle = cm.lamp === 'red' ? 'rgba(255,190,160,.7)' : 'rgba(20,30,20,.55)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(-70, 10); ctx.bezierCurveTo(-60, -45, 40, -55, 70, -10); ctx.bezierCurveTo(70, 25, 20, 38, -20, 34); ctx.bezierCurveTo(-55, 30, -72, 24, -70, 10); ctx.fill(); ctx.stroke();
     // 條紋（亮一點）
     ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 6;
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-40 + i * 25, -28 + i * 2); ctx.lineTo(-46 + i * 25, 22); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-60, 18); ctx.quadraticCurveTo(0, 30, 58, 8); ctx.stroke();
     // 頭和頭冠
-    ctx.fillStyle = col; ctx.strokeStyle = 'rgba(20,30,20,.55)'; ctx.lineWidth = 3;
+    ctx.fillStyle = col; ctx.strokeStyle = cm.lamp === 'red' ? 'rgba(255,190,160,.7)' : 'rgba(20,30,20,.55)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(55, -30); ctx.lineTo(80, -52); ctx.lineTo(118, -18); ctx.quadraticCurveTo(120, 6, 98, 14); ctx.quadraticCurveTo(70, 18, 60, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
     // 眼睛（會轉）
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(92, -16, 13, 0, 7); ctx.fill(); ctx.stroke();
@@ -744,14 +744,14 @@
       const showPig = st === 'blue' || st === 'red' || st === 'done', showLamp = st === 'red' || st === 'done';
       const target = m && m.lo !== undefined ? M.skin((m.lo + m.hi) / 2, m.id !== 'blue', 'white').css : null;
       panel.innerHTML = `${talk}
-        ${st !== 'done' ? `<div class="swatches"><div><i class="sw" id="sw-now" style="background:${sk.css}"></i><span>${T('現在', 'Now')}</span></div>${target ? `<div><i class="sw" style="background:${target}"></i><span>${T('目標', 'Goal')}：${L(MIS[st].target)}</span></div>` : `<div><span>${L(MIS[st].target)}</span></div>`}</div>` : ''}
+        ${st !== 'done' ? `<div class="swatches"><div><i class="sw" id="sw-now" style="background:${sk.css}"></i><span>${T('現在', 'Now')}</span></div>${target ? `<div><i class="sw" style="background:${target}"></i><span>${T('目標：', 'Goal: ')}${L(MIS[st].target)}</span></div>` : `<div><span>${L(MIS[st].target)}</span></div>`}</div>` : ''}
         ${(st === 'hide' || st === 'rival') && !cm.run && !cm.res ? `<button class="cta" id="cgo" type="button">${MIS[st].ico} ${T('開始！', 'Start!')}</button>` : ''}
         ${(cm.run || st === 'done') && st !== 'red' ? `<div class="pad">
             <button class="pm hold" id="sq" type="button"><span class="big">🤏</span><span>${T('擠緊', 'Squeeze')}</span></button>
             <div class="spacing"><b id="sp-val">${Math.round(cm.s)}</b><span>nm</span><small>${T('拖畫面也可以', 'or drag the picture')}</small></div>
             <button class="pm hold" id="spr" type="button"><span class="big">👐</span><span>${T('拉開', 'Spread')}</span></button>
           </div><p class="keys">${T('鍵盤：按住 ← 擠緊、→ 拉開', 'Keyboard: hold ← to squeeze, → to spread')}</p>` : ''}
-        ${showPig || showLamp ? `<div class="toggles">${showPig ? `<button type="button" class="ghost tog" id="pig" aria-pressed="${cm.pigment}">🟡 ${T('黃色色素', 'Yellow pigment')}：${cm.pigment ? T('有', 'on') : T('拿掉了', 'off')}</button>` : ''}${showLamp ? `<button type="button" class="ghost tog" id="lamp" aria-pressed="${cm.lamp === 'red'}">💡 ${T('燈光', 'Light')}：${cm.lamp === 'red' ? T('紅光', 'red') : T('白光', 'white')}</button>` : ''}</div>` : ''}
+        ${showPig || showLamp ? `<div class="toggles">${showPig ? `<button type="button" class="ghost tog" id="pig" aria-pressed="${cm.pigment}">🟡 ${T('黃色色素：', 'Yellow pigment: ')}${cm.pigment ? T('有', 'on') : T('拿掉了', 'off')}</button>` : ''}${showLamp ? `<button type="button" class="ghost tog" id="lamp" aria-pressed="${cm.lamp === 'red'}">💡 ${T('燈光：', 'Light: ')}${cm.lamp === 'red' ? T('紅光', 'red') : T('白光', 'white')}</button>` : ''}</div>` : ''}
         ${st === 'red' ? `<fieldset class="quiz"><legend><i>?</i>${T('牠的心情變了嗎？', 'Did its mood change?')}</legend>${QUIZ.map((q, i) => `<button type="button" data-quiz="${i}" class="${cm.quiz === i ? 'right' : cm.wrong === i ? 'wrong' : ''}" ${cm.quiz !== null ? 'disabled' : ''}>${L(q.a)}</button>`).join('')}</fieldset>` : ''}
         ${cm.res === 'win' || (st === 'red' && cm.quiz !== null) ? `<button class="cta next" id="cnext" type="button">${st === 'red' ? T('完成！ →', 'Finish! →') : T('下一個任務 →', 'Next task →')}</button>` : ''}
         ${cm.res === 'fail' ? `<button class="cta" id="cretry" type="button">🔁 ${T('再一次', 'Try again')}</button>` : ''}
@@ -832,7 +832,7 @@
         </section>
         <div class="tabs" role="tablist" aria-label="${T('兩個玩法', 'Two activities')}">
           <button type="button" role="tab" data-tab="snake" aria-selected="${tab === 'snake'}"><span class="n">1</span><span class="t">🐍 ${T('蛇舌雷達', 'Tongue radar')}<small>${T('左右比一比，追氣味', 'Compare left and right')}</small></span></button>
-          <button type="button" role="tab" data-tab="cham" aria-selected="${tab === 'cham'}"><span class="n">2</span><span class="t">🦎 ${T('變色龍奈米調色', 'Chameleon nano colours')}<small>${T('晶體間距變顏色', 'Crystal spacing makes colour')}</small></span></button>
+          <button type="button" role="tab" data-tab="cham" aria-selected="${tab === 'cham'}"><span class="n">2</span><span class="t">🦎 ${T('變色龍調色', 'Chameleon colours')}<small>${T('晶體間距變顏色', 'Crystal spacing makes colour')}</small></span></button>
         </div>
         <div class="lab">
           <section class="stage" aria-label="${T('遊戲畫面', 'Game screen')}">

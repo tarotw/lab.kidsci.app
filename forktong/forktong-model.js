@@ -14,22 +14,23 @@
   const TURN_ALERT = 4;    // 一直在轉，每秒加這麼多警覺
   const ALERT_DECAY = 8;   // 直直滑、不轉，每秒少這麼多警覺
   const NEAR = 5, NEAR_MUL = 2;   // 離獵物 5 格以內，動作更容易被發現
+  const LIMIT = 90;        // 第 1–4 關：90 秒還沒找到，氣味就散掉了（第 5 關是 75 秒）
 
   // 氣味路線：pts 是控制點，S 是氣味強度，g0 是路線起點的強度比例（越靠近獵物越新鮮、越濃），end 是路線盡頭有什麼
   // kind：'scent' 一般的老鼠味（第 1–4 關都算目標的味道）、'venom' 被咬過、帶毒液味的老鼠（第 5 關的目標）、'mouse' 沒被咬的老鼠（第 5 關的假氣味）
   const LEVELS = [
-    { id: 'straight', w: 0.95, alert: false, lost: 7, cd: 0.4, par: 24, start: [0.7, 0.4, -Math.PI / 2 + 0.35],
+    { id: 'straight', w: 1.1, alert: false, lost: 7, cd: 0.4, par: 24, start: [0.7, 0.4, -Math.PI / 2 + 0.35],
       trails: [{ kind: 'scent', S: 1, g0: 0.45, end: 'prey', pts: [[0, 1.5], [0, -5], [1.6, -11], [3.2, -16], [2.2, -22]] }] },
-    { id: 'wiggle', w: 0.85, alert: true, lost: 6, cd: 0.4, par: 34, start: [0, 0.5, -Math.PI / 2],
+    { id: 'wiggle', w: 1.0, alert: true, lost: 6, cd: 0.4, par: 34, start: [0, 0.5, -Math.PI / 2],
       trails: [{ kind: 'scent', S: 1, g0: 0.45, end: 'prey', pts: [[0, 1.5], [0, -4], [-3.5, -8], [-4, -13], [0.5, -17], [3.5, -21.5], [1, -26], [-2.5, -28.5]] }] },
-    { id: 'fork', w: 0.85, alert: true, lost: 6, cd: 0.4, par: 32, start: [0, 0.5, -Math.PI / 2],
+    { id: 'fork', w: 0.95, alert: true, lost: 6, cd: 0.4, par: 26, start: [0, 0.5, -Math.PI / 2],
       trails: [
         { kind: 'scent', S: 1, g0: 0.4, end: 'prey', pts: [[0, 1.5], [0, -5], [-0.6, -10], [-4.2, -14], [-5.2, -19.5], [-2.5, -24.5]] },
         { kind: 'scent', S: 0.48, g0: 1, end: 'hole', pts: [[0, 1.5], [0, -5], [-0.6, -10], [2.6, -14.2], [4.6, -19], [4.4, -23]] },
       ] },
-    { id: 'shed', w: 0.9, alert: true, lost: 6, cd: 0.4, par: 34, fog: true, wind: { x: 0.55, y: 0, noise: 0.2 }, start: [0, 0.5, -Math.PI / 2],
+    { id: 'shed', w: 1.0, alert: true, lost: 6, cd: 0.4, par: 32, fog: true, wind: { x: 0.55, y: 0, noise: 0.2 }, start: [0, 0.5, -Math.PI / 2],
       trails: [{ kind: 'scent', S: 1, g0: 0.45, end: 'prey', pts: [[0, 1.5], [0, -4.5], [3, -9], [3, -14], [-1, -18], [-2, -23.5], [1, -28]] }] },
-    { id: 'strike', w: 0.85, alert: false, lost: 6, cd: 0.25, par: 30, limit: 75, night: true, start: [0, 0.6, -Math.PI / 2],
+    { id: 'strike', w: 0.95, alert: false, lost: 6, cd: 0.25, par: 27, limit: 75, night: true, start: [0, 0.6, -Math.PI / 2],
       trails: [
         { kind: 'venom', S: 0.9, g0: 0.5, end: 'prey', pts: [[0, -0.6], [-1.8, -5.5], [-1, -10.5], [2.8, -14.5], [3.6, -19.5], [0.8, -24.5]] },
         { kind: 'mouse', S: 1.15, g0: 0.6, end: 'mouse', pts: [[2.5, -0.5], [-1.4, -5.2], [-4.2, -9], [-7.8, -11.5]] },
@@ -135,7 +136,7 @@
     if (hit(preyAt(i))) n.res = 'catch';
     else if (ends(i, 'hole').some(hit) || ends(i, 'mouse').some(hit)) n.res = 'wrong';
     else if (n.alert >= 100) n.res = 'spotted';
-    else if (l.limit && n.t >= l.limit) n.res = 'fade';
+    else if (n.t >= (l.limit || LIMIT)) n.res = 'fade';
     else if (n.clue <= 0) n.res = 'lost';
     return n;
   }
@@ -232,7 +233,7 @@
     { id: 'crystal' }, // 完成變色龍的四個任務：鳥嘌呤奈米晶體（Teyssier 等 2015）
   ];
 
-  const api = { SPEED, TURN, TIP, SEP, DETECT, CATCH, ZIG, ZIG_WINDOW, TURN_ALERT, ALERT_DECAY, NEAR, NEAR_MUL, LEVELS, PATHS, level, targetKind, smooth, nearest, conc, tips, sample, ends, preyAt, start, step, stars, diff, autopilot, simulate,
+  const api = { LIMIT, SPEED, TURN, TIP, SEP, DETECT, CATCH, ZIG, ZIG_WINDOW, TURN_ALERT, ALERT_DECAY, NEAR, NEAR_MUL, LEVELS, PATHS, level, targetKind, smooth, nearest, conc, tips, sample, ends, preyAt, start, step, stars, diff, autopilot, simulate,
     S_MIN, S_MAX, peakOf, reflect, yellow, skin, hueName, MISSIONS, HOLD, inRange, clampS, CARDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ForktongModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);
