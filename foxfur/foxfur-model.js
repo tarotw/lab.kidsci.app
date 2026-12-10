@@ -14,7 +14,7 @@
   // ta 洞裡溫度的折線 [第幾天, °C]、par 醒來幾次以內有第三顆星。
   const LEVELS = [
     { id: 'blizzard', kind: 'fox', Ta: -25, len: 60, E0: 45, gust: { at: 7, every: 10, dur: 4 }, caches: [10, 23, 37, 50], pools: [] },
-    { id: 'wet', kind: 'fox', Ta: -30, len: 70, E0: 40, gust: { at: 6, every: 9, dur: 3.5 }, caches: [9, 27.5, 40, 52.5, 65], pools: [[14, 1.5], [21, 1.7], [33, 1.5], [45, 1.8], [58, 1.5]] },
+    { id: 'wet', kind: 'fox', Ta: -30, len: 70, E0: 25, gust: { at: 6, every: 9, dur: 3.5 }, caches: [9, 27.5, 40, 52.5, 65], pools: [[14, 1.5], [21, 1.7], [33, 1.5], [45, 1.8], [58, 1.5]] },
     { id: 'dormouse', kind: 'hib', F0: 22, autumn: 9, gain: 5, days: 180, dps: 10, freeze: null, par: 8, ta: [[0, 8], [40, 4], [75, 3], [85, 11], [100, 11], [110, 3], [150, 3], [180, 9]] },
     { id: 'squirrel', kind: 'hib', F0: 22, autumn: 9, gain: 5, days: 210, dps: 8, freeze: -3, par: 7, ta: [[0, 0], [30, -5], [90, -14], [150, -12], [190, -6], [210, -3]] },
   ];

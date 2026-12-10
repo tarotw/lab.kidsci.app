@@ -716,9 +716,9 @@
     ctx.restore();
     ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1;
     for (let k = 1; k <= 4; k++) { ctx.beginPath(); ctx.arc(m.x, m.y, m.r * k / 4, 0, 7); ctx.stroke(); }
-    text(T('0.5 公里', '0.5 km'), m.x + 3, m.y - m.r / 4 - 7, { size: 10, color: '#dfe', align: 'left' });
-    text(T('1 公里', '1 km'), m.x + 3, m.y - m.r / 2 - 7, { size: 10, color: '#dfe', align: 'left' });
-    text(T('2 公里', '2 km'), m.x + 3, m.y - m.r - 7, { size: 10, color: '#dfe', align: 'left' });
+    text(T('0.5 公里', '0.5 km'), m.x + 3, m.y - m.r / 4 + 8, { size: 10, color: '#dfe', align: 'left' });
+    text(T('1 公里', '1 km'), m.x + 3, m.y - m.r / 2 + 8, { size: 10, color: '#dfe', align: 'left' });
+    text(T('2 公里', '2 km'), m.x + 3, m.y - m.r + 9, { size: 10, color: '#dfe', align: 'left' });
     text(T('北 ↑', 'N ↑'), m.x - m.r + 14, m.y - m.r + 6, { size: 12, color: '#fff' });
     // 太陽方向
     const sv = M.dir(r.sun), sp = { x: m.x + sv.x * m.r * 1.08, y: m.y - sv.y * m.r * 1.08 };
