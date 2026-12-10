@@ -1150,12 +1150,12 @@ window.CATALOG=[
   {
     "id": "D06",
     "title": [
-      "北極狐的空氣保溫層",
-      "Arctic fox insulation"
+      "撐過北極的冬天",
+      "Survive the Arctic winter"
     ],
     "question": [
-      "毛皮保暖，是自己發熱嗎？",
-      "Does insulating fur create heat?"
+      "北極狐為什麼不怕冷？冬眠的動物要怎麼省電，春天還有力氣醒來？把毛蓬起來、縮成一團、別把毛弄濕，再把體溫降到快結冰！然後戴上哺乳動物的感官裝備：用鬍鬚追魚的水流足跡、讓眼睛在夜裡發光、幫食物配對三種牙齒。",
+      "Why doesn't the Arctic fox mind the cold? How do hibernating animals save energy and still have enough left to wake up in spring? Fluff up your fur, curl into a ball, keep your fur dry, then cool your body almost to freezing! Then try on mammal sense gear: follow a fish's water trail with whiskers, make eyes shine in the dark and match foods to three kinds of teeth."
     ],
     "href": "../foxfur/",
     "topic": "animal",
@@ -1164,12 +1164,12 @@ window.CATALOG=[
   {
     "id": "E09",
     "title": [
-      "穿山甲的重疊鱗片",
-      "Pangolin scale hinges"
+      "穿山甲的長舌頭與鱗片盔甲",
+      "The pangolin’s long tongue and scale armour"
     ],
     "question": [
-      "保護得密密的，還能彎嗎？",
-      "Can tightly overlapping scales still bend?"
+      "沒有牙齒的穿山甲怎麼吃螞蟻？當一隻台灣穿山甲：挖開蟻窩、伸長舌頭、吞小石子磨碎螞蟻，狗狗撲過來時抓準時機捲成球！再到鱗片盔甲研究室，找出重疊多少才能保護得密、又彎得動。",
+      "How does a pangolin with no teeth eat ants? Be a Formosan pangolin: dig open the nest, stretch out your long tongue, swallow pebbles to grind your food, and roll into a ball at just the right moment when a dog lunges! Then find out in the scale armour lab how much the scales must overlap to protect you and still bend."
     ],
     "href": "../scales/",
     "topic": "animal",
@@ -1386,20 +1386,6 @@ window.CATALOG=[
     "icon": "🐍"
   },
   {
-    "id": "B06",
-    "title": [
-      "海豹鬍鬚的水流足跡",
-      "Seal-whisker wake search"
-    ],
-    "question": [
-      "魚已離開，還能從水流找到舊路線嗎？",
-      "After a fish leaves, can its wake reveal a trail?"
-    ],
-    "href": "../whisker/",
-    "topic": "animal",
-    "icon": "🦭"
-  },
-  {
     "id": "B08",
     "title": [
       "獨角鯨的長牙與深潛",
@@ -1472,12 +1458,12 @@ window.CATALOG=[
   {
     "id": "C04",
     "title": [
-      "鴨嘴獸：閉眼找食物",
-      "Platypus: finding food with eyes shut"
+      "鴨嘴獸：閉眼抓蝦",
+      "Platypus: hunting with eyes shut"
     ],
     "question": [
-      "看不見，嘴巴還能收到什麼線索？",
-      "What can the bill sense without seeing?"
+      "鴨嘴獸潛水時把眼睛、耳朵、鼻孔都閉起來，要怎麼抓到蝦子？跟著嘴巴收到的⚡電訊號游過去、靠近蝦子要慢慢游、石頭底下要翻開、只有水波沒有電的是樹枝；空氣快沒了、頰囊滿了就浮上去吃。再把鴨子嘴、海狸尾巴、水獺腳拼起來，檢查生蛋、流汗式餵奶、毒刺、十條性染色體和紫外線螢光七個奇蹟！",
+      "When a platypus dives it shuts its eyes, ears and nostrils, so how does it catch shrimp? Follow the ⚡ buzz its bill picks up, swim slowly near shrimp, flip stones over, and skip sticks that make ripples but no buzz; surface to eat when your air runs low or your cheek pouches are full. Then build a platypus from a duck bill, beaver tail and otter feet, and check seven wonders: eggs, sweaty milk, the venom spur, ten sex chromosomes and a glow under UV light!"
     ],
     "href": "../platbill/",
     "topic": "animal",
@@ -1500,12 +1486,12 @@ window.CATALOG=[
   {
     "id": "C06",
     "title": [
-      "蛇的分叉舌：左右聞聞看",
-      "Forked tongue: left & right"
+      "蛇舌雷達",
+      "Snake tongue radar"
     ],
     "question": [
-      "左邊氣味多一點，示例蛇會怎麼走？",
-      "More odor on the left: which way?"
+      "蛇為什麼一直吐舌頭？分叉的舌頭一次在左右兩個地方沾氣味：哪邊多就往哪邊轉，追著看不見的氣味路找到獵物！再幫變色龍擠緊、拉開皮膚裡的奈米晶體，變綠躲老鷹、變橘嚇對手。",
+      "Why do snakes keep flicking their tongues? A forked tongue picks up scent in two places at once: turn towards the side with more and follow an invisible scent trail to your prey! Then squeeze and spread the nanocrystals in a chameleon’s skin to turn green and hide from a hawk, or orange to scare off a rival."
     ],
     "href": "../forktong/",
     "topic": "animal",
@@ -1570,16 +1556,16 @@ window.CATALOG=[
   {
     "id": "C12",
     "title": [
-      "候鳥羅盤：線索一起看",
-      "Bird compass: combine the cues"
+      "候鳥大遷徙",
+      "The great bird migration"
     ],
     "question": [
-      "關掉磁場，另外的線索還能指路嗎？",
-      "Can other cues guide the bird when the magnetic cue is off?"
+      "沒有地圖、也沒有 GPS，候鳥怎麼飛幾千公里找到過冬的家？變成一隻小候鳥：白天看太陽、晚上找北極星、陰天靠地磁，避開側風和磁暴，最後沿著河流找到濕地！再到蜂巢讀懂蜜蜂的搖擺舞。",
+      "With no map and no GPS, how does a migrating bird fly thousands of kilometres to its winter home? Become a young migrant: read the sun by day, find the North Star by night, use the magnetic sense under clouds, beat crosswinds and magnetic storms, then follow the river to the wetland! Then visit the hive and read the honeybee’s waggle dance."
     ],
     "href": "../birdnav/",
     "topic": "animal",
-    "icon": "🐦"
+    "icon": "🕊️"
   },
   {
     "id": "D02",
@@ -1622,20 +1608,6 @@ window.CATALOG=[
     "href": "../huddle/",
     "topic": "animal",
     "icon": "🐧"
-  },
-  {
-    "id": "D07",
-    "title": [
-      "冬眠的電量條：還要留力氣醒來",
-      "Hibernation: save enough to wake"
-    ],
-    "question": [
-      "慢慢用能量，醒來那天還夠嗎？",
-      "Does saving energy leave enough to wake?"
-    ],
-    "href": "../hibern/",
-    "topic": "animal",
-    "icon": "🐿️"
   },
   {
     "id": "D08",
@@ -1764,20 +1736,6 @@ window.CATALOG=[
     "icon": "🦜"
   },
   {
-    "id": "E10",
-    "title": [
-      "變色龍的結構色調音盤",
-      "Chameleon: tune structural color"
-    ],
-    "question": [
-      "晶體間距一樣，換照明還會看到一樣的顏色嗎？",
-      "With the same crystal spacing, does new lighting give the same color?"
-    ],
-    "href": "../chamcol/",
-    "topic": "animal",
-    "icon": "🦎"
-  },
-  {
     "id": "E11",
     "title": [
       "蝴蝶翅膀的角度變色",
@@ -1902,20 +1860,6 @@ window.CATALOG=[
     "href": "../locust/",
     "topic": "animal",
     "icon": "🦗"
-  },
-  {
-    "id": "F12",
-    "title": [
-      "蜜蜂的搖擺舞解碼器",
-      "Decode the honeybee waggle dance"
-    ],
-    "question": [
-      "舞角和搖多久，能告訴同伴花在哪裡？",
-      "How do angle and waggle time point to flowers?"
-    ],
-    "href": "../waggle/",
-    "topic": "animal",
-    "icon": "🐝"
   },
   {
     "id": "G02",

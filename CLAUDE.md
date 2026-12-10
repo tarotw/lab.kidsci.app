@@ -60,4 +60,4 @@
 
 ## 注意
 - 資料來源連結要確認真的存在、內容相符；簡化的地方寫在「給大人」區塊。
-- `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase、angler、sawfish、seasnake、chopsticks、minimoon、starlight、kingcrab、apollo、titanoboa、orbitlife、dinotime），動手前先確認。
+- `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase、angler、sawfish、seasnake、chopsticks、minimoon、starlight、kingcrab、apollo、titanoboa、orbitlife、dinotime，以及 PLAN.md 裡打勾的每一批和 R 批），動手前先確認。

@@ -2,187 +2,89 @@ window.CONFIG={
   "id": "C06",
   "path": "forktong",
   "status": "complete",
+  "topic": "animal",
+  "icon": "🐍",
   "title": [
-    "蛇的分叉舌：左右聞聞看",
-    "Forked tongue: left & right"
+    "蛇舌雷達",
+    "Snake tongue radar"
   ],
   "question": [
-    "左邊氣味多一點，示例蛇會怎麼走？",
-    "More odor on the left: which way?"
+    "蛇為什麼一直吐舌頭？分叉的舌頭一次在左右兩個地方沾氣味：哪邊多就往哪邊轉，追著看不見的氣味路找到獵物！再幫變色龍擠緊、拉開皮膚裡的奈米晶體，變綠躲老鷹、變橘嚇對手。",
+    "Why do snakes keep flicking their tongues? A forked tongue picks up scent in two places at once: turn towards the side with more and follow an invisible scent trail to your prey! Then squeeze and spread the nanocrystals in a chameleon’s skin to turn green and hide from a hawk, or orange to scare off a rival."
   ],
-  "hint": [
-    "先改氣味上下位置，看左／右讀數；按「看搜尋」觀察路徑。再把風向轉180°，或把取樣間距調成0。",
-    "Move odor up/down; compare left/right. Watch search, then try opposite wind or zero spacing."
+  "extras": [
+    "forktong-model.js",
+    "forktong.css",
+    "forktong.js"
   ],
-  "controls": [
-    {
-      "key": "sy",
-      "label": [
-        "氣味上下位置",
-        "Odor vertical position"
-      ],
-      "min": 1,
-      "max": 5,
-      "step": 0.25,
-      "value": 3.75,
-      "unit": "cm"
-    },
-    {
-      "key": "wind",
-      "label": [
-        "風吹往的方向",
-        "Wind travels toward"
-      ],
-      "min": 0,
-      "max": 360,
-      "step": 15,
-      "value": 180,
-      "unit": "°"
-    },
-    {
-      "key": "sep",
-      "label": [
-        "左右取樣間距",
-        "Left–right sample spacing"
-      ],
-      "min": 0,
-      "max": 2,
-      "step": 0.25,
-      "value": 1,
-      "unit": "cm"
-    },
-    {
-      "key": "sx",
-      "label": [
-        "氣味左右位置",
-        "Odor horizontal position"
-      ],
-      "min": 3.5,
-      "max": 8.5,
-      "step": 0.5,
-      "value": 6,
-      "unit": "cm"
-    },
-    {
-      "key": "diffuse",
-      "label": [
-        "氣味散開程度",
-        "Odor spreading"
-      ],
-      "min": 0.05,
-      "max": 0.5,
-      "step": 0.05,
-      "value": 0.15,
-      "unit": "cm²/s"
-    }
+  "date": "2026-12-10",
+  "description": [
+    "當一條蛇，點「吐舌頭」，分叉的左右舌尖各沾到多少氣味會畫在畫面上：哪邊多就往哪邊轉、一樣多就直走。吐太少會迷路，扭來扭去會被老鼠發現。五關由簡到難：彎彎的路、新舊氣味的岔路、快脫皮眼睛霧霧又起風，最後是真實事件——響尾蛇咬了老鼠就放開，要從好多老鼠的氣味裡，跟著被咬過的那一條找到牠。再到變色龍奈米調色：拖一拖改變鳥嘌呤晶體的間距，晶體靠近反射藍光、加上黃色色素變綠色，拉開就變黃橘色；最後在紅光下發現顏色會被燈光改變，不能只看顏色猜心情。收集八張爬行動物紀錄卡：角蛋白鱗片、脫皮、會吸水的蛋、溫度決定性別。",
+    "Be a snake and tap “Flick”: the screen shows how much scent each tip of your forked tongue picks up. Turn towards the side with more and go straight when they match. Flick too little and you get lost; wiggle too much and the mouse spots you. Five levels get harder: a twisty trail, a fork between fresh and old scent, cloudy eyes before shedding plus wind, and finally a true story — a rattlesnake strikes a mouse, lets go, and must pick the bitten mouse’s trail out from other mice. Then try chameleon nano colours: drag to change the spacing of guanine crystals. Close together they reflect blue, which looks green through yellow pigment; spread apart they turn yellow-orange. Under red light you discover that light changes colour too, so colour alone cannot tell a mood. Collect eight reptile record cards: keratin scales, shedding, eggs that drink and nest temperature."
   ],
-  "action": [
-    "看搜尋",
-    "Watch search"
-  ],
-  "mission": [
-    "左右讀數一樣時，有理由只靠這一對讀數轉左嗎？",
-    "When both readings are equal, does this pair alone justify a left turn?"
-  ],
-  "options": [
+  "keywords": "蛇,分叉舌,吐舌頭,犁鼻器,雅各布森氏器,嗅覺,氣味路,化學感受,邊界偵測,響尾蛇,咬了就放開,咬後化學搜尋,毒液,解聚素,脫皮,眼膜,角蛋白,鱗片,骨板,羊膜卵,革質蛋,溫度決定性別,林蜥,變色龍,豹紋變色龍,結構色,鳥嘌呤,奈米晶體,光子晶體,虹彩細胞,爬行動物,snake,forked tongue,tongue flick,vomeronasal organ,Jacobson's organ,chemoreception,scent trail,edge detection,rattlesnake,strike and release,strike-induced chemosensory searching,venom,disintegrin,shedding,ecdysis,spectacle,keratin,scales,osteoderms,amniotic egg,parchment-shelled egg,temperature-dependent sex determination,Hylonomus,chameleon,panther chameleon,structural colour,guanine,nanocrystals,photonic crystal,iridophores,reptiles",
+  "sources": [
     [
-      "沒有；此例維持原方向",
-      "No: this model keeps its heading"
+      "https://www.britannica.com/story/smelling-in-stereo--the-real-reason-snakes-have-flicking-forkedtongues",
+      "Schwenk（Britannica 轉載 The Conversation）：分叉舌一次在兩個地方取樣；兩個舌尖都在氣味路上就直走",
+      "Schwenk (via Britannica / The Conversation): the forked tongue samples two places at once; with both tips on the trail the snake goes straight"
     ],
     [
-      "有；一定要轉左",
-      "Yes: always turn left"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "分叉舌能在兩個位置採集化學線索，再由犁鼻系統處理。本頁用數學差值教局部比較；研究對真蛇是否用左右邊界偵測有不同結果，不能把這條自訂規則當成所有蛇的神經反應。",
-    "Forked tongues collect chemical cues at two locations for vomeronasal processing. This lab teaches local comparison with a mathematical difference. Studies differ on edge detection in real snakes; this custom rule is not a universal neural mechanism."
-  ],
-  "comparisons": [
-    {
-      "label": [
-        "來源上偏／下偏",
-        "Source above / below"
-      ],
-      "key": "sy",
-      "a": 3.75,
-      "b": 2.25,
-      "base": {}
-    },
-    {
-      "label": [
-        "風吹左／風吹右",
-        "Wind toward left / right"
-      ],
-      "key": "wind",
-      "a": 180,
-      "b": 0,
-      "base": {
-        "sy": 3
-      }
-    },
-    {
-      "label": [
-        "間距0／1公分",
-        "Spacing 0 / 1 centimetre"
-      ],
-      "key": "sep",
-      "a": 0,
-      "b": 1,
-      "base": {}
-    }
-  ],
-  "limit": [
-    "10×6 cm是虛擬平面，非真蛇身體尺度；舌、頭與粒子放大。示例風速u固定1 cm/s，σ₀=0.25 cm，K=0.05–0.50 cm²/s，氣味以相對0–100單位表示，沒有校準質量濃度。風向角0°往右、90°往上；不是氣象來向。將位置轉成順風距離d與橫風距離z，d<0採0（忽略逆風擴散），d≥0時σ²=σ₀²+2Kd/u，C=100σ₀/σ exp(-z²/(2σ²))。這是穩態二維輸送／橫向擴散的有限寬高斯邊界示例；不是三維地面煙囪公式、真實湍流或地面費洛蒙軌跡。任一順風切面∫C dz固定，不任意新增氣味。初始頭中心(2,3)cm、朝右；舌取樣中心在頭前0.4 cm、左右±sep/2，L是蛇自身左側。取樣差s=(L−R)/(L+R)，總和小於0.02相對單位就停，不能把場圖或來源座標交給控制器。每步先轉θ←θ+0.2s弧度，再前進0.08 cm；s接近0時不任意轉向。最多60步，任一樣本≥90停止並只稱「高濃度線索」，不稱找到獵物；越出模型範圍或失去線索也停。動畫最多2秒只是播放步序，沒有預測真蛇速度或時間。兩組對照可在不同步提前停，各自標示步數與原因；不可把不同終點當同時行為。沒有記憶、掃描、風向感測或真實犁鼻器神經解碼；無線索時不偷看來源位置導引。Canvas色場與48個示意粒子只顯示穩態氣味帶，點數不是分子或質量；粒子路線不是湍流求解。 Schwenk1994提出化學邊界偵測假說；Parker等2008對Crotalus oreganus的單側犁鼻神經處理未改變七項追蹤參數，該實驗未支持此假說。這不否定化學感受或所有物種的兩點採集，但不能把本站氣相規則說成已證實的真蛇導航。數值實際在d<−10⁻¹²cm採0，容差內取d=0；這是浮點邊界容差。差值分數|s|<10⁻¹²時不轉，不要求顯示取整後完全相等。畫面只列已完成整數步；逐步一次一個搜尋步，每步0.08cm為教具路程。提前停同步時計與步序，保存卡永遠保留各自完整結局。圖格每cm橫38、縱30SVG單位，頭部與風向按同一比例轉換；蛇形放大、箭頭長度不是風速或生物比例。",
-    "The virtual 10×6 cm plane is not a real snake body scale; tongue, head and particles are enlarged. Fixed illustrative wind u=1 cm/s, σ₀=0.25 cm, K=0.05–0.50 cm²/s, odor in relative units 0–100, not calibrated mass concentration. Wind 0° travels right, 90° upward, unlike meteorological wind-from angles. Rotate positions into downwind d and crosswind z. C=0 for d<0 (upwind diffusion omitted); otherwise σ²=σ₀²+2Kd/u and C=100σ₀/σ exp(-z²/(2σ²)). This is a steady 2D advection/crosswind-diffusion example with a finite-width Gaussian boundary, not a 3D ground-stack formula, turbulent odor field or substrate pheromone trail. Each downwind cross-section has the same integrated concentration. Initial head centre (2,3) cm faces right; samples are 0.4 cm ahead and ±sep/2 sideways. L means the snake’s own left. Local steering s=(L−R)/(L+R); total below 0.02 relative units stops the controller. The controller never receives the source coordinates or field image. Each step first turns by 0.2s radians, then advances 0.08 cm; a near-zero difference never chooses an arbitrary side. At most 60 steps; any reading ≥90 stops as a high-concentration cue, without claiming prey was found. Leaving model bounds or losing cues also stops. Up-to-two-second animation plays step order, not real snake speed or time. Comparisons may stop at different steps, explicitly labeled; different endpoints are not simultaneous behavior. Memory, scanning, wind sensing and real vomeronasal neural decoding are omitted. No cue means no hidden source-guidance. Canvas colors and 48 illustrative particles show a steady odor band; counts are not molecules or mass, and paths do not solve turbulence. Schwenk1994 proposed chemical edge detection. Parker et al.2008 found no change in seven trailing measures after unilateral vomeronasal denervation in Crotalus oreganus, and that experiment did not support the hypothesis. This does not reject chemoreception or bilateral collection across all species, but the airborne toy rule is not established snake navigation. Numerically d<−1e-12cm gives0; inside tolerance d is clamped to0. Turning is suppressed for|s|<1e-12, not only rounded-equal samples. Display shows completed integer steps; Step advances one search move,0.08cm of toy path. Early stops synchronize playback clock/step order; saved cards retain their full endpoints. Plot scales38 horizontal/30 vertical SVG units per cm also transform head and wind orientation. Snake shape is enlarged and arrow length is not wind speed or anatomical scale."
-  ],
-  "formula": "u=1 cm/s; sigma0=0.25 cm; wind angle is direction of travel\nd=(x−sx)cos(wind)+(y−sy)sin(wind)\nz=−(x−sx)sin(wind)+(y−sy)cos(wind)\nIf d<0: C=0 (upwind diffusion omitted)\nIf d>=0: sigma²=sigma0²+2K*d/u\nC=100*sigma0/sigma*exp(−z²/(2sigma²)) relative units\nIntegral across z = 100*sigma0*sqrt(2*pi), independent of d\nL/R at nose±sep/2; nose=head+0.4cm forward\ns=(L−R)/(L+R); turn=0.2*s radians; step=0.08cm\nEqual readings => turn=0; no random left/right\nStop: total<0.02, any reading>=90, bounds reached, or 60 steps\nController uses samples only; no source bearing\nAnimation<=2s is step playback, not physical time\nFloating upwind boundary:d<−1e-12cm=>0; otherwise max(d,0).\nIf|s|<1e-12, suppress turning; at any stop turn=0.\nPlayback index=floor(clamp(phase,0,1)*60+1e-9), clamped to each last step.\nStep advances one move; stored comparisons always show each full endpoint.\nHead/wind display transforms horizontal38/vertical30SVG units per cm.",
-  "source": [
-    "https://pubmed.ncbi.nlm.nih.gov/17744784/",
-    "Schwenk (1994) · Why snakes have forked tongues"
-  ],
-  "extraSources": [
-    [
-      "https://personalpages.manchester.ac.uk/staff/paul.connolly/teaching/practicals/gaussian_plume_modelling.html",
-      "University of Manchester · Advection, diffusion and Gaussian plumes"
+      "https://pubmed.ncbi.nlm.nih.gov/17744784/",
+      "Schwenk（1994）Science：〈蛇為什麼有分叉的舌頭〉，提出化學邊界偵測假說",
+      "Schwenk (1994), Science: “Why snakes have forked tongues”, proposing chemical edge detection"
     ],
     [
       "https://pubmed.ncbi.nlm.nih.gov/18298279/",
-      "Parker, Young & Kardong (2008) · Rattlesnake experimental test did not support prey-trail edge detection"
+      "Parker、Young、Kardong（2008）：響尾蛇只剩一邊的犁鼻神經，追蹤獵物的七項表現都沒變，不支持邊界偵測假說",
+      "Parker, Young & Kardong (2008): rattlesnakes with one vomeronasal nerve cut trailed prey just as well on seven measures, not supporting edge detection"
+    ],
+    [
+      "https://bmcbiol.biomedcentral.com/articles/10.1186/1741-7007-11-20",
+      "Saviola 等人（2013）BMC Biology：毒液裡的解聚素（crotatroxin）讓響尾蛇分得出被咬過的老鼠",
+      "Saviola et al. (2013), BMC Biology: venom disintegrins (crotatroxins) let rattlesnakes recognise envenomated mice"
+    ],
+    [
+      "https://www.nature.com/articles/ncomms7368",
+      "Teyssier 等人（2015）Nature Communications：豹紋變色龍靠調整鳥嘌呤奈米晶體的間距變色",
+      "Teyssier et al. (2015), Nature Communications: panther chameleons change colour by tuning the spacing of guanine nanocrystals"
+    ],
+    [
+      "https://en.wikivet.net/Snake_Shedding",
+      "WikiVet：蛇脫皮前眼膜下有液體，眼睛變藍、變霧",
+      "WikiVet: before shedding, fluid under the spectacle makes a snake’s eyes blue and cloudy"
+    ],
+    [
+      "https://repository.naturalis.nl/pub/801530/",
+      "De Bruyn 等人（2024）：多數蜥蜴和蛇的革質蛋，孵化時會從潮濕的環境吸水",
+      "De Bruyn et al. (2024): most lizard and snake parchment-shelled eggs absorb water from a moist environment as they develop"
+    ],
+    [
+      "https://oceanservice.noaa.gov/facts/temperature-dependent.html",
+      "NOAA：海龜的蛋孵化溫度決定性別，比較熱孵出比較多母的",
+      "NOAA: in sea turtles, incubation temperature decides sex, with warmer nests producing more females"
+    ],
+    [
+      "https://www.cbc.ca/1.1062189",
+      "CBC：林蜥化石大約 3.12 億年，在加拿大新斯科細亞喬金斯的樹幹化石裡找到",
+      "CBC: the Hylonomus fossil is about 312 million years old, found in a fossil tree stump at Joggins, Nova Scotia"
     ]
   ],
-  "ep": "189",
-  "episodeTitle": "〈EP.189｜鋼鐵防護衣！揭開爬行動物的身體奧祕〉",
-  "date": "2026-10-06",
   "podcast": {
-    "verified": true,
-    "url": "https://podcasts.apple.com/tw/podcast/ep-189-%E9%8B%BC%E9%90%B5%E9%98%B2%E8%AD%B7%E8%A1%A3-%E6%8F%AD%E9%96%8B%E7%88%AC%E8%A1%8C%E5%8B%95%E7%89%A9%E7%9A%84%E8%BA%AB%E9%AB%94%E5%A5%A7%E7%A5%95/id1812447277?i=1000709422171&uo=4",
-    "episodeId": "1000709422171",
-    "source": "https://open.firstory.fm/story/cmdpx4cuu00dw01xl51uhg5pn",
-    "duration": "19 分 10 秒",
-    "durationEn": "19 min 10 sec",
-    "durationIso": "PT19M10S",
-    "subscribersOnly": false,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/24/04/bb/2404bbd5-6146-0341-2059-1dbab3643274/mza_4007150628401793329.jpg/500x500bb.webp",
-    "coverAvailable": true,
-    "verifiedOn": "2026-10-06",
-    "coverStatus": "Official Apple page artwork loaded and inspected through Computer Use; original WebP retained, JPEG format conversion only. Initial 1x1 placeholder excluded.",
-    "coverVerifiedOn": "2026-10-10"
+    "ep": "EP.189",
+    "title": [
+      "鋼鐵防護衣！揭開爬行動物的身體奧祕",
+      "Steel armour! The secrets of reptile bodies"
+    ],
+    "url": "https://play.kidsci.app/ep/189/",
+    "island": "https://play.kidsci.app/"
   },
-  "icon": "🐍",
-  "keywords": "蛇,分叉舌,犁鼻器,化學感受,左右取樣,氣味羽流,高斯濃度,邊界偵測假說,輸送擴散,snake,forked tongue,vomeronasal organ,chemoreception,bilateral sampling,Gaussian plume,edge detection hypothesis,advection diffusion,科學好好聽,science for kids",
-  "description": [
-    "移動氣味源、轉動風向與調整舌尖取樣間距，用左右濃度差觀察自訂搜尋路徑；沒有線索就停止，不保證找到獵物。",
-    "Move an odor source, turn wind and adjust sample spacing. Compare concentrations and follow an illustrative search; lost cues stop it without guaranteed prey localization."
+  "formula": [
+    "蛇舌雷達（遊戲的設定，單位是「遊戲格」和秒，氣味是 0–1 的遊戲數字，畫面上 ×100 顯示，不是真的濃度）\n蛇一直往前滑：每秒 1.35 格；按住左轉／右轉：每秒轉 1.9 弧度\n兩個舌尖在頭前面 0.55 格，左右相距 0.6 格（真的蛇舌比較小，這裡放大）\n氣味路：老鼠走過的曲線。離路線 d 格的氣味＝強度 S ×（起點比例 g0 ＋（1 − g0）× 走到哪裡 t）× e^(−d²／(2w²))，越靠近獵物越新鮮、越濃；w＝0.95–1.1 格\n第 3 關的舊路：強度 0.48、沒有越走越濃，盡頭是空的洞；第 5 關：被咬的老鼠（紫色）強度 0.9，沒被咬的老鼠（灰色）強度 1.15，只有紫色算數\n吐一次舌頭：讀左右舌尖的氣味；任何一邊 ≥ 0.08 就算「聞到」，氣味線索回滿；舌頭要 0.4 秒才能再吐（第 5 關 0.25 秒：響尾蛇咬完會吐得特別快）\n氣味線索：每秒少 1／7（第 1 關）或 1／6，用完就迷路\n老鼠的警覺（第 2–4 關）：0.9 秒內左右換方向一次 +14；一直轉每秒 +4；直走每秒 −8；離老鼠 5 格內加倍；到 100 被發現\n第 4 關：風把整條氣味往下風吹偏 0.55 格，每次讀數再乘上 0.8–1.2 的隨機數；脫皮期眼睛霧霧的，畫面蓋上一層霧\n90 秒內沒找到（第 5 關 75 秒），氣味散掉\n頭離獵物 0.95 格以內就找到\n星星：找到 1 顆；在標準時間內 1 顆（24、34、26、32、27 秒）；第三顆：第 2–4 關警覺一直低於 60，第 1、5 關氣味線索一直在 30% 以上\n\n變色龍奈米調色（遊戲的設定）\n晶體中心間距 s＝130–230 nm（拖動或按住按鈕，每秒 32 nm）\n反射最強的顏色 λ₀＝3 × s（自訂的尺度，不是精確的光子晶體計算）\n晶體反射率 R(λ)＝0.04 ＋ 0.86 × e^(−(λ−λ₀)²／(2×24²))\n黃色色素一次透過率 Y(λ)＝0.1 ＋ 0.9／(1 ＋ e^(−(λ−492)／9))，光進去、出來各穿過一次：R × Y²\n白光：每個波長一樣多；紅光：630 nm、寬 16 nm 的高斯\n顏色：380–780 nm 每 5 nm，用 CIE 1931 配色函數的多瓣高斯近似（Wyman 等 2013）算 XYZ，固定曝光 ×2.1 再轉 sRGB，超出範圍就裁掉\n任務：躲老鷹（12 秒內 s 在 155–172、有黃色色素）、藍色的祕密（拿掉色素、s 在 150–168）、嚇對手（9 秒內 s 在 195–212）、紅燈謎題；顏色對了要撐 0.8 秒",
+    "Tongue radar (game settings in game units and seconds; scent is a 0–1 game number shown ×100, not a real concentration)\nThe snake glides forward at 1.35 units a second; holding left or right turns it 1.9 radians a second\nThe two tongue tips are 0.55 units ahead of the head and 0.6 units apart (much larger than a real tongue)\nScent trail: the curve the mouse walked. Scent at distance d = strength S × (start fraction g0 + (1 − g0) × progress t) × e^(−d²/(2w²)), so it is fresher and stronger nearer the prey; w = 0.95–1.1 units\nLevel 3’s old trail: strength 0.48, not getting stronger, ending at an empty burrow. Level 5: bitten mouse (purple) strength 0.9, unbitten mice (grey) 1.15; only purple counts\nOne flick reads both tips; either side ≥ 0.08 counts as smelling something and refills the scent clue. The tongue can flick again after 0.4 s (0.25 s in level 5: rattlesnakes flick especially fast after striking)\nScent clue drains 1/7 a second (level 1) or 1/6; when it runs out you are lost\nMouse alert (levels 2–4): switching left/right within 0.9 s adds 14; turning adds 4 a second; going straight removes 8 a second; doubled within 5 units of the mouse; at 100 you are spotted\nLevel 4: wind shifts the whole scent 0.55 units downwind and multiplies each reading by a random 0.8–1.2; cloudy pre-shed eyes put a fog over the picture\nIf you have not found the prey within 90 s (75 s in level 5), the scent fades\nThe head within 0.95 units of the prey finds it\nStars: 1 for finding it, 1 for beating the par time (24, 34, 26, 32, 27 s), and a third for keeping mouse alert under 60 (levels 2–4) or the scent clue above 30% (levels 1 and 5)\n\nChameleon nano colours (game settings)\nCrystal centre spacing s = 130–230 nm (drag, or hold a button for 32 nm a second)\nStrongest reflection λ₀ = 3 × s (an invented scale rule, not an exact photonic-crystal calculation)\nCrystal reflectance R(λ) = 0.04 + 0.86 × e^(−(λ−λ₀)²/(2×24²))\nYellow pigment one-pass transmission Y(λ) = 0.1 + 0.9/(1 + e^(−(λ−492)/9)); light passes in and out, so R × Y²\nWhite light: equal at every wavelength; red light: a Gaussian at 630 nm, 16 nm wide\nColour: every 5 nm from 380 to 780 nm with a multi-lobe Gaussian fit to the CIE 1931 colour-matching functions (Wyman et al. 2013) to get XYZ, fixed exposure ×2.1, then sRGB with clipping\nTasks: hide from the hawk (s 155–172 with pigment within 12 s), the blue secret (pigment off, s 150–168), scare a rival (s 195–212 within 9 s), the red-light puzzle; the colour must be held for 0.8 s"
   ],
-  "defaults": {
-    "sy": 3.75,
-    "wind": 180,
-    "sep": 1,
-    "sx": 6,
-    "diffuse": 0.15
-  },
-  "formulaZh": "示例風速u＝1cm/s；初始帶寬σ₀＝0.25cm；風向是吹往方向\nd＝(x−sx)cos風向＋(y−sy)sin風向；z＝−(x−sx)sin風向＋(y−sy)cos風向\nd<−10⁻¹²cm：C＝0，省略逆風擴散；否則d取max(d,0)\nσ²＝σ₀²＋2Kd/u；C＝100σ₀/σ×exp(−z²/(2σ²))，相對值\n橫風積分∫C dz＝100σ₀√(2π)，不因散開新增氣味\n初始頭(2,3)cm朝右；取樣中心在前0.4cm，左右間距sep\n差值s＝(L−R)/(L＋R)，小於0.02總訊號停；|s|<10⁻¹²不轉\n每次先轉0.2s弧度，再走0.08cm；L為蛇自己左側\n停止優先序：線索不足、高濃度≥90、60步預算、模型邊界\n停止樣本轉向0；高濃度不等於找到或抓到獵物\n只用當地左右數值，不把來源座標交給轉向器\n2秒只播放最多60步，非真蛇時間；顯示已完成整數步\n逐步一次1步；提前停同步時計，保存卡保留各自完整結局\n座標橫38／縱30SVG單位/cm，頭部和風箭頭同樣換算",
-  "dateModified": "2026-10-10"
+  "limit": [
+    "這是幫助理解的簡化遊戲，氣味、警覺、晶體間距的數字都是遊戲設定。真的氣味會隨風亂飄、在地上和空氣裡分布得很不平均，遊戲把它畫成一條平順的氣味帶；舌頭和舌尖的距離也放大了。「左右舌尖比一比、哪邊多往哪邊轉」是 Schwenk 1994 年提出的「邊界偵測」假說，他觀察到兩個舌尖都在氣味路上時蛇會直走；但 Parker 等人 2008 年讓響尾蛇只剩一邊的犁鼻神經，牠們追蹤獵物的表現沒有變，所以蛇可能也靠擺頭、一次一次比較，或只偵測濃度，科學家還在研究——遊戲用左右比較來教「比較」的想法，不代表已經證實蛇都這樣找路（這一點也做成了紀錄卡）。響尾蛇「咬了就放開」再追蹤被咬的獵物（咬後化學搜尋）是有名的行為；Saviola 等人 2013 年發現毒液裡的解聚素（crotatroxin）讓被咬的老鼠聞起來不一樣；遊戲把老鼠跑走的距離、時間、別隻老鼠的路線都簡化了，也沒有畫響尾蛇的熱感應頰窩。蛇快脫皮時眼膜下有液體、眼睛變藍變霧、看不太清楚，很多蛇這時會躲起來、不太吃東西；遊戲為了練習「只靠舌頭」，讓牠在這時候出去找食物，是誇張的設定。節目簡介說蛋殼「自帶防護」、「不用水也能生蛋」：爬行動物的羊膜卵確實可以生在陸地上，但很多蜥蜴和蛇的革質蛋要埋在微濕的土裡、孵化時會吸水，太乾會長不好，所以遊戲寫「會吸水的蛋」。簡介說角蛋白能「隔絕高溫與脫水」：查到的資料主要支持「減少水分流失」，爬行動物還是要靠曬太陽、躲陰涼來調節體溫，遊戲只寫減少水分流失。「三億年」：目前公認最早的爬行動物之一林蜥約 3.12 億年前（也有學者討論牠的分類），遊戲寫「超過三億年」。溫度決定性別只發生在部分爬行動物（很多烏龜、所有鱷魚、一些蜥蜴），大部分的蛇由基因決定。變色龍部分：Teyssier 等人 2015 年發現豹紋變色龍表層虹彩細胞裡的鳥嘌呤奈米晶體排成三角形晶格，興奮時晶體間距平均變大約三成，反射光往長波長移動；遊戲的「反射峰＝3 × 間距」和 130–230 nm 的範圍是自訂的尺度，不是論文的量測值或光子能帶計算；黃色色素層、紅光燈、顏色換算也都是示意，螢幕上的顏色不是真的變色龍顏色。顏色不能拿來讀心情。在野外看到蛇不要靠近、不要抓，請大人處理。",
+    "This is a simplified game to build intuition; the scent, alert and crystal-spacing numbers are game settings. Real odour drifts with the wind and is spread very unevenly over the ground and through the air, while the game draws a smooth scent band, and the tongue and the gap between its tips are enlarged. “Compare the two tips and turn towards the side with more” is the edge-detection hypothesis Kurt Schwenk proposed in 1994; he observed snakes going straight when both tips were on the trail. But in 2008 Parker and colleagues cut the vomeronasal nerve on one side in rattlesnakes and their trailing did not change, so snakes may also swing their heads and compare successive flicks, or simply detect concentration. Scientists are still studying this; the game uses left-right comparison to teach the idea of comparing, not as proof of how all snakes navigate (this is also one of the record cards). Rattlesnakes are well known for striking, releasing and then trailing the bitten prey (strike-induced chemosensory searching). Saviola and colleagues found in 2013 that venom disintegrins (crotatroxins) make envenomated mice smell different. The game simplifies how far and for how long the mouse runs and where other mice go, and does not show the rattlesnake’s heat-sensing pits. Before shedding, fluid under a snake’s spectacles makes its eyes blue and cloudy and it cannot see well; many snakes hide and eat little at this time, so sending one out to hunt is an exaggeration used to practise “tongue only”. The episode blurb says the eggshell comes “with built-in protection” and that reptiles can lay eggs “without water”. Amniotic eggs can indeed be laid on land, but the leathery eggs of many lizards and snakes must be buried in damp soil and absorb water as they develop, and too dry is harmful, so the game says “eggs that drink”. The blurb says keratin keeps out “heat and dehydration”: the sources mainly support reducing water loss, and reptiles still control their temperature by basking and seeking shade, so the game mentions only water loss. On “300 million years”: Hylonomus, one of the earliest known reptiles, lived about 312 million years ago (its classification is debated by some), so the game says “more than 300 million years”. Temperature decides sex only in some reptiles (many turtles, all crocodilians, some lizards); most snakes are decided by genes. For the chameleon: Teyssier and colleagues found in 2015 that guanine nanocrystals in the upper iridophores of panther chameleons form a triangular lattice whose spacing grows by about 30% on average when the animal is excited, shifting reflection to longer wavelengths. The game’s “peak = 3 × spacing” rule and 130–230 nm range are invented scales, not measured values or a photonic band calculation; the yellow pigment layer, red lamp and colour conversion are illustrations, and the screen colours are not real chameleon colours. Colour cannot be used to read a mood. If you see a snake outdoors, do not approach or touch it; tell a grown-up."
+  ]
 };
