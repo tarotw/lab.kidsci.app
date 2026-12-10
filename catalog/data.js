@@ -1178,16 +1178,16 @@ window.CATALOG=[
   {
     "id": "F05",
     "title": [
-      "糞金龜的星空指南針",
-      "Dung beetle sky compass"
+      "糞金龜的星空導航",
+      "The dung beetle's star compass"
     ],
     "question": [
-      "遮住天空，直走會變難嗎？",
-      "Is straight travel harder under a covered sky?"
+      "糞金龜倒著推糞球、看不到前面，怎麼滾出一條直線？牠先爬上球跳舞，把天空「拍」下來，再看太陽、月光的偏振條紋，甚至銀河認方向！當一隻糞金龜甩掉搶球的小偷，重現 2013 年南非天文館的銀河實驗；再到研究站看寶石光、讓氮點搬家，還有學糞金龜的無人機。",
+      "A dung beetle pushes its ball backwards and cannot see ahead, so how does it roll in a straight line? It climbs on the ball and dances to “photograph” the sky, then steers by the Sun, the polarised stripes of moonlight and even the Milky Way! Be the beetle, leave the ball thieves behind and recreate the 2013 Milky Way experiment in a South African planetarium. Then visit the lab for jewel shine, moving nitrogen and beetle-inspired drones."
     ],
     "href": "../dungnav/",
     "topic": "animal",
-    "icon": "🌌"
+    "icon": "🪲"
   },
   {
     "id": "F09",
@@ -1262,30 +1262,16 @@ window.CATALOG=[
   {
     "id": "A04",
     "title": [
-      "馬腿的回收彈簧",
-      "Horse tendon spring"
+      "中指狂奔：馬兒的彈簧腿",
+      "One-Toe Dash: the horse’s spring legs"
     ],
     "question": [
-      "彈回來的能量，和一開始存的一樣多嗎？",
-      "Is all stored energy returned by the spring?"
+      "5500 萬年前的始祖馬只有小狗那麼大，腳上還有肉墊；為什麼後來的馬只用一根中指跑步？把肌肉搬到腿上面、換成一根中指的蹄，抓準時機踩下去讓腳踝的彈簧把能量還給你，甩開掠食者！再坐上演化時光機：磨磨看高冠齒、比一比誰擺腿快，再幫複製小馬 Kurt 排出牠的故事。",
+      "Fifty-five million years ago the dawn horse was the size of a small dog and had padded feet, so why do horses now run on a single middle toe? Move the muscle up the leg, swap to a one-toed hoof and stamp at just the right moment so the spring in the ankle gives back its energy, and outrun the predators! Then ride the evolution time machine: wear down high-crowned teeth, race swinging legs and put the story of Kurt the cloned foal in order."
     ],
     "href": "../hoofspr/",
     "topic": "animal",
     "icon": "🐎"
-  },
-  {
-    "id": "A05",
-    "title": [
-      "馬腳的配重實驗",
-      "Horse limb mass lab"
-    ],
-    "question": [
-      "同樣重的配重，放在腳端會更難擺嗎？",
-      "Same added mass: is it harder to swing at the foot?"
-    ],
-    "href": "../legmass/",
-    "topic": "animal",
-    "icon": "🐴"
   },
   {
     "id": "A06",
@@ -1806,20 +1792,6 @@ window.CATALOG=[
     "icon": "🪺"
   },
   {
-    "id": "F06",
-    "title": [
-      "糞金龜的養分搬運站",
-      "Dung beetle nutrient station"
-    ],
-    "question": [
-      "糞不見了，裡面的氮去了哪裡？",
-      "Dung disappears. Where does its nitrogen go?"
-    ],
-    "href": "../dungflow/",
-    "topic": "animal",
-    "icon": "🪲"
-  },
-  {
     "id": "F07",
     "title": [
       "切葉蟻的真菌農場",
@@ -1850,12 +1822,12 @@ window.CATALOG=[
   {
     "id": "F11",
     "title": [
-      "蝗蟲的接觸累積工作台",
-      "Locust contact and tendency lab"
+      "蝗蟲變身大作戰",
+      "Locust Transformation Showdown"
     ],
     "question": [
-      "擠在一起，會立刻全部變群居嗎？",
-      "Does crowding cause an instant group-wide change?"
+      "害羞的綠色蚱蜢，為什麼擠一擠、被碰到後腿，就變成黑黃色的蝗蟲大軍？開無人機噴真菌，在蝗群長翅膀之前阻止牠們，守住農田！再到變身實驗室摸摸後腿、阻斷血清素、剪掉聞香水的基因。",
+      "Why does a shy green grasshopper turn into a black-and-yellow locust army after a bit of crowding and a touch on its back legs? Fly a drone, spray a fungus and stop the swarm before it grows wings! Then visit the transformation lab to stroke a hind leg, block serotonin and switch off the gene for smelling the party perfume."
     ],
     "href": "../locust/",
     "topic": "animal",
@@ -1962,12 +1934,12 @@ window.CATALOG=[
   {
     "id": "G10",
     "title": [
-      "狼蛛媽媽的背包：照顧也要付成本",
-      "Wolf spider care: two resource accounts"
+      "蜘蛛媽媽",
+      "Spider Moms"
     ],
     "question": [
-      "多背幾隻小蜘蛛，媽媽與孩子的帳會怎麼變？",
-      "What changes for mother and young when she carries more spiderlings?"
+      "狼蛛媽媽把卵囊黏在屁股後面帶著走，寶寶孵出來就爬到她背上；跑太快寶寶會掉下去！大蟻蛛媽媽更厲害，會做蛋白質是牛奶 4 倍的「蜘蛛奶」。當一次蜘蛛媽媽，把寶寶平安帶大吧！",
+      "A wolf spider mom carries her egg sac stuck to her back end, and when the babies hatch they climb onto her back. Run too fast and they fall off! A big ant-spider mom does something even more amazing: she makes “spider milk” with four times the protein of cow’s milk. Be a spider mom and raise your babies safely!"
     ],
     "href": "../wolfcare/",
     "topic": "animal",
@@ -1986,20 +1958,6 @@ window.CATALOG=[
     "href": "../pipaback/",
     "topic": "animal",
     "icon": "🐸"
-  },
-  {
-    "id": "G12",
-    "title": [
-      "蟻蛛餵奶？營養來源追蹤",
-      "Spider milk: trace the nutrient path"
-    ],
-    "question": [
-      "小蜘蛛的營養點，從哪裡來？",
-      "Where do the young spiders’ nutrient markers come from?"
-    ],
-    "href": "../milkpath/",
-    "topic": "animal",
-    "icon": "🕷️"
   },
   {
     "id": "H01",
