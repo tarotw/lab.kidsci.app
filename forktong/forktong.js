@@ -460,7 +460,7 @@
     // 下方：左右舌尖的讀數
     if (cg.stage === 'play' || cg.stage === 'ready' || cg.stage === 'win' || cg.stage === 'fail') {
       const r = s.read, W = narrow ? (l.id === 'strike' ? 268 : 230) : (l.id === 'strike' ? 320 : 280), H = l.id === 'strike' ? 70 : 58, bx = cw / 2 - W / 2, by = ch - H - 30;
-      ctx.fillStyle = 'rgba(7,14,28,.74)'; ctx.beginPath(); ctx.roundRect(bx, by, W, H, 14); ctx.fill();
+      ctx.fillStyle = 'rgba(7,14,28,.5)'; ctx.beginPath(); ctx.roundRect(bx, by, W, H, 14); ctx.fill();
       const fresh = cg.flickT < 0.25 ? 1 : 0;
       const side = (x, lab, v, o) => {
         const big = r && Math.max(r.L, r.R) >= M.DETECT && v >= Math.max(r.L, r.R) - 1e-9 && Math.abs(r.L - r.R) / (r.L + r.R) > 0.06;

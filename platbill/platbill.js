@@ -451,11 +451,17 @@
       ctx.globalCompositeOperation = 'lighter';
       for (const it of s.items) {
         const c = sn.each.find((q) => q.id === it.id); if (!c) continue;
-        const ae = clamp((c.e - 0.03) * 1.8, 0, 0.95) * (1 - surf);
+        const ae = clamp((c.e - 0.02) * 2.6, 0, 1) * (1 - surf);
         if (ae > 0.01) {
-          const rg = ctx.createRadialGradient(it.x, it.y, 0, it.x, it.y, 0.6);
-          rg.addColorStop(0, `rgba(120,255,240,${ae})`); rg.addColorStop(1, 'rgba(120,255,240,0)');
-          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(it.x, it.y, 0.6, 0, 7); ctx.fill();
+          const R = 0.45 + 0.35 * ae;
+          const rg = ctx.createRadialGradient(it.x, it.y, 0, it.x, it.y, R);
+          rg.addColorStop(0, `rgba(140,255,240,${ae})`); rg.addColorStop(0.5, `rgba(80,230,220,${ae * 0.45})`); rg.addColorStop(1, 'rgba(80,230,220,0)');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(it.x, it.y, R, 0, 7); ctx.fill();
+          if (c.e > 0.25 && (s.mode === 'dive' || s.mode === 'lunge')) {   // 嘴巴「接收到」：一條閃閃的電線
+            ctx.strokeStyle = `rgba(160,255,245,${0.35 * ae})`; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.moveTo(t.x, t.y);
+            for (let k = 1; k <= 5; k++) { const f = k / 5; ctx.lineTo(mix(t.x, it.x, f) + (k < 5 ? rnd(-0.08, 0.08) : 0), mix(t.y, it.y, f) + (k < 5 ? rnd(-0.08, 0.08) : 0)); }
+            ctx.stroke();
+          }
         }
         const am = clamp((c.m - 0.03) * 1.6, 0, 0.8) * (1 - surf);
         if (am > 0.02) {
