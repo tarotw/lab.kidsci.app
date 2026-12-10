@@ -17,7 +17,7 @@
 /* Meta Pixel（科學好好聽 網站 Pixel，1913391600020209）：不收個資，只送匿名瀏覽與獨立實驗開啟事件。 */
 (function () {
   var PIXEL_ID = '1913391600020209';
-  if (window.__kidsciMetaPixel) return;
+  if (window.__kidsciMetaPixel || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   window.__kidsciMetaPixel = true;
   (function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
