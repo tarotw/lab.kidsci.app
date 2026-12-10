@@ -1,3 +1,43 @@
+/* 全站 GA4（kidsci-lab，G-MM1EMEPSLH）：確保每一個實驗頁與目錄頁都有記錄，不只首頁。 */
+(function () {
+  var ID = 'G-MM1EMEPSLH';
+  if (window.__kidsciLabGA || document.querySelector('script[src*="' + ID + '"]')) return;
+  window.__kidsciLabGA = true;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  document.head.appendChild(s);
+  window.gtag('js', new Date());
+  window.gtag('config', ID);
+})();
+/* Meta Pixel（科學好好聽 網站 Pixel，1913391600020209）：不收個資，只送匿名瀏覽與獨立實驗開啟事件。 */
+(function () {
+  var PIXEL_ID = '1913391600020209';
+  if (window.__kidsciMetaPixel) return;
+  window.__kidsciMetaPixel = true;
+  (function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    t = b.createElement(e); t.async = true; t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    if (s && s.parentNode) s.parentNode.insertBefore(t, s); else b.head.appendChild(t);
+  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  try {
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+    var slug = (location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || '');
+    if (slug && slug !== 'catalog' && window.top === window.self) {
+      window.fbq('track', 'ViewContent', { content_type: 'science_lab', content_ids: [slug] });
+      window.fbq('trackCustom', 'LabOpen', { lab_slug: slug, placement: 'lab_direct' });
+    }
+  } catch (e) {}
+})();
 /* 分享按鈕：每個實驗遊戲頁都有（tools/share_inject.py 會把這支程式加進每一頁）。
  * - 有上方工具列（.topbar）的頁面：按鈕放在語言切換的左邊；頁面重畫（切換語言）後會自動補回來。
  * - 沒有工具列的頁面：右下角一顆小按鈕。
