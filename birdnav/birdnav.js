@@ -324,12 +324,12 @@
       const c = M.cues(l, s), key = `${c.kind}${c.storm ? 's' : ''}`;
       if (key !== fg.lastSky) {
         if (fg.lastSky) {
-          const msg = c.storm ? T('⚡ 磁暴！🧲 亂跳了', '⚡ Magnetic storm! 🧲 is jumping') : c.kind === 'sun' ? T('☀️ 天亮了：看太陽', '☀️ Daytime: use the sun') : c.kind === 'night' ? (c.cross ? T('🌌 晚上：找南十字星', '🌌 Night: find the Southern Cross') : T('🌙 晚上：找北極星', '🌙 Night: find the North Star')) : T('☁️ 陰天：用地磁', '☁️ Cloudy: use the magnetic sense');
+          const msg = c.storm ? T('⚡ 磁暴！🧲 亂跳了', '⚡ Storm! 🧲 is jumpy') : c.kind === 'sun' ? T('☀️ 天亮了：看太陽', '☀️ Day: use the sun') : c.kind === 'night' ? (c.cross ? T('🌌 晚上：找南十字星', '🌌 Night: find the Cross') : T('🌙 晚上：找北極星', '🌙 Night: North Star')) : T('☁️ 陰天：用地磁', '☁️ Cloudy: use 🧲');
           floatText(msg, cw / 2, ch * 0.36, true); pop(700, 0.1);
         }
         fg.lastSky = key;
       }
-      if (l.id === 'godwit' && c.kind === 'night' && fg.lastPolaris && c.cross) { fg.lastPolaris = false; floatText(T('過了赤道，北極星不見了！', 'Past the equator: the North Star is gone!'), cw / 2, ch * 0.32); }
+      if (l.id === 'godwit' && c.kind === 'night' && fg.lastPolaris && c.cross) { fg.lastPolaris = false; floatText(T('過了赤道，北極星不見了！', 'No North Star past the equator!'), cw / 2, ch * 0.3); }
       const wind = M.windAt(l, s.x, s.y, s.t), wv = Math.hypot(wind.x, wind.y);
       if (wv > 1 && !s.rest) { if (!roarOn) roarOn = true; setRoar(0.04 + wv * 0.03, 300 + wv * 120); } else if (roarOn) { roarOn = false; setRoar(0); }
     } else if (fg.stage === 'home' || fg.stage === 'fail') fg.endT += dt;
@@ -514,7 +514,7 @@
       ctx.strokeStyle = q.col; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
       ctx.beginPath(); ctx.arc(sx, sy, 19 + Math.sin(time * 5) * 1.5, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       const lab = q.sun ? T('太陽', 'Sun') : q.mag ? T('🧲北', '🧲 N') : q.ico === '✚' ? T('南十字', 'Cross') : T('北極星', 'N. Star');
-      const ly = sy + (Math.cos(rel) > 0.3 ? -30 : 30);
+      const ly = sy + (Math.cos(rel) > 0 ? 31 : -31);   // 名字寫在框框靠圓心那一邊，不會跑出畫面
       text(lab, sx, ly, { size: 11, color: '#ffd9a8' });
     }
   }
@@ -558,10 +558,12 @@
     screen();
     const p = M.progress(l, s.y), bw = clamp(cw * 0.42, 140, 220), x = 10, y = 10;
     rrect(x - 4, y - 4, bw + 8, 66, 12); ctx.fillStyle = 'rgba(8,16,30,.72)'; ctx.fill();
-    text(`⚡ ${T('體力', 'Energy')}`, x + 2, y + 8, { size: 12, align: 'left', outline: null });
-    bar(x + (narrow ? 54 : 62), y + 3, bw - (narrow ? 56 : 64), 10, s.energy / 100, '#7be38f', s.energy < 25);
-    text(`📍 ${T('旅程', 'Trip')}`, x + 2, y + 27, { size: 12, align: 'left', outline: null });
-    bar(x + (narrow ? 54 : 62), y + 22, bw - (narrow ? 56 : 64), 10, p, '#94dfe1');
+    const l1 = `⚡ ${T('體力', 'Energy')}`, l2 = `📍 ${T('旅程', 'Trip')}`;
+    ctx.font = `700 12px ${FONT}`; const lw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 10;   // 字多寬，計量條就從哪裡開始
+    text(l1, x + 2, y + 8, { size: 12, align: 'left', outline: null });
+    bar(x + 2 + lw, y + 3, bw - 4 - lw, 10, s.energy / 100, '#7be38f', s.energy < 25);
+    text(l2, x + 2, y + 27, { size: 12, align: 'left', outline: null });
+    bar(x + 2 + lw, y + 22, bw - 4 - lw, 10, p, '#94dfe1');
     const sky = c.kind === 'night' ? '🌙' : c.kind === 'cloud' ? (c.storm ? '⚡' : '☁️') : '☀️';
     const info = l.id === 'godwit'
       ? `${sky} ${T(`第 ${Math.min(l.days, 1 + Math.floor(p * l.days))} 天`, `Day ${Math.min(l.days, 1 + Math.floor(p * l.days))}`)} · ${Math.abs(Math.round(c.lat))}°${c.lat >= 0 ? 'N' : 'S'}`

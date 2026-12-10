@@ -378,3 +378,5 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 @media (prefers-reduced-motion: reduce) { .cta.land.alert { animation: none; } }
 @media (max-width: 860px) { .lab.bee #scene { height: clamp(440px, 60vh, 560px); } }
 .lab.bee .stage-note { display: none; }
+#float span { white-space: normal; width: max-content; max-width: calc(100% - 24px); text-align: center; line-height: 1.2; }
+@media (max-width: 480px) { #float span.big { font-size: 22px; } }
