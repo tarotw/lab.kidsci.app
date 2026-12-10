@@ -2,197 +2,94 @@ window.CONFIG={
   "id": "C04",
   "path": "platbill",
   "status": "complete",
+  "topic": "animal",
+  "icon": "🦆",
   "title": [
-    "鴨嘴獸：閉眼找食物",
-    "Platypus: finding food with eyes shut"
+    "鴨嘴獸：閉眼抓蝦",
+    "Platypus: hunting with eyes shut"
   ],
   "question": [
-    "看不見，嘴巴還能收到什麼線索？",
-    "What can the bill sense without seeing?"
+    "鴨嘴獸潛水時把眼睛、耳朵、鼻孔都閉起來，要怎麼抓到蝦子？跟著嘴巴收到的⚡電訊號游過去、靠近蝦子要慢慢游、石頭底下要翻開、只有水波沒有電的是樹枝；空氣快沒了、頰囊滿了就浮上去吃。再把鴨子嘴、海狸尾巴、水獺腳拼起來，檢查生蛋、流汗式餵奶、毒刺、十條性染色體和紫外線螢光七個奇蹟！",
+    "When a platypus dives it shuts its eyes, ears and nostrils, so how does it catch shrimp? Follow the ⚡ buzz its bill picks up, swim slowly near shrimp, flip stones over, and skip sticks that make ripples but no buzz; surface to eat when your air runs low or your cheek pouches are full. Then build a platypus from a duck bill, beaver tail and otter feet, and check seven wonders: eggs, sweaty milk, the venom spur, ten sex chromosomes and a glow under UV light!"
   ],
-  "hint": [
-    "移動嘴巴，看左／右電差與水流訊號；再打開「揭曉來源」核對。桌機也能拖嘴巴。",
-    "Move the bill and compare left/right electrical and flow cues. Reveal the source to check; desktop users can drag the bill."
+  "extras": [
+    "platbill-model.js",
+    "platbill.css",
+    "platbill.js"
   ],
-  "controls": [
-    {
-      "key": "x",
-      "label": [
-        "嘴巴左右位置",
-        "Bill horizontal position"
-      ],
-      "min": 1,
-      "max": 8,
-      "step": 0.25,
-      "value": 2,
-      "unit": "cm",
-      "options": null
-    },
-    {
-      "key": "y",
-      "label": [
-        "嘴巴上下位置",
-        "Bill vertical position"
-      ],
-      "min": 1,
-      "max": 5,
-      "step": 0.25,
-      "value": 3,
-      "unit": "cm",
-      "options": null
-    },
-    {
-      "key": "power",
-      "label": [
-        "示例電源",
-        "Example electrical source"
-      ],
-      "min": 0,
-      "max": 1,
-      "step": 1,
-      "value": 1,
-      "unit": "",
-      "options": [
-        [
-          "關閉",
-          "Off"
-        ],
-        [
-          "開啟",
-          "On"
-        ]
-      ]
-    },
-    {
-      "key": "reveal",
-      "label": [
-        "視覺線索",
-        "Visual clue"
-      ],
-      "min": 0,
-      "max": 1,
-      "step": 1,
-      "value": 0,
-      "unit": "",
-      "options": [
-        [
-          "藏在泥下",
-          "Hidden in mud"
-        ],
-        [
-          "揭曉來源",
-          "Reveal source"
-        ]
-      ]
-    }
+  "date": "2026-12-10",
+  "description": [
+    "當一隻閉著眼睛的鴨嘴獸：按住畫面游過去，頭會自己左右擺，用嘴巴掃描河底；看⚡電訊號和〰水波哪裡強、嘴巴左邊還是右邊強，最強的時候按「咬」。蝦子感覺到水波會彈走，要慢慢靠近；小螯蝦躲在石頭底下，要先把石頭翻開；漂來的樹枝只有水波、沒有電，咬到會浪費空氣。一次潛水只有 40 秒的空氣，抓到的先塞進頰囊，浮到水面才嚼得到。五關由簡到難，最後一關照野外研究撐過一整晚。再到拼裝奇蹟：把鴨子嘴、海狸尾巴、水獺蹼腳、濃密毛皮拼起來，說出每個部位的用處，檢查生蛋、沒有乳頭的流汗式餵奶、公的毒刺、十條性染色體、紫外線螢光，還有科學家正在研究的奶水蛋白和毒液 GLP-1，收集十張鴨嘴獸祕密卡。",
+    "Be a platypus with its eyes shut: hold the screen to swim, and its head sweeps from side to side as the bill scans the riverbed. Watch where the ⚡ buzz and 〰 ripples are strongest, and whether the bill's left or right side feels more, then press Bite at the peak. Shrimp feel your ripples and dart away, so creep up slowly; crayfish hide under stones you must flip first; drifting sticks make ripples but no buzz, and biting one wastes air. Each dive has 40 seconds of air, and your catch waits in your cheek pouches until you surface to chew. Five levels get harder, and the last follows a field study through a whole night. Then build a platypus from a duck bill, beaver tail, otter feet and thick fur, say what each part does, and check the egg-laying, nipple-free sweaty milk, the male's venom spur, ten sex chromosomes and the UV glow, plus the milk protein and venom GLP-1 scientists are still studying, collecting ten platypus secret cards."
   ],
-  "action": [
-    "感測",
-    "Sense"
-  ],
-  "mission": [
-    "把示例電源關掉，水流擾動也會一起消失嗎？",
-    "Does switching off the example current remove the flow cue too?"
-  ],
-  "options": [
-    [
-      "不會，兩條通道分開",
-      "No: the channels are separate"
-    ],
-    [
-      "會，兩者是同一個東西",
-      "Yes: they are the same signal"
-    ]
-  ],
-  "answer": 0,
-  "reason": [
-    "鴨嘴獸喙有電感受與機械感受。本頁把人工電流來源與人工水流擾動分開，讓孩子檢查兩條線索；電感受不是磁感應。",
-    "Platypus bills have electrical and mechanical senses. This lab separates an artificial current source from an artificial flow disturbance so children can inspect both cues. Electroreception is not magnetoreception."
-  ],
-  "comparisons": [
-    {
-      "label": [
-        "同一位置，電源關／開",
-        "Same location: current off / on"
-      ],
-      "key": "power",
-      "a": 0,
-      "b": 1,
-      "base": {}
-    },
-    {
-      "label": [
-        "沿相同方向，嘴巴近／遠",
-        "Same direction: near / far bill"
-      ],
-      "key": "x",
-      "a": 4,
-      "b": 1,
-      "base": {
-        "y": 3,
-        "power": 1
-      }
-    },
-    {
-      "label": [
-        "只改視覺：隱藏／揭曉",
-        "Only vision: hidden / revealed"
-      ],
-      "key": "reveal",
-      "a": 0,
-      "b": 1,
-      "base": {}
-    }
-  ],
-  "limit": [
-    "嘴巴在10×6 cm示例平面移動；人工獵物電偶極中心固定(6,3) cm、方向90°、兩極相距0.8 cm。無限均勻三維導電介質的電流源／匯勢φ=I/(4πσ)(1/r+−1/r−)，只畫二維切面；不是二維薄片的log勢。示例I=1 µA、σ=0.1 S/m，距離以公尺計算；用ε=0.25 cm將各r改為√(距離²+ε²)避免近源奇點，這是自訂平滑、不是精確解剖或導電邊界解。左／右喙點為(x+0.4,y±0.4) cm，各電差相對示例身體參考點(x−0.4,y) cm；不是實際受體排列或神經編碼。1 µV是百萬分之一伏特。機械訊號=10/[1+(距離/2 cm)²]相對值，左右各取樣，獨立於電源；不模擬完整水流、泥層、機械波時延或獵物肌肉電流。電源關閉只是關人工電通道，仍讓人工水流來源運作，不是讓活獵物停止生理用電。揭曉只顯示來源與Canvas電場流線，不改感測值；流線是切面場的示意，不是魚或真水流軌跡。正負電差代表極性，不能把數字正負當成來源在左或右；單一位置不能唯一定位。圖中電差柱以±10 µV截斷，文字保留完整值，形狀放大。遠近示範只沿相同固定方向比較，不能跨方向說距離是唯一因素；不套用研究靈敏度、感測範圍或覓食成功率。 所有讀數即時取樣，沒有動畫或來回時延。喙圖為水平朝向的教具，不是真實解剖受體配置。較遠電差仍可能較大，例如嘴巴(5.75,2.5)cm距中心0.559cm、34.58µV，(5.25,2)cm距1.25cm、77.93µV；方向與參考點電位都影響差值，計畫的遠近敘述只採固定方向示範。",
-    "The bill moves in a 10×6 cm illustrative plane. Artificial prey dipole: centre (6,3) cm, angle 90°, pole separation 0.8 cm. An infinite homogeneous 3D conducting medium uses current-source/sink potential φ=I/(4πσ)(1/r+−1/r−); a 2D slice is drawn, not the log potential of a 2D sheet. Example I=1 µA and σ=0.1 S/m; distances in metres. Replacing r with √(distance²+ε²), ε=0.25 cm, smooths source singularities; this is a designed approximation, not anatomy or an exact boundary solution. Left/right bill points (x+0.4,y±0.4) cm are measured relative to an illustrative body point (x−0.4,y) cm, not actual receptor arrays or neural decoding. One µV is one millionth of a volt. Each mechanical cue=10/[1+(distance/2 cm)²] relative units, independent of current. Full flow, mud, mechanical-wave delays and muscle currents are omitted. Switching current off leaves the independent artificial flow source running; it does not turn off a living animal physiology. Reveal changes only source/Canvas field visibility, never sensing values. Streamlines illustrate the field slice, not prey or real water paths. Voltage signs mean polarity, not source left/right; one location cannot uniquely locate prey. Electrical bars clip at ±10 µV while text retains full values; shapes are enlarged. Near/far comparisons hold direction fixed; distance is not the only factor across directions. Research sensitivity, sensing range and feeding success are not predicted. Readouts sample immediately, with no animation or arrival delay. The horizontally oriented bill is a toy, not anatomical receptor placement. Farther can still produce a larger voltage: bill(5.75,2.5)cm lies0.559cm from the centre,34.58µV; bill(5.25,2)cm lies1.25cm away,77.93µV. Direction and body-reference potential affect differences; the plan distance statement is used only in a fixed-direction demo."
-  ],
-  "formula": "I=1e-6 A; sigma=0.1 S/m; separation=0.008 m; epsilon=0.0025 m\nphi(P)=I/(4*pi*sigma)*(1/sqrt(|P-P+|²+epsilon²)−1/sqrt(|P-P−|²+epsilon²)) V\nE(P)=−grad(phi); finite regularized source, 3D-medium 2D slice\nLeft/right=(x+0.4,y±0.4) cm; reference=(x−0.4,y) cm\nDeltaV=1e6*(phi(sensor)−phi(reference)) microvolts\nMechanical=10/[1+(distance_cm/2)²], relative\nElectrical off => DeltaV=0; mechanical unchanged\nReveal never changes either channel\nProduction field ex/ey are microvolts/cm;1 microvolt=1e-6 V.\nBars clip at±10 microvolts; numerical text is complete.\nNear/far demo:y=3cm, x=4/1cm, direction fixed. Across directions distance alone need not order voltages.",
-  "source": [
-    "https://pubmed.ncbi.nlm.nih.gov/3418529/",
-    "Gregory et al. (1988) · Receptors in the bill of the platypus"
-  ],
-  "extraSources": [
+  "keywords": "鴨嘴獸,單孔目,電感受,電感應,觸覺感受器,喙,閉眼,潛水,有氧潛水極限,頰囊,磨板,覓食,淡水蝦,螯蝦,石頭,水波,生蛋,哺乳動物,沒有乳頭,奶斑,流汗式餵奶,毒刺,毒液,GLP-1,糖尿病,奶水蛋白,超級細菌,性染色體,十條性染色體,紫外線,生物螢光,近危,澳洲,塔斯馬尼亞,platypus,monotreme,electroreception,mechanoreception,bill,diving,aerobic dive limit,cheek pouch,grinding pads,foraging,shrimp,crayfish,egg-laying mammal,milk patch,venom spur,GLP-1,diabetes,antimicrobial milk protein,superbugs,sex chromosomes,biofluorescence,UV,Near Threatened,Australia,Tasmania",
+  "sources": [
     [
       "https://pubmed.ncbi.nlm.nih.gov/3945317/",
-      "Scheich et al. (1986) · Electroreception and electrolocation"
+      "Scheich 等人（1986，Nature）：發現鴨嘴獸的嘴能感覺很微弱的電，用來找獵物",
+      "Scheich et al. (1986, Nature): the platypus bill senses very weak electric fields and uses them to find prey"
     ],
     [
-      "https://galileoandeinstein.phys.virginia.edu/Elec_Mag/16_7420/Stonybrook/EM%20merged.pdf",
-      "Likharev · Classical Electrodynamics, §4.3, equation 4.32"
+      "https://www.uwa.edu.au/study/-/media/faculties/science/docs/platypus-electroreception.pdf",
+      "西澳大學：鴨嘴獸的嘴上有大約 4 萬個電感受器",
+      "University of Western Australia: the platypus bill has about 40,000 electroreceptors"
+    ],
+    [
+      "https://figshare.utas.edu.au/articles/journal_contribution/Diving_behaviour_dive_cycles_and_aerobic_dive_limit_in_the_platypus_Ornithorhynchus_anatinus/22846775",
+      "Bethge 等人（2003）：野生鴨嘴獸一次潛水平均 31 秒、七成多在 18–40 秒，浮上來約 10 秒；有氧潛水極限估計約 40 秒",
+      "Bethge et al. (2003): wild platypus dives average 31 s, over 70% last 18–40 s, with about 10 s at the surface; aerobic dive limit estimated at about 40 s"
+    ],
+    [
+      "https://figshare.utas.edu.au/articles/thesis/Energetics_and_foraging_behaviour_of_the_Platypus_Ornithorhynchus_anatinus/23210588",
+      "Bethge（塔斯馬尼亞大學博士論文）：一趟覓食平均約 12 小時、一小時約 75 次潛水；每天需要的食物約每公斤體重 132 公克",
+      "Bethge (University of Tasmania PhD thesis): foraging trips average about 12 hours with about 75 dives an hour; food needs about 132 g per kg of body weight a day"
+    ],
+    [
+      "https://australian.museum/learn/animals/mammals/platypus/",
+      "澳洲博物館：頰囊、浮到水面用磨板嚼、肚子上的奶斑、生蛋",
+      "Australian Museum: cheek pouches, chewing with grinding plates at the surface, milk patches on the belly, egg-laying"
+    ],
+    [
+      "https://www.csiro.au/en/news/All/News/2018/March/Saving-lives-with-platypus-milk",
+      "CSIRO（2018）：在實驗室做出鴨嘴獸奶裡能對付細菌的蛋白質，看清楚它捲捲的形狀；將來可能幫忙研究新抗生素",
+      "CSIRO (2018): a germ-fighting platypus milk protein was made in the lab and its curly structure solved; it may help the search for new antibiotics"
+    ],
+    [
+      "https://doi.org/10.1038/srep37744",
+      "Tsend-Ayush 等人（2016，Scientific Reports）：鴨嘴獸和針鼴的毒液與腸道都有比較耐分解的 GLP-1",
+      "Tsend-Ayush et al. (2016, Scientific Reports): platypus and echidna make a longer-lasting GLP-1 in both venom and gut"
+    ],
+    [
+      "https://doi.org/10.1038/nature03021",
+      "Grützner 等人（2004，Nature）：鴨嘴獸的 10 條性染色體連成一條鏈，有些基因和鳥類的 Z 染色體相同",
+      "Grützner et al. (2004, Nature): the platypus's 10 sex chromosomes form a chain and share genes with the bird Z chromosome"
+    ],
+    [
+      "https://doi.org/10.1515/mammalia-2020-0027",
+      "Anich 等人（2020，Mammalia）：博物館的鴨嘴獸標本在紫外線下發出藍綠色螢光",
+      "Anich et al. (2020, Mammalia): museum platypus specimens glow blue-green under UV light"
+    ],
+    [
+      "https://www.iucnredlist.org/species/40488/21964009",
+      "IUCN 紅皮書（2016）：鴨嘴獸列為「近危」",
+      "IUCN Red List (2016): the platypus is listed as Near Threatened"
     ]
   ],
-  "ep": "196",
-  "episodeTitle": "〈EP.196｜鴨嘴獸：演化史上最不可思議的拼裝奇蹟〉",
-  "date": "2026-10-06",
   "podcast": {
-    "verified": true,
-    "url": "https://podcasts.apple.com/tw/podcast/ep-196-%E9%B4%A8%E5%98%B4%E7%8D%B8-%E6%BC%94%E5%8C%96%E5%8F%B2%E4%B8%8A%E6%9C%80%E4%B8%8D%E5%8F%AF%E6%80%9D%E8%AD%B0%E7%9A%84%E6%8B%BC%E8%A3%9D%E5%A5%87%E8%B9%9F/id1812447277?i=1000710424526&uo=4",
-    "episodeId": "1000710424526",
-    "source": "https://open.firstory.fm/story/cmdpx4cut00di01xl35605mab",
-    "duration": "10 分 06 秒",
-    "durationEn": "10 min 06 sec",
-    "durationIso": "PT10M6S",
-    "subscribersOnly": false,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/08/bc/29/08bc293a-b379-3255-9309-22f7e9f4c23b/mza_3359230293954463530.jpg/500x500bb.webp",
-    "coverAvailable": true,
-    "verifiedOn": "2026-10-06",
-    "coverStatus": "Official Apple Podcasts page artwork viewed in Computer Use and downloaded from its observed currentSrc; JPEG format conversion only.",
-    "coverVerifiedOn": "2026-10-09"
+    "ep": "EP.196",
+    "title": [
+      "鴨嘴獸：演化史上最不可思議的拼裝奇蹟",
+      "The platypus: the most unbelievable patchwork in evolution"
+    ],
+    "url": "https://play.kidsci.app/ep/196/",
+    "island": "https://play.kidsci.app/"
   },
-  "icon": "🦆",
-  "keywords": "鴨嘴獸,電感受,機械感受,電流偶極,喙,感測器,局部電差,導電率,水流線索,platypus,electroreception,mechanoreception,current dipole,bill,sensory cues,local voltage,conductivity,flow cues,科學好好聽,science for kids",
-  "description": [
-    "移動鴨嘴獸喙的示例感測器，比較左右電差與機械水流線索；關閉人工電源或揭曉泥下來源，認識兩條感覺通道。",
-    "Move illustrative bill sensors and compare electrical and mechanical cues. Switch an artificial current off or reveal its hidden source to explore two sensory channels."
+  "formula": [
+    "閉眼抓蝦（遊戲的設定，單位是遊戲格和秒，不是真的測量值）\n河底 12 × 8 格，從上往下看。游最快 2.4 格／秒，慢慢游 1.0，每秒最多轉 4.2 弧度；手指離鴨嘴獸越近游越慢（速度＝距離 × 1.5，最多 2.4）\n頭自動左右擺：±0.45 弧度，每秒 1.4 次；嘴尖在身體前面 0.55＋0.4 格\n訊號強度＝強度 × 1 ÷ (1 ＋ (距離 ÷ 1.2)²)^1.5\n電（⚡）：幼蟲、蝦子 1，小螯蝦 1.2，樹枝 0；躲在石頭下 × 0.4；蝦子彈走的時候 × 3\n水波（〰）：幼蟲 0.25、蝦子 0.3、小螯蝦 0.2、樹枝 1.1（忽大忽小）；蝦子彈走的時候 × 4\n訊號條＝√(總和)；嘴的左右各一個感測點（相距 0.4 格），比一比哪邊電比較強，畫成箭頭\n蝦子：游得比 1.3 格／秒快、嘴又在 1.7 格以內，就用 3.4 格／秒彈開 0.45 秒（之後 1.2 秒不會再被嚇）\n咬：往前衝 0.24 秒，嘴尖 0.5 格以內的獵物被咬住；石頭 0.75 格以內被翻開；咬到樹枝浪費 2 秒空氣；每咬一次用掉 0.5 秒空氣\n空氣 40 秒（研究估計的有氧潛水極限大約 40 秒），在水下每秒用掉 1；浮上去 0.7 秒、在水面每秒補回 26、嚼一隻 0.35 秒，補滿又嚼完就自己潛下去（0.5 秒）\n頰囊：第 2 關裝 4 隻，其他關 5 隻；要浮到水面嚼了才算吃到\n關卡：吃到 4、6、6、8、15 隻；第 4 關限時 130 秒，第 5 關 210 秒（畫面上的時鐘從晚上 8 點走到早上 6 點）\n失敗：空氣用完、時間到\n星星：吃夠 1 顆；在標準時間內 1 顆（26、50、60、90、150 秒）；咬空加咬到樹枝不超過 2 次 1 顆\n\n拼裝奇蹟：4 個部位（嘴、尾巴、腳、毛皮）各兩題，7 個奇蹟各一題，答對再做一個動作拿到收集卡",
+    "Eyes-shut hunt (game settings in game units and seconds, not real measurements)\nThe riverbed is 12 × 8 units seen from above. Top speed 2.4 units a second, slow swim 1.0, turning up to 4.2 radians a second; the closer your finger is to the platypus, the slower it swims (speed = distance × 1.5, at most 2.4)\nThe head sweeps automatically ±0.45 radians, 1.4 times a second; the bill tip is 0.55 + 0.4 units ahead of the body centre\nSignal = strength × 1 ÷ (1 + (distance ÷ 1.2)²)^1.5\nBuzz (⚡): larva and shrimp 1, crayfish 1.2, stick 0; under a stone × 0.4; a darting shrimp × 3\nRipples (〰): larva 0.25, shrimp 0.3, crayfish 0.2, stick 1.1 (pulsing); a darting shrimp × 4\nSignal bar = √(total); one sensing point on each side of the bill (0.4 units apart) compares the buzz and draws an arrow to the stronger side\nShrimp: if you swim faster than 1.3 units a second with your bill within 1.7 units, the shrimp darts away at 3.4 units a second for 0.45 s (and cannot be startled again for 1.2 s)\nBite: lunge for 0.24 s; prey within 0.5 units of the bill tip are caught; stones within 0.75 units flip over; biting a stick wastes 2 s of air; every bite uses 0.5 s of air\nAir 40 s (the study estimated the aerobic dive limit at about 40 s), using 1 a second underwater; rising takes 0.7 s, the surface refills 26 a second, chewing takes 0.35 s each, and when full and finished you dive again (0.5 s)\nCheek pouches hold 4 on level 2 and 5 elsewhere; a catch only counts once it is chewed at the surface\nLevels: eat 4, 6, 6, 8 and 15; level 4 has 130 s and level 5 has 210 s (the clock runs from 8 pm to 6 am)\nFailing: running out of air or time\nStars: 1 for eating enough; 1 for beating the par time (26, 50, 60, 90, 150 s); 1 for no more than 2 misses plus sticks\n\nPatchwork wonder: 4 parts (bill, tail, feet, fur) with two questions each and 7 wonders with one question each; a right answer plus an action earns a card"
   ],
-  "defaults": {
-    "x": 2,
-    "y": 3,
-    "power": 1,
-    "reveal": 0
-  },
-  "formulaZh": "示例電流I＝1µA＝百萬分之一安培；導電率σ＝0.1 S/m\n兩極中心(6,3)cm，正極y＝3.4cm、負極y＝2.6cm\n距離換公尺；平滑ε＝0.0025m\nφ(P)＝I/(4πσ)×[1/√(|P−P+|²+ε²)−1/√(|P−P−|²+ε²)] V\n此為均勻三維介質的二維切面；不是二維薄片log勢\n電場E＝−gradφ；程式ex/ey用µV/cm，非轉向指令\n左右點(x+0.4,y±0.4)cm；身體參考點(x−0.4,y)cm\n電差＝[φ(感測點)−φ(參考點)]×10⁶ µV；1µV＝百萬分之一伏特\n機械訊號＝10/[1+(到來源距離cm/2)²]，相對值\n關電：電差為0，機械線索不變；揭曉：兩通道皆不變\n電差柱截在±10µV，文字數字完整\n近／遠示範沿固定y＝3、x＝4／1cm；不能跨方向只用距離排序電差",
-  "dateModified": "2026-10-09"
+  "limit": [
+    "這是幫助理解的簡化遊戲。距離、速度、訊號強度、空氣都是遊戲的數字；真正的電場會受到水的導電度、獵物的大小和動作、河底的泥巴影響，鴨嘴獸大腦怎麼把電和觸覺的訊號合起來，科學家也還在研究。遊戲裡的「⚡電」和「〰水波」各用一條訊號條表示，真的鴨嘴獸是嘴上有好幾萬個電感受器和觸覺感受器（電感受器的數字各資料大約是 4 萬個）。鴨嘴獸感覺的是電場，不是磁場。畫面上獵物發出的光是「腦中的畫面」，鴨嘴獸潛水時眼睛真的閉著。蝦子被水波嚇跑、樹枝只有水波沒有電、石頭底下電訊號變弱，都是把道理畫得比較明顯。空氣 40 秒來自野外研究估計的「有氧潛水極限」（約 40 秒，一次潛水平均約 31 秒、七成多在 18 到 40 秒），不是鴨嘴獸最多能憋多久（澳洲博物館寫潛水 30 到 140 秒都有）；遊戲裡空氣用完算失敗，是為了好玩。最後一關把一整晚縮成 210 秒。節目和一些科普資料說鴨嘴獸一晚要吃掉約體重 20%（也有資料寫到一半），野外研究估計的平均大約是每天 13%（每公斤體重約 132 公克），冬天更多；因為各地、各季節、是不是在餵寶寶都差很多，遊戲用「吃到幾隻」來算，不換算重量。節目說「奶水可以殺死超級細菌」「毒液能幫助研發糖尿病新藥」：這兩件事目前都是實驗室研究，還不是藥，遊戲裡寫成「科學家正在研究」。紫外線螢光是 2020 年用博物館標本觀察到的，活的鴨嘴獸會不會、有什麼用，還不知道；紫外線燈會傷眼睛，不要拿來照人的眼睛。公鴨嘴獸的毒刺被刺到會非常痛，看到野生鴨嘴獸不要抓也不要摸；毒液很危險，絕對不能碰。鴨嘴獸在 IUCN 紅皮書上列為「近危」（2016）。",
+    "This is a simplified game to build intuition. Distances, speeds, signal strengths and air are game numbers. Real electric fields depend on how well the water conducts, the size and movement of the prey and the mud on the riverbed, and scientists are still working out how the platypus brain combines electric and touch signals. The game shows the buzz (⚡) and ripples (〰) as one bar each, whereas a real platypus has tens of thousands of electroreceptors and touch receptors on its bill (sources give about 40,000 electroreceptors). The platypus senses electric fields, not magnetic fields. The glow of prey on screen is a “picture in the brain”: a diving platypus really does keep its eyes shut. Shrimp fleeing from ripples, sticks with ripples but no buzz and weaker signals under stones are drawn more clearly than in nature. The 40 seconds of air comes from a field study's estimated aerobic dive limit (about 40 s; dives averaged about 31 s and over 70% lasted 18–40 s), not the longest a platypus can stay under (the Australian Museum gives dives of 30 to 140 seconds); running out of air counts as failing only to make a game. The last level squeezes a whole night into 210 seconds. The episode and some popular sources say a platypus eats about 20% of its body weight a night (some say up to half); the field study estimated an average of about 13% a day (about 132 g per kg), more in winter. Because it varies so much with place, season and whether a mother is feeding young, the game counts prey instead of weight. The episode says the milk “can kill superbugs” and the venom “can help develop new diabetes medicines”: both are laboratory research and not medicines yet, so the game says scientists are still studying them. The UV glow was seen in museum specimens in 2020; whether living platypuses glow, and why, is not known. UV lamps can harm eyes, so never shine one at anyone's eyes. A male platypus's spur is extremely painful, so never catch or touch a wild platypus, and never touch venom. The platypus is listed as Near Threatened on the IUCN Red List (2016)."
+  ]
 };
