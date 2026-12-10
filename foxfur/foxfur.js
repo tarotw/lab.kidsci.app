@@ -747,7 +747,7 @@
   function sealStart() {
     const S = sn.seal; if (S.phase === 'swim' || S.phase === 'wait' || S.phase === 'track') return;
     ac(); if (S.done >= 3 && S.phase === 'ready') S.r = 0;
-    S.pts = M.fishTrail(S.r); S.t = 0; S.phase = 'swim'; S.x = -440; S.y = S.pts[0].y; S.tx = S.x; S.ty = S.y; S.sig = 0; S.off = 0; S.why = '';
+    S.pts = M.fishTrail(S.r); S.t = 0; S.phase = 'swim'; S.x = -400; S.y = S.pts[0].y; S.tx = S.x; S.ty = S.y; S.sig = 0; S.off = 0; S.why = '';
     burst('lowpass', 800, 200, 0.6, 0.08); renderPanel();
   }
   function sealNext() { const S = sn.seal; if (S.phase !== 'caught') return; S.r = (S.r + 1) % 3; S.phase = 'ready'; sealStart(); }
@@ -1019,7 +1019,7 @@
     if (s.mode === 'arousal') return T('<b>⏰ 醒來一下！</b>從冰冷暖到 37 °C，用掉好多脂肪。冬眠動物一個冬天要醒來好多次，科學家還在研究為什麼一定要醒。', '<b>⏰ Waking up!</b> Warming from cold to 37 °C uses lots of fat. Hibernators wake many times each winter, and scientists are still working out exactly why they must.');
     if (s.mode === 'awake') return s.awakeLeft > 0 ? T('醒著的時候體溫 37 °C，<b>好花脂肪</b>。等一下再按住睡回去。', 'Awake at 37 °C <b>burns lots of fat</b>. In a moment, hold to go back to sleep.') : T('<b>醒著好花力氣！按住「💤 冬眠」</b>讓體溫降下來。', '<b>Being awake is expensive! Hold “💤 Hibernate”</b> to cool down.');
     if (l.freeze !== null && s.Tb < l.freeze + 0.8) return T('<b>🧊 快結冰了！放開一下</b>，讓身體發一點熱，再按住。', '<b>🧊 Nearly frozen! Let go for a moment</b> to make a little heat, then hold again.');
-    if (!holding()) return T('放開的時候身體在<b>發熱</b>，脂肪用得快。暖到 30 °C 就會整個醒過來！', 'While you let go your body is <b>making heat</b> and burning fat. Reach 30 °C and you wake right up!');
+    if (!((cg.demo || cg.auto) ? cg.input.hold : holding())) return T('放開的時候身體在<b>發熱</b>，脂肪用得快。暖到 30 °C 就會整個醒過來！', 'While you let go your body is <b>making heat</b> and burning fat. Reach 30 °C and you wake right up!');
     if (s.Tb < 0) return T('<b>0 °C 以下也沒結冰！</b>北極地松鼠就是這樣省電的。盯著紅線！', '<b>Below 0 °C and still not frozen!</b> That is how Arctic ground squirrels save energy. Watch the red line!');
     if (id === 'dormouse' && s.Ta > 8) return T('冬天突然變暖了！洞裡暖，體溫降不下去，<b>睡醒鬧鐘走得好快</b>，會醒更多次。', 'A warm spell! The nest is warm, you cannot cool down, and <b>the wake-up clock runs fast</b>, so you wake more often.');
     if (s.W > 0.8) return T('<b>⏰ 鬧鐘快響了</b>，等一下會醒來一次。體溫越低，可以睡越久。', '<b>⏰ The alarm is about to ring</b>: you will wake for a moment. The colder you are, the longer you can sleep.');
