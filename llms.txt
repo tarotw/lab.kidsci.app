@@ -1,6 +1,6 @@
 # 科學好好聽 實驗遊戲（KidSci Lab）
 
-> 給 4 到 12 歲孩子的免費科學實驗遊戲，共 212 個，網址 https://lab.kidsci.app/。每個遊戲都搭配兒童科普 Podcast《科學好好聽》的一集：先聽故事，再動手玩，科學原理就是遊戲規則。不用下載、不用登入，手機和電腦的瀏覽器都能玩，有中文和英文。
+> 給 4 到 12 歲孩子的免費科學實驗遊戲，共 209 個，網址 https://lab.kidsci.app/。每個遊戲都搭配兒童科普 Podcast《科學好好聽》的一集：先聽故事，再動手玩，科學原理就是遊戲規則。不用下載、不用登入，手機和電腦的瀏覽器都能玩，有中文和英文。
 
 - 製作：《科學好好聽》（台灣的繁體中文兒童科普 Podcast，Apple Podcasts、Spotify 都能收聽）
 - 每個實驗頁最下面有「給大人」：說明這個模型簡化了什麼，以及查證用的資料來源
@@ -84,7 +84,7 @@
 - [🎮 牛頓抓偽幣](https://lab.kidsci.app/coinhunt/)：牛頓晚年當上皇家鑄幣廠的督察，要怎麼抓剪邊幣和偽幣集團？用秤量重量、用放大鏡看齒痕、像阿基米德一樣把硬幣放進水裡看排開多少水，分出真假硬幣，把偽幣之王查洛納送上法庭！再磨一面凹面鏡，做出沒有彩色邊的牛頓反射望遠鏡。 搭配節目：《磨鏡片、發明微積分、抓偽幣！牛頓的跨界神操作大結局》https://play.kidsci.app/ep/c27/
 - [🎮 阿瑞尼斯的鹽水燈泡](https://lab.kidsci.app/svante/)：鹽倒進水裡就「不見」了？阿瑞尼斯說：鹽會拆成帶電的離子，讓電流通過！倒鹽、攪拌、加水，讓燈泡亮得剛剛好，太多會燒掉；再找出哪一罐是糖、把冰水加熱，最後在 1884 年的教授面前證明給他們看。再到溫度密碼：便當、蟋蟀和 1896 年手算的地球溫度。 搭配節目：《被老師打最低分的論文，最後得了諾貝爾獎！斯萬特．阿瑞尼斯的科學逆襲故事》https://play.kidsci.app/ep/c23/
 
-## 動物（123 個）
+## 動物（120 個）
 
 - [獵豹的釘鞋](https://lab.kidsci.app/claw/)：爪子伸出去，就一定抓得住嗎？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
 - [雪豹的雪地靴](https://lab.kidsci.app/snowpaw/)：腳掌變大，雪地上的壓力怎麼變？ 搭配節目：《雪山之鬼：雪豹的極限生存黑科技與驚人基因秘密》https://play.kidsci.app/ep/233/
@@ -99,14 +99,13 @@
 - [企鵝腳的逆流熱交換](https://lab.kidsci.app/pengheat/)：兩條血管反向流，能把熱帶回去嗎？ 搭配節目：《穿著燕尾服的戰術大師：企鵝的生存黑科技與暗黑兵法》https://play.kidsci.app/ep/228/
 - [🎮 撐過北極的冬天](https://lab.kidsci.app/foxfur/)：北極狐為什麼不怕冷？冬眠的動物要怎麼省電，春天還有力氣醒來？把毛蓬起來、縮成一團、別把毛弄濕，再把體溫降到快結冰！然後戴上哺乳動物的感官裝備：用鬍鬚追魚的水流足跡、讓眼睛在夜裡發光、幫食物配對三種牙齒。 搭配節目：《哺乳動物（下）：生存大師的裝備庫與感官世界》https://play.kidsci.app/ep/195/
 - [🎮 穿山甲的長舌頭與鱗片盔甲](https://lab.kidsci.app/scales/)：沒有牙齒的穿山甲怎麼吃螞蟻？當一隻台灣穿山甲：挖開蟻窩、伸長舌頭、吞小石子磨碎螞蟻，狗狗撲過來時抓準時機捲成球！再到鱗片盔甲研究室，找出重疊多少才能保護得密、又彎得動。 搭配節目：《森林裡的寂寞騎士：解密「穿山甲」的隱形盔甲與身世之謎》https://play.kidsci.app/ep/197/
-- [糞金龜的星空指南針](https://lab.kidsci.app/dungnav/)：遮住天空，直走會變難嗎？ 搭配節目：《閃耀的黃金活寶石：仰望星空的滾糞蟲》https://play.kidsci.app/ep/246/
+- [🎮 糞金龜的星空導航](https://lab.kidsci.app/dungnav/)：糞金龜倒著推糞球、看不到前面，怎麼滾出一條直線？牠先爬上球跳舞，把天空「拍」下來，再看太陽、月光的偏振條紋，甚至銀河認方向！當一隻糞金龜甩掉搶球的小偷，重現 2013 年南非天文館的銀河實驗；再到研究站看寶石光、讓氮點搬家，還有學糞金龜的無人機。 搭配節目：《閃耀的黃金活寶石：仰望星空的滾糞蟲》https://play.kidsci.app/ep/246/
 - [🎮 小丑魚的隱形斗篷](https://lab.kidsci.app/reefpair/)：海葵的觸手會螫死小魚，小丑魚怎麼住在裡面？當一隻小丑魚：在觸手尖端慢慢碰，做出黏液的隱形斗篷；大魚來了躲進毒堡壘、當保鑣趕走吃海葵的蝴蝶魚、媽媽不見了爸爸變媽媽、夜裡在觸手間搧水。再當條紋偵探：數白紋認出搶地盤的同類、數背鰭的刺分出公子小丑和真小丑。 搭配節目：《海洋中的毒堡壘與隱形斗篷：揭開小丑魚與海葵的終極生存密碼》https://play.kidsci.app/ep/255/
 - [青蛙的器官與棲地](https://lab.kidsci.app/froglife/)：換了身體，住哪裡、吃什麼也要換嗎？
 - [帝王蝶的生命補給站](https://lab.kidsci.app/monarch/)：有花蜜，毛毛蟲就有東西吃了嗎？
 - [獵豹急轉彎](https://lab.kidsci.app/turnlab/)：同一個彎道，為什麼放慢就能轉過去？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
 - [獵豹尾巴反向旋轉](https://lab.kidsci.app/tailspin/)：尾巴轉了，身體和整體重心會怎麼動？ 搭配節目：《極速奧運會：獵豹、遊隼與旗魚的物理戰》https://play.kidsci.app/ep/c5/
-- [馬腿的回收彈簧](https://lab.kidsci.app/hoofspr/)：彈回來的能量，和一開始存的一樣多嗎？ 搭配節目：《馬蹄下的秘密：從生物力學奇蹟到複製重生》https://play.kidsci.app/ep/s33/
-- [馬腳的配重實驗](https://lab.kidsci.app/legmass/)：同樣重的配重，放在腳端會更難擺嗎？ 搭配節目：《用中指跑贏時間：馬兒橫跨五千萬年的逆天改命》https://play.kidsci.app/ep/s32/
+- [🎮 中指狂奔：馬兒的彈簧腿](https://lab.kidsci.app/hoofspr/)：5500 萬年前的始祖馬只有小狗那麼大，腳上還有肉墊；為什麼後來的馬只用一根中指跑步？把肌肉搬到腿上面、換成一根中指的蹄，抓準時機踩下去讓腳踝的彈簧把能量還給你，甩開掠食者！再坐上演化時光機：磨磨看高冠齒、比一比誰擺腿快，再幫複製小馬 Kurt 排出牠的故事。 搭配節目：《馬蹄下的秘密：從生物力學奇蹟到複製重生》https://play.kidsci.app/ep/s33/、《用中指跑贏時間：馬兒橫跨五千萬年的逆天改命》https://play.kidsci.app/ep/s32/
 - [飛鼠滑翔：高度換距離](https://lab.kidsci.app/glide/)：多一點起飛高度，能滑到更遠的樹嗎？ 搭配節目：《夜空中的滑翔翼！飛鼠的粉紅螢光與空氣動力學秘密》https://play.kidsci.app/ep/227/
 - [袋鼠的六跳能量帳](https://lab.kidsci.app/hopbank/)：不補能量，下一跳會跟上一跳一樣高嗎？ 搭配節目：《演化論的肌肉與魔法：解密「袋鼠」不可思議的生存工藝》https://play.kidsci.app/ep/208/
 - [袋鼠尾巴：第五個支點](https://lab.kidsci.app/tailfoot/)：尾巴接地與抬起，受力有什麼不同？ 搭配節目：《演化論的肌肉與魔法：解密「袋鼠」不可思議的生存工藝》https://play.kidsci.app/ep/208/
@@ -144,10 +143,9 @@
 - [蜘蛛網的幾何工作台](https://lab.kidsci.app/webgeom/)：同樣大的網，多繞幾圈會多用多少絲？
 - [白蟻丘的通風實驗室](https://lab.kidsci.app/mound/)：風不大，丘內的氣流怎麼轉向？ 搭配節目：《草原上的微型摩天樓：解密非洲白蟻丘的「呼吸」奇蹟》https://play.kidsci.app/ep/247/
 - [織巢鳥的纖維編織課](https://lab.kidsci.app/weavelab/)：把草葉交錯固定，就能分散拉力嗎？
-- [糞金龜的養分搬運站](https://lab.kidsci.app/dungflow/)：糞不見了，裡面的氮去了哪裡？ 搭配節目：《閃耀的黃金活寶石：仰望星空的滾糞蟲》https://play.kidsci.app/ep/246/
 - [切葉蟻的真菌農場](https://lab.kidsci.app/antfarm/)：只搬葉，食物就會一直增加嗎？ 搭配節目：《雨林裡的生存遊戲：潛入亞馬遜的神祕水陸世界》https://play.kidsci.app/ep/237/
 - [蝦虎魚與槍蝦：一起比較安全？](https://lab.kidsci.app/roompair/)：斷開觸角，誰會晚點躲？ 搭配節目：《動物界的微觀社會學：誰是最佳室友與超級奶爸？》https://play.kidsci.app/ep/220/
-- [蝗蟲的接觸累積工作台](https://lab.kidsci.app/locust/)：擠在一起，會立刻全部變群居嗎？ 搭配節目：《從「孤僻宅男」到「瘋狂暴徒」：蝗蟲變身真相與科技圍剿戰》https://play.kidsci.app/ep/248/
+- [🎮 蝗蟲變身大作戰](https://lab.kidsci.app/locust/)：害羞的綠色蚱蜢，為什麼擠一擠、被碰到後腿，就變成黑黃色的蝗蟲大軍？開無人機噴真菌，在蝗群長翅膀之前阻止牠們，守住農田！再到變身實驗室摸摸後腿、阻斷血清素、剪掉聞香水的基因。 搭配節目：《從「孤僻宅男」到「瘋狂暴徒」：蝗蟲變身真相與科技圍剿戰》https://play.kidsci.app/ep/248/
 - [林蛙結冰保護：冰在哪裡？](https://lab.kidsci.app/icecell/)：先看細胞外的冰，再看看裡面的水。
 - [兩棲動物的皮膚呼吸站](https://lab.kidsci.app/skinoxy/)：改兩側的氧，箭頭會往哪裡走？
 - [蠑螈再生的步驟排序](https://lab.kidsci.app/regrow/)：先放「蓋住傷口」，再看看下一張卡需要誰幫忙。 搭配節目：《水中「不老頑童」的奇幻魔法：美西螈的超強肢體再生與基因解密》https://play.kidsci.app/ep/c19/
@@ -155,9 +153,8 @@
 - [外骨骼的長大關卡](https://lab.kidsci.app/molt/)：先分配食物，再走回合，看幼蟹如何換大殼。
 - [口孵魚：保護與進食的兩難](https://lab.kidsci.app/brood/)：先看幼魚，再分配護幼和覓食；看看媽媽的資源帳。 搭配節目：《嘴巴裡的育嬰房：莫三比克口孵魚的生存奇蹟》https://play.kidsci.app/ep/s44/
 - [箭毒蛙送蝌蚪：小水池的選擇](https://lab.kidsci.app/tadpool/)：先選水池、送一隻，再走一天；水夠不夠，路遠不遠？ 搭配節目：《雨林裡的超級外送員：草莓箭毒蛙媽媽的「愛心便當」大冒險！》https://play.kidsci.app/ep/s41/
-- [狼蛛媽媽的背包：照顧也要付成本](https://lab.kidsci.app/wolfcare/)：多背幾隻小蜘蛛，媽媽與孩子的帳會怎麼變？ 搭配節目：《密集恐懼症的終極保母：狼蛛(láng zhū)媽媽的超級育兒術》https://play.kidsci.app/ep/s46/
+- [🎮 蜘蛛媽媽](https://lab.kidsci.app/wolfcare/)：狼蛛媽媽把卵囊黏在屁股後面帶著走，寶寶孵出來就爬到她背上；跑太快寶寶會掉下去！大蟻蛛媽媽更厲害，會做蛋白質是牛奶 4 倍的「蜘蛛奶」。當一次蜘蛛媽媽，把寶寶平安帶大吧！ 搭配節目：《密集恐懼症的終極保母：狼蛛(láng zhū)媽媽的超級育兒術》https://play.kidsci.app/ep/s46/、《偽裝大師的超級母乳：大蟻蛛的哺乳奇觀》https://play.kidsci.app/ep/s42/
 - [負子蟾的育幼空間](https://lab.kidsci.app/pipaback/)：小小背包裡，空間和媽媽的投入夠嗎？ 搭配節目：《枯葉大師與最強背上育兒！揭開負子蟾的超狂生存秀》https://play.kidsci.app/ep/s43/
-- [蟻蛛餵奶？營養來源追蹤](https://lab.kidsci.app/milkpath/)：小蜘蛛的營養點，從哪裡來？ 搭配節目：《偽裝大師的超級母乳：大蟻蛛的哺乳奇觀》https://play.kidsci.app/ep/s42/
 - [海洋食物網的能量預算](https://lab.kidsci.app/foodweb/)：切斷一條路，食物能量去哪裡？
 - [帝王蝶接力遷徙](https://lab.kidsci.app/migrate/)：同一隻蝶，會飛完全年的來回嗎？
 - [候鳥與食物高峰](https://lab.kidsci.app/birdtime/)：鳥到了，毛毛蟲也正多嗎？ 搭配節目：《鳥類的生活史：從巨蛋奇觀到萬里長征》https://play.kidsci.app/ep/192/
