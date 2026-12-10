@@ -161,8 +161,8 @@
       cam = { s: U, ox: cw * (narrow ? 0.42 : 0.38) - cg.cam * U, oy: ch * 0.76 };
       return;
     }
-    const w = portrait() ? 760 : VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
-    cam = { s, ox: cw / 2 - (VIEW.x0 + w / 2) * s, oy: ch / 2 - (VIEW.y0 + h / 2) * s };
+    const w = portrait() ? (tab === 'game' ? 640 : 760) : VIEW.x1 - VIEW.x0, h = VIEW.y1 - VIEW.y0, s = Math.min(cw / w, ch / h);
+    cam = { s, ox: cw / 2, oy: ch / 2 };   // 虛擬畫面以 (0, 0) 為中心
   }
   const sx = (x) => cam.ox + x * cam.s, sy = (y) => cam.oy + y * cam.s;
   const wx = (px) => (px - cam.ox) / cam.s, wy = (py) => (py - cam.oy) / cam.s;

@@ -447,7 +447,7 @@
       else if (id === 'grass') { for (let k = 0; k < 4; k++) { ctx.fillStyle = '#5a4030'; ctx.fillRect(D + 1 + k * 1.1, -2.2, 0.14, 2.2); ctx.fillStyle = '#3f7a3e'; ctx.beginPath(); ctx.arc(D + 1.07 + k * 1.1, -2.4, 0.8, 0, 7); ctx.fill(); } }
       else if (id === 'spring') { ctx.fillStyle = '#5aa6d6'; ctx.beginPath(); ctx.ellipse(D + 2.2, 0.15, 1.8, 0.22, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(D + 1.4, 0.1, 0.6, 0.03); }
       else { for (let k = 0; k < 3; k++) horse(D + 1.6 + k * 1.3, 0, 0.62 - k * 0.05, { phase: 0.2, still: true, coat: COAT.takhi, foot: 'one', mu: 'high', face: k === 1 ? -1 : 1, tail: k }); }
-      if (id !== 'race') label(`🏁 ${L(LT().goal)}`, D + 1, -2.6 * Math.max(0.6, SCALE[id]) - 0.3, { size: narrow ? 12 : 14, color: '#fff3d6' });
+      if (id !== 'race') label(`🏁 ${L(LT().goal)}`, D + 1, -(narrow ? 2.2 : 2.6) * Math.max(0.6, SCALE[id]) - 0.3, { size: narrow ? 12 : 14, color: '#fff3d6' });
     }
   }
   /** 腿：從關節 (jx, jy) 往下，上段角度 a、膝蓋彎 b。回傳蹄的位置。 */
