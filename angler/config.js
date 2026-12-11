@@ -51,7 +51,7 @@ window.CONFIG={
       "黑暗深海裡提著燈籠的釣魚高手：關於「鮟鱇魚」你不知道的驚奇大冒險！",
       "The lantern-carrying fishing master of the dark deep sea: amazing adventures of the anglerfish you never knew!"
     ],
-    "url": "https://play.kidsci.app/",
+    "url": "https://play.kidsci.app/ep/s66/",
     "island": "https://play.kidsci.app/"
   },
   "formula": [
