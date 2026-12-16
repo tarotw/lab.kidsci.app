@@ -33,6 +33,45 @@ ORG = {"@type": "Organization", "@id": "https://xn--5usa33m461dd8g.app/#organiza
        "sameAs": [APPLE, "https://open.spotify.com/show/1eyISRdcgDTwZqIqrP1qKv", PLAY, SITE]}
 START, END = "<!--seo-about:start-->", "<!--seo-about:end-->"
 TOPICS = {"space": "太空", "animal": "動物", "physics": "物理", "earth": "地球", "biology": "生物", "digital": "數位科技", "math": "數學"}
+CATALOG_TOPICS = {"digital": "數位與推理", "biology": "植物與生命", "animal": "動物機制", "physics": "物理與工程",
+                  "earth": "地球與環境", "space": "太空與天文", "math": "數學練習"}
+# 三座早期客製化 3D 互動實驗室沒有獨立 config.js，集中補齊靜態說明、給大人與資料來源，避免被搜尋引擎判為薄頁
+LEGACY_CONFIG = {
+    "solar-system": {
+        "icon": "🪐",
+        "title": "太陽系探索室",
+        "question": "走近八大行星與衛星，親手觀察行星大小比例、自轉與公轉。",
+        "description": "這座互動 3D 太陽系模型讓你自由切換太陽、水星、金星、地球、火星、主小行星帶、木星、土星、天王星與海王星，調整時間流速觀察內外行星公轉快慢，也能放大比較各星球體積差異與重要衛星，適合搭配《科學好好聽》〈太陽系衝鋒號〉上下集邊聽邊探索。",
+        "limit": "為了讓孩子在同一螢幕裡看清八大行星與軌道，預設「探索比例」壓縮了太陽與行星間的距離並放大了行星體積；真實宇宙中行星距離遠大於直徑。可切換「大小比較」或檢視右側數據面板對照真實半徑、自轉週期與天文單位（AU）。",
+        "sources": [
+            {"title": "NASA Solar System Exploration", "url": "https://science.nasa.gov/solar-system/"},
+            {"title": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+        ],
+    },
+    "taipei-101": {
+        "icon": "🏙️",
+        "title": "台北 101 風雨實驗室",
+        "question": "親手召喚強風與地震，比較有沒有 660 噸金色阻尼球的大樓、人物與水杯搖晃差異。",
+        "description": "這座 3D 摩天大樓實驗室讓孩子同屏比較「有阻尼球與缺角設計的台北 101」和「沒有阻尼器的方形高樓」。調整風速、觸發不同震度地震、切換風洞視角與 87–92 樓金球機房視角，就能直接看見 660 噸調諧質量阻尼器（TMD）如何靠反相擺動吸收能量、減少頂樓搖晃。",
+        "limit": "真實摩天大樓有多重振動模態、鋼骨剪力牆與複雜流體力學；本模型簡化為單一主模態與雙自由度擺錘系統，並放大水平位移倍數，讓孩子用肉眼就能看清阻尼球與大樓「相反方向晃動」的減振原理。",
+        "podcast": {"title": "台北101為什麼搖不倒？讓孩子親手召喚強風、啟動地震，揭開摩天大樓的秘密", "url": "https://podcasts.apple.com/tw/podcast/id1812447277?i=1000791265602"},
+        "sources": [
+            {"title": "TAIPEI 101 Wind Damper Overview", "url": "https://www.taipei-101.com.tw/tw/observatory"},
+            {"title": "Tuned Mass Damper Engineering Principles (NIST)", "url": "https://www.nist.gov/"},
+        ],
+    },
+    "tesla-roaster": {
+        "icon": "🏎️",
+        "title": "Roadster 超跑動力實驗室",
+        "question": "改裝輪胎、吸地風扇、冷氣推進器、馬達與電池，看每一個零件如何改變超跑的加速與極限。",
+        "description": "這座 3D 超跑動力實驗室讓孩子親手調整輪胎抓地力、主動式吸地風扇下壓力、高壓冷氣推進器、馬達功率與電池重量，在直線加速、貼牆坡道與跳躍關卡中實測牛頓第二定律（F = ma）、摩擦力極限、下壓力與推重比如何互相牽制。",
+        "limit": "為了讓 4–12 歲孩子看懂單一變數的影響，模型簡化了輪胎滑移率曲線、電池熱管理與三維空氣阻力變化，聚焦在抓地力上限、吸地下壓力、推力與車重對加速度和續航的核心物理關係。",
+        "sources": [
+            {"title": "Newton's Laws of Motion (NASA Glenn Research Center)", "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/"},
+            {"title": "Aerodynamic Downforce & Tire Traction Basics", "url": "https://www.britannica.com/science/friction"},
+        ],
+    },
+}
 STYLE = (".kidsci-about{max-width:760px;margin:32px auto 24px;padding:18px 20px;border-radius:16px;background:#0b1422;color:#dfe7f2;"
          "border:1px solid #24344d;font:15px/1.7 system-ui,-apple-system,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;box-sizing:border-box}"
          ".kidsci-about h2{font-size:18px;margin:0 0 8px;color:#fff}.kidsci-about h3{font-size:15px;margin:14px 0 4px;color:#f2b38a}"
@@ -60,12 +99,12 @@ def zh(v):
 def config(slug):
     p = ROOT / slug / "config.js"
     if not p.exists():
-        return {}
+        return dict(LEGACY_CONFIG.get(slug, {}))
     s = p.read_text(encoding="utf-8")
     try:
         return json.loads(s[s.index("{"):s.rindex("}") + 1])
     except ValueError:
-        return {}
+        return dict(LEGACY_CONFIG.get(slug, {}))
 
 
 def clean(title):
@@ -176,6 +215,50 @@ def block(lab, cfg, eps, related):
     return "".join(parts)
 
 
+def patch_catalog():
+    """把 catalog/data.js 的作品靜態預先寫進 catalog/index.html 的 #gallery，讓搜尋引擎不靠 JS 也能抓到全部連結與文案，並修補 canonical、母站連結與精簡 meta description。"""
+    cat_html = ROOT / "catalog" / "index.html"
+    cat_data = ROOT / "catalog" / "data.js"
+    if not cat_html.exists() or not cat_data.exists():
+        return
+    raw = cat_data.read_text(encoding="utf-8")
+    arr = json.loads(raw[raw.index("["):raw.rindex("]") + 1])
+    s = cat_html.read_text(encoding="utf-8")
+    s = s.replace('<html lang="zh-Hant">', '<html lang="zh-Hant-TW">', 1)
+    s = s.replace('href="https://gongo.app/"', f'href="{HOME}"')
+    # 補 canonical 與 og:url
+    if 'rel="canonical"' not in s:
+        s = s.replace('<title>', '<link rel="canonical" href="https://lab.kidsci.app/catalog/">\n<meta property="og:url" content="https://lab.kidsci.app/catalog/">\n<title>', 1)
+    # 精簡過長的中英併排 meta description
+    s = re.sub(
+        r'<meta\s+name="description"\s+content="[^"]*">',
+        '<meta name="description" content="瀏覽《科學好好聽》超過 200 款免費兒童互動科學實驗遊戲，依太空、地球、動物、物理、植物與數位主題搜尋，選一個問題動手玩懂科學。">',
+        s, count=1,
+    )
+    # 靜態預先渲染所有卡片進 #gallery（前端 app.js 載入後會以相同結構覆寫，不重複）
+    cards = "".join(
+        f'<a class="card" href="{e(c["href"])}">'
+        f'<span class="tag">{e(CATALOG_TOPICS.get(c.get("topic", ""), c.get("topic", "")))} · {e(c.get("id", ""))}</span>'
+        f'<span class="icon" aria-hidden="true">{c.get("icon", "")}</span>'
+        f'<h2>{e(zh(c.get("title")))}</h2>'
+        f'<p>{e(zh(c.get("question")))}</p>'
+        f'<span class="go">開始探索 →</span></a>'
+        for c in arr
+    )
+    s = re.sub(r'<p id="count" aria-live="polite">.*?</p>',
+               f'<p id="count" aria-live="polite">顯示 {len(arr)} / {len(arr)} 個作品</p>', s, count=1, flags=re.S)
+    s = re.sub(r'<section id="gallery" class="gallery" aria-label="互動作品">.*?</section>',
+               lambda _: f'<section id="gallery" class="gallery" aria-label="互動作品">{cards}</section>', s, count=1, flags=re.S)
+    # footer 補齊三站內部連結
+    s = re.sub(
+        r'<footer[^>]*>.*?</footer>',
+        f'<footer>科學好好聽 · 先動手，再一起理解。 · <a href="/">實驗遊戲首頁</a> · <a href="{PLAY}">宇宙島（3D 故事地圖）</a> · <a href="{HOME}">科學好好聽官網（科普伴讀）</a></footer>',
+        s, count=1, flags=re.S,
+    )
+    cat_html.write_text(s, encoding="utf-8")
+    print(f"seo_about：catalog/index.html 已靜態寫入 {len(arr)} 個作品連結與 canonical")
+
+
 def main(only):
     labs = play_data("labs.json")
     titles = {x["code"]: x["title"] for x in play_data("catalog.json")["episodes"]}
@@ -212,6 +295,8 @@ def main(only):
         f.write_text(s, encoding="utf-8")
         done += 1
     print(f"seo_about：{done} 個實驗頁寫好「關於這個實驗遊戲」")
+    if not only:
+        patch_catalog()
 
 
 if __name__ == "__main__":

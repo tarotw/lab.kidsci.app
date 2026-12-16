@@ -51,7 +51,7 @@ window.CONFIG={
       "地底偵探隊：P波與S波的悄悄話",
       "Underground detectives: what P and S waves whisper"
     ],
-    "url": "https://play.kidsci.app/?isle=volcano",
+    "url": "https://play.kidsci.app/ep/129/",
     "island": "https://play.kidsci.app/"
   },
   "formula": [
