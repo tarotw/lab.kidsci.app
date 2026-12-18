@@ -7,11 +7,17 @@
 // 每關最多等 40 秒；有錯會印出 JSON 並以結束碼 1 結束。
 const { chromium } = require('playwright');
 const slugs = process.argv.slice(2);
+// 訂閱者專屬的遊戲（vip.js）：測試時先當作已經輸入過密碼
+const fs = require('fs'), vipSrc = fs.readFileSync(require('path').join(__dirname, '..', 'vip.js'), 'utf8');
+const VIP_LOCKS = JSON.parse(vipSrc.slice(vipSrc.indexOf('/*LOCKS:START*/') + 15, vipSrc.indexOf('/*LOCKS:END*/')));
+const VIP_UNLOCKED = JSON.stringify(Object.fromEntries(Object.entries(VIP_LOCKS).map(([k, v]) => [k, v.h])));
+const UNLOCK_ALL = (v) => { try { localStorage.setItem('kidsci-vip', v); } catch (e) { /* 沒關係 */ } };
 if (!slugs.length) { console.log('用法：node tools/playcheck.cjs <代號…>'); process.exit(1); }
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const slug of slugs) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addInitScript(UNLOCK_ALL, VIP_UNLOCKED);
     const p = await ctx.newPage(); const errs = new Set();
     p.on('pageerror', (e) => errs.add(e.message.slice(0, 160)));
     await p.addInitScript(() => { window.__rafN = 0; const r = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => r((t) => { window.__rafN++; f(t); }); });
