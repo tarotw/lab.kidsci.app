@@ -38,7 +38,9 @@ def read_locks():
 def write_locks(locks):
     s = VIP.read_text(encoding="utf-8")
     body = "{\n" + ",\n".join(f"    {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in sorted(locks.items())) + "\n  }" if locks else "{}"
-    VIP.write_text(s[:s.index(A) + len(A)] + body + s[s.index(B):], encoding="utf-8")
+    new = s[:s.index(A) + len(A)] + body + s[s.index(B):]
+    if new != s:  # 沒變就不寫（幾個代理同時跑 mkindex 時不會互相蓋掉）
+        VIP.write_text(new, encoding="utf-8")
 
 
 def titles(slug):

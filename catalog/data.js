@@ -1038,16 +1038,16 @@ window.CATALOG=[
   {
     "id": "D01",
     "title": [
-      "巨嘴鳥的散熱器",
-      "Toucan thermal radiator"
+      "巨嘴鳥的大嘴冷氣機",
+      "The toucan's air-conditioned bill"
     ],
     "question": [
-      "讓血流到大嘴巴，熱會去哪裡？",
-      "Where does heat go when blood reaches the bill?"
+      "巨嘴鳥的大嘴巴佔身體三分之一，不是為了好看，而是一台可以開關的「冷氣機」！鳥不會流汗，飛起來又很熱，牠打開嘴巴裡的血管，把熱從大嘴散出去；晚上關掉冷氣，把嘴塞進背上的羽毛保暖。當一隻巨嘴鳥，在飛行、大太陽、大雷雨和睡覺時把體溫留在安全區，重現 2009 年巴西的熱像儀實驗；再到研究站看熱浪、打造又輕又強的大嘴，認識艾倫法則。",
+      "A toucan's bill is a third of its body length. It isn't just for show: it's an air conditioner that can be switched on and off! Birds can't sweat and flying makes them hot, so the toucan opens the blood vessels in its bill to let heat out. At night it switches the air conditioning off and tucks its bill into the feathers on its back to keep warm. Be a toucan, keep your body temperature in the safe zone while flying, in strong sun, in a thunderstorm and while sleeping, and recreate the 2009 thermal-camera experiment in Brazil. Then visit the lab to test a heatwave, build a light but strong bill and meet Allen's rule."
     ],
     "href": "../toucan/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🦜"
   },
   {
     "id": "E01",
@@ -1500,12 +1500,12 @@ window.CATALOG=[
   {
     "id": "C08",
     "title": [
-      "指猴：敲敲木頭",
-      "Aye-aye: tap the wood"
+      "指猴：敲敲木頭找蟲",
+      "Aye-aye: tap the wood for grubs"
     ],
     "question": [
-      "哪一段敲起來不一樣？",
-      "Which tap point responds differently?"
+      "指猴看不到木頭裡面，怎麼知道哪裡藏著蟲？牠用細長的中指敲樹皮、用大耳朵聽回音，再用一直長的門牙咬開，把幼蟲勾出來！當一隻指猴在天亮前吃飽，躲開馬島獴，重現 1998 年的木塊實驗；再到研究站用熱感相機看魔指變暖、找出藏起來的第六根手指。",
+      "An aye-aye cannot see inside wood, so how does it know where the grubs are? It taps the bark with its long, thin middle finger, listens for echoes with its big ears, gnaws in with ever-growing teeth and hooks the grub out! Be an aye-aye and fill up before sunrise, dodge the fossa and recreate a 1998 wood-block experiment. Then visit the lab: watch the magic finger warm up on a thermal camera and find the hidden sixth finger."
     ],
     "href": "../tapwood/",
     "topic": "animal",
@@ -1708,20 +1708,6 @@ window.CATALOG=[
     "icon": "🪲"
   },
   {
-    "id": "E08",
-    "title": [
-      "巨嘴鳥的輕量夾層喙",
-      "Toucan: a lightweight sandwich beak"
-    ],
-    "question": [
-      "外殼裡放一個多孔內芯，重量和彎曲會怎樣？",
-      "How does a porous core change weight and bending?"
-    ],
-    "href": "../beakcore/",
-    "topic": "animal",
-    "icon": "🦜"
-  },
-  {
     "id": "E11",
     "title": [
       "蝴蝶翅膀的角度變色",
@@ -1920,12 +1906,12 @@ window.CATALOG=[
   {
     "id": "G09",
     "title": [
-      "箭毒蛙送蝌蚪：小水池的選擇",
-      "Poison frog nurseries: choose a pool"
+      "箭毒蛙媽媽的愛心便當",
+      "The poison frog mum's lunch-box run"
     ],
     "question": [
-      "先選水池、送一隻，再走一天；水夠不夠，路遠不遠？",
-      "Choose a pool, deliver one tadpole, then advance a day. Enough water? How far?"
+      "草莓箭毒蛙媽媽要把蝌蚪送到哪一個小水池？太小會乾、已經有蝌蚪會被攻擊、太高太遠會累！當蛙媽媽在雨林裡跳來跳去，按時回去送營養卵，再吃螞蟻、甲蟎把毒放進便當，讓蝌蚪變成蜘蛛不敢吃的有毒小戰士；最後到哥斯大黎加的 La Selva 研究站重現真實實驗。",
+      "Which tiny pool should a strawberry poison frog mum choose for her tadpole? Too small and it dries up, already occupied and the resident attacks, too high or far and she gets worn out! Hop around the rainforest as the mum, return on time with food eggs, and eat ants and mites to pack poison into the lunch so the tadpoles become poisonous little warriors that spiders spit out. Finish by recreating real experiments at La Selva in Costa Rica."
     ],
     "href": "../tadpool/",
     "topic": "animal",
@@ -2018,16 +2004,16 @@ window.CATALOG=[
   {
     "id": "H05",
     "title": [
-      "犀鳥的種子運送地圖",
-      "Hornbill seed journeys"
+      "大犀鳥爸爸的雨林快遞",
+      "The great hornbill dad's rainforest delivery"
     ],
     "question": [
-      "離開果樹的種子，落到了哪裡？",
-      "Where do seeds land after leaving the fruit tree?"
+      "大犀鳥媽媽把自己封在樹洞裡好幾個月，全家都靠爸爸從一條細縫餵食！當犀鳥爸爸，在雨林裡飛來飛去找無花果、餵飽一家，再把吞下的大種子帶到遠方，種出新的樹。最後到印度的「犀鳥巢領養計畫」守護一整個繁殖季；再到研究站幫盔突化妝、聽蒸汽火車般的翅膀、糊一面留縫的牆。",
+      "A great hornbill mum seals herself inside a tree hole for months, and the whole family depends on dad feeding them through a narrow slit! Be the hornbill dad: fly through the rainforest to find figs, keep the family fed, and carry swallowed big seeds far away so new trees grow. Finally guard a whole breeding season with India’s Hornbill Nest Adoption Program, then visit the lab to put make-up on a casque, hear wings that sound like a steam train and build a wall that leaves a slit."
     ],
     "href": "../seedride/",
     "topic": "animal",
-    "icon": "🌳"
+    "icon": "🦅"
   },
   {
     "id": "H06",
