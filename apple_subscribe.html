@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="科學好好聽">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MM1EMEPSLH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-MM1EMEPSLH",{page_title:"訂閱者收聽站"});</script>
+<title>科學好好聽｜訂閱者收聽站</title>
+<link rel="icon" href="apple_subscribe/art.jpg">
+<link rel="apple-touch-icon" href="apple_subscribe/art.jpg">
+<style>
+:root{--bg:#0f0d0b;--panel:#1b1714;--panel2:#241f1b;--line:#3a3029;--ink:#fbf3e6;--muted:#c4b4a0;--gold:#f2a541;--gold2:#ffcf7a;--green:#6cc070;--blue:#5fb3d9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:120px;background:radial-gradient(1200px 500px at 50% -120px,#3a2a17 0%,transparent 70%),var(--bg)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px}
+.top img{width:min(260px,52vw);height:auto;filter:drop-shadow(0 4px 12px rgba(242,165,65,.22))}
+.top .ttl{text-align:right}
+.top .ttl b{display:block;font-size:19px;color:var(--gold2);letter-spacing:.04em;margin-top:4px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+.sec h2{font-size:19px;margin:0}
+.sec .cnt{color:var(--muted);font-size:13px}
+.sec.vip h2{color:var(--gold2)}
+.vipnote{background:linear-gradient(90deg,#3b2a12,#241a10);border:1px solid #6b4a1c;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6;margin:0 0 12px;color:var(--ink)}
+li.ep.vip{border:2px solid var(--gold);background:linear-gradient(180deg,#2a2015,#1d1813)}
+li.ep.vip h3{color:var(--gold2)}
+.ctl{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 0}
+details.notice summary{cursor:pointer;list-style:none;color:var(--ink)}
+details.notice summary::-webkit-details-marker{display:none}
+details.notice summary::after{content:'  展開說明 ▾';color:var(--gold);font-size:13px}
+details.notice[open] summary::after{content:'  收起 ▴'}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#1b1209;background:var(--gold);border-radius:999px;padding:3px 12px}
+.notice{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:6px 0 18px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.notice b{color:var(--ink)}
+.notice .tip{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink);font-size:14px}
+.help{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:22px 0 0;text-align:center}
+.help h3{margin:0 0 6px;font-size:16px;color:var(--gold2)}
+.help p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.help a{display:inline-block;text-decoration:none}
+.auto{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.bar2{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;gap:12px;flex-wrap:wrap}
+.bar2 h2{font-size:20px;margin:0}
+.bar2 .cnt{color:var(--muted);font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1b1209;border:0;border-radius:12px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a8661a}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a8661a}
+ul.eps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li.ep{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:14px;align-items:flex-start}
+li.ep.cur{border-color:var(--gold);background:var(--panel2)}
+.play{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--gold);color:#1b1209;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #a8661a}
+.play.load{background:var(--panel2);color:var(--gold);box-shadow:none;font-size:12px}
+.ep .body{flex:1;min-width:0}
+.ep .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.chip{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;border:1px solid var(--line)}
+.chip.vip{color:#1b1209;background:var(--gold2);border-color:var(--gold2)}
+.chip.code{color:var(--blue);border-color:#2b4a5a}
+.ep h3{font-size:16.5px;line-height:1.4;margin:5px 0 4px;font-weight:700}
+.ep p.desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prog{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:9px;display:none}
+.prog i{display:block;height:100%;background:var(--green)}
+footer{color:var(--muted);font-size:12.5px;line-height:1.7;padding:26px 0;text-align:center}
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(27,23,20,.96);border-top:2px solid var(--gold);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;z-index:5}
+.player.show{display:block}
+.pl{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pl .t{flex:1;min-width:0}
+.pl .tt{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .st{font-size:12px;color:var(--muted)}
+.pl button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:14px;cursor:pointer;padding:7px 9px;border-radius:10px;font-weight:700}
+.pl .pp{background:var(--gold);color:#1b1209;border:0;font-size:18px;width:46px;height:46px;border-radius:50%}
+.sk{max-width:880px;margin:8px auto 0;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sk input{flex:1;accent-color:var(--gold)}
+.gate{position:fixed;inset:0;background:rgba(10,8,6,.88);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
+.gate .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 22px;max-width:390px;width:100%;text-align:center}
+.gate img{width:100%;max-width:300px;height:auto}
+.gate h2{font-size:20px;margin:12px 0 6px;color:var(--gold2)}
+.gate p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 14px}
+.gate input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;letter-spacing:.08em}
+.gate .err{color:#ff7b6b;font-size:13px;min-height:18px;margin:8px 0 6px}
+.gate .cta{width:100%;justify-content:center}
+@media (max-width:560px){.pl #rate{display:none}.ep p.desc{-webkit-line-clamp:1}li.ep{padding:12px;gap:12px}.play{width:48px;height:48px}.top .ttl b{font-size:16px}}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="wrap">
+  <div class="top"><img src="apple_subscribe/logo.png" alt="科學好好聽"><div class="ttl"><span class="tag">年費訂閱者專屬</span><b>訂閱者收聽站</b></div></div>
+  <details class="notice"><summary><b>臨時應急說明：</b>Apple 年費授權同步異常期間的臨時收聽頁。</summary>這裡收錄近兩個月上架的集數，訂閱者限定的集數都在最上面；Apple 修復後我們會再通知您。請不要轉傳通行碼，謝謝您的支持！<div class="tip">📱 小技巧：在瀏覽器點「分享 → 加入主畫面」，以後就能像 App 一樣一鍵打開。</div></details>
+  <div class="ctl"><span class="cnt" id="range"></span><label class="auto"><input type="checkbox" id="autonext" checked> 聽完自動播下一集</label></div>
+  <div class="sec vip"><h2>🔒 訂閱者限定</h2><span class="cnt" id="vipcnt"></span></div>
+  <div class="vipnote">這些是只有年費訂閱者才聽得到的集數，一集都沒有少，照上架時間排列。</div>
+  <ul class="eps" id="viplist"></ul>
+  <div class="sec"><h2>近兩個月的公開集數</h2><span class="cnt" id="pubcnt"></span></div>
+  <ul class="eps" id="list"></ul>
+  <div class="help"><h3>異常回報／通知我</h3><p>播放有問題、或想在 Apple 修復與加碼特別篇時第一時間收到通知，<br>歡迎到粉絲專頁按讚並私訊我們。</p><a class="cta" href="https://www.facebook.com/profile.php?id=61577975781160" target="_blank" rel="noopener" id="fb">💬 到粉絲專頁私訊我們</a></div>
+  <footer>科學好好聽 · 訂閱者臨時收聽站<br>音檔已加密，輸入通行碼才能播放；收聽進度會記在這支手機上。</footer>
+</div>
+
+<div class="player" id="player">
+  <div class="pl">
+    <div class="t"><div class="tt" id="ptitle"></div><div class="st" id="pstate"></div></div>
+    <button id="back" aria-label="倒退 15 秒">−15</button>
+    <button class="pp" id="pp" aria-label="播放／暫停">▶</button>
+    <button id="fwd" aria-label="快轉 30 秒">+30</button>
+    <button id="rate" aria-label="速度">1×</button>
+  </div>
+  <div class="sk"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+</div>
+<audio id="au" preload="auto" controlslist="nodownload"></audio>
+
+<div class="gate" id="gate">
+  <form class="box" id="gform" autocomplete="off">
+    <img src="apple_subscribe/logo.png" alt="科學好好聽">
+    <h2>訂閱者收聽站</h2>
+    <p>請輸入我們提供給年費訂閱者的通行碼</p>
+    <input id="pw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="通行碼">
+    <div class="err" id="err"></div>
+    <button class="cta" type="submit" id="go">進入收聽站</button>
+  </form>
+</div>
+
+<script>
+(()=>{
+const CFG = {"salt": "Wcl/xjCU6LlSduzpGhyRUw==", "iter": 310000, "wrapped": ["ufYGqJq1dFvhYiQvGabAXbmKpl8orJpGCv2JTjMgZWG+0G6r5HHZcWulzDqEVd1vjWF3wGqp9rTMGGPk"], "v": "5339d2bc"};            // {salt, iter, wrapped:[b64...], v}
+const BASE = 'apple_subscribe/';
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const te = new TextEncoder(), td = new TextDecoder();
+const ga = (n, p) => { try { window.gtag && gtag('event', n, p || {}); } catch (e) {} };
+let KEY = null, EPS = [], cur = null, loadingId = null;
+const blobs = new Map();       // id -> objectURL (current + prefetched next)
+const pending = new Map();     // id -> Promise<objectURL>
+const LS = 'kidsci_sub';
+const au = $('au');
+
+async function pwKey(pw){
+  const base = await crypto.subtle.importKey('raw', te.encode(pw.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(CFG.salt), iterations:CFG.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+}
+async function dec(key, buf){
+  const u = new Uint8Array(buf);
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, key, u.slice(12));
+}
+async function unlock(pw){
+  const pk = await pwKey(pw);
+  for (const w of CFG.wrapped){
+    try{ const raw = await dec(pk, b64(w)); return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); }catch(e){}
+  }
+  return null;
+}
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h? h+':'+String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const mins = s => Math.round(s/60) + ' 分鐘';
+const dstr = d => { const [y,m,dd] = d.split('-'); return `${+m}/${+dd}`; };
+const posKey = id => LS + '_pos_' + id;
+const nextOf = e => { const i = EPS.indexOf(e); return i >= 0 && i + 1 < EPS.length ? EPS[i+1] : null; };
+const prevOf = e => { const i = EPS.indexOf(e); return i > 0 ? EPS[i-1] : null; };
+
+function render(){
+  const vl = $('viplist'), pl = $('list'); vl.innerHTML = ''; pl.innerHTML = '';
+  for (const e of EPS){
+    const li = document.createElement('li'); li.className = 'ep' + (e.vip ? ' vip' : ''); li.id = 'ep_' + e.id;
+    li.innerHTML = `<button class="play" aria-label="播放">▶</button><div class="body">
+      <div class="meta">${e.vip ? '<span class="chip vip">🔒 訂閱者限定</span>' : ''}<span>${dstr(e.date)} 上架</span><span>·</span><span>${mins(e.dur)}</span><span class="left"></span></div>
+      <h3></h3><p class="desc"></p><div class="prog"><i></i></div></div>`;
+    li.querySelector('h3').textContent = e.title;
+    li.querySelector('.desc').textContent = e.desc || '';
+    li.querySelector('.play').onclick = () => toggle(e);
+    li.querySelector('h3').onclick = () => toggle(e);
+    (e.vip ? vl : pl).appendChild(li);
+    paintProg(e);
+  }
+  const nv = EPS.filter(e => e.vip).length, np = EPS.length - nv;
+  $('vipcnt').textContent = `共 ${nv} 集`; $('pubcnt').textContent = `共 ${np} 集（在 Apple Podcasts 也聽得到）`;
+  if (EPS.length) $('range').textContent = `${dstr(EPS.reduce((a,e)=>e.date<a?e.date:a,'9'))}～${dstr(EPS.reduce((a,e)=>e.date>a?e.date:a,''))} 上架，共 ${EPS.length} 集`;
+}
+function paintProg(e){
+  const li = $('ep_' + e.id); if (!li) return;
+  const p = +localStorage.getItem(posKey(e.id)) || 0;
+  const bar = li.querySelector('.prog'), left = li.querySelector('.left');
+  if (p > 5 && p < e.dur - 10){ bar.style.display = 'block'; bar.firstChild.style.width = (100*p/e.dur) + '%'; left.textContent = '· 剩 ' + mins(e.dur - p); }
+  else { bar.style.display = 'none'; left.textContent = p >= e.dur - 10 ? '· ✓ 聽完了' : ''; }
+  const btn = li.querySelector('.play');
+  const isCur = cur && cur.id === e.id;
+  li.classList.toggle('cur', !!isCur);
+  btn.classList.toggle('load', loadingId === e.id);
+  btn.textContent = (loadingId === e.id) ? '載入' : (isCur && !au.paused ? '❚❚' : '▶');
+}
+async function fetchBuf(url, onp){
+  const r = await fetch(url, {cache:'force-cache'});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body || !total) return r.arrayBuffer();
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onp && onp(got/total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; } return out.buffer;
+}
+function getUrl(e, onp){
+  if (blobs.has(e.id)) return Promise.resolve(blobs.get(e.id));
+  if (pending.has(e.id)) return pending.get(e.id);
+  const pr = (async () => {
+    const buf = await fetchBuf(BASE + 'a/' + e.f, onp);
+    const plain = await dec(KEY, buf);
+    const url = URL.createObjectURL(new Blob([plain], {type:'audio/mpeg'}));
+    blobs.set(e.id, url); return url;
+  })().finally(() => pending.delete(e.id));
+  pending.set(e.id, pr); return pr;
+}
+function prune(){
+  const keep = new Set([cur && cur.id, cur && nextOf(cur) && nextOf(cur).id]);
+  for (const [id, url] of blobs) if (!keep.has(id)) { URL.revokeObjectURL(url); blobs.delete(id); }
+}
+function prefetchNext(){
+  const n = cur && nextOf(cur);
+  if (n && $('autonext').checked && !blobs.has(n.id) && !pending.has(n.id)) getUrl(n).catch(()=>{});
+}
+async function load(e, fromStart){
+  if (cur && cur.id !== e.id) savePos();
+  au.pause();
+  loadingId = e.id; cur = e; showPlayer(); paintAll();
+  $('pstate').textContent = blobs.has(e.id) ? '準備播放…' : '下載中…';
+  try{
+    const url = await getUrl(e, p => { if (loadingId === e.id) $('pstate').textContent = '下載中 ' + Math.round(p*100) + '%'; });
+    if (loadingId !== e.id) return;
+    au.src = url;
+    const p = +localStorage.getItem(posKey(e.id)) || 0;
+    if (!fromStart && p > 5 && p < e.dur - 10) au.currentTime = p;
+    loadingId = null;
+    await au.play().catch(()=>{});
+    meta(e); prune();
+    ga('sub_play', {episode: e.id});
+  }catch(err){
+    loadingId = null; $('pstate').textContent = '載入失敗，請再按一次（' + err.message + '）';
+  }
+  paintAll();
+}
+function toggle(e){
+  if (cur && cur.id === e.id && au.src && loadingId !== e.id){ au.paused ? au.play() : au.pause(); return; }
+  load(e);
+}
+function showPlayer(){ $('player').classList.add('show'); $('ptitle').textContent = cur ? cur.title : ''; }
+function paintAll(){ EPS.forEach(paintProg); $('pp').textContent = au.paused ? '▶' : '❚❚'; }
+function savePos(){ if (cur && au.src && !loadingId) localStorage.setItem(posKey(cur.id), Math.floor(au.currentTime)); }
+function meta(e){
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({title:e.title, artist:'科學好好聽', album:'訂閱者收聽站', artwork:[{src:BASE+'art.jpg', sizes:'600x600', type:'image/jpeg'}]});
+  const ms = navigator.mediaSession, h = (a, f) => { try { ms.setActionHandler(a, f); } catch (x) {} };
+  h('play', () => au.play()); h('pause', () => au.pause());
+  h('seekbackward', () => { au.currentTime = Math.max(0, au.currentTime - 15); });
+  h('seekforward', () => { au.currentTime += 30; });
+  h('nexttrack', () => { const n = cur && nextOf(cur); if (n) load(n, true); });
+  h('previoustrack', () => { const p = cur && prevOf(cur); if (p) load(p, true); });
+}
+let seeking = false, lastSave = 0;
+au.addEventListener('timeupdate', () => {
+  if (!cur) return;
+  const d = au.duration || cur.dur;
+  $('cur').textContent = fmt(au.currentTime); $('dur').textContent = fmt(d);
+  if (!seeking) $('seek').value = Math.round(1000 * au.currentTime / d);
+  if (!loadingId) $('pstate').textContent = fmt(au.currentTime) + ' / ' + fmt(d);
+  if (Date.now() - lastSave > 5000){ lastSave = Date.now(); savePos(); paintProg(cur); if (au.currentTime > 30) prefetchNext(); }
+});
+['play','pause'].forEach(ev => au.addEventListener(ev, () => { savePos(); paintAll(); }));
+au.addEventListener('ended', () => {
+  if (!cur) return;
+  localStorage.setItem(posKey(cur.id), Math.ceil(cur.dur));
+  ga('sub_complete', {episode: cur.id});
+  const n = nextOf(cur);
+  if (n && $('autonext').checked) load(n, true); else paintAll();
+});
+$('seek').addEventListener('input', () => { seeking = true; const d = au.duration || (cur && cur.dur) || 0; $('cur').textContent = fmt(d * $('seek').value / 1000); });
+$('seek').addEventListener('change', () => { const d = au.duration || 0; if (d) au.currentTime = d * $('seek').value / 1000; seeking = false; });
+$('pp').onclick = () => { if (!cur) return; if (!au.src) return load(cur); au.paused ? au.play() : au.pause(); };
+$('back').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 15); };
+$('fwd').onclick = () => { au.currentTime += 30; };
+const RATES = [1, 1.25, 1.5, 0.75];
+$('rate').onclick = () => { const i = (RATES.indexOf(au.playbackRate) + 1) % RATES.length; au.playbackRate = RATES[i]; $('rate').textContent = RATES[i] + '×'; };
+$('autonext').checked = localStorage.getItem(LS + '_auto') !== '0';
+$('autonext').onchange = () => localStorage.setItem(LS + '_auto', $('autonext').checked ? '1' : '0');
+$('fb').onclick = () => ga('sub_contact');
+window.addEventListener('pagehide', savePos);
+
+async function enter(pw, auto){
+  $('err').textContent = ''; $('go').textContent = '確認中…';
+  try{
+    const k = await unlock(pw);
+    if (!k){ $('err').textContent = '通行碼不對，請再確認一次'; $('go').textContent = '進入收聽站'; localStorage.removeItem(LS + '_pw'); return false; }
+    KEY = k;
+    const m = await dec(KEY, await fetchBuf(BASE + 'list.bin?v=' + CFG.v));
+    EPS = JSON.parse(td.decode(m)).sort((a,b) => (b.vip - a.vip) || b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    localStorage.setItem(LS + '_pw', pw);
+    $('gate').style.display = 'none';
+    render();
+    ga('sub_unlock', {returning: auto ? 1 : 0});
+    return true;
+  }catch(e){ $('err').textContent = '載入失敗：' + e.message; $('go').textContent = '進入收聽站'; return false; }
+}
+$('gform').onsubmit = ev => { ev.preventDefault(); enter($('pw').value, false); };
+const saved = localStorage.getItem(LS + '_pw');
+if (saved) enter(saved, true);
+})();
+</script>
+</body>
+</html>
