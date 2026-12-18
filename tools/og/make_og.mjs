@@ -157,6 +157,12 @@ const slugs = args.includes('--all') ? missing(true) : args.includes('--missing'
 if (!slugs.length) { console.log('用法：node tools/og/make_og.mjs <資料夾…>｜--missing｜--all'); process.exit(1); }
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 const ctx = await b.newContext({ viewport: { width: 1200, height: 820 }, deviceScaleFactor: 2, reducedMotion: 'no-preference' });
+// 訂閱者專屬的遊戲（vip.js）：拍分享圖時先當作已經輸入過密碼，拍到的是遊戲畫面
+{
+  const v = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'vip.js'), 'utf8');
+  const locks = JSON.parse(v.slice(v.indexOf('/*LOCKS:START*/') + 15, v.indexOf('/*LOCKS:END*/')));
+  await ctx.addInitScript((u) => { try { localStorage.setItem('kidsci-vip', u); } catch (e) { /* 沒關係 */ } }, JSON.stringify(Object.fromEntries(Object.entries(locks).map(([k, x]) => [k, x.h]))));
+}
 await ctx.route(/embed\.podcasts\.apple\.com|googletagmanager|google-analytics|open\.spotify\.com/, (r) => r.abort());
 // 連不到 jsDelivr 的環境（例如雲端沙盒）：CDN_MIRROR=<放著 node_modules 的資料夾>，就改用本機的套件檔
 if (process.env.CDN_MIRROR) await ctx.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\//, (r) => {

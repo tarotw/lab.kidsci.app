@@ -58,6 +58,12 @@
 - `llms.txt`：給 AI 搜尋看的網站說明，`tools/build_llms.py` 產生，`build_sitemap.py` 會自動呼叫。
 - IndexNow：根目錄的 `<32 位十六進位>.txt` 是金鑰（不要刪、不要改名）；推到 main 後 `.github/workflows/indexnow.yml` 會把改到的頁面送給 Bing（ChatGPT 搜尋、Copilot 用 Bing 的索引）。整份重送：Actions → 通知 Bing… → Run workflow 勾 all。
 
+## 🔒 訂閱者專屬的實驗遊戲（使用者 2026-12-18 要求）
+- 有些實驗遊戲要密碼才能玩（Podcast 訂閱者的福利），密碼由科學隊長在那一集節目裡唸出來，**每個遊戲各自一組**。目前 10 個：chopsticks、shrimp、dungnav、orcawave、hyenaclan、foxjump、gararmor、hoverbird、musclepull、heartpath（都只連到 VIP 集數；連到免費集數的遊戲不要上鎖，免費聽眾會被擋）。
+- 根目錄 `vip.js`：上鎖的頁面顯示密碼門（遊戲在後面模糊看得到，其他東西 `inert`），首頁、目錄的卡片自動加「🔒 訂閱者專屬」。只存 sha256（`kidsci-vip|代號|密碼`），解鎖記在 localStorage `kidsci-vip`，換密碼就重新上鎖。沒有後端，懂技術的人繞得過，使用者知道。
+- **一律用 `python3 tools/vip_lock.py`**：`set <代號> <密碼>` 加鎖／換密碼、`remove <代號>` 解除、`list` 列出、不帶參數＝重新整理（標題、集數、`<script>`、宇宙島 `labs.json` 的 `"vip": true`）。**明碼不要寫進 repo、commit 訊息或任何檔案**，只在對話裡告訴使用者。mkindex／register／sync 會自動跑它。改完要到宇宙島重建、推送。
+- `playcheck.cjs`、`og/make_og.mjs` 會先替所有上鎖的遊戲解鎖再玩、再拍；自己寫的瀏覽器檢查也要這樣（`localStorage.kidsci-vip` 設成 `{代號: 雜湊}`，雜湊在 `vip.js` 的 LOCKS）。
+
 ## 注意
 - 資料來源連結要確認真的存在、內容相符；簡化的地方寫在「給大人」區塊。
 - `deployment/` 是舊的批次發佈紀錄，不要改。大量批次重新發佈可能蓋掉手工重做的實驗（gasrise、plates、seisloc、barnacle、filter、magshield、atmos、earthcore、beaver、dinotrack、spotid、moonface、sunmaze、hotplanet、marsrover、ringrace、penplanet、cometchase、angler、sawfish、seasnake、chopsticks、minimoon、starlight、kingcrab、apollo、titanoboa、orbitlife、dinotime，以及 PLAN.md 裡打勾的每一批和 R 批），動手前先確認。
