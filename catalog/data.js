@@ -1598,12 +1598,12 @@ window.CATALOG=[
   {
     "id": "D08",
     "title": [
-      "樹懶的一天：時間與能量",
-      "A sloth day: time and energy"
+      "樹懶的慢慢生存術",
+      "The sloth's slow survival guide"
     ],
     "question": [
-      "多走幾小時，兩本帳會怎麼變？",
-      "How does more moving change both ledgers?"
+      "樹懶慢吞吞，不是因為懶，而是超級省電！葉子熱量很低，動太快會沒電，還會被專抓「在動的東西」的角鵰看到；體溫跟著天氣變，冷了要爬到樹冠曬太陽；一週一次還要冒險下樹便便。當一隻三趾樹懶，用「慢」活下去，重現 2008 年巴拿馬的野生樹懶睡眠研究；再到研究站看毛裡的農場、九節頸椎和冰河時期的大地懶。",
+      "Sloths are not slow because they are lazy: they are energy-saving champions! Leaves have little energy, so moving fast drains the battery and catches the eye of the harpy eagle, which hunts things that move. A sloth's body temperature follows the weather, so on cold days it climbs up to sunbathe, and once a week it risks a trip to the ground to poop. Be a three-toed sloth, survive by being slow and recreate the 2008 study of wild sloth sleep in Panama. Then visit the lab to see the farm in its fur, its nine neck bones and the Ice Age giant ground sloths."
     ],
     "href": "../slothday/",
     "topic": "animal",
@@ -1640,12 +1640,12 @@ window.CATALOG=[
   {
     "id": "D11",
     "title": [
-      "麝雉的食物工廠",
-      "Hoatzin food factory"
+      "臭臭鳥麝雉求生記",
+      "Hoatzin: stinkbird survival"
     ],
     "question": [
-      "發酵囊變大，就沒有代價嗎？",
-      "Does a bigger fermentation pouch have no cost?"
+      "麝雉寶寶翅膀上長著爪子，遇到蛇和猴子就跳進河裡，再用爪子和腳爬回巢！長大以後牠只吃樹葉，在大大的嗉囊裡像牛一樣發酵，臭得像牛糞，可是嗉囊太滿就飛不起來。當一隻麝雉，跳水、爬樹、吃葉子、躲老鷹，最後坐著植物筏漂過大西洋；再到研究站比比牛和麝雉、讓嗉囊和飛行肌搶空間、坐時光機找演化樹上的孤兒、看化石地圖。",
+      "Baby hoatzins have claws on their wings: when a snake or monkey comes they drop into the river, then climb back to the nest with claws and feet! Grown-ups eat only leaves, fermenting them in a huge crop like a cow, which makes them smell like cow dung, but a stuffed crop is too heavy to fly. Be a hoatzin: dive, climb, eat leaves, dodge hawks and finally drift across the Atlantic on a raft of plants. Then visit the lab to compare a cow and a hoatzin, let the crop and flight muscles fight for space, ride a time machine to the orphan of the bird tree and read the fossil map."
     ],
     "href": "../crop/",
     "topic": "animal",
@@ -1781,11 +1781,11 @@ window.CATALOG=[
     "id": "F07",
     "title": [
       "切葉蟻的真菌農場",
-      "Leafcutter fungus farm"
+      "The leafcutter ants' fungus farm"
     ],
     "question": [
-      "只搬葉，食物就會一直增加嗎？",
-      "Do more leaves always mean more food?"
+      "切葉蟻把葉子切下來搬回家，可是牠們不吃葉子！當蟻后，點植物鋪費洛蒙小路，大工蟻去切葉，小工蟻在地下把葉子種成真菌，真菌長出的小白球才是食物。只搬葉不會變多：還要除掉菌園的寄生菌、趕走寄生蠅、別切有毒的葉子，最後重現 2001 年的寄生菌實驗。再到亞馬遜研究站，看王蓮載重、食人魚汪汪叫、美洲豹咬開龜殼，用 LiDAR 找出樹下的古文明。",
+      "Leafcutter ants cut leaves and carry them home, but they don't eat them! Be the queen: tap plants to lay scent trails for the big workers, while small workers underground farm the leaves into fungus, whose little white knobs are the real food. More leaves alone won't make more food: you must also weed the garden, swat parasitic flies and avoid toxic leaves, and finally recreate the 2001 spore experiment. Then visit the Amazon lab to load a giant lily, hear piranhas bark, crack a turtle shell like a jaguar and find ancient sites under the trees with LiDAR."
     ],
     "href": "../antfarm/",
     "topic": "animal",
@@ -1934,12 +1934,12 @@ window.CATALOG=[
   {
     "id": "G11",
     "title": [
-      "負子蟾的育幼空間",
-      "Surinam toad: space for a brood"
+      "負子蟾的河底埋伏",
+      "The Surinam toad's riverbed ambush"
     ],
     "question": [
-      "小小背包裡，空間和媽媽的投入夠嗎？",
-      "Is there enough room and maternal investment in this small backpack?"
+      "負子蟾沒有舌頭，眼睛又小，怎麼在混濁的河底抓魚？當一隻像枯葉的負子蟾，用星星形狀的手指感覺水流，等小魚游近再「咕嚕」一口吸進嘴裡；鳥在看的時候一動也不能動。再跟著爸爸媽媽在水裡翻跟斗，把卵排在背上，背著寶寶 16 週，看牠們破背而出！最後重現 2026 年 UCLA 的指尖實驗，再到研究站看育兒口袋、公蟾的喀喀聲和枯葉偽裝。",
+      "The Surinam toad has no tongue and tiny eyes, so how does it catch fish on a murky riverbed? Be a toad disguised as a dead leaf: feel the water with your star-shaped fingers, wait until a fish is close, then gulp it in, and freeze whenever a bird is watching. Then somersault through the water with the parents to place eggs on the mother's back, carry the babies for 16 weeks and watch them burst out! Finally recreate UCLA's 2026 fingertip experiment, and visit the lab for brood pockets, the male's click calls and dead-leaf camouflage."
     ],
     "href": "../pipaback/",
     "topic": "animal",
