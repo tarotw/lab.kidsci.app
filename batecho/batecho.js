@@ -157,8 +157,16 @@
     if (same) { same.style.animation = 'none'; void same.offsetWidth; same.style.animation = ''; clearTimeout(same._t); same._t = setTimeout(() => same.remove(), 1600); return; }
     if (live.length > 3) live[0].remove();
     const el = document.createElement('span'); el.dataset.t = str; el.textContent = str; if (big) el.className = 'big';
-    el.style.left = `${clamp(px, 110, cw - 110)}px`; el.style.top = `${clamp(py, 90, Math.max(90, ch - 50)) + Math.min(2, live.length) * 32}px`;
+    if (big) live.forEach((o) => { if (!o.classList.contains('big')) o.remove(); });
+    else if (live.some((o) => o.classList.contains('big'))) return; // 大字（抓到了、過關）還在時，小字先不出來
+    let top = clamp(py, 90, Math.max(90, ch - 50));
+    el.style.left = `${clamp(px, 110, cw - 110)}px`; el.style.top = `${top}px`;
     box.append(el); el._t = setTimeout(() => el.remove(), 1600);
+    // 不要跟畫面上還在的字疊在一起：疊到就往下移，移不下就把舊的拿掉
+    const others = [...box.children].filter((o) => o !== el);
+    const hit = () => { const r = el.getBoundingClientRect(); return others.find((o) => { const q = o.getBoundingClientRect(); return r.left < q.right && q.left < r.right && r.top < q.bottom + 4 && q.top < r.bottom + 4; }); };
+    for (let i = 0; i < 4 && hit(); i++) { top += 40; el.style.top = `${top}px`; }
+    for (let o = hit(); o; o = hit()) o.remove();
   }
   const parts = [];
   function puff(x, y, vx, vy, kind, r, life, col) { if (parts.length < 500) parts.push({ x, y, vx, vy, kind, r, life, max: life, col, rot: rnd(6.28), vr: rnd(-6, 6) }); }

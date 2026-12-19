@@ -1024,16 +1024,16 @@ window.CATALOG=[
   {
     "id": "C01",
     "title": [
-      "蝙蝠回聲測距",
-      "Bat echo explorer"
+      "蝙蝠的夜空聲納戰",
+      "The bat's night-sky sonar battle"
     ],
     "question": [
-      "聲音飛出去又回來，要花多久？",
-      "How long does a sound round trip take?"
+      "黑漆漆的夜裡，蝙蝠怎麼抓到蛾？叫一聲，聲音飛出去又彈回來，回聲越快回來就越近！可是回聲還沒回來就再叫，回聲會亂掉；有的蛾聽到就俯衝，虎蛾還會卡嗒卡嗒，讓你把距離算錯。聽到一聲響，一定是自己的回聲嗎？當一隻蝙蝠，重現 2009 年虎蛾干擾聲納的實驗；再到研究站看長鼻蝠和龍舌蘭、死亡金屬般的低吼、帶病毒不生病和會發光的翅膀。",
+      "How does a bat catch a moth in the pitch-black night? It calls, the sound flies out and bounces back, and the sooner the echo returns, the closer the moth! But call again before the echo is back and the echoes get mixed up; some moths dive when they hear you, and tiger moths click to make you misjudge the distance. Is every sound you hear your own echo? Be a bat and recreate the 2009 experiment on a sonar-jamming tiger moth, then visit the lab for long-nosed bats and agave, death-metal growls, carrying viruses without getting sick, and glowing wings."
     ],
     "href": "../batecho/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🦇"
   },
   {
     "id": "D01",
@@ -1428,20 +1428,6 @@ window.CATALOG=[
     "icon": "🦈"
   },
   {
-    "id": "C02",
-    "title": [
-      "蝙蝠與蛾：回聲被打亂",
-      "Bat and moth: confusing echoes"
-    ],
-    "question": [
-      "聽到一聲響，就一定是自己的回聲嗎？",
-      "Is every click an echo of your own call?"
-    ],
-    "href": "../mothjam/",
-    "topic": "animal",
-    "icon": "🦇"
-  },
-  {
     "id": "C04",
     "title": [
       "鴨嘴獸：閉眼抓蝦",
@@ -1514,12 +1500,12 @@ window.CATALOG=[
   {
     "id": "C09",
     "title": [
-      "奇異鳥：喙尖探探看",
-      "Kiwi: probe with the bill tip"
+      "奇異鳥的喙尖雷達",
+      "The kiwi's bill-tip radar"
     ],
     "question": [
-      "看不到地下，還能找到線索嗎？",
-      "Can a hidden source still give a clue?"
+      "地底下看不到，奇異鳥怎麼找到蟲？當一隻奇異鳥在漆黑的紐西蘭森林裡找宵夜：用長在喙尖的鼻孔聞，再用喙尖的感覺小窩感覺蟲在土裡動的震動，左右比一比，對準了才戳下去！小心樹根、雨滴的假震動、肚子裡越長越大的巨蛋，還有外來的白鼬。再到研究站比一比蛋有多大、認識一出生就會自己找吃的早成鳥寶寶。",
+      "How does a kiwi find worms it cannot see underground? Be a kiwi hunting a midnight snack in a dark New Zealand forest: sniff with the nostrils at the tip of your bill, feel worms wriggling with the sensory pits in the tip, compare left and right and only probe when you are lined up! Watch out for roots, the fake vibrations of raindrops, a giant egg growing inside you and stoats brought by people. Then visit the lab to compare egg sizes and meet chicks that feed themselves from birth."
     ],
     "href": "../kiwitip/",
     "topic": "animal",
@@ -1710,16 +1696,16 @@ window.CATALOG=[
   {
     "id": "E11",
     "title": [
-      "蝴蝶翅膀的角度變色",
-      "Butterfly wings: color and angle"
+      "雨林搶陽光大作戰",
+      "The rainforest race for light"
     ],
     "question": [
-      "翅片不換材料，只轉一個角度，反射峰會去哪裡？",
-      "Same wing material, new angle: where does its reflection peak go?"
+      "雨林的地面好暗，只有大約 2% 的陽光！當一棵小樹苗，等大樹倒下開出「光洞」，按住往上長、放開讓樹幹長粗，躲開號角樹的影子；變成藤蔓一路抓著別的樹往上爬；當吉貝木棉衝出樹冠、長板根擋風；最後從 2005 年亞馬遜大風暴之後長到突出層。再到樹冠研究站：轉動藍閃蝶的翅膀，看反射峰跑去哪裡；讓吼猴的吼聲傳到 3 公里外；量量雨林四個樓層。",
+      "The rainforest floor is dark: only about 2% of the sunlight gets there! Be a seedling waiting for a giant to fall and open a light gap: hold to grow, let go to thicken your trunk, and dodge the cecropia's shade. Become a liana that climbs by holding on to other trees, then a kapok breaking out of the canopy and growing buttress roots against the wind, and finally grow to the emergent layer after the great Amazon storm of 2005. Then visit the canopy lab: tilt a Morpho butterfly's wing to see where its reflection peak goes, send a howler monkey's roar 3 km and measure the four layers of the forest."
     ],
     "href": "../wingcol/",
     "topic": "animal",
-    "icon": "🦋"
+    "icon": "🌱"
   },
   {
     "id": "E12",
@@ -1976,12 +1962,12 @@ window.CATALOG=[
   {
     "id": "H03",
     "title": [
-      "候鳥與食物高峰",
-      "Birds and the food peak"
+      "候鳥的萬里長征",
+      "The bird's epic journey"
     ],
     "question": [
-      "鳥到了，毛毛蟲也正多嗎？",
-      "Do birds and caterpillars arrive at the right time?"
+      "候鳥飛越大海前要先吃胖：脂肪就是燃料！搭順風、躲雷雨雲，海鳥還會喝海水、貼著浪滑翔。最重要的是時間：寶寶孵出來那天，毛毛蟲要正多。當一隻候鳥，追上被氣候變遷提早的食物高峰，重現 2022 年斑尾鷸 B6 不停歇 11 天的紀錄；再到研究站比蛋的大小、看梨形蛋為什麼不會滾下懸崖。",
+      "Before crossing an ocean, migrating birds fatten up: fat is their fuel! They ride tailwinds and dodge storms, and seabirds even drink seawater and glide over the waves. Most important of all is timing: when the chicks hatch, the caterpillars must be at their peak. Be a migrating bird, catch up with a food peak moved earlier by climate change, and recreate the 2022 record of B6, the godwit that flew 11 days nonstop. Then visit the lab to compare egg sizes and find out why pear-shaped eggs do not roll off cliffs."
     ],
     "href": "../birdtime/",
     "topic": "animal",
