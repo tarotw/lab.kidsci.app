@@ -151,8 +151,7 @@ NODE_PATH=tools/og/node_modules node tools/playcheck.cjs <代號1> <代號2> <�
 
 ## 8. 雲端排程要處理
 
-claude.ai 上還有一個排程「**宇宙島網頁每日新集數**」（每天台灣 07:49），它會叫**原本的雲端工作階段**做每日更新。換到本地後請擇一：
-- 到 claude.ai 的排程頁把它**暫停或刪掉**，改成自己在本地說「集數有更新」；或
-- 本地 Claude Code 用 `/loop`／桌面版的排程自己每天跑（GitHub Action `status.yml` 本來就每天抓新集數，Claude 只負責放島、選圖示、檢查）。
+claude.ai 上的排程「**宇宙島網頁每日新集數**」（每天台灣 07:49 叫原本的雲端工作階段做每日更新）**已在 2026-12-19 暫停**（沒有刪，要恢復到 claude.ai 的排程頁打開）。
+之後在本地說「集數有更新」就好；想要自動，可以用本地 Claude Code 的 `/loop` 或桌面版的排程每天跑（GitHub Action `status.yml` 本來就每天抓新集數，Claude 只負責放島、選圖示、檢查）。
 
 另外兩個「Morning brief」「Heartbeat」是別的例行工作，跟這兩個網站無關。
