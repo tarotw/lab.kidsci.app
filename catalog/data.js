@@ -996,16 +996,16 @@ window.CATALOG=[
   {
     "id": "A01",
     "title": [
-      "獵豹的釘鞋",
-      "Cheetah grip lab"
+      "獵豹追擊：極速奧運會",
+      "Cheetah chase: the speed Olympics"
     ],
     "question": [
-      "爪子伸出去，就一定抓得住嗎？",
-      "Do claws always prevent slipping?"
+      "當一隻獵豹追瞪羚！脊椎像彈簧要照節奏跑、爪子像釘鞋抓地、急轉彎前先煞車、甩尾巴讓身體轉向，在衝刺力用完前抓到牠。再到極速研究站：遊隼收翅變水滴俯衝、旗魚收起背鰭變魚雷，誰的減阻祕密最厲害？",
+      "Be a cheetah chasing a gazelle! Run to the rhythm of your spring-like spine, grip with spiky claws, brake before sharp turns and flick your tail to swing your body, and catch it before your sprint power runs out. Then visit the speed lab: a falcon tucks into a teardrop dive and a sailfish folds its fin into a torpedo. Whose drag-cutting secret is best?"
     ],
     "href": "../claw/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🐆"
   },
   {
     "id": "A09",
@@ -1108,16 +1108,16 @@ window.CATALOG=[
   {
     "id": "A11",
     "title": [
-      "大象腳掌緩衝墊",
-      "Elephant cushion lab"
+      "象群的大遷徙：大耳朵、氣墊腳和地底電話",
+      "The elephant trek: big ears, cushioned feet and an underground phone"
     ],
     "question": [
-      "腳墊越軟，就一定越能緩衝嗎？",
-      "Is a softer cushion always better?"
+      "非洲象怎麼在大太陽下的莽原找到水？當象群的女族長，帶全家去水塘：一下一下搧大耳朵散熱（搧太快不行，空氣比體溫熱時搧了反而更熱，要找樹蔭和泥巴），岔路靠記憶，忘了就站著不動用腳掌「聽」地面傳來的隆隆聲，貪玩的小象要用牠的「名字」叫回來！再到大象研究站：腳墊越軟越好嗎？搧耳朵越快越涼嗎？還有輸送帶換牙、萬能象鼻和蜂巢頭骨。",
+      "How do African elephants find water on the sunny savanna? Be the matriarch leading the family to the waterhole: flap your big ears steadily to cool down (too fast does not help, and when the air is hotter than you flapping makes it worse, so find shade and mud), remember the way at each fork or stand still and “hear” the rumble through your feet, and call the playful calf back by its “name”! Then visit the elephant lab: is a softer foot pad always better? Does faster flapping always cool you more? Plus conveyor-belt teeth, the amazing trunk and the honeycomb skull."
     ],
     "href": "../footpad/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🐘"
   },
   {
     "id": "C03",
@@ -1232,34 +1232,6 @@ window.CATALOG=[
     "icon": "🦋"
   },
   {
-    "id": "A02",
-    "title": [
-      "獵豹急轉彎",
-      "Cheetah cornering"
-    ],
-    "question": [
-      "同一個彎道，為什麼放慢就能轉過去？",
-      "Why can slowing down make the same turn possible?"
-    ],
-    "href": "../turnlab/",
-    "topic": "animal",
-    "icon": "↪️"
-  },
-  {
-    "id": "A03",
-    "title": [
-      "獵豹尾巴反向旋轉",
-      "Cheetah tail counter-rotation"
-    ],
-    "question": [
-      "尾巴轉了，身體和整體重心會怎麼動？",
-      "Turn the tail: what happens to body orientation and total mass centre?"
-    ],
-    "href": "../tailspin/",
-    "topic": "animal",
-    "icon": "🔄"
-  },
-  {
     "id": "A04",
     "title": [
       "中指狂奔：馬兒的彈簧腿",
@@ -1318,12 +1290,12 @@ window.CATALOG=[
   {
     "id": "A12",
     "title": [
-      "鴕鳥快跑：兩腳的節奏",
-      "Ostrich stepping rhythm"
+      "鴕鳥草原快跑：步幅×步頻",
+      "Ostrich savanna sprint: stride × steps"
     ],
     "question": [
-      "一步走更遠，或每秒多走幾步，速度會怎麼變？",
-      "How do step length and steps per second change speed?"
+      "一步跨更遠，或每秒多踩幾步，速度會怎麼變？當一隻被獅子追的鴕鳥：左腳、右腳踩著節奏逃跑（速度＝步幅 × 步頻，踩太快會腳打結、一直衝最快會累），獅子撲過來時張開翅膀急轉彎，用高高的大眼睛先發現躲在草裡的獅子，在沙地上小步快跑；再當鴕鳥媽媽，把自己的蛋放在一窩蛋的中間、看準了再踢走胡狼和鬣狗；最後挑戰真實的時速 70 公里。再到研究站調步幅和步頻、做鴕鳥抗體口罩、破解「頭埋進沙子」、認識索馬利鴕鳥。",
+      "Does a longer stride or more steps per second make you faster? Be an ostrich chased by a lion: run on a left-right rhythm (speed = stride × steps per second; step too fast and your feet tangle, sprint flat out and you tire), spread your wings to swerve when the lion pounces, spot the lion hiding in the grass with your big eyes up high, and take short quick steps on sand. Then be a mother ostrich: keep your own eggs in the middle of a shared nest and time your kicks to drive off jackals and hyenas. Finally take on the real 70 km/h. In the lab, tune stride and steps, make an ostrich antibody mask, bust the head-in-the-sand myth and meet the Somali ostrich."
     ],
     "href": "../stridel/",
     "topic": "animal",
@@ -1524,20 +1496,6 @@ window.CATALOG=[
     "href": "../birdnav/",
     "topic": "animal",
     "icon": "🕊️"
-  },
-  {
-    "id": "D02",
-    "title": [
-      "大象搧耳：熱往哪裡走？",
-      "Elephant ears: where does heat go?"
-    ],
-    "question": [
-      "搧得更快，一定能帶走更多熱嗎？",
-      "Does faster flapping always remove more heat?"
-    ],
-    "href": "../earfan/",
-    "topic": "animal",
-    "icon": "🐘"
   },
   {
     "id": "D03",
@@ -2058,20 +2016,6 @@ window.CATALOG=[
     "icon": "🌿"
   },
   {
-    "id": "X01",
-    "title": [
-      "獵豹的脊椎與步幅",
-      "Cheetah backs and strides"
-    ],
-    "question": [
-      "背部會彎，腳印一定更遠嗎？",
-      "Does more back bending always make a longer stride?"
-    ],
-    "href": "../backrun/",
-    "topic": "animal",
-    "icon": "🐆"
-  },
-  {
     "id": "X02",
     "title": [
       "食人魚的下顎槓桿",
@@ -2144,12 +2088,12 @@ window.CATALOG=[
   {
     "id": "X07",
     "title": [
-      "長頸鹿低頭的壓力",
-      "Giraffe head-height pressure"
+      "長頸鹿的血壓挑戰",
+      "The giraffe blood-pressure challenge"
     ],
     "question": [
-      "頭比心臟低時，液柱壓差往哪邊變？",
-      "What happens to a liquid-column pressure difference when the head drops?"
+      "長頸鹿的頭比心臟高 2 公尺，血怎麼送得上去？低頭喝水時，血又為什麼不會全衝進腦袋？當長頸鹿的心臟和血管指揮官：抬頭吃樹頂的葉子要慢慢來，心臟才跟得上；頭一低過心臟，液柱的壓力就反過來往腦袋壓，要打開護腦網（奇蹟網和瓣膜）；一邊喝水一邊防獅子、比一場脖擊，最後重現 2025 年的長頸鹿喝水血壓研究。再到研究站算液柱壓力、用藍黑舌頭繞過刺、穿上天然抗荷服、認出四種長頸鹿和侏儒長頸鹿。",
+      "A giraffe’s head is 2 metres above its heart, so how does blood get up there? And when it lowers its head to drink, why doesn’t all the blood rush into its brain? Command a giraffe’s heart and blood vessels: lift slowly to reach treetop leaves so the heart can keep up; once the head drops below the heart, the liquid column presses into the head, so switch on the brain shield (the wonder net and valves); drink while watching for lions, win a necking contest, and finally recreate the 2025 study of giraffe blood pressure during drinking. Then visit the lab to work out the liquid column, curl a blue-black tongue round thorns, try on a natural G-suit, and identify the four giraffe species and dwarf giraffes."
     ],
     "href": "../headpres/",
     "topic": "animal",
