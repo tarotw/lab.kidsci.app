@@ -1010,16 +1010,16 @@ window.CATALOG=[
   {
     "id": "A09",
     "title": [
-      "雪豹的雪地靴",
-      "Snow leopard snowshoes"
+      "雪山幽靈：雪豹的大腳掌和長尾巴",
+      "Mountain ghost: the snow leopard's big paws and long tail"
     ],
     "question": [
-      "腳掌變大，雪地上的壓力怎麼變？",
-      "How do wider paws change pressure?"
+      "雪豹怎麼在雪山上悄悄抓到岩羊？當一隻雪豹在海拔幾千公尺的雪山上潛行：岩羊抬頭就不要動，深雪要張開大腳掌（同樣的體重分到大面積，壓力就變小），窄窄的岩脊上用長尾巴把重心拉回腳底，最後從高處往下撲，看準落點再放開！再到研究站比一比腳掌、找重心、用尾巴當毛毯、聽聽不會吼的大貓、找出雪豹的親戚，還要用斑紋認出每一隻雪豹。",
+      "How does a snow leopard sneak up on a blue sheep in the mountains? Be a snow leopard stalking high in the snowy peaks: freeze when the sheep looks up, spread your big paws on deep snow (the same weight over a bigger area means less pressure), swing your long tail on narrow ledges to bring your centre of mass back over your feet, then pounce from high ground and let go when the landing mark is right! Then visit the lab to compare feet, find the balance point, use the tail as a blanket, listen to the big cat that cannot roar, find the snow leopard's closest relative and identify each cat by its spots."
     ],
     "href": "../snowpaw/",
     "topic": "animal",
-    "icon": "🐾"
+    "icon": "🐆"
   },
   {
     "id": "C01",
@@ -1136,12 +1136,12 @@ window.CATALOG=[
   {
     "id": "D04",
     "title": [
-      "企鵝腳的逆流熱交換",
-      "Penguin countercurrent lab"
+      "企鵝的南極冬天",
+      "A penguin's Antarctic winter"
     ],
     "question": [
-      "兩條血管反向流，能把熱帶回去嗎？",
-      "Can opposite flows return heat toward the body?"
+      "南極的冬天零下幾十度、暴風雪吹不停，帝王企鵝爸爸腳上孵著蛋，要怎麼撐過去？大家擠成一團、輪流站到冷冰冰的外圈；腳裡的兩條血管反方向流，把熱帶回身體；風轉向了、蛋不能掉，最後像 2013 年的研究一樣踏著小碎步，讓抱團像波浪一樣流動。再到企鵝研究站：偷石頭、一天打一萬次瞌睡、和史前巨企鵝比身高！",
+      "In the Antarctic winter it is tens of degrees below zero and the blizzard never stops. How do emperor penguin dads, with eggs on their feet, get through it? They squeeze into a huddle and take turns on the freezing outside; the two blood vessels in their legs flow in opposite directions and carry heat back into the body; the wind turns, the eggs must not fall, and finally, just like a 2013 study, little shuffling steps make the huddle flow like a wave. Then visit the penguin lab: steal stones, nap ten thousand times a day and measure yourself against a prehistoric giant penguin!"
     ],
     "href": "../pengheat/",
     "topic": "animal",
@@ -1276,12 +1276,12 @@ window.CATALOG=[
   {
     "id": "A06",
     "title": [
-      "飛鼠滑翔：高度換距離",
-      "Flying squirrel glide"
+      "飛鼠夜空滑翔",
+      "Flying squirrel night glide"
     ],
     "question": [
-      "多一點起飛高度，能滑到更遠的樹嗎？",
-      "Can extra launch height reach a farther tree?"
+      "飛鼠沒有翅膀，怎麼從一棵樹滑到另一棵？當一隻台灣的大赤鼯鼠：爬到高處、跳出去張開飛膜，高度就是燃料，爬得越高滑得越遠！用尾巴抬頭閃過樹枝，快到樹幹時抬頭張大飛膜剎車，四腳抓住樹。小心山風、路燈和手電筒的強光，最後挑戰 450 公尺的紀錄大滑翔。再到研究站看飛鼠在紫外線下發出粉紅螢光、和人類的飛鼠裝比一比，留下枯立木當飛鼠的家。",
+      "Flying squirrels have no wings, so how do they get from one tree to the next? Be a Taiwanese red giant flying squirrel: climb high, leap and spread your gliding membrane. Height is your fuel, so the higher you climb, the farther you glide! Use your tail to lift over branches, then near the trunk pitch up and spread your membrane as an air brake and grab the tree with all four feet. Watch out for mountain wind, street lights and torches, and finally try the record-breaking 450-metre glide. Then visit the lab to see flying squirrels glow pink under ultraviolet light, compare them with human wingsuits, and save dead standing trees as squirrel homes."
     ],
     "href": "../glide/",
     "topic": "animal",
@@ -1314,20 +1314,6 @@ window.CATALOG=[
     "href": "../tailfoot/",
     "topic": "animal",
     "icon": "🦘"
-  },
-  {
-    "id": "A10",
-    "title": [
-      "雪豹走窄岩：找重心",
-      "Snow leopard balance"
-    ],
-    "question": [
-      "身體偏出去，用尾巴能把重心帶回來嗎？",
-      "Can the tail bring an offset mass centre back over support?"
-    ],
-    "href": "../rockbal/",
-    "topic": "animal",
-    "icon": "🐆"
   },
   {
     "id": "A12",
@@ -1566,20 +1552,6 @@ window.CATALOG=[
     "href": "../hareear/",
     "topic": "animal",
     "icon": "🐇"
-  },
-  {
-    "id": "D05",
-    "title": [
-      "企鵝抱團：換誰站外面？",
-      "Penguin huddle: whose turn outside?"
-    ],
-    "question": [
-      "換個位置，能把散掉的熱變回來嗎？",
-      "Can changing places bring lost heat back?"
-    ],
-    "href": "../huddle/",
-    "topic": "animal",
-    "icon": "🐧"
   },
   {
     "id": "D08",
@@ -2466,12 +2438,12 @@ window.CATALOG=[
   {
     "id": "J08",
     "title": [
-      "聖嬰的海洋蹺蹺板",
-      "El Niño: an ocean seesaw"
+      "太平洋大怒神：聖嬰與反聖嬰",
+      "The Pacific see-saw: El Niño and La Niña"
     ],
     "question": [
-      "信風變弱，東邊的冷水還能把海面降溫嗎？",
-      "When trade winds weaken, can eastern cold water still cool the surface?"
+      "太平洋上的信風一變，全世界的天氣就跟著變！按住吹信風，把暖水吹到西邊、讓東邊湧上冷水：風太弱變聖嬰，鯷魚不見、印尼乾旱；風太強變反聖嬰，印尼淹水。信風變弱時，東邊的冷水還能把海面降溫嗎？躲過海底暖水波、做出中太平洋型聖嬰，再重現 2020–2023 三重反聖嬰；最後到研究站練海鬣蜥的縮骨功。",
+      "When the Pacific trade winds change, the whole world’s weather changes too! Hold to blow the trade wind, pushing warm water west so cold water wells up in the east: too weak and you get El Niño, with vanishing anchovies and drought in Indonesia; too strong and you get La Niña, with floods. When the trade winds weaken, can the eastern cold water still cool the surface? Outsmart hidden warm waves, make a central-Pacific El Niño and replay the 2020–2023 triple-dip La Niña, then learn the marine iguana’s shrinking trick in the lab."
     ],
     "href": "../ensolab/",
     "topic": "earth",
