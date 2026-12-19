@@ -14,7 +14,7 @@
     "orcawave": {"h": "47419fbc1595dd765b403e069421e448b8e8d6c246e961d4328bc529f55fe7c4", "n": 4, "zh": "虎鯨浪花戰術", "en": "The orca wave attack", "ep": [{"code": "231", "title": "深藍色的高智商異客：揭開海豚與虎鯨不為人知的「外星」文明"}]},
     "rexhunt": {"h": "6d52c5e41ab16d4e9830dde04f7e9a08b2f7f2c2199d86015288f2c1f27de77d", "n": 4, "zh": "當一隻雷克斯暴龍：埋伏狩獵和恐龍末日", "en": "Be a T. rex: ambush hunting and the end of the dinosaurs", "ep": [{"code": "153", "title": "雷克斯暴龍：陸地霸主的傳奇（上集）"}, {"code": "154", "title": "雷克斯暴龍：陸地霸主的傳奇（下集）"}, {"code": "155", "title": "恐龍末日：解鎖6600萬年前的滅絕密碼"}]},
     "roadrunner": {"h": "a9c6f8be217b629c1b4cac86c835ffc807afe44e5c957865f7b538e053f4952d", "n": 4, "zh": "荒漠極速走鵑", "en": "Desert speedster: the roadrunner", "ep": [{"code": "c31", "title": "荒漠極速超跑鳥：有翅膀卻不愛飛、專吃毒蛇的「走鵑」傳奇"}]},
-    "shrimp": {"h": "8b8a20574e692bb82a631127a9a1cb43af82d02dcfe9a34cd50f277fd14b28b4", "n": 4, "zh": "螳螂蝦的彈簧拳", "en": "The mantis shrimp’s spring punch", "ep": [{"code": "244", "title": "海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺"}]}
+    "shrimp": {"h": "8911ae4c72619d93581efda20014b81551426bf90127f9d170915a149f14e4d4", "n": 4, "zh": "螳螂蝦的彈簧拳", "en": "The mantis shrimp’s spring punch", "ep": [{"code": "244", "title": "海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺"}]}
   }/*LOCKS:END*/;
   var KEY = 'kidsci-vip';
   var APPLE = 'https://podcasts.apple.com/tw/podcast/id1812447277';

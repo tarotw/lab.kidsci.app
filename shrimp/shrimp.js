@@ -864,8 +864,17 @@
         ${dexHtml()}`;
       panel.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => setMission(+b.dataset.m); });
       panel.querySelectorAll('[data-shrimp]').forEach((b) => { b.onclick = () => pickShrimp(+b.dataset.shrimp); });
-      bindHold($('#rotl'), (on) => { ey.rot = on ? -1 : ey.rot === -1 ? 0 : ey.rot; });
-      bindHold($('#rotr'), (on) => { ey.rot = on ? 1 : ey.rot === 1 ? 0 : ey.rot; });
+      // 長按連續轉；單點（不到 0.25 秒）補到剛好轉一個步進（15 度）
+      const bindRot = (el, dir) => {
+        let t0 = 0;
+        bindHold(el, (on) => {
+          if (on) { t0 = performance.now(); ey.rot = dir; return; }
+          if (ey.rot === dir) ey.rot = 0;
+          const dt = (performance.now() - t0) / 1000;
+          if (dt < 0.25) { const extra = Math.max(0, 15 - 75 * dt); ey.angle = (ey.angle + dir * extra + 360) % 360; ey.turned += extra; }
+        });
+      };
+      bindRot($('#rotl'), -1); bindRot($('#rotr'), 1);
       $('#qwp')?.addEventListener('click', toggleQwp);
       $('#eyeagain')?.addEventListener('click', resetEye);
       eyeKey = ''; updateEye();
