@@ -12,7 +12,7 @@
 
 ## 做法（每一批都一樣）
 1. 先讀集數資料：宇宙島 `data/catalog.json`（簡介）和集數協作台的 `catalog`（大綱）。集數協作台網址在宇宙島 CLAUDE.md 的對話紀錄裡：`https://claude.ai/artifact/XGQpLJEecfJu9SU263FQ3d`（ArtifactData，collection `catalog`、`plan`）。
-2. 每個實驗交給一個子代理，說明書在暫存區 `scratchpad/agents/BRIEF.md`＋`EPISODE.md`（暫存區會被清掉；不見了就照 CLAUDE.md「新增一個實驗」和 barnacle／spotid 範本重寫一份）。一批 4 個同時做。
+2. 每個實驗交給一個子代理，說明書範本在 `docs/handoff/BRIEF.md`＋`BRIEF-R.md`（重做時）＋這一集的 `ep-<代碼>.md`（放暫存資料夾），真的玩過的檢查用 `docs/handoff/QA-BRIEF.md`。完整流程見 `docs/handoff/HANDOFF.md`。
 3. 收到回報後我自己看截圖（桌機＋手機），沒問題才 `tools/register.py`（新）或 `tools/sync.py`（重做）、`make_og.mjs`、`hub_featured.py`，推實驗室，再到宇宙島重建、推送、看 Actions。
 4. 回報給使用者：網址、兩個玩法、跟節目大綱有出入的地方（請他到 Firstory 確認）。
 
