@@ -6,14 +6,14 @@
 (function () {
   var LOCKS = /*LOCKS:START*/{
     "chopsticks": {"h": "8b3acd987024942f2c7c8a9313a9f4edabdd1698d6948569eabbed58f67c3ee0", "n": 4, "zh": "用筷子夾火箭", "en": "Catch a rocket with chopsticks", "ep": [{"code": "c37", "title": "用筷子夾住太空船！星艦 Starship 第一次從太空回家被「接住」"}]},
-    "dungnav": {"h": "80713f79279d30943a5e07e2ab8f1f475e30078be2307e8f8086520597c4bb05", "n": 4, "zh": "糞金龜的星空導航", "en": "The dung beetle's star compass", "ep": [{"code": "246", "title": "閃耀的黃金活寶石：仰望星空的滾糞蟲"}]},
+    "crop": {"h": "c6c01350d55deef6f3b35184ad7e3a684731bc350841747b0621e2f793f940c7", "n": 4, "zh": "臭臭鳥麝雉求生記", "en": "Hoatzin: stinkbird survival", "ep": [{"code": "213", "title": "披著羽毛的乳牛：揭開亞馬遜「臭臭鳥」麝雉的恐龍身世之謎"}]},
+    "fireworks": {"h": "834763f09ddce58319defdc02855547b0256a84f7a0edfff3c89f9dbff30bdc5", "n": 4, "zh": "煙火師的化學密碼", "en": "The firework maker's chemistry code", "ep": [{"code": "59", "title": "繽紛閃耀的夜空舞會：解開煙火顏色的化學密碼"}, {"code": "54", "title": "物質的變身遊戲：認識物理與化學變化的魔法"}]},
     "foxjump": {"h": "e79900e13ef358d7f02cb0af5b00a78c49ebff7968f2b49f1e08c7337462eab0", "n": 4, "zh": "狐狸雪地跳", "en": "Fox Snow Pounce", "ep": [{"code": "c15", "title": "披著狗皮的貓？狐狸的生存黑科技與磁場定位傳奇"}]},
-    "gararmor": {"h": "5e37ecb1701068a05033b68e2dafa86d6d925e1bcb645481ccb03741eff028bf", "n": 4, "zh": "鱷雀鱔河底埋伏", "en": "Alligator gar river ambush", "ep": [{"code": "s62", "title": "穿越一億年的淡水「水中裝甲車」：解密鱷雀鱔的雙排利齒、防彈硬鱗與長生基因之謎"}]},
-    "heartpath": {"h": "c18c8c625548543893d2253f289c0b86496f9113e4b346b7c3717f71186eed93", "n": 4, "zh": "心導管大冒險", "en": "The heart catheter adventure", "ep": [{"code": "c29", "title": "拿自己身體當實驗的瘋狂醫學天才：維爾納．福斯曼與心導管技術的生死冒險"}]},
-    "hoverbird": {"h": "5aa6b31db0e2700b58b302d952852a5131cd076c2123941454e52291e929ff23", "n": 4, "zh": "當一天蜂鳥", "en": "Be a hummingbird for a day", "ep": [{"code": "222", "title": "蜂鳥特種部隊：挑戰物理極限的生物戰鬥機"}]},
-    "hyenaclan": {"h": "9368e483d5bc6e6b0bf9a21fc6ae62e1876e86b9d42a251b5349354afd317990", "n": 4, "zh": "斑點鬣狗家族：長跑追獵和螞蟻保鑣樹", "en": "The spotted hyena clan: long chases and the ant-guarded tree", "ep": [{"code": "245", "title": "撕下猥瑣反派標籤：斑點鬣狗的權謀與生存絕殺"}, {"code": "239", "title": "非洲莽原生存戰：與巨獸共舞的抗旱奇蹟"}, {"code": "240", "title": "莽原動物生存法則：地表最快掠食與地下微型帝國"}]},
+    "glide": {"h": "3d78d4b9eb29287bb900d14682477532aa288c322097dd9ec1dab72471bb0b55", "n": 4, "zh": "飛鼠夜空滑翔", "en": "Flying squirrel night glide", "ep": [{"code": "227", "title": "夜空中的滑翔翼！飛鼠的粉紅螢光與空氣動力學秘密"}]},
     "musclepull": {"h": "37cd4fd73fe980350f557959ca4f5335dc7998f4d3f2307f354c9fcf5323228e", "n": 4, "zh": "肌肉只會拉！", "en": "Muscles only pull!", "ep": [{"code": "s55", "title": "啟動人體無敵引擎！微觀下的肌肉三大家族與分子彈簧"}, {"code": "s56", "title": "解密表情大師與肌肉的記憶超能力！還有大腦通訊的新發現"}]},
     "orcawave": {"h": "47419fbc1595dd765b403e069421e448b8e8d6c246e961d4328bc529f55fe7c4", "n": 4, "zh": "虎鯨浪花戰術", "en": "The orca wave attack", "ep": [{"code": "231", "title": "深藍色的高智商異客：揭開海豚與虎鯨不為人知的「外星」文明"}]},
+    "rexhunt": {"h": "6d52c5e41ab16d4e9830dde04f7e9a08b2f7f2c2199d86015288f2c1f27de77d", "n": 4, "zh": "當一隻雷克斯暴龍：埋伏狩獵和恐龍末日", "en": "Be a T. rex: ambush hunting and the end of the dinosaurs", "ep": [{"code": "153", "title": "雷克斯暴龍：陸地霸主的傳奇（上集）"}, {"code": "154", "title": "雷克斯暴龍：陸地霸主的傳奇（下集）"}, {"code": "155", "title": "恐龍末日：解鎖6600萬年前的滅絕密碼"}]},
+    "roadrunner": {"h": "a9c6f8be217b629c1b4cac86c835ffc807afe44e5c957865f7b538e053f4952d", "n": 4, "zh": "荒漠極速走鵑", "en": "Desert speedster: the roadrunner", "ep": [{"code": "c31", "title": "荒漠極速超跑鳥：有翅膀卻不愛飛、專吃毒蛇的「走鵑」傳奇"}]},
     "shrimp": {"h": "8b8a20574e692bb82a631127a9a1cb43af82d02dcfe9a34cd50f277fd14b28b4", "n": 4, "zh": "螳螂蝦的彈簧拳", "en": "The mantis shrimp’s spring punch", "ep": [{"code": "244", "title": "海底最強生化戰士：雀尾螳螂蝦的爆破神拳與奇幻視覺"}]}
   }/*LOCKS:END*/;
   var KEY = 'kidsci-vip';
