@@ -565,7 +565,7 @@
   /** 第 5 關：山谷的小地圖（左下角）。 */
   function drawMini(Lv, s) {
     if (!Lv.valley) return;
-    const w = narrow ? 150 : 210, h = narrow ? 44 : 58, x = 10, y = ch - h - 44, xs = (wx) => x + 6 + (wx + 20) / 540 * (w - 12), ys = (wy) => y + h - 6 - wy / 240 * (h - 12);
+    const w = narrow ? 150 : 210, h = narrow ? 44 : 58, x = 10, y = ch - h - 62, xs = (wx) => x + 6 + (wx + 20) / 540 * (w - 12), ys = (wy) => y + h - 6 - wy / 240 * (h - 12);
     ctx.fillStyle = 'rgba(8,14,24,.8)'; rrect(x, y, w, h, 10); ctx.fill();
     ctx.fillStyle = '#2f4a26'; ctx.beginPath(); ctx.moveTo(xs(-20), y + h - 4);
     for (let wx = -20; wx <= 520; wx += 10) ctx.lineTo(xs(wx), ys(M.groundAt(Lv, wx)));
@@ -597,7 +597,12 @@
       else if (s.mode === 'brake') msg = T('🪂 剎車中…', '🪂 Braking…');
       else msg = T('⤴ 抬頭　⤵ 低頭　🪂 剎車', '⤴ Up  ⤵ Down  🪂 Brake');
     } else return;
-    text(msg, cw / 2, ch - 40, { size: narrow ? 13 : 16, color: col });
+    // 飛鼠本人擋到字就把字往上挪
+    ctx.font = `700 ${narrow ? 13 : 16}px system-ui, sans-serif`;
+    const hw = ctx.measureText(msg).width / 2 + 34, blockers = [[SX(s.x), SY(s.y)], ...Lv.beams.map((b) => [SX(b.x) - 4, SY(0) - 14])];
+    let hy = ch - 40;
+    for (const cand of [ch - 40, ch - 88, ch * 0.2]) { hy = cand; if (!blockers.some(([bx, by]) => Math.abs(bx - cw / 2) < hw && Math.abs(by - cand) < 40)) break; }
+    text(msg, cw / 2, hy, { size: narrow ? 13 : 16, color: col });
   }
   function drawGame() {
     screen(); const s = cg.s, Lv = lvNow();
@@ -631,9 +636,10 @@
     drawHud(Lv, s); drawMini(Lv, s); drawHint(Lv, s);
     if (cg.stage === 'ready') {
       ctx.fillStyle = 'rgba(8,14,24,.35)'; ctx.fillRect(0, 0, cw, ch);
-      text(L(LEVEL_TEXT[Lv.id].name), cw / 2, ch * 0.3, { size: narrow ? 19 : 28, color: '#fff3d6' });
-      text(Lv.dark ? T('先記住樹在哪裡，再按「出發」', 'Remember where the trees are, then press Go') : T('按「出發」或點畫面開始', 'Press Go or tap the screen'), cw / 2, ch * 0.3 + (narrow ? 28 : 36), { size: narrow ? 13 : 16, color: '#cfe3f1' });
-      if (Lv.dark) Lv.trees.forEach((t) => text(`${t.h} m`, SX(t.x), SY(t.base + t.h) - 30, { size: 13, color: '#9fc4ff' }));
+      const ty = Lv.dark && !narrow && cw > 560 ? ch * 0.2 : ch * 0.3;
+      text(L(LEVEL_TEXT[Lv.id].name), cw / 2, ty, { size: narrow ? 19 : 28, color: '#fff3d6' });
+      text(Lv.dark ? T('先記住樹在哪裡，再按「出發」', 'Remember where the trees are, then press Go') : T('按「出發」或點畫面開始', 'Press Go or tap the screen'), cw / 2, ty + (narrow ? 28 : 36), { size: narrow ? 13 : 16, color: '#cfe3f1' });
+      if (Lv.dark) Lv.trees.forEach((t) => { const cr = Math.max(16, 4.2 * cam.k); let ly = SY(t.base + t.h) - (t.food ? cr * 1.15 + 0.15 * cr + 26 : 30); const sub = ty + (narrow ? 28 : 36); if (Math.abs(SX(t.x) - cw / 2) < 160 && ly > ty - 22 && ly < sub + 22) ly = sub + 34; text(`${t.h} m`, SX(t.x), ly, { size: 13, color: '#9fc4ff' }); });
     }
   }
 

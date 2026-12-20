@@ -138,7 +138,7 @@
   /** 窄的手機畫面：放大一點，鏡頭左右跟著海蛇（不然洞口太小）。 */
   function fit() {
     if (tab === 'hunt' && narrow) {
-      const s = Math.min(cw / 470, ch / H), vw = cw / s, cx = clamp(camX, vw / 2, W - vw / 2);
+      const s = Math.min(cw / 580, ch / H), vw = cw / s, cx = clamp(camX, vw / 2, W - vw / 2);
       cam = { s, ox: cw / 2 - cx * s, oy: (ch - H * s) / 2 };
       return;
     }

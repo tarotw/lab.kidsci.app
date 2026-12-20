@@ -31,10 +31,12 @@
     dome: ['真實實驗！2013 年，科學家把糞金龜帶進南非約翰尼斯堡的<b>天文館</b>，在圓頂放不同的星空：先是整片星空，再<b>只留銀河</b>，再<b>只留 18 顆亮星</b>。要在 30 秒內滾出圓形場地，不然就跟<b>戴著小帽子、看不到天空</b>的糞金龜一樣慢了！', 'A real experiment! In 2013 scientists took dung beetles into a <b>planetarium</b> in Johannesburg, South Africa, and showed different skies on the dome: first the whole starry sky, then <b>only the Milky Way</b>, then <b>only 18 bright stars</b>. Roll out of the round arena within 30 seconds, or you are as slow as a beetle wearing <b>a little cap that hides the sky</b>!'],
   };
   const FAIL = {
+    lost: ['<b>滾偏了！</b>球一路歪，最後跑到完全不同的方向，沒有朝著天空快照的方向離開。不操作的話，球不圓、地不平，會自己偏掉。', '<b>Off course!</b> The ball kept veering and left in a completely different direction from the sky snapshot. If you do not steer, a bumpy ball and uneven ground push it off line.'],
     thief: ['<b>糞球被搶走了！</b>你滾得歪歪扭扭，繞了一大圈，從糞堆跑出來的小偷抄近路追上你。', '<b>Your ball got stolen!</b> You wobbled round in a big curve, and a thief from the dung pile took a shortcut and caught up.'],
     time: ['<b>超過 30 秒了！</b>你跟戴著小帽子、看不到天空的糞金龜一樣，在場地裡繞來繞去。', '<b>Over 30 seconds!</b> Like a beetle wearing a little cap that hides the sky, you wandered round and round the arena.'],
   };
   const FIX = {
+    lost: ['改進：出發後<b>天空一歪就拖回金色虛線</b>（或按 ↺ ↻），要朝金色虛線的方向滾出去。', 'Fix: after setting off, <b>drag the sky back onto the gold mark</b> (or press ↺ ↻) and leave in the direction of the gold mark.'],
     thief: ['改進：<b>直線是最快的逃跑路線</b>。天空一離開金色虛線就馬上拖回來；看到石頭就先繞開。', 'Fix: <b>a straight line is the quickest escape</b>. The moment the sky slides off the gold mark, drag it back, and steer round rocks you can see.'],
     time: ['改進：亮星很難認的時候別亂轉，<b>等銀河回來再修正</b>；大石頭要早一點繞開。', 'Fix: when only the hard-to-see bright stars are showing, do not turn wildly. <b>Correct when the Milky Way comes back</b>, and steer round big rocks early.'],
   };
@@ -213,7 +215,7 @@
       }
     } else {
       cg.stage = 'fail'; sadTrombone(); shake = 0.4;
-      floatText(res === 'thief' ? T('🥊 被搶走了！', '🥊 Stolen!') : T('⏰ 太慢了！', '⏰ Too slow!'), cw / 2, ch * 0.3, true);
+      floatText(res === 'thief' ? T('🥊 被搶走了！', '🥊 Stolen!') : res === 'lost' ? T('🧭 滾偏了！', '🧭 Off course!') : T('⏰ 太慢了！', '⏰ Too slow!'), cw / 2, ch * 0.3, true);
       if (!cg.demo && res === 'thief') unlock('fight');
     }
     renderPanel();
@@ -504,7 +506,7 @@
     ctx.strokeStyle = '#ffd56a'; ctx.lineWidth = 2.5; ctx.beginPath();
     for (let i = 0; i < nShow; i++) { const px = mx + P[i][0] * sc, py = my - P[i][1] * sc; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
     ctx.stroke();
-    if (nShow > 0) { const q = P[nShow - 1]; text(cg.result === 'top' ? '🪲' : cg.result === 'thief' ? '🥊' : '⏰', mx + q[0] * sc, my - q[1] * sc, { size: 14, outline: null }); }
+    if (nShow > 0) { const q = P[nShow - 1]; text(cg.result === 'top' ? '🪲' : cg.result === 'thief' ? '🥊' : cg.result === 'lost' ? '🧭' : '⏰', mx + q[0] * sc, my - q[1] * sc, { size: 14, outline: null }); }
     text(T('你的路線', 'Your route'), x0 + size / 2, y0 + 14, { size: 12.5, color: '#ffd56a' });
     text(`${T('直直度', 'Straight')} ${Math.round(M.straightness(s) * 100)}%`, x0 + size / 2, y0 + size - 13, { size: 12.5 });
     ctx.globalAlpha = 1;

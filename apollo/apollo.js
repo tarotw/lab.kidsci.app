@@ -578,6 +578,9 @@
     if (W.phase !== 'walk' || W.recall) return;
     ac();
     if (id !== 'lm' && (W.done.includes(id) || !mis().sites[id])) { pop(300, 0.08); return; }
+    const cur = W.target || W.doing;
+    if (id !== 'lm' && cur && cur !== id) { W.note = 'busy:' + cur; W.noteT = 3.5; pop(300, 0.08); renderPanel(); return; }
+    if (id !== 'lm' && cur === id) return;
     if (id === 'rille' || id === 'genesis') { if (!W.driving && W.mission === 'a15') { W.note = 'far'; W.noteT = 3.5; } }
     if (W.first && id !== 'lm') { W.first = false; floatText(W.mission === 'a11' ? T('一小步……一大步！', 'One small step… one giant leap!') : T('出發！', "Let's go!"), W.pos[0], W.pos[1] - 60); }
     W.target = id; W.doing = null; pop(560, 0.1); renderPanel();
@@ -801,6 +804,7 @@
     }
     if (W.recall) return T('<b>📻 休士頓呼叫：氧氣只夠走回小艇了，馬上回去！</b>真的太空人會一直盯著氧氣，絕對不冒險。', '<b>📻 Houston calling: there is only enough oxygen to get back, return now!</b> Real astronauts watch their oxygen all the time and never take chances.');
     if (n === 'recalled') return T('平安回到小艇了。剛剛那個任務沒做完。看看<b>還剩多少氧氣</b>，挑近一點的任務，或是按<b>⟲ 重來</b>換個順序。', 'Safely back at the lander. That last job did not get done. Check <b>how much oxygen is left</b> and pick a closer job, or press <b>⟲ Start over</b> to try another order.');
+    if (n.startsWith('busy:')) { const c = n.slice(5); return T(`<b>先把現在的事做完喔！</b>正在${W.doing ? '做' : '前往'}「${L(c === 'lm' ? ['小艇', 'the lander'] : SITE[c].name)}」，到了、做完才能選下一個。`, `<b>Finish this one first!</b> You are ${W.doing ? 'working on' : 'heading to'} “${L(c === 'lm' ? ['小艇', 'the lander'] : SITE[c].name)}”. Pick the next job when it is done.`); }
     if (n === 'far') return T('走路去那麼遠，氧氣不夠來回喔！先<b>放下月球車</b>，開車去快多了。', 'Walking that far will use up the oxygen! <b>Unpack the rover</b> first; driving is much faster.');
     if (n.startsWith('did:')) return L(SITE[n.slice(4)].done);
     const done = M.missionDone(W.mission, W.done);
@@ -809,6 +813,8 @@
     if (W.mission === 'a15' && W.first) return T('1971 年，阿波羅 15 號降落在山和溪谷旁邊。這次有<b>月球車</b>！先把它放下來，就能開到遠遠的哈德利溪谷和山腳。', 'In 1971 Apollo 15 landed between mountains and a valley. This time there is a <b>rover</b>! Unpack it first and you can drive to faraway Hadley Rille and the foot of the mountains.');
     if (W.target === 'lm') return T('走回小艇……', 'Heading back to the lander…');
     if (W.doing) return T('工作中……每件事都要花時間和氧氣。', 'Working… every job takes time and oxygen.');
+    const miss = mis().need.filter((k) => !(k === 'rock' ? Object.keys(mis().sites).some((x) => mis().sites[x].rock && W.done.includes(x)) : W.done.includes(k)));
+    if (miss.length && (atLM() || W.done.length)) return T('<b>還不能起飛！還差：</b>', '<b>Not ready to lift off! Still missing:</b> ') + miss.map((k) => k === 'rock' ? T('🪨 撿月岩', '🪨 Collect rocks') : SITE[k].ico + ' ' + L(SITE[k].name)).join(T('、', ', ')) + T('。點地圖上的圓圈或下面的按鈕去做。', '. Tap a circle on the map or a button below.');
     return W.mission === 'a11' ? T('<b>★ 必做</b>：插國旗、放反射鏡，石頭<b>撿一處</b>就好。氧氣不夠全部做完，要<b>挑一挑、排順序</b>，最後走回小艇！', '<b>★ Must do</b>: plant the flag, set up the mirror and collect rocks from <b>at least one</b> spot. There is not enough oxygen for everything, so <b>choose, plan the order</b> and walk back to the lander!') : T('<b>★ 必做</b>：放下月球車、去哈德利溪谷、找山腳的白色石頭，最後開回小艇！', '<b>★ Must do</b>: unpack the rover, visit Hadley Rille, find the white rock at the mountain, then drive back to the lander!');
   }
   const dexHTML = () => `<div class="dex"><h3>${T('任務徽章', 'Mission badges')}<span>${badges.length} / ${BADGES.length}</span></h3>
@@ -934,7 +940,7 @@
       const id = b.dataset.site, s = m.sites[id], isDone = W.done.includes(id), need = m.need.includes(id) || (m.need.includes('rock') && s.rock);
       const cost = M.roundTrip(W.mission, W.pos, id, W.driving), tooFar = !isDone && cost > W.o2;
       b.className = `site${isDone ? ' got' : ''}${tooFar ? ' far' : ''}${W.doing === id || W.target === id ? ' on' : ''}`;
-      b.disabled = isDone || busy;
+      b.disabled = isDone; b.classList.toggle('busy', busy && !isDone); b.setAttribute('aria-disabled', busy || isDone ? 'true' : 'false');
       b.innerHTML = `<span class="big">${SITE[id].ico}</span><span class="nm">${need ? '★ ' : ''}${L(SITE[id].name)}</span><span class="cost">${isDone ? '✓' : `${tooFar ? '⚠️ ' : ''}${T(`來回 ${Math.round(cost)} 分`, `${Math.round(cost)} min round trip`)}`}</span>`;
     });
     const lift = $('#lift'), tolm = $('#tolm');
@@ -952,7 +958,7 @@
       if (!s) return;
       el.style.left = `${sx(s.at[0])}px`; el.style.top = `${sy(s.at[1] - (id === 'lm' ? 0 : 30))}px`;
       el.classList.toggle('on', W.target === id || W.doing === id);
-      el.disabled = !!(W.target || W.doing || W.recall) || (id === 'lm' && atLM());
+      el.disabled = W.recall || (id === 'lm' && atLM()); el.classList.toggle('busy', !!(W.target || W.doing) && W.target !== id && W.doing !== id);
     });
   }
   function setTab(next) {

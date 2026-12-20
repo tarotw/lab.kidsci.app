@@ -1348,6 +1348,13 @@
   }
   // 鍵盤：手臂 ↑／W 二頭肌、↓／S 三頭肌；腿 空白鍵／↑／Enter；表情 1～6 拉肌肉、P 拍照；狗狗 按住空白鍵或 ↑
   const K_BI = ['ArrowUp', 'w', 'W'], K_TRI = ['ArrowDown', 's', 'S'], K_LEG = [' ', 'ArrowUp', 'w', 'W', 'Enter'];
+  // 空白鍵在任何狀態都不要讓整頁往下捲（輸入框、按鈕、連結照常使用空白鍵）
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, button, a, summary, [contenteditable], [role=button], [role=tab]')) return;
+    e.preventDefault();
+  });
   window.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const t = e.target, onBody = t === document.body || t === canvas;

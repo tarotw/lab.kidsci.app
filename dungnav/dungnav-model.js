@@ -67,6 +67,9 @@
     return { lv, t: 0, x, y, x0: x, y0: y, h: a0, h0: a0, w: 0, wT: 0, wNext: 0, bias: 0, bNext: 0, len: 0, dance: DANCE, danceN: 1, slow: 0, hits: 0, bigHits: 0, cool: {}, thieves: [], nextThief: L.thief ? L.thief.from : 1e9, res: null, seed: (seed ?? (lv * 7919 + 11)) >>> 0, maxOff: 0, offSum: 0, steer: 0, path: [[x, y]] };
   }
   const radius = (s) => Math.hypot(s.x, s.y);
+  /** 安全出口：只有朝天空快照的方向（左右 30° 內）滾出去才算安全；完全沒操作、被風吹出去的不算。 */
+  const EXIT = 30;
+  function exitOk(s) { return Math.abs(wrap(Math.atan2(s.x - s.x0, s.y - s.y0) - s.h0)) <= EXIT * D2R && s.steer >= 0.25; }
   /** 直直度：起點到現在的直線距離 ÷ 走過的路（1 = 完全直）。 */
   const straightness = (s) => (s.len > 0.05 ? Math.hypot(s.x - s.x0, s.y - s.y0) / s.len : 1);
   /** 偏了幾度（跟天空快照比）。 */
@@ -92,7 +95,7 @@
       if (s.t >= s.wNext) { s.wT = s.bias + (draw(s) * 2 - 1) * 0.5 * L.drift * D2R; s.wNext = s.t + 0.7; }
       s.w += (s.wT - s.w) * Math.min(1, dt * 3);
       s.h += s.w * dt + turn * TURN * dt + drag;
-      s.steer += Math.abs(turn) * dt;
+      s.steer += Math.abs(turn) * dt + Math.abs(drag) * 0.4;
       const v = V * (s.slow > 0 ? 0.45 : 1);
       s.slow = Math.max(0, s.slow - dt);
       const nx = s.x + Math.sin(s.h) * v * dt, ny = s.y + Math.cos(s.h) * v * dt;
@@ -133,7 +136,7 @@
         if (d > 6.5) o.quit = true;
       }
     }
-    if (!s.res && radius(s) >= L.R) s.res = 'top';
+    if (!s.res && radius(s) >= L.R) s.res = exitOk(s) ? 'top' : 'lost';
     if (!s.res && L.limit && s.t >= L.limit) s.res = 'time';
     return s;
   }
@@ -200,7 +203,7 @@
     { id: 'fight' }, { id: 'gold' }, { id: 'clean' }, { id: 'drone' }, { id: 'horn' },
   ];
 
-  const api = { LEVELS, PAR, V, TURN, CATCH, DANCE, DOME, level, cue, cloudCover, domeShow, world, WORLDS, start, step, autopilot, stars, straightness, offDeg, radius, wrap, rng,
+  const api = { EXIT, exitOk, LEVELS, PAR, V, TURN, CATCH, DANCE, DOME, level, cue, cloudCover, domeShow, world, WORLDS, start, step, autopilot, stars, straightness, offDeg, radius, wrap, rng,
     FILM, lambdaAt, colorName, N_TOTAL, N_DAYS, RAIN, N_RATE, N_GOAL, nStart, nBury, nDay, nCount, nRunNoBeetles, uniform, RECORDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DungnavModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

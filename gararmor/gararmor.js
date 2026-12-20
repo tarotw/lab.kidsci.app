@@ -610,7 +610,7 @@
     ctx.fillStyle = '#ff3b2f'; ctx.fillRect(lx - 3, my - 30, 6, 60);
     label(T('差太多：寶寶不能再生寶寶', 'Too different: babies cannot breed'), lx + 6, my + (nar ? 36 : 46), { size: narrow ? 11 : 13, color: '#ffb0a5', align: 'left' });
     const shown = M.diffs(p, p.myr * prog, clockNow());
-    label(T(`不一樣的字：${shown >= 100 ? Math.round(shown) : shown.toFixed(shown < 10 ? 1 : 0)}`, `Different letters: ${shown >= 100 ? Math.round(shown) : shown.toFixed(shown < 10 ? 1 : 0)}`), mx0, my - 40, { size: narrow ? 13 : 15, color: '#fff', align: 'left' });
+    label(T(`不一樣的字：${shown >= 100 ? Math.round(shown) : shown.toFixed(shown < 1 ? 2 : shown < 10 ? 1 : 0)}`, `Different letters: ${shown >= 100 ? Math.round(shown) : shown.toFixed(shown < 1 ? 2 : shown < 10 ? 1 : 0)}`), mx0, my - 40, { size: narrow ? 13 : 15, color: '#fff', align: 'left' });
     label(ck.whatif ? T('⏱ 快的時鐘（像馬）', '⏱ Fast clock (like a horse)') : p.clock === 'slow' ? T('⏱ 雀鱔的慢時鐘', '⏱ Slow gar clock') : T('⏱ 哺乳動物的時鐘', '⏱ Mammal clock'), mx1, my - 40, { size: narrow ? 12 : 14, color: ck.whatif ? '#ffb0a5' : '#9fd7c8', align: 'right' });
     if (ck.stage === 'reveal' || ck.stage === 'done') {
       const ok = M.canBreed(p, clockNow());

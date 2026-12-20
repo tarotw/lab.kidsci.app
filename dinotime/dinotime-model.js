@@ -56,7 +56,9 @@
     return Object.keys(STARS).filter((id) => {
       const [o, y] = STARS[id].lived;
       if (id === 'human') return age <= 0;
-      return age <= o + TOL && age >= y - TOL;
+      // 6600 萬年前恐龍時代結束：那之後不再有恐龍、翼龍、滄龍、蛇頸龍（鳥不受影響）
+      const late = (y >= END && STARS[id].kind !== 'bird') ? 0.5 : TOL;
+      return age <= o + TOL && age >= y - late;
     });
   }
   /** 時光機停在 age，對不對？ early：明星還沒出現（gap＝還要等幾百萬年）；late：已經消失（gap＝消失幾百萬年了）。 */

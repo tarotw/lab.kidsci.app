@@ -698,11 +698,11 @@
     // 狐狸
     const kind = p.kind, ph = time + i * 0.7;
     let fx = c.x, fy = c.y + 40, sc = 1.05, pose = 'stand', flipX = false;
-    if (kind === 'hide') { fx = c.x + 52; fy = c.y + 30; sc = 0.85; pose = 'hide'; flipX = true; fx += Math.sin(time * 40) * 0.8; }
+    if (kind === 'hide') { fx = c.x + 28; fy = c.y + 30; sc = 0.85; pose = 'hide'; flipX = true; fx += Math.sin(time * 40) * 0.8; }
     else if (kind === 'bite') { fx = c.x + 6 + Math.sin(time * 18) * 1.5; pose = 'snarl'; }
     else if (kind === 'calm') { pose = 'sit'; }
     else { fy = c.y + 40 - Math.abs(Math.sin(ph * 5)) * 6; fx = c.x - 6; }
-    ctx.save(); ctx.translate(fx, fy); ctx.scale(flipX ? -sc : sc, sc);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x0 + 2, y0 + 2, PEN.w - 4, PEN.h - 4, 10); ctx.clip(); ctx.translate(fx, fy); ctx.scale(flipX ? -sc : sc, sc);
     drawFox({ pal: 'silver', pose, ph, floppy: p.floppy, curly: p.curly, piebald: p.piebald, wag: kind === 'friendly', earsBack: kind === 'bite' || kind === 'hide', happy: kind === 'friendly' });
     ctx.restore();
     // 欄杆

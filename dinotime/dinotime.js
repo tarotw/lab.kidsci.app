@@ -748,11 +748,12 @@
   /** 路邊的居民：活在這個年代的動物（這一關的乘客除外）、還有已經送到家的乘客。 */
   function drawLocals() {
     const mine = levelRiders(), list = [];
-    const add = (id, [a, dep, dir], kind) => { const x = xOf(a); if (Math.abs(x) < 420) list.push({ id: id.replace(/\d$/, ''), x, a, dep, dir, kind }); };
+    const alive = (id) => { const S = M.STARS[id.replace(/\d$/, '')]; if (!S || S.kind === 'human') return true; const [o, y] = S.lived; return cg.cam <= o + 0.5 && cg.cam >= y - 0.5; };   // 還沒出現、或已經消失的，不畫在窗外（6600 萬年前以後沒有恐龍、翼龍、滄龍）
+    const add = (id, [a, dep, dir], kind) => { const x = xOf(a); if (Math.abs(x) < 420 && (alive(id) || cg.home.some((h) => h[0] === id))) list.push({ id: id.replace(/\d$/, ''), x, a, dep, dir, kind }); };
     for (const k of Object.keys(SIDE_AT)) if (!mine.includes(k)) add(k, SIDE_AT[k], 'land');
     for (const k of Object.keys(AIR_AT)) if (!mine.includes(k)) add(k, AIR_AT[k], 'air');
     for (const k of Object.keys(SEA_AT)) if (!mine.includes(k)) add(k, SEA_AT[k], 'sea');
-    for (const [id, a] of cg.home) { const w = M.STARS[id].where, at = w === 'air' ? AIR_AT[id] : w === 'sea' ? SEA_AT[id] : SIDE_AT[id]; add(id, [a, at ? at[1] : 0.2, at ? at[2] : 1], w === 'air' ? 'air' : w === 'sea' ? 'sea' : 'land'); list[list.length - 1].home = true; }
+    for (const [id, a] of cg.home) { const w = M.STARS[id].where, at = w === 'air' ? AIR_AT[id] : w === 'sea' ? SEA_AT[id] : SIDE_AT[id]; const n = list.length; add(id, [a, at ? at[1] : 0.2, at ? at[2] : 1], w === 'air' ? 'air' : w === 'sea' ? 'sea' : 'land'); if (list.length > n) list[n].home = true; }
     list.sort((p, q) => q.dep - p.dep);
     const pos = (c) => {
       const s = (SCALE[c.id] || 0.45) * (1 - c.dep * 0.35);

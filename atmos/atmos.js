@@ -750,8 +750,10 @@
   const PLEN = Math.hypot(PATH.x1 - PATH.x0, PATH.y1 - PATH.y0), DX = (PATH.x1 - PATH.x0) / PLEN, DY = (PATH.y1 - PATH.y0) / PLEN;
   let sparks = [];
   function spark(x, y, n, speed, col, life = 0.8) { if (reduce) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = rnd(6.283), v = rnd(0.3, 1) * speed; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life, max: life, col, r: rnd(1.5, 3.6) }); } }
-  function pickRock(id) { if (met.stage !== 'pick' || !ROCK[id] || id === 'moon') return; ac(); met.rock = id; pop(440 + M.ROCKS.findIndex((r) => r.id === id) * 60, 0.1); renderPanel(); }
-  function pickGuess(g) { if (met.stage !== 'pick' || !GUESS[g]) return; ac(); met.guess = g; pop(620, 0.1); renderPanel(); }
+  function pickRock(id) { if (met.stage !== 'pick' || !ROCK[id] || id === 'moon') return; ac(); met.rock = id; pop(440 + M.ROCKS.findIndex((r) => r.id === id) * 60, 0.1); renderPanel(); revealLaunch(); }
+  // 手機：按鈕在畫面下面時，選完就捲到看得見的地方
+  function revealLaunch() { const b = $('#launch'); if (!b || b.disabled) return; const r = b.getBoundingClientRect(); if (r.bottom > innerHeight - 8 || r.top < 0) b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' }); }
+  function pickGuess(g) { if (met.stage !== 'pick' || !GUESS[g]) return; ac(); met.guess = g; pop(620, 0.1); renderPanel(); revealLaunch(); }
   function toggleAir() {
     if (met.stage === 'fly') return;
     ac(); met.air = !met.air; met.stage = 'pick'; met.last = null; freshTest = null;
@@ -1139,5 +1141,5 @@
   if (cleared().length) { bg.lv = unlockedLevel(); bg.s = M.start(bg.lv); }
   render();
   requestAnimationFrame(frame);
-  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__atmos = { bg, met, M, startFlight, retry, demo, shoot, selectLevel, setTab, resetFlight, pickRock, pickGuess, launch, again, toggleAir, hints, play(i) { if (i !== undefined) bg.lv = i; resetFlight(); bg.auto = true; startFlight(); }, get records() { return records; }, get best() { return best; }, get tests() { return tests; }, get cam() { return cam; }, get tab() { return tab; } };
+  if (/[?&]debug\b/.test(location.search) || navigator.webdriver) window.__atmos = { bg, met, M, startFlight, retry, demo, shoot, selectLevel, setTab, resetFlight, pickRock, pickGuess, launch, again, toggleAir, hints, play(i) { if (i !== undefined) { if (i !== bg.lv) { bg.tries = 1; bg.fails = 0; } bg.lv = i; } resetFlight(); bg.auto = true; startFlight(); }, get records() { return records; }, get best() { return best; }, get tests() { return tests; }, get cam() { return cam; }, get tab() { return tab; } };
 })();

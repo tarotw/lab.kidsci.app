@@ -229,6 +229,10 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
   .brand img { width: 96px; height: 38px; }
   .tabs button { min-height: 52px; font-size: 16px; gap: 8px; padding: 6px 8px; }
   .tabs button small { display: none; }
+  .tabs { gap: 6px; }
+  .tabs button { font-size: 14px; gap: 6px; padding: 6px 6px; min-width: 0; }
+  .tabs button .n { width: 24px; height: 24px; font-size: 13px; }
+  .tabs button span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .panel { padding: 12px; }
   .listen { flex-direction: column; align-items: flex-start; }
   .listen img { width: 110px; }
@@ -292,7 +296,8 @@ body { background: radial-gradient(ellipse at 15% -10%, #1b2f55 0, transparent 5
 .site .big { grid-row: 1 / 3; font-size: 24px; }
 .site .nm { font-size: 14px; font-weight: 700; }
 .site .cost { font-size: 12.5px; color: var(--muted); }
-.site:hover:not(:disabled) { border-color: var(--cyan); }
+.site:hover:not(:disabled):not(.busy) { border-color: var(--cyan); }
+.site.busy, .spot.busy { opacity: .55; cursor: not-allowed; }
 .site.on { border-color: var(--gold); background: #33301f; }
 .site.far .cost { color: #ffab9e; }
 .site.got { border-color: #4ade8066; background: #13281d; }

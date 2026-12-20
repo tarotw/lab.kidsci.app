@@ -649,7 +649,9 @@
   const EGG_SCALE = (n) => (n ? 17 : 20);   // 每公分多少點
   function eggPos(n) { return EGG_SHUFFLE.map((id, i) => [n ? 90 + i * 150 : 140 + i * 240, 420]); }
   function eggPick(id) {
-    if (rs.eggI >= M.EGGS.length) return;
+    rs.poke = { id, t: performance.now() }; tone('sine', 520, 640, 0.12, 0.06);
+    if (rs.eggI >= M.EGGS.length) { renderPanel(); return; }
+    if (M.EGGS.findIndex((q) => q.id === id) < rs.eggI) { renderPanel(); return; }
     if (id === M.EGGS[rs.eggI].id) { rs.eggI++; rs.eggWrong = null; pop(400 + rs.eggI * 160, 0.12); if (rs.eggI >= M.EGGS.length) setTimeout(() => labCard('egg'), 400); }
     else { rs.eggWrong = id; wrong(); }
     renderPanel();
@@ -671,7 +673,9 @@
     eggPos(n).forEach(([x, y], i) => {
       const id = EGG_SHUFFLE[i], e = M.EGGS.find((q) => q.id === id), got = M.EGGS.findIndex((q) => q.id === id) < rs.eggI, len = e.cm * sc;
       const yy = 520 - len * 0.39;
-      drawEggShape(x, yy, len, cols[id], 0.15, -Math.PI / 2);
+      const pk = rs.poke && rs.poke.id === id ? (performance.now() - rs.poke.t) / 1000 : 9, wob = pk < 0.9 ? Math.sin(pk * 28) * 0.22 * (1 - pk / 0.9) : 0;
+      drawEggShape(x, yy, len, cols[id], 0.15, -Math.PI / 2 + wob);
+      if (pk < 1.8 && !got) { vtext(L(EGG_TEXT[id].name), x, yy - len * 0.55 - 46, { size: n ? 18 : 20, color: '#ffd56a' }); vtext(T(`約 ${e.cm} 公分`, `about ${e.cm} cm`), x, yy - len * 0.55 - 20, { size: n ? 18 : 20, color: '#fff3d6' }); }
       if (id === 'sparrow' || id === 'hen') { ctx.fillStyle = 'rgba(120,90,60,.35)'; if (id === 'sparrow') for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(x - 6 + (k * 5) % 12, yy - 10 + k * 4, 1.6, 0, 7); ctx.fill(); } }
       if (id === 'hummer') { ctx.strokeStyle = '#ffd56a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, yy, 28, 0, 7); ctx.stroke(); vtext('🔍', x + 30, yy - 30, { size: 26, outline: null }); }
       if (rs.eggWrong === id) { ctx.strokeStyle = '#ff7a62'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, yy, Math.max(30, len * 0.6), 0, 7); ctx.stroke(); }
@@ -903,6 +907,7 @@
   }
   function renderPanel() {
     const panel = $('#panel'); if (!panel) return;
+    const note = $('#stnote'); if (note) note.textContent = tab === 'lab' && rs.st === 'egg' ? T('蛋的大小：照真實比例畫（1 公分 = 固定長度）', 'Egg sizes: drawn to real scale') : T('示意圖，沒有照真實比例', 'Illustration, not to scale');
     const focus = document.activeElement?.id;
     if (tab === 'game') {
       const top = unlockedLevel(), st = cg.stage, auto = cg.demo || cg.auto, Lv = lvNow(), s = cg.s, fat = st === 'play' && s.phase === 'fat';
@@ -1057,7 +1062,7 @@
             <canvas id="scene" role="img" tabindex="0"></canvas>
             <div id="float" aria-hidden="true"></div>
             <div class="stage-tools"><button type="button" class="round" id="sound" aria-pressed="${audio.on}" aria-label="${T('聲音開關', 'Sound on or off')}">${audio.on ? '🔊' : '🔇'}</button></div>
-            <p class="stage-note">${T('示意圖，沒有照真實比例', 'Illustration, not to scale')}</p>
+            <p class="stage-note" id="stnote"></p>
           </section>
           <aside class="panel" id="panel"></aside>
         </div>

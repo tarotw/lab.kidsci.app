@@ -192,12 +192,19 @@
   function floatText(text, x, y) {
     const box = $('#float'); if (!box) return;
     for (const el of [...box.children]) if (el.textContent === text) el.remove();
+    const left = clamp(sx(x), 90, cw - 90), now = performance.now();
+    // 舊的字會一邊往上飄，用「現在大概在哪」來算；水平靠近、垂直不到 52px 就換個位置
+    const used = [...box.children].map((el) => ({ y0: parseFloat(el.style.top), y: parseFloat(el.style.top) - 105 * Math.min(1, (now - +el.dataset.t0) / 1500), x: parseFloat(el.style.left) }));
+    // 在舊字下面：只要離舊字現在的位置 52px；在舊字上面：舊字會往上飄追上來，要離它的起點 160px 以上
+    const clash = (tp) => used.some((u) => Math.abs(left - u.x) < 320 && (tp >= u.y ? tp - u.y < 52 : u.y0 - tp < 160));
     let top = clamp(sy(y), 70, ch - 40);
-    const used = [...box.children].map((el) => parseFloat(el.style.top)).sort((a, b) => a - b);
-    for (const u of used) if (Math.abs(top - u) < 46) top = u + 46;
-    if (top > ch - 30) { box.firstElementChild?.remove(); top = clamp(sy(y), 70, ch - 40); }
-    const el = document.createElement('span');
-    el.textContent = text; el.style.left = `${clamp(sx(x), 90, cw - 90)}px`; el.style.top = `${top}px`;
+    if (clash(top)) {
+      let found = false;
+      for (let k = 1; k < 10 && !found; k++) for (const d of [k * 52, -k * 52]) { const tp = top + d; if (tp >= 70 && tp <= ch - 40 && !clash(tp)) { top = tp; found = true; break; } }
+      if (!found) { box.firstElementChild?.remove(); top = clamp(sy(y), 70, ch - 40); }
+    }
+    const el = document.createElement('span'); el.dataset.t0 = String(now);
+    el.textContent = text; el.style.left = `${left}px`; el.style.top = `${top}px`;
     box.append(el); setTimeout(() => el.remove(), 1600);
   }
   const STARS = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: rnd(0.6, 1.7), w: rnd(6.28) }));
@@ -484,10 +491,10 @@
     label(`${LEVEL_TEXT[lv.id].ico} ${T(`第 ${hs.lv + 1} 關：`, `Level ${hs.lv + 1}: `)}${L(LEVEL_TEXT[lv.id].name)}`, narrow ? wx(10) : wx(cw / 2), titleY, { size: narrow ? 13 : 15, align: narrow ? 'left' : 'center' });
     if (hs.stage === 'ready') {
       const k = 0.5 + 0.5 * Math.sin(time * 4);
-      label(T('按「🐦 起飛！」', 'Press “🐦 Fly!”'), 10, -95, { size: narrow ? 16 : 19, color: `rgba(255,243,214,${0.55 + 0.45 * k})` });
-      if (hs.lv === 0) label(T('👆 點花，蜂鳥就飛過去', '👆 Tap a flower to fly there'), 60, -60, { size: narrow ? 12 : 14, color: '#fff3d6' });
+      label(T('按「🐦 起飛！」', 'Press “🐦 Fly!”'), 10, cw < 560 ? -172 : -95, { size: narrow ? 16 : 19, color: `rgba(255,243,214,${0.55 + 0.45 * k})` });
+      if (hs.lv === 0) label(T('👆 點花，蜂鳥就飛過去', '👆 Tap a flower to fly there'), cw < 560 ? 10 : 60, cw < 560 ? -130 : -60, { size: narrow ? 12 : 14, color: '#fff3d6' });
     }
-    if (hs.stage === 'fly' && hs.flyT < 4 && hs.lv === 0 && !hs.demo) label(T('👆 點花或拖著蜂鳥飛', '👆 Tap a flower or drag the bird'), 60, -60, { size: narrow ? 12 : 14, color: '#fff3d6' });
+    if (hs.stage === 'fly' && hs.flyT < 4 && hs.lv === 0 && !hs.demo) label(T('👆 點花或拖著蜂鳥飛', '👆 Tap a flower or drag the bird'), cw < 560 ? 10 : 60, cw < 560 ? -130 : -60, { size: narrow ? 12 : 14, color: '#fff3d6' });
     if (lv.id === 'sip' && !s.perched && hs.stage === 'fly') label(T('翅膀畫 8 字形', 'Wings trace an 8'), s.x - 33 * hs.face, s.y - 34, { size: 11, color: '#e6fff4' });
     if (s.phase === 'night' && hs.stage === 'fly') label(s.torpor ? T('🌙 夜晚：蟄伏中……', '🌙 Night: in torpor…') : T('🌙 夜晚：沒有蟄伏！', '🌙 Night: no torpor!'), 0, -110, { size: narrow ? 15 : 18, color: '#e6ecff' });
     hud();

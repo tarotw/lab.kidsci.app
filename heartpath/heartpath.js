@@ -790,8 +790,8 @@
     // 字
     const lab = (str, x, y, size, col = '#ffffff') => { const [px, py] = toS2(x, y); text(str, px, py, { size, color: col, outline: 'rgba(60,10,24,.9)' }); };
     const fs = narrow ? 11 : cw < 600 ? 12 : 15;
-    lab(T('右心房', 'R. atrium'), -130, -40, fs); lab(T('右心室', 'R. ventricle'), -95, 128, fs); lab(T('左心房', 'L. atrium'), 130, -40, fs); lab(T('左心室', 'L. ventricle'), 95, 128, fs);
-    lab(T('🫁 肺', '🫁 Lungs'), -150, -232, fs + 1); lab(T('🧍 全身（手、腳、大腦）', '🧍 Body (hands, feet, brain)'), 0, 281, fs);
+    lab(T('右心房', 'R. atrium'), -130, -84, fs); lab(T('右心室', 'R. ventricle'), -95, 80, fs); lab(T('左心房', 'L. atrium'), 130, -84, fs); lab(T('左心室', 'L. ventricle'), 95, 80, fs);
+    lab(T('🫁 肺', '🫁 Lungs'), -150, -232, fs + 1); lab(T('🧍 全身', '🧍 Body'), -135, 281, fs);
     // 小紅血球
     world2();
     const [cx, cy] = cellPos(), poor = !hr.oxy;

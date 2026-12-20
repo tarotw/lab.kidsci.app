@@ -733,7 +733,7 @@
     const tx = p2[0] + bw2 * M.TIRED_P; ctx.fillStyle = '#7fd6ff'; ctx.fillRect(tx - 1, p2[2] - 3, 2, 16);
     // 下面：速度表
     const bx = 14, bw = cw - 28, by = ch - 46, bh = 14, f = (v) => bx + bw * v / M.RUN.VMAX;
-    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(bx - 6, by - 26, bw + 12, 50, 12); ctx.fill();
+    ctx.fillStyle = 'rgba(7,14,28,.72)'; ctx.beginPath(); ctx.roundRect(bx - 6, by - 38, bw + 12, 62, 12); ctx.fill();
     ctx.fillStyle = '#2a3d55'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 7); ctx.fill();
     ctx.fillStyle = '#2fb866'; ctx.fillRect(f(M.RUN.LO), by, f(M.RUN.HI) - f(M.RUN.LO), bh);
     ctx.fillStyle = '#d9483b'; ctx.beginPath(); ctx.roundRect(f(M.RUN.HI), by, f(M.RUN.VMAX) - f(M.RUN.HI), bh, [0, 7, 7, 0]); ctx.fill();
@@ -744,9 +744,9 @@
     const nx = f(s.v), inG = s.v >= M.RUN.LO && s.v <= M.RUN.HI;
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(nx, by - 2); ctx.lineTo(nx - 7, by - 12); ctx.lineTo(nx + 7, by - 12); ctx.fill();
     ctx.font = `800 ${narrow ? 12.5 : 14}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = inG ? '#7dffa6' : s.v > M.RUN.HI ? '#ff9d8f' : '#ffffff';
-    ctx.fillText(T(`🏃 時速 ${Math.round(s.v * M.KMH)} 公里`, `🏃 ${Math.round(s.v * M.KMH)} km/h`), bx, by - 15);
+    ctx.fillText(T(`🏃 時速 ${Math.round(s.v * M.KMH)} 公里`, `🏃 ${Math.round(s.v * M.KMH)} km/h`), bx, by - 27);
     ctx.textAlign = 'right'; ctx.fillStyle = '#cfe3f1';
-    ctx.fillText(lv.prey === 'zebra' ? T(`🦓 時速 ${Math.round(s.pv * M.KMH)}`, `🦓 ${Math.round(s.pv * M.KMH)} km/h`) : T(`🐃 時速 ${Math.round(s.pv * M.KMH)}`, `🐃 ${Math.round(s.pv * M.KMH)} km/h`), bx + bw, by - 15);
+    ctx.fillText(lv.prey === 'zebra' ? T(`🦓 時速 ${Math.round(s.pv * M.KMH)}`, `🦓 ${Math.round(s.pv * M.KMH)} km/h`) : T(`🐃 時速 ${Math.round(s.pv * M.KMH)}`, `🐃 ${Math.round(s.pv * M.KMH)} km/h`), bx + bw, by - 27);
     world();
   }
   function drawCallScene() {

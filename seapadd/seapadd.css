@@ -67,12 +67,12 @@ a { color: var(--cyan); }
 .tabs button:hover { transform: translateY(-1px); border-color: #56708a; }
 
 /* ---------- 實驗台 ---------- */
-.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr); gap: 14px; align-items: start; }
+.lab { user-select: none; -webkit-user-select: none; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr); gap: 14px; align-items: start; }
 .stage {
   position: sticky; top: 10px; border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--line); background: #050b18; box-shadow: 0 18px 40px #0008;
 }
-#scene { display: block; width: 100%; height: clamp(400px, calc(100vh - 268px), 640px); touch-action: pan-y pinch-zoom; }
+#scene { display: block; width: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: clamp(400px, calc(100vh - 268px), 640px); touch-action: pan-y pinch-zoom; }
 #lift-track { position: absolute; touch-action: none; cursor: grab; border-radius: 40px; }
 #lift-track:active { cursor: grabbing; }
 .stage-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }

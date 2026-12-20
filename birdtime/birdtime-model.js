@@ -184,6 +184,7 @@
     if (s.y <= SURF) {
       if (L.seabird) {
         s.y = Math.max(0, s.y); if (s.vy < 0) s.vy = 0; s.wet = true;
+        if (!L.wave) g *= 0.5;   // 燕鷗貼在海面上，濕翅膀拖著跑，速度只剩一半：要拍翅膀飛上去找順風
         for (const f of s.fish) if (!f.got && Math.abs(f.p - s.p) < FISH_R) { f.got = true; s.gotFish++; s.F = Math.min(FAT_MAX, s.F + FISH_E); }
         if (L.salt) { s.drinking = true; s.W = Math.min(100, s.W + DRINK_W * dt); s.S += DRINK_S * dt; }
       } else if (onLand(L, s.p)) { s.y = SURF; if (s.vy < 0) s.vy = 0; g *= 0.5; }

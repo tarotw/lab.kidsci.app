@@ -252,7 +252,7 @@ footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 1
 
 
 /* ---------- 鯊魚超能力多出來的部分 ---------- */
-@media (min-width: 861px) { #scene { height: clamp(380px, calc(100vh - 330px), 640px); } }
+@media (min-width: 861px) { #scene { height: clamp(380px, calc(100vh - 365px), 640px); } }
 .stage canvas { cursor: pointer; touch-action: none; }
 .stage canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
 .safety {

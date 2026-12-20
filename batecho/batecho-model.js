@@ -101,7 +101,7 @@
       if (!last || s.t - last.t > 2.5) return;
       const est = C * (s.t - last.t) / 2;
       if (est > 14) return;
-      s.images.push({ kind: 'phantom', x: b.x + dx / dd * est, y: b.y + dy / dd * est, t: s.t, mid: src.mid, d: est, ms: realMs(est) });
+      s.images.push({ kind: 'phantom', x: Math.min(WM - 0.4, Math.max(0.4, b.x + dx / dd * est)), y: Math.min(HM - 0.6, Math.max(0.6, b.y + dy / dd * est)), t: s.t, mid: src.mid, d: est, ms: realMs(est) });
       s.fooled++; s.ev.push('phantom');
       return;
     }
