@@ -170,3 +170,55 @@
   if (document.readyState === 'complete') place();
   else window.addEventListener('load', function () { setTimeout(place, 300); });
 })();
+
+/* 手機：面板裡第一個主按鈕（.cta）在第一個畫面以下時，貼在畫面底部，不用先往下捲才看得到「開始」（2026-12-20）。桌機不受影響。 */
+(function () {
+  if (window.__kidsciStickyCta) return;
+  window.__kidsciStickyCta = true;
+  var st = document.createElement('style');
+  st.id = 'kidsci-sticky-cta';
+  st.textContent = '@media (max-width: 860px) { .lab .panel > .cta:not(.cta ~ .cta) { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 6; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); } }';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+/* 手機：主按鈕連 sticky 都還在第一個畫面以下（畫面或說明比較高的遊戲）時，在畫面底部浮一顆一樣的按鈕，按了就是按真的按鈕。
+   玩家一按過主按鈕、或碰過遊戲畫面，就不再出現（之後由上面的 sticky 接手）。桌機不會出現。（2026-12-20） */
+(function () {
+  if (window.__kidsciCtaFab || !window.matchMedia) return;
+  window.__kidsciCtaFab = true;
+  var mq = window.matchMedia('(max-width: 860px)'), fab = null, done = false;
+  var st = document.createElement('style');
+  st.textContent = '#kidsci-fab { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; margin: 0; z-index: 60; box-shadow: 0 8px 22px rgba(0, 0, 0, .55); } @media (min-width: 861px) { #kidsci-fab { display: none !important; } }';
+  (document.head || document.documentElement).appendChild(st);
+  function cta() {
+    var a = document.querySelectorAll('.lab .panel .cta');
+    for (var i = 0; i < a.length; i++) if (a[i].offsetParent) return a[i];
+    return null;
+  }
+  function stop() { done = true; if (fab) { fab.remove(); fab = null; } }
+  function tick() {
+    if (done) return;
+    var c = mq.matches ? cta() : null, show = false;
+    if (c && !c.disabled) show = c.getBoundingClientRect().bottom > window.innerHeight - 2;
+    if (!show) { if (fab) fab.style.display = 'none'; return; }
+    if (!fab) {
+      fab = document.createElement('button');
+      fab.type = 'button'; fab.id = 'kidsci-fab';
+      fab.addEventListener('click', function () { var c2 = cta(); stop(); if (c2 && !c2.disabled) c2.click(); });
+      document.body.appendChild(fab);
+    }
+    fab.className = c.className;
+    if (fab.innerHTML !== c.innerHTML) fab.innerHTML = c.innerHTML;
+    fab.style.display = '';
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('#kidsci-fab')) return;
+    if (t.closest('.lab .stage, .lab .panel .cta')) stop();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { var t = e.target; if (t && t.closest && t.closest('.lab .panel .cta')) stop(); } }, true);
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  setInterval(tick, 300);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+})();
